@@ -26,8 +26,14 @@ build() {
   (cd frontend && npm run build --silent)
 }
 
+stale() {
+  [[ ! -f backend/build/libs/trace.jar || ! -f runner/build/libs/runner.jar || ! -f frontend/dist/index.html ]] && return 0
+  [[ -n "$(find content frontend/src frontend/index.html runner/src backend/src -type f -newer frontend/dist/index.html -print -quit 2>/dev/null)" ]]
+}
+
 start() {
-  if [[ ! -f backend/build/libs/trace.jar || ! -f runner/build/libs/runner.jar || ! -f frontend/dist/index.html ]]; then
+  if stale; then
+    echo "Code or content changed since the last build."
     build
   fi
   echo "Trace is starting at http://127.0.0.1:${PORT}"

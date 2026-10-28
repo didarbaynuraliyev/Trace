@@ -42,7 +42,14 @@ export function ReferencePlayer({
   }, [run, until]);
 
   if (trace === undefined) return <Spinner label="Preparing the animation" />;
-  if (trace === null) return <p className="text-sm text-fg-3">There is no animation for this problem yet.</p>;
+  if (trace === null) {
+    return (
+      <p className="text-sm text-fg-3">
+        This animation isn't in the current build of the app. Stop Trace and start it again with{' '}
+        <code className="font-mono text-fg-2">./trace.sh</code>, which rebuilds when problems have changed.
+      </p>
+    );
+  }
   if (run?.error) {
     return <ErrorBox message={`The animation can't run on this input: ${run.error}. Check that it follows the constraints.`} />;
   }
