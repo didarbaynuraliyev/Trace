@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What can go first?",
+    "body": "Some course has to be first in any valid order. What must be true about it? And once it is placed, how does that change what the remaining courses are waiting for?"
+  },
+  {
+    "title": "Place a course once nothing blocks it",
+    "body": "Keep a count of unfinished prerequisites for every course and watch the counts as courses are placed.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Placing a course lowers the count of every course that needs it. A course joins the queue only when its count reaches 0, which is exactly when all of its prerequisites are already in the order."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Build `unlocks[b]`, the courses that need `b`, and `indegree[a]`, how many prerequisites `a` has.\n- Queue every course whose indegree is 0.\n- Repeatedly take a course from the queue and append it to the order. Decrement the indegree of each course it unlocks, and queue any that reach 0.\n- If the order holds all `numCourses` courses, return it. Otherwise some courses sit on a cycle, so return an empty array.\n\n**O(V + E)** time and space."
+  }
+]

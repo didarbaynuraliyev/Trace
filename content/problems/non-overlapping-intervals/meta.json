@@ -1,0 +1,11 @@
+{
+  "pattern": "Greedy: sort by end, always keep the interval that ends first",
+  "complexity": { "time": "O(n log n)", "space": "O(1) besides the sort" },
+  "signature": {
+    "method": "eraseOverlapIntervals",
+    "params": [{ "name": "intervals", "type": "int[][]" }],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

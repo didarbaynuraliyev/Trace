@@ -1,0 +1,99 @@
+{
+  "examples": [
+    {
+      "input": {
+        "intervals": [[2, 8], [9, 11], [0, 6], [7, 12], [11, 14]]
+      },
+      "expected": 2,
+      "explanation": "[0,6] and [2,8] run at the same time, so two rooms are needed. [7,12] can take the first room once [0,6] is over, [9,11] the second one after [2,8], and [11,14] follows [9,11] in that room."
+    },
+    {
+      "input": {
+        "intervals": [[1, 9], [2, 4], [3, 6], [5, 8]]
+      },
+      "expected": 3,
+      "explanation": "At time 3, the meetings [1,9], [2,4] and [3,6] are all running. [5,8] can reuse the room of [2,4], which is free from 4."
+    },
+    {
+      "input": {
+        "intervals": [[4, 6], [1, 4], [6, 9]]
+      },
+      "expected": 1,
+      "explanation": "Each meeting starts exactly when another one ends, so a single room can host them one after the other."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "intervals": [[0, 1]]
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "intervals": [[1, 5], [5, 8]]
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "intervals": [[1, 5], [2, 6], [3, 7]]
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "intervals": [[1, 10], [2, 3], [4, 5], [6, 7]]
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "intervals": [[0, 1000000], [0, 1000000]]
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "intervals": [[5, 8], [1, 5], [8, 9], [0, 1]]
+      },
+      "expected": 1
+    },
+    {
+      "input": {
+        "intervals": [[1, 4], [1, 4], [1, 4], [1, 4]]
+      },
+      "expected": 4
+    },
+    {
+      "input": {
+        "intervals": [[0, 5], [5, 10], [2, 7], [7, 12]]
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "intervals": [[9, 10], [4, 9], [4, 17]]
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "intervals": [[0, 30], [5, 10], [15, 20], [10, 15]]
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "intervals": [[2, 11], [6, 16], [11, 16], [1, 2], [3, 5], [13, 14], [7, 8], [10, 12]]
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "intervals": [[3, 7], [0, 2], [6, 13], [1, 9], [8, 10], [12, 15], [2, 4], [9, 14], [5, 6], [11, 12], [14, 18], [4, 5]]
+      },
+      "expected": 3
+    }
+  ]
+}

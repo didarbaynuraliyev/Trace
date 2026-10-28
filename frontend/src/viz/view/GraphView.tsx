@@ -65,35 +65,44 @@ export function GraphView({ item }: { item: GraphItem }) {
               if (e.from === e.to) {
                 const mark = edgeMark(item, e.from, e.to);
                 return (
-                  <path
-                    key={`${e.from}-${e.to}`}
-                    d={`M ${a.x + 12} ${a.y - 14} C ${a.x + 44} ${a.y - 54} ${a.x + 58} ${a.y + 4} ${a.x + 18} ${a.y + 4}`}
-                    fill="none"
-                    stroke={mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)'}
-                    strokeWidth={1.5}
-                    markerEnd={item.directed ? `url(#${marker})` : undefined}
-                  />
+                  <g key={`${e.from}-${e.to}`}>
+                    <path
+                      d={`M ${a.x + 12} ${a.y - 14} C ${a.x + 44} ${a.y - 54} ${a.x + 58} ${a.y + 4} ${a.x + 18} ${a.y + 4}`}
+                      fill="none"
+                      stroke={mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)'}
+                      strokeWidth={1.5}
+                      markerEnd={item.directed ? `url(#${marker})` : undefined}
+                    />
+                    {e.weight !== undefined && (
+                      <text x={a.x + 46} y={a.y - 26} fontSize="11" fontFamily="var(--font-mono)" fill="var(--c-fg-2)"
+                        stroke="var(--c-panel)" strokeWidth={3} paintOrder="stroke">
+                        {String(e.weight)}
+                      </text>
+                    )}
+                  </g>
                 );
               }
               const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
               const [ux, uy] = [(b.x - a.x) / len, (b.y - a.y) / len];
+              const twoWay = item.directed && item.edges.some((o) => o.from === e.to && o.to === e.from);
+              const [ox, oy] = twoWay ? [-uy * 6, ux * 6] : [0, 0];
               const mark = edgeMark(item, e.from, e.to);
               const stroke = mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)';
               return (
                 <g key={`${e.from}-${e.to}`} style={{ transition: 'opacity 200ms' }} opacity={mark === 'muted' ? 0.35 : 1}>
                   <line
-                    x1={a.x + ux * R}
-                    y1={a.y + uy * R}
-                    x2={b.x - ux * (R + 2)}
-                    y2={b.y - uy * (R + 2)}
+                    x1={a.x + ux * R + ox}
+                    y1={a.y + uy * R + oy}
+                    x2={b.x - ux * (R + 2) + ox}
+                    y2={b.y - uy * (R + 2) + oy}
                     stroke={stroke}
                     strokeWidth={mark && mark !== 'done' ? 2.6 : 1.5}
                     markerEnd={item.directed ? `url(#${marker})` : undefined}
                   />
                   {e.weight !== undefined && (
                     <text
-                      x={(a.x + b.x) / 2}
-                      y={(a.y + b.y) / 2 - 4}
+                      x={(a.x + b.x) / 2 + ox * 2.2}
+                      y={(a.y + b.y) / 2 - 4 + oy * 2.2}
                       textAnchor="middle"
                       fontSize="11"
                       fontFamily="var(--font-mono)"

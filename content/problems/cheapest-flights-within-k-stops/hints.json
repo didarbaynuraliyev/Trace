@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Cheapest is not enough",
+    "body": "A plain shortest-path search finds the cheapest route, but that route may change planes too often. What extra quantity do you have to track for every city, and how could you grow routes one flight at a time?"
+  },
+  {
+    "title": "One flight per round",
+    "body": "Keep the best price for every city, and in each round try every flight once. Watch the second flight of the first round.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "City 1 just got a price in this round, but reading it would chain two flights in one round. Reading last round's prices (`cost`) and writing into a copy (`next`) keeps round r to routes of at most r flights."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `cost[src] = 0`, every other city ∞.\n- Repeat `k + 1` times: copy `cost` into `next`; for every flight `[from, to, price]` with `cost[from]` finite, set `next[to] = min(next[to], cost[from] + price)`; then `cost = next`.\n- After round r, `cost[c]` is the cheapest price to `c` using at most r flights.\n- Return `cost[dst]`, or `-1` if it is still ∞.\n\nTarget: **O(k · (n + E))** time, **O(n)** space (Bellman-Ford with a round limit)."
+  }
+]

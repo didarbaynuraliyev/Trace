@@ -1,0 +1,19 @@
+[
+  {
+    "title": "A star is a choice",
+    "body": "Letters and dots are easy: each consumes exactly one letter. The trouble is `x*`, which can take any number of letters. Trying every count for every star is exponential on patterns like `a*a*a*a*b`. Can you describe `x*` as a choice between just **two** options, each leading to a smaller version of the same question?"
+  },
+  {
+    "title": "Zero copies, or one more",
+    "body": "Watch the table of prefixes fill. Stop at the first star cell that is true because the star takes one more letter.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "For a star column: true if the pattern already works without \"x*\" (two columns left), or if the letter fits x and the cell directly above is true, meaning the star simply takes one more letter."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `match[i][j]` = do the first `i` letters of `s` match the first `j` characters of `p`? `match[0][0] = true`.\n- If `p[j-1]` is a letter or `.`: `match[i][j] = i > 0 && fits(s[i-1], p[j-1]) && match[i-1][j-1]`.\n- If `p[j-1] == '*'` with token `x = p[j-2]`: `match[i][j] = match[i][j-2]` (zero copies) `|| (i > 0 && fits(s[i-1], x) && match[i-1][j])` (one more copy).\n- Fill rows `i = 0..m` (row 0 matters for stars) and return `match[m][n]`.\n\nTarget: **O(m · n)** time and space. Only the previous row is read, so two rows give **O(n)** space."
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "examples": [
+    {
+      "input": {
+        "s": "((*)*))"
+      },
+      "expected": true,
+      "explanation": "Drop the first star and turn the second into '(' to get \"(()())\", which is balanced."
+    },
+    {
+      "input": {
+        "s": "*)("
+      },
+      "expected": false,
+      "explanation": "The '(' at the end is never closed: nothing comes after it, and the star sits before it."
+    },
+    {
+      "input": {
+        "s": "())*"
+      },
+      "expected": false,
+      "explanation": "The second ')' has nothing left to close. The only '(' is taken by the first ')', and the star comes too late to help."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "s": "*"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "s": "("
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "s": ")"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "s": "*)"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "s": ")("
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "s": "**"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "s": "(((***"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "s": "((((*)"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "s": "*()("
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "s": "(*)(*)"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "s": "((*)(*))((*"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "s": "**********)))))))))))"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "s": "(((((*)))))"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "s": "(*(*(*"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "s": "*("
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "s": "(*)*)(*)"
+      },
+      "expected": true
+    }
+  ]
+}

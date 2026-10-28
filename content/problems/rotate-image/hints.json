@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where does each value go?",
+    "body": "Copying into a fresh grid with `result[c][n - 1 - r] = matrix[r][c]` is easy, but it needs a second `n × n` grid. Writing a value straight into its target spot would overwrite a value you haven't moved yet. Is there a simpler movement, one that only ever **swaps two cells**, that gets you part of the way?"
+  },
+  {
+    "title": "Mirror first, then fix each row",
+    "body": "Watch what a flip across the main diagonal does to the rows.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "After the diagonal flip, row r holds the original column r from top to bottom. A clockwise turn wants that same column read bottom to top, so each row only has to be reversed."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- **Transpose:** for every pair `r < c`, swap `matrix[r][c]` with `matrix[c][r]`. The diagonal stays put.\n- **Reverse each row:** swap `row[left]` and `row[right]` while moving the two indices toward each other.\n\nBoth steps are plain swaps, so the extra memory is one temporary variable.\n\nTarget: **O(n²)** time, **O(1)** extra space."
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "How many corners do you have to guess?",
+    "body": "Trying every pair (or triple) of stored points for each query is far too slow once thousands of points are stored. An axis-aligned square through the query point is determined by surprisingly little. If you knew just **one** of the other three corners, could you work out the remaining two?"
+  },
+  {
+    "title": "The diagonal corner decides everything",
+    "body": "Watch the first square that is found in the first example.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A point (x, y) with |x − qx| = |y − qy| > 0 sits diagonally opposite the query. The other two corners are then forced: (x, qy) and (qx, y). Multiplying the three counts gives the number of squares."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `add`: increase a hash-map count for `(x, y)`; if the point is new, also append it to a list of distinct points.\n- `count(qx, qy)`: for each distinct point `(x, y)` with `x ≠ qx` and `|x − qx| = |y − qy|`, add `count(x, y) · count(x, qy) · count(qx, y)` (missing points count 0).\n\nTarget: **O(1)** per `add`, **O(p)** per `count` for `p` distinct points, **O(p)** space."
+  }
+]

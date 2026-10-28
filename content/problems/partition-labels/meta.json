@@ -1,0 +1,13 @@
+{
+  "pattern": "Greedy: stretch the part to each letter's last occurrence",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "partitionLabels",
+    "params": [
+      { "name": "s", "type": "String" }
+    ],
+    "returns": "List<Integer>"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

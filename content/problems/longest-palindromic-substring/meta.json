@@ -1,0 +1,13 @@
+{
+  "pattern": "Expand around every center",
+  "complexity": { "time": "O(n²)", "space": "O(1)" },
+  "signature": {
+    "method": "longestPalindrome",
+    "params": [
+      { "name": "s", "type": "String" }
+    ],
+    "returns": "String"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

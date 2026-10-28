@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Addition, column by column",
+    "body": "Think about adding two binary numbers by hand. In a single column, what is the result digit of `0+0`, `0+1`, `1+0` and `1+1`? When does a column send something to its left neighbour? Each of those questions matches one bitwise operator."
+  },
+  {
+    "title": "Split the sum in two",
+    "body": "Watch one round: one part of the sum stays in place, the other part is the carries shifted one column left.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "a ^ b adds every column but drops the carries. (a & b) << 1 is exactly those carries, each moved to the column where it belongs. Their sum is still a + b, so repeat with the carries as the new b."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- While `b != 0`:\n  - `carry = (a & b) << 1`\n  - `a = a ^ b`\n  - `b = carry`\n- Return `a`.\n\nEach round pushes the lowest possible carry position at least one column left, so after at most 32 rounds the carry falls off bit 31 and `b` becomes 0. That works for negative numbers too. Target: **O(1)** time (≤ 32 rounds), **O(1)** space."
+  }
+]

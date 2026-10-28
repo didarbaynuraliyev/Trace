@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Words as stops",
+    "body": "Think of every word as a stop and every one-letter change as a single step between two stops. The fewest words means the fewest steps. Which kind of search finds that? And how could you list a word's one-letter neighbours without comparing it with every word in the list?"
+  },
+  {
+    "title": "Group words by pattern",
+    "body": "Replace one letter of a word with `*` to get a pattern. File every list word under each of its patterns, then see what one lookup gives you.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every word in a bucket matches the pattern everywhere except at the *, so the bucket for one of cat's patterns lists cat's neighbours directly. A breadth-first search can now expand a word with just L lookups."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- If `endWord` isn't in `wordList`, return 0.\n- Build a map from each pattern (`c*t`, `*ot`, …) to the list words that fit it.\n- Run a BFS from `beginWord`, one level at a time, with a `visited` set and `length = 1`.\n- For each word taken from the queue: if it is `endWord`, return `length`. Otherwise, for each of its `L` patterns, queue every unvisited word in that bucket and then remove the bucket.\n- After each level, add 1 to `length`. If the queue runs dry, return 0.\n\nWith `N` words of length `L`: **O(N·L²)** time, since there are `N·L` patterns and each one takes O(L) to build and hash, and **O(N·L²)** space for the buckets."
+  }
+]

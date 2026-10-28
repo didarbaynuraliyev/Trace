@@ -1,0 +1,14 @@
+{
+  "pattern": "1-D DP: which prefixes can be split into words",
+  "complexity": { "time": "O(n · L²)", "space": "O(n + D)" },
+  "signature": {
+    "method": "wordBreak",
+    "params": [
+      { "name": "s", "type": "String" },
+      { "name": "wordDict", "type": "List<String>" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

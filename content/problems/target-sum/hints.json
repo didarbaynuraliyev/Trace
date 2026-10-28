@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Many patterns, few sums",
+    "body": "There are `2ⁿ` sign patterns, which is about 10¹² for 40 numbers. But the running sum after any prefix always lies between `−total` and `total`. If two different patterns of the first few numbers reach the same running sum, do you need to keep them apart?"
+  },
+  {
+    "title": "Count ways per running sum",
+    "body": "Watch each row spread out from the row above until two sign patterns land on the same sum.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Row i stores, for every running sum, how many sign patterns of the first i numbers reach it. Each count moves to sum + num and sum − num, and counts that land on the same sum are added together."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Let `total = sum(nums)`. If `|target| > total`, return 0.\n- `ways[i][s]` = number of sign patterns of the first `i` numbers with sum `s`, stored at column `s + total`. Start with `ways[0][0] = 1`.\n- For every non-zero `ways[i-1][s]`, add it to `ways[i][s + num]` and `ways[i][s - num]`.\n- Return `ways[n][target]`.\n\nAlternative: the positive part must sum to `(total + target) / 2`, so count subsets with that sum (0 if the parity is wrong).\n\nTarget: **O(n·total)** time, **O(total)** space with two rows."
+  }
+]

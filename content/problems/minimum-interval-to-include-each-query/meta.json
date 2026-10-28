@@ -1,0 +1,14 @@
+{
+  "pattern": "Offline sweep: sorted queries, min-heap of (size, end)",
+  "complexity": { "time": "O(n log n + q log q)", "space": "O(n + q)" },
+  "signature": {
+    "method": "minInterval",
+    "params": [
+      { "name": "intervals", "type": "int[][]" },
+      { "name": "queries", "type": "int[]" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,13 @@
+{
+  "pattern": "DP on bits: reuse the count of i >> 1",
+  "complexity": { "time": "O(n)", "space": "O(1) besides the output" },
+  "signature": {
+    "method": "countBits",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

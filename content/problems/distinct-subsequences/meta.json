@@ -1,0 +1,14 @@
+{
+  "pattern": "2-D DP over prefixes: skip the character or use it",
+  "complexity": { "time": "O(m · n)", "space": "O(m · n)" },
+  "signature": {
+    "method": "numDistinct",
+    "params": [
+      { "name": "s", "type": "String" },
+      { "name": "t", "type": "String" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Values only go up",
+    "body": "A merge takes maxima, so no value in a merged triplet is ever smaller than in the triplets it came from. What does that say about a triplet that has even one value larger than the target's value in the same position?"
+  },
+  {
+    "title": "Some triplets are poison",
+    "body": "Watch which triplets are merged in and which are thrown away.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "[4, 2, 1] has a = 4, above the target's 3. Any merge that involves it keeps a ≥ 4 forever, so it is skipped. Every other triplet is safe: merging it can't push anything past the target."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Ignore every triplet with some value above the target's value in that position.\n- Merge all the remaining triplets: keep the position-wise maximum `merged` of them.\n- Return whether `merged` equals `target`.\n\nMerging a safe triplet never hurts, so merging all of them is the best you can do. Target: **O(n)** time, **O(1)** space."
+  }
+]

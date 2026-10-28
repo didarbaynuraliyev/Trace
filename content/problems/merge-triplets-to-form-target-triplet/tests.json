@@ -1,0 +1,113 @@
+{
+  "examples": [
+    {
+      "input": {
+        "triplets": [[1, 4, 2], [4, 2, 1], [3, 1, 5], [2, 3, 2]],
+        "target": [3, 4, 5]
+      },
+      "expected": true,
+      "explanation": "Merging [1, 4, 2] with [3, 1, 5] gives [3, 4, 5]. The triplet [4, 2, 1] must never be used: its 4 is already above the target's 3."
+    },
+    {
+      "input": {
+        "triplets": [[4, 1, 5], [2, 4, 3], [1, 3, 2]],
+        "target": [4, 4, 4]
+      },
+      "expected": false,
+      "explanation": "The only triplet with a 4 in front also ends in 5, which overshoots the target's last value. Without it, the first value can never get above 2."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "triplets": [[1, 1, 1]],
+        "target": [1, 1, 1]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "triplets": [[1, 1, 1]],
+        "target": [2, 2, 2]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "triplets": [[5, 1, 1], [1, 5, 1], [1, 1, 5]],
+        "target": [5, 5, 5]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "triplets": [[5, 1, 1], [1, 5, 1], [1, 1, 6]],
+        "target": [5, 5, 5]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "triplets": [[1000, 1000, 1000], [1, 1, 1]],
+        "target": [1000, 1000, 1000]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "triplets": [[2, 3, 4], [2, 3, 4], [2, 3, 4]],
+        "target": [2, 3, 4]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "triplets": [[1, 2, 3], [3, 2, 1]],
+        "target": [3, 2, 3]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "triplets": [[1, 2, 3], [3, 2, 1]],
+        "target": [3, 3, 3]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "triplets": [[7, 7, 1], [7, 1, 7], [1, 7, 8]],
+        "target": [7, 7, 7]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "triplets": [[6, 2, 9], [3, 7, 1], [2, 2, 2]],
+        "target": [6, 7, 9]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "triplets": [[4, 4, 4], [5, 1, 1], [1, 1, 1]],
+        "target": [4, 4, 5]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "triplets": [[1, 1, 2], [1, 2, 1], [2, 1, 1], [3, 3, 3]],
+        "target": [2, 2, 2]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "triplets": [[9, 9, 9], [8, 9, 9], [9, 8, 9]],
+        "target": [8, 8, 9]
+      },
+      "expected": false
+    }
+  ]
+}

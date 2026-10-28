@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"text1": "stone", "text2": "longest"},
+      "expected": 3,
+      "explanation": "\"one\" appears in order in both words: st(o)(n)(e) and l(o)(n)g(e)st. No common subsequence of length 4 exists."
+    },
+    {
+      "input": {"text1": "river", "text2": "rover"},
+      "expected": 4,
+      "explanation": "Dropping the second letter of each word leaves \"rver\" in both."
+    },
+    {
+      "input": {"text1": "cat", "text2": "dog"},
+      "expected": 0,
+      "explanation": "The words have no letter in common."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"text1": "a", "text2": "a"},
+      "expected": 1
+    },
+    {
+      "input": {"text1": "a", "text2": "b"},
+      "expected": 0
+    },
+    {
+      "input": {"text1": "aaaa", "text2": "aa"},
+      "expected": 2
+    },
+    {
+      "input": {"text1": "abcdef", "text2": "fedcba"},
+      "expected": 1
+    },
+    {
+      "input": {"text1": "abab", "text2": "baba"},
+      "expected": 3
+    },
+    {
+      "input": {"text1": "xyz", "text2": "xxyyzz"},
+      "expected": 3
+    },
+    {
+      "input": {"text1": "zzzzzzzzzz", "text2": "zzzzzzzzzz"},
+      "expected": 10
+    },
+    {
+      "input": {"text1": "mississippi", "text2": "missouri"},
+      "expected": 5
+    },
+    {
+      "input": {"text1": "quickbrown", "text2": "overthelazy"},
+      "expected": 1
+    },
+    {
+      "input": {"text1": "q", "text2": "pqrstuvwxyz"},
+      "expected": 1
+    },
+    {
+      "input": {"text1": "bdcaabdcbbad", "text2": "cabdbcadbcab"},
+      "expected": 7
+    }
+  ]
+}

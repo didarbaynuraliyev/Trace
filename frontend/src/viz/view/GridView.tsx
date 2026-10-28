@@ -43,7 +43,7 @@ export function GridView({ item }: { item: GridItem }) {
                         className={`cell mark-${mark ?? 'none'} relative flex size-9 items-center justify-center rounded-md border border-line-strong bg-raised text-fg`}
                         style={names ? { boxShadow: `0 0 0 2px ${pointerColor(names[0])}` } : undefined}
                       >
-                        {show(value)}
+                        {value === null ? <span className="sr-only">empty</span> : show(value)}
                         {names && (
                           <span
                             className="absolute -top-2 -right-1 rounded px-0.5 text-[9px] font-semibold"

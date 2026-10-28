@@ -1,0 +1,13 @@
+{
+  "pattern": "Subset-sum DP: which sums are reachable",
+  "complexity": { "time": "O(n · S)", "space": "O(S)" },
+  "signature": {
+    "method": "canPartition",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

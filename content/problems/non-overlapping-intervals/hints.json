@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Flip the question",
+    "body": "Removing as few intervals as possible is the same as **keeping as many as possible** without a conflict. A DP over all earlier compatible intervals solves that in **O(n²)**. Can you instead decide greedily, one interval at a time? Think about which interval you would want to keep first if you were filling a calendar."
+  },
+  {
+    "title": "Keep the one that frees up first",
+    "body": "Watch the intervals go by in order of their end time.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "When two intervals conflict, keep the one that ends first. It leaves at least as much room for everything that comes later, so throwing away the other one can never cost a better answer."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Sort the intervals by `end`.\n- Keep `lastEnd`, the end of the last interval you kept (start it at the smallest `int`).\n- For each interval: if `start >= lastEnd`, keep it and set `lastEnd = end`. Otherwise it conflicts with the last kept one, so count it as removed.\n- Return the count.\n\nTarget: **O(n log n)** time for the sort and **O(1)** extra space."
+  }
+]

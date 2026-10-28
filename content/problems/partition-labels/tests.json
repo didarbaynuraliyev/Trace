@@ -1,0 +1,68 @@
+{
+  "examples": [
+    {
+      "input": {"s": "abcadbefegihi"},
+      "expected": [6, 3, 1, 3],
+      "explanation": "The pieces are \"abcadb\", \"efe\", \"g\" and \"ihi\". The first piece can't stop at the second a (index 3) because the last b is at index 5."
+    },
+    {
+      "input": {"s": "xyzzyx"},
+      "expected": [6],
+      "explanation": "The two x's sit at both ends and must share a piece, so the whole string is a single piece."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "a"},
+      "expected": [1]
+    },
+    {
+      "input": {"s": "aaaa"},
+      "expected": [4]
+    },
+    {
+      "input": {"s": "abc"},
+      "expected": [1, 1, 1]
+    },
+    {
+      "input": {"s": "abab"},
+      "expected": [4]
+    },
+    {
+      "input": {"s": "abcdefghijklmnopqrstuvwxyz"},
+      "expected": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "input": {"s": "zaz"},
+      "expected": [3]
+    },
+    {
+      "input": {"s": "aabbccdd"},
+      "expected": [2, 2, 2, 2]
+    },
+    {
+      "input": {"s": "abcba"},
+      "expected": [5]
+    },
+    {
+      "input": {"s": "kayakracecar"},
+      "expected": [12]
+    },
+    {
+      "input": {"s": "abcdefedcbaz"},
+      "expected": [11, 1]
+    },
+    {
+      "input": {"s": "ccbbaa"},
+      "expected": [2, 2, 2]
+    },
+    {
+      "input": {"s": "mnopqmrstsruvu"},
+      "expected": [6, 5, 3]
+    },
+    {
+      "input": {"s": "abcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdefg"},
+      "expected": [40, 1, 1]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "examples": [
+    {
+      "input": {
+        "numCourses": 5,
+        "prerequisites": [[3, 0], [1, 3], [2, 3], [4, 1], [4, 2]]
+      },
+      "expected": [0, 3, 1, 2, 4],
+      "explanation": "0 needs nothing, and it is all that 3 needs. 3 opens up both 1 and 2, and 4 waits for both of those. [0, 3, 2, 1, 4] is just as valid and would also be accepted."
+    },
+    {
+      "input": {
+        "numCourses": 4,
+        "prerequisites": [[1, 0], [2, 1], [3, 2], [1, 3]]
+      },
+      "expected": [],
+      "explanation": "Course 0 can be taken, but 1 needs 3, 3 needs 2 and 2 needs 1. Those three wait on each other in a loop, so no complete order exists."
+    },
+    {
+      "input": {
+        "numCourses": 4,
+        "prerequisites": [[0, 3], [2, 1]]
+      },
+      "expected": [1, 3, 2, 0],
+      "explanation": "1 and 3 have no prerequisites, so either can go first. The only rules are 3 before 0 and 1 before 2. Any order that keeps both rules, such as [3, 0, 1, 2], is accepted."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"numCourses": 1, "prerequisites": []},
+      "expected": [0]
+    },
+    {
+      "input": {
+        "numCourses": 2,
+        "prerequisites": [[0, 1]]
+      },
+      "expected": [1, 0]
+    },
+    {
+      "input": {
+        "numCourses": 2,
+        "prerequisites": [[0, 1], [1, 0]]
+      },
+      "expected": []
+    },
+    {
+      "input": {"numCourses": 3, "prerequisites": []},
+      "expected": [0, 1, 2]
+    },
+    {
+      "input": {
+        "numCourses": 5,
+        "prerequisites": [[0, 1], [1, 2], [2, 3], [3, 4]]
+      },
+      "expected": [4, 3, 2, 1, 0]
+    },
+    {
+      "input": {
+        "numCourses": 5,
+        "prerequisites": [[1, 0], [3, 2], [4, 3], [2, 4]]
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "numCourses": 6,
+        "prerequisites": [[5, 0], [5, 1], [5, 2], [5, 3], [5, 4]]
+      },
+      "expected": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "input": {
+        "numCourses": 6,
+        "prerequisites": [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]
+      },
+      "expected": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "input": {
+        "numCourses": 7,
+        "prerequisites": [[2, 0], [2, 1], [3, 2], [4, 2], [5, 3], [5, 4], [6, 5], [6, 0]]
+      },
+      "expected": [0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "input": {
+        "numCourses": 8,
+        "prerequisites": [[7, 6], [6, 5], [5, 4], [3, 2], [2, 1], [1, 0], [4, 7]]
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "numCourses": 8,
+        "prerequisites": [[1, 0], [2, 0], [3, 1], [3, 2], [5, 4], [6, 5], [7, 3], [7, 6]]
+      },
+      "expected": [0, 4, 1, 2, 5, 3, 6, 7]
+    }
+  ]
+}

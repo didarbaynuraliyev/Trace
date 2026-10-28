@@ -1,0 +1,14 @@
+{
+  "pattern": "XOR adds, AND finds the carries",
+  "complexity": { "time": "O(1) (at most 32 rounds)", "space": "O(1)" },
+  "signature": {
+    "method": "getSum",
+    "params": [
+      { "name": "a", "type": "int" },
+      { "name": "b", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

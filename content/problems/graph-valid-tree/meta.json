@@ -1,0 +1,14 @@
+{
+  "pattern": "Union-find: an edge inside one group closes a cycle",
+  "complexity": { "time": "O(n + e·α(n))", "space": "O(n)" },
+  "signature": {
+    "method": "validTree",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "edges", "type": "int[][]" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

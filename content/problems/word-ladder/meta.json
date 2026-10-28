@@ -1,0 +1,15 @@
+{
+  "pattern": "BFS on an implicit graph, with wildcard buckets as the edges",
+  "complexity": { "time": "O(N·L²)", "space": "O(N·L²)" },
+  "signature": {
+    "method": "ladderLength",
+    "params": [
+      { "name": "beginWord", "type": "String" },
+      { "name": "endWord", "type": "String" },
+      { "name": "wordList", "type": "List<String>" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

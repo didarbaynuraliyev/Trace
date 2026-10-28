@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where can a partner be?",
+    "body": "Checking every interval against every other one and merging pairs until nothing changes works, but that is **O(n²)** or worse. The trouble is that an interval's overlapping partners can be anywhere in the array. Is there an order in which every interval that can join a group shows up right next to it?"
+  },
+  {
+    "title": "Sort, then look only at the last group",
+    "body": "Watch the intervals being processed in order of their start.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "After sorting by start, an interval either reaches the group that is currently open, which then grows, or starts after that group ends. In the second case no later interval can reach back to the group either, so it is final."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Sort the intervals by `start`.\n- Walk through them, keeping a list `merged`. Look only at its last interval `last`.\n- If `merged` is empty or `last[1] < start`, there is a gap: append a copy of the interval.\n- Otherwise they overlap: set `last[1] = max(last[1], end)`.\n- Return `merged`. It is already sorted by start.\n\nTarget: **O(n log n)** time for the sort, **O(n)** space for the result."
+  }
+]

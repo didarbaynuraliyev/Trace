@@ -1,0 +1,12 @@
+{
+  "pattern": "Flood fill from the border, then flip what was never reached",
+  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "signature": {
+    "method": "solve",
+    "params": [{ "name": "board", "type": "char[][]" }],
+    "returns": "void"
+  },
+  "inPlace": "board",
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

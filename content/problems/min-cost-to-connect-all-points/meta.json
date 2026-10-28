@@ -1,0 +1,10 @@
+{
+  "pattern": "Prim's algorithm on a dense graph",
+  "complexity": { "time": "O(n²)", "space": "O(n)" },
+  "signature": {
+    "method": "minCostConnectPoints",
+    "params": [{ "name": "points", "type": "int[][]" }],
+    "returns": "int"
+  },
+  "timeLimitMs": 2000
+}

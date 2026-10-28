@@ -1,0 +1,13 @@
+{
+  "pattern": "1-D DP: rob this house or skip it",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "rob",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

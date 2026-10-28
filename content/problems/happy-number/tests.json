@@ -1,0 +1,68 @@
+{
+  "examples": [
+    {
+      "input": {"n": 7},
+      "expected": true,
+      "explanation": "7 → 7² = 49 → 4² + 9² = 97 → 9² + 7² = 130 → 1² + 3² + 0² = 10 → 1² + 0² = 1. The process reaches 1."
+    },
+    {
+      "input": {"n": 15},
+      "expected": false,
+      "explanation": "15 → 26 → 40 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 → 16 → … After 4 comes 16 again, so the same eight numbers repeat forever and 1 is never reached."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"n": 1},
+      "expected": true
+    },
+    {
+      "input": {"n": 2},
+      "expected": false
+    },
+    {
+      "input": {"n": 3},
+      "expected": false
+    },
+    {
+      "input": {"n": 4},
+      "expected": false
+    },
+    {
+      "input": {"n": 28},
+      "expected": true
+    },
+    {
+      "input": {"n": 10},
+      "expected": true
+    },
+    {
+      "input": {"n": 13},
+      "expected": true
+    },
+    {
+      "input": {"n": 89},
+      "expected": false
+    },
+    {
+      "input": {"n": 1111111},
+      "expected": true
+    },
+    {
+      "input": {"n": 999999999},
+      "expected": false
+    },
+    {
+      "input": {"n": 1000000000},
+      "expected": true
+    },
+    {
+      "input": {"n": 2147483647},
+      "expected": false
+    },
+    {
+      "input": {"n": 3999},
+      "expected": false
+    }
+  ]
+}

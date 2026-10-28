@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Why not convert to a number?",
+    "body": "Turning the array into an `int` or a `long`, adding 1 and splitting it back into digits breaks as soon as the number has more than about 18 digits, and this one can have 100. Think about how you add 1 by hand: which digits can actually change?"
+  },
+  {
+    "title": "Only the 9s pass the carry on",
+    "body": "Watch what happens to the trailing digits of the second example.",
+    "visual": {
+      "example": 1,
+      "until": "insight",
+      "caption": "A 9 plus a carry becomes 0 and passes the carry left. The first digit that is not 9 absorbs it, and nothing further left changes."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Walk from the last digit to the first.\n- If the digit is below 9, increment it and return the array immediately.\n- Otherwise set it to 0 and continue left.\n- If the loop finishes, every digit was 9: return a new array of length `n + 1` with a 1 at the front and zeros after it.\n\nTarget: **O(n)** time, **O(1)** extra space (the new array is only needed in the all-nines case)."
+  }
+]

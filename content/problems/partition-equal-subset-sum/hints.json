@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One group is enough",
+    "body": "If one group adds up to exactly half of the total, the other group automatically does too. So the question is whether **some subset** hits `total / 2`. Trying all 2ⁿ subsets is hopeless for 200 numbers. But how many *different sums* can a subset of these numbers have?"
+  },
+  {
+    "title": "Grow the set of reachable sums",
+    "body": "Watch a yes/no table over the sums `0 … target` while the numbers are added one at a time.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "After the 3, the sums 0 and 3 are reachable. Adding the 1 makes 4 reachable, because 3 was. Each new number shifts the reachable sums up by its value."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "If the total is odd, return `false`. Otherwise let `target = total / 2` and keep a boolean array `reachable[0..target]` with `reachable[0] = true`.\n\n- For each `x`, for `sum` from `target` **down to** `x`: if `reachable[sum - x]`, set `reachable[sum] = true`.\n- Return `reachable[target]`.\n\nThe downward sweep makes sure each number is used at most once. Target: **O(n · target)** time, **O(target)** space."
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Avoid re-checking",
+    "body": "There are about n²/2 substrings, and checking each one from scratch costs up to n more steps. But palindromes are nested: if `s[i..j]` is a palindrome, what do you know about `s[i+1..j-1]`? Turned around: starting from a small palindrome, how can you get a longer one cheaply?"
+  },
+  {
+    "title": "Grow from the middle",
+    "body": "Watch the scan try each middle until a palindrome first grows past a single character.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A palindrome can be grown from its middle: as long as the characters just outside it are equal, it extends by one on each side. The middle is a character or, for even lengths, the gap between two."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- For every index `c`, expand twice: from `(c, c)` for odd lengths and from `(c, c + 1)` for even lengths.\n- `expand` moves `left--` and `right++` while both are inside the string and `s[left] == s[right]`, then returns `right - left - 1`.\n- Keep the longest length and its start `c - (length - 1) / 2`, and return that substring at the end.\n\nTarget: **O(n²)** time, **O(1)** extra space."
+  }
+]

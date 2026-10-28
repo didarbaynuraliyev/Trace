@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Products don't behave like sums",
+    "body": "Multiplying every block `nums[i..j]` works but costs **O(n²)**. For the maximum *sum* you'd only remember the best sum ending at each index. Why isn't the largest product ending at `i - 1` enough to compute the largest product ending at `i`? Think about what a negative `nums[i]` does to a very negative product."
+  },
+  {
+    "title": "The smallest product can become the largest",
+    "body": "Watch the largest and the smallest product ending at each index, side by side.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "At index 3 the most negative product so far, -30, times -2 becomes 60, the new largest. Without tracking the minimum it would be lost."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep `curMax` and `curMin`, the largest and smallest product of a block ending at the current index, plus `best`.\n\n- Start all three at `nums[0]`.\n- For each later `x`, compute `a = curMax·x` and `b = curMin·x` **before** overwriting anything, then `curMax = max(x, a, b)`, `curMin = min(x, a, b)`.\n- `best = max(best, curMax)`.\n\nTarget: **O(n)** time, **O(1)** space."
+  }
+]

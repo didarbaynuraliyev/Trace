@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Skip the zeros",
+    "body": "Testing the last bit with `n & 1` and shifting right works, but it walks over every 0 as well. Can you make each pass of a loop land on a **1-bit** directly? Think about what subtracting 1 does to the lowest 1 of a number."
+  },
+  {
+    "title": "Line up n and n − 1",
+    "body": "Watch `n`, `n − 1` and their AND, column by column, for the first 1-bit.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Subtracting 1 flips the lowest 1 to 0 and the 0s below it to 1s. AND-ing with the original wipes out exactly that lowest 1 and leaves every higher bit alone."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Start with `count = 0`.\n- While `n != 0`: do `n &= n - 1` (erases the lowest 1-bit) and `count++`.\n- Return `count`.\n\nThe loop runs once per 1-bit, at most 31 times here. Target: **O(number of 1-bits)** time, **O(1)** space."
+  }
+]

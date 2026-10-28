@@ -1,0 +1,10 @@
+{
+  "pattern": "Min-heap frontier: always swim to the lowest reachable cell",
+  "complexity": { "time": "O(n² log n)", "space": "O(n²)" },
+  "signature": {
+    "method": "swimInWater",
+    "params": [{ "name": "grid", "type": "int[][]" }],
+    "returns": "int"
+  },
+  "timeLimitMs": 2000
+}

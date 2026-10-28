@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Replay the edges in order",
+    "body": "Imagine adding the edges one at a time, in the order given. Up to some point the graph is still a forest. What is special about the first edge that breaks that, and why is it automatically the *last* edge of the cycle in the list?"
+  },
+  {
+    "title": "Watch for an edge that merges nothing",
+    "body": "Keep every node in a group and follow parent pointers to the group's root. Most edges join two different groups. Watch for the one that doesn't.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Until now every edge joined two groups with different roots. Edge 1–2 finds both ends under the same root, so a path between them already exists and this edge closes the cycle."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Make a union-find over the nodes `1..n`.\n- Go through the edges in order. For each `[a, b]`, find the roots of `a` and `b`.\n- If the roots are equal, return `[a, b]`: it is the first edge that closes a cycle, and every other edge on that cycle came earlier.\n- Otherwise merge the two groups (lower rank under higher rank).\n\nWith path compression and union by rank: **O(n·α(n))** time, effectively linear, and **O(n)** space."
+  }
+]

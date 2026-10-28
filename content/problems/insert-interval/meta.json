@@ -1,0 +1,14 @@
+{
+  "pattern": "One pass in three phases: left of, overlapping, right of",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "insert",
+    "params": [
+      { "name": "intervals", "type": "int[][]" },
+      { "name": "newInterval", "type": "int[]" }
+    ],
+    "returns": "int[][]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

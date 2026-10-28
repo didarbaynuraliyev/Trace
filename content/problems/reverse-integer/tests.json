@@ -1,0 +1,85 @@
+{
+  "examples": [
+    {
+      "input": {"x": 4071},
+      "expected": 1704,
+      "explanation": "Reading 4071 backwards gives 1704. The 0 in the middle stays."
+    },
+    {
+      "input": {"x": -560},
+      "expected": -65,
+      "explanation": "Backwards the digits read 065. The leading 0 disappears and the minus sign stays."
+    },
+    {
+      "input": {"x": 1999999999},
+      "expected": 0,
+      "explanation": "Reversed it would be 9999999991, far above 2147483647, so the answer is 0."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"x": 0},
+      "expected": 0
+    },
+    {
+      "input": {"x": 7},
+      "expected": 7
+    },
+    {
+      "input": {"x": -7},
+      "expected": -7
+    },
+    {
+      "input": {"x": 10},
+      "expected": 1
+    },
+    {
+      "input": {"x": -100},
+      "expected": -1
+    },
+    {
+      "input": {"x": 2147483647},
+      "expected": 0
+    },
+    {
+      "input": {"x": -2147483648},
+      "expected": 0
+    },
+    {
+      "input": {"x": 1463847412},
+      "expected": 2147483641
+    },
+    {
+      "input": {"x": -1463847412},
+      "expected": -2147483641
+    },
+    {
+      "input": {"x": 1846384741},
+      "expected": 1474836481
+    },
+    {
+      "input": {"x": 1563847412},
+      "expected": 0
+    },
+    {
+      "input": {"x": -1563847412},
+      "expected": 0
+    },
+    {
+      "input": {"x": 1000000003},
+      "expected": 0
+    },
+    {
+      "input": {"x": -2147483412},
+      "expected": -2143847412
+    },
+    {
+      "input": {"x": 2147447412},
+      "expected": 2147447412
+    },
+    {
+      "input": {"x": 120},
+      "expected": 21
+    }
+  ]
+}

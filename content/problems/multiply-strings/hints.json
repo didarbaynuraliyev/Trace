@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Do it the way you would on paper",
+    "body": "The numbers are far too long for `long`, and adding `num1` to itself `num2` times would take longer than the age of the universe. Long multiplication by hand only ever multiplies **two single digits** at a time. Where does the product of digit `i` of `num1` and digit `j` of `num2` end up in the answer?"
+  },
+  {
+    "title": "Positions add up",
+    "body": "Watch where the digit products land in the product array.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "num1[i] × num2[j] always lands in slots i + j (tens) and i + j + 1 (ones). Instead of writing shifted rows and adding them later, add each product straight into its slots."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Allocate `product = new int[m + n]`.\n- For `i` from the last digit of `num1` down to 0, and `j` from the last digit of `num2` down to 0:\n  - `total = product[i + j + 1] + a · b`;\n  - `product[i + j + 1] = total % 10`;\n  - `product[i + j] += total / 10`.\n- Build the string from `product`, skipping leading zeros; return `\"0\"` if nothing is left.\n\nTarget: **O(m·n)** time, **O(m + n)** space."
+  }
+]

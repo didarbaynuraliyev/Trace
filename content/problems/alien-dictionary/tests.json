@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "input": {"words": ["cabe", "caed", "ade", "abd", "dc"]},
+      "expected": "cadbe",
+      "explanation": "Each neighbouring pair gives one rule from its first differing letters: b before e, c before a, d before b and a before d. Together they force c, a, d, b, e. The trailing e and d in \"cabe\" and \"caed\" say nothing, because the words already differ earlier."
+    },
+    {
+      "input": {"words": ["za", "zb", "ca", "cb", "zc"]},
+      "expected": "",
+      "explanation": "\"zb\" before \"ca\" needs z before c, but \"cb\" before \"zc\" needs c before z. No alphabet satisfies both."
+    },
+    {
+      "input": {"words": ["mnop", "mn"]},
+      "expected": "",
+      "explanation": "\"mn\" is the start of \"mnop\", so it comes first in every alphabet. A list that puts it second can't be sorted."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"words": ["z"]},
+      "expected": "z"
+    },
+    {
+      "input": {"words": ["abc"]},
+      "expected": "abc"
+    },
+    {
+      "input": {"words": ["aa", "aa"]},
+      "expected": "a"
+    },
+    {
+      "input": {"words": ["ab", "abc"]},
+      "expected": "abc"
+    },
+    {
+      "input": {"words": ["ab", "a"]},
+      "expected": ""
+    },
+    {
+      "input": {"words": ["ab", "bc", "ca", "ab"]},
+      "expected": ""
+    },
+    {
+      "input": {"words": ["wxyz", "wxz", "wy", "x"]},
+      "expected": "wxyz"
+    },
+    {
+      "input": {"words": ["ba", "bc", "ac", "cab"]},
+      "expected": "bac"
+    },
+    {
+      "input": {"words": ["dz", "dy", "q"]},
+      "expected": "dzqy"
+    },
+    {
+      "input": {"words": ["a", "b", "bc", "b"]},
+      "expected": ""
+    },
+    {
+      "input": {"words": ["xyz", "xya", "xza", "yaa", "yab", "ab"]},
+      "expected": "xyzab"
+    },
+    {
+      "input": {"words": ["hgf", "hge", "hd", "gd", "gc"]},
+      "expected": "fhegdc"
+    }
+  ]
+}

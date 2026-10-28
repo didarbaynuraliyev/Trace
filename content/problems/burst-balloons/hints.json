@@ -1,0 +1,19 @@
+[
+  {
+    "title": "First is messy, last is clean",
+    "body": "Trying every burst order is `n!`. Splitting the row at the balloon you burst *first* doesn't help either: once it pops, its two neighbours touch, so the left and right sides keep affecting each other. Now think about the balloon in a range that bursts **last**. At that moment, who are its neighbours?"
+  },
+  {
+    "title": "Pick the last balloon",
+    "body": "Watch the table of ranges fill, shortest ranges first. Stop at the first range of two balloons.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "If balloon k bursts last in [left..right], it pays vals[left−1]·vals[k]·vals[right+1], and the parts [left..k−1] and [k+1..right] are independent, already-solved ranges."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Pad: `vals = [1, ...nums, 1]`.\n- `best[left][right]` = most coins from bursting exactly balloons `left..right` while `vals[left-1]` and `vals[right+1]` are still standing.\n- `best[left][right] = max over last in [left, right] of vals[left-1]·vals[last]·vals[right+1] + best[left][last-1] + best[last+1][right]`, with empty ranges worth 0.\n- Fill by increasing range length, and return `best[1][n]`.\n\nTarget: **O(n³)** time, **O(n²)** space."
+  }
+]

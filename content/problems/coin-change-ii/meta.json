@@ -1,0 +1,14 @@
+{
+  "pattern": "Unbounded knapsack DP: coins in a fixed order count combinations",
+  "complexity": { "time": "O(n·amount)", "space": "O(n·amount)" },
+  "signature": {
+    "method": "change",
+    "params": [
+      { "name": "amount", "type": "int" },
+      { "name": "coins", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

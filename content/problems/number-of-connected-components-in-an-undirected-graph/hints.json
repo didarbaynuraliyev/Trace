@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Start from n",
+    "body": "Before any edge is drawn there are `n` components. Adding one edge can change that number by at most one. When does an edge lower the count, and when does it leave it alone?"
+  },
+  {
+    "title": "Merge groups, count the merges",
+    "body": "Keep each component as a little tree of parent pointers and follow the pointers to its root. Watch what happens when an edge's two ends already share a root.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every edge between two different roots merges two components into one, so the count drops by one. An edge whose ends lead to the same root was already covered by earlier edges and changes nothing."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Start a union-find with `parent[x] = x` and `components = n`.\n- For each edge, find the root of both ends (compressing the path as you go).\n- If the roots differ, attach the lower-rank root under the other one and decrement `components`. If they match, skip the edge.\n- Return `components`.\n\nWith path compression and union by rank: **O(n + e·α(n))** time, effectively linear, and **O(n)** space. A BFS or DFS over an adjacency list that counts how many searches it starts is an equally good O(n + e) answer."
+  }
+]

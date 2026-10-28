@@ -1,0 +1,13 @@
+{
+  "pattern": "XOR indices against values",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "missingNumber",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

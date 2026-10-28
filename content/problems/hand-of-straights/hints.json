@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Which card has no choice?",
+    "body": "Trying all ways to form groups is hopeless. Look for a card whose group is completely determined. Among all the cards, which one can't be the second, third or last card of a run, and what does that force?"
+  },
+  {
+    "title": "The smallest card starts a run",
+    "body": "Watch the ordered counts, then the moment the first group is formed.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "No card is smaller than 1, so nothing can come before it in a run. The 1 must start a group, and with groupSize = 3 that group is exactly 1, 2, 3. There is nothing to choose."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- If `hand.length` is not a multiple of `groupSize`, return `false`.\n- Count each card in an ordered map (`TreeMap`).\n- While the map is not empty, take its smallest key `first` and remove one copy each of `first, first + 1, …, first + groupSize - 1`. If one is missing, return `false`.\n\nReturn `true` once the map is empty. Target: **O(n log n)** time, **O(n)** space."
+  }
+]

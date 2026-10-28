@@ -1,0 +1,13 @@
+{
+  "pattern": "XOR: pairs cancel themselves",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "singleNumber",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

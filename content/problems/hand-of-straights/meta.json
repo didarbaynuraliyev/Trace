@@ -1,0 +1,14 @@
+{
+  "pattern": "Greedy: the smallest card must start a group",
+  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "signature": {
+    "method": "isNStraightHand",
+    "params": [
+      { "name": "hand", "type": "int[]" },
+      { "name": "groupSize", "type": "int" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

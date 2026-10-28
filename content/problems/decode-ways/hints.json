@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Look at the last letter",
+    "body": "Every decoding of a prefix ends with a letter made of either its **last digit** or its **last two digits**. Trying every cut recursively is correct, but the same shorter prefixes get re-counted again and again, and a string of 45 ones already has about 1.8·10⁹ decodings to walk through. Which smaller answers would let you count a prefix without listing anything?"
+  },
+  {
+    "title": "Two shorter prefixes feed each count",
+    "body": "Watch a table `dp` fill from left to right, where `dp[i]` is the number of decodings of the first `i` digits.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "dp[2] = dp[1] + dp[0]: the decodings that end with the one-digit letter 3, plus those that end with the two-digit letter 23."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Let `dp[i]` be the number of decodings of `s[0..i)`, with `dp[0] = 1`.\n\n- If `s[i-1]` is not `'0'`, add `dp[i-1]` (the last letter is one digit).\n- If `i ≥ 2` and the two digits `s[i-2..i)` form a number from 10 to 26, add `dp[i-2]` (the last letter is two digits).\n- Return `dp[n]`.\n\nEach entry only reads the two before it, so two variables are enough. Target: **O(n)** time, **O(n)** space, or **O(1)** with the rolling variables."
+  }
+]

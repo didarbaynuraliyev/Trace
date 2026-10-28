@@ -1,0 +1,68 @@
+{
+  "examples": [
+    {
+      "input": {"nums": [2, 0, 3, 0, 0, 1]},
+      "expected": true,
+      "explanation": "Jump 2 from index 0 to index 2, skipping the 0 at index 1, then jump 3 straight to the last index."
+    },
+    {
+      "input": {"nums": [1, 2, 0, 1, 0, 3]},
+      "expected": false,
+      "explanation": "No index before 4 can jump past it, and index 4 itself can't move, so every route gets stuck at index 4 and the 3 at the end is never reached."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"nums": [0]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [0, 1]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [1, 0]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [5, 0, 0, 0, 0, 0]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [4, 0, 0, 0, 0, 1]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [1, 1, 1, 1]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [1, 0, 1]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [0, 2, 3]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [2, 5, 0, 0, 0, 0, 0, 1]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [100000, 0, 0]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [1, 2, 3, 0, 0, 0, 0, 1]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [3, 1, 1, 0, 2]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [2, 3, 1, 1, 0, 2, 0, 0, 1, 0]},
+      "expected": false
+    }
+  ]
+}

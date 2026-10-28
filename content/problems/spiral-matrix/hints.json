@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What is left after one lap?",
+    "body": "You could simulate a walker that turns right whenever it hits the edge or a cell it has already visited, but that needs a whole `visited` grid. Look instead at the cells that are still unvisited after you walk once around the outside. What shape do they form?"
+  },
+  {
+    "title": "Four walls that close in",
+    "body": "Watch the four boundaries during the first lap.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each finished edge pushes one boundary inward by one. After a full lap the unvisited cells are again a rectangle, just smaller, so the same lap repeats."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Keep `top`, `bottom`, `left`, `right`.\n- While `top ≤ bottom` and `left ≤ right`:\n  - walk the top row from `left` to `right`, then `top++`;\n  - walk the right column from `top` to `bottom`, then `right--`;\n  - if `top ≤ bottom`, walk the bottom row from `right` to `left`, then `bottom--`;\n  - if `left ≤ right`, walk the left column from `bottom` to `top`, then `left++`.\n- The two `if` checks stop a single leftover row or column from being read twice.\n\nTarget: **O(m·n)** time, **O(1)** extra space besides the output."
+  }
+]

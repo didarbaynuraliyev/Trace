@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does the cheapest network look like?",
+    "body": "In the cheapest way to connect `n` points, could there ever be a cycle of links? How many links does the answer use, and which link would you be sure to include first?"
+  },
+  {
+    "title": "Grow one tree, remember the cheapest links",
+    "body": "Start a tree at one point. For every point outside it, keep only the cheapest link that reaches the tree. Watch what happens after the second point joins.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Point 3's best link into the tree was 10, to point 0. Point 1 just joined and is only 6 away, so best[3] drops to 6. The tree always grows through the cheapest of these remembered links."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `best[i]` = cheapest link from point `i` into the tree; start with `best[0] = 0` and ∞ elsewhere.\n- Repeat `n` times: pick the outside point with the smallest `best`, add it to the tree and add `best` to the total.\n- Then, for every outside point `i`, lower `best[i]` to its distance from the newly added point if that is cheaper.\n\nThis is Prim's algorithm with an array instead of a heap, which suits a complete graph. Target: **O(n²)** time, **O(n)** space."
+  }
+]

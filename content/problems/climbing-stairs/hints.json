@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Look at the last move",
+    "body": "Writing out every sequence of moves explodes quickly. Instead, think about the **last** move that lands on step `n`. What could it have been, and where were you standing just before it?"
+  },
+  {
+    "title": "Two ways in",
+    "body": "Watch the counts for the lowest steps being filled in, one step at a time.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every sequence that ends on step i finishes with a 1-step from i − 1 or a 2-step from i − 2, so ways[i] = ways[i − 1] + ways[i − 2]."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `ways[0] = 1` (the ground: no moves) and `ways[1] = 1`.\n- For `i` from 2 to `n`: `ways[i] = ways[i - 1] + ways[i - 2]`.\n- Each value only reads the two before it, so keep just two variables and slide them up.\n\nTarget: **O(n)** time, **O(1)** space."
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"amount": 6, "coins": [1, 3, 4]},
+      "expected": 4,
+      "explanation": "The combinations are 1+1+1+1+1+1, 3+1+1+1, 3+3 and 4+1+1. Reordering, such as 1+4+1, does not create a new combination."
+    },
+    {
+      "input": {"amount": 7, "coins": [2, 4]},
+      "expected": 0,
+      "explanation": "Both coins are even, so no combination can add up to an odd amount."
+    },
+    {
+      "input": {"amount": 0, "coins": [3]},
+      "expected": 1,
+      "explanation": "Taking no coins at all pays exactly 0, and that is the only combination."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"amount": 0, "coins": [1, 2]},
+      "expected": 1
+    },
+    {
+      "input": {"amount": 1, "coins": [2]},
+      "expected": 0
+    },
+    {
+      "input": {"amount": 12, "coins": [12]},
+      "expected": 1
+    },
+    {
+      "input": {"amount": 10, "coins": [1]},
+      "expected": 1
+    },
+    {
+      "input": {"amount": 10, "coins": [5, 2, 1]},
+      "expected": 10
+    },
+    {
+      "input": {"amount": 11, "coins": [2, 4, 6]},
+      "expected": 0
+    },
+    {
+      "input": {"amount": 7, "coins": [8, 9, 10]},
+      "expected": 0
+    },
+    {
+      "input": {"amount": 20, "coins": [3, 7, 5]},
+      "expected": 4
+    },
+    {
+      "input": {"amount": 30, "coins": [2, 3, 5, 7, 11, 13]},
+      "expected": 80
+    },
+    {
+      "input": {"amount": 100, "coins": [1, 5, 10, 25, 50]},
+      "expected": 292
+    },
+    {
+      "input": {"amount": 40, "coins": [40, 1]},
+      "expected": 2
+    }
+  ]
+}

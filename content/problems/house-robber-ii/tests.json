@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "input": {"nums": [4, 2, 5]},
+      "expected": 5,
+      "explanation": "On a circle of three houses every pair is adjacent, so only one house can be robbed. On a straight street 4 + 5 = 9 would be allowed, but here house 0 and house 2 are neighbours."
+    },
+    {
+      "input": {"nums": [6, 2, 3, 7, 1]},
+      "expected": 13,
+      "explanation": "Rob house 0 (6) and house 3 (7). They are not neighbours, and the last house, which touches house 0, is left alone."
+    },
+    {
+      "input": {"nums": [9]},
+      "expected": 9,
+      "explanation": "A single house has no neighbours, so take it."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"nums": [0]},
+      "expected": 0
+    },
+    {
+      "input": {"nums": [1, 2]},
+      "expected": 2
+    },
+    {
+      "input": {"nums": [3, 3]},
+      "expected": 3
+    },
+    {
+      "input": {"nums": [0, 0, 0]},
+      "expected": 0
+    },
+    {
+      "input": {"nums": [3, 4, 3]},
+      "expected": 4
+    },
+    {
+      "input": {"nums": [2, 1, 4, 2]},
+      "expected": 6
+    },
+    {
+      "input": {"nums": [400, 0, 0, 400]},
+      "expected": 400
+    },
+    {
+      "input": {"nums": [5, 5, 5, 5, 5, 5]},
+      "expected": 15
+    },
+    {
+      "input": {"nums": [5, 5, 5, 5, 5, 5, 5]},
+      "expected": 15
+    },
+    {
+      "input": {"nums": [300, 2, 150, 25, 12]},
+      "expected": 450
+    },
+    {
+      "input": {"nums": [1, 7, 9, 4, 2, 8, 6, 3]},
+      "expected": 22
+    },
+    {
+      "input": {"nums": [94, 400, 12, 0, 377, 58, 230, 61, 5, 399, 120, 33, 288, 0, 17, 350, 76, 201, 9, 143, 260, 44, 312, 8, 199]},
+      "expected": 3016
+    }
+  ]
+}

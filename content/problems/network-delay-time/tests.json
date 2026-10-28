@@ -1,0 +1,129 @@
+{
+  "examples": [
+    {
+      "input": {
+        "times": [[1, 2, 1], [1, 3, 4], [2, 3, 2], [3, 4, 1], [2, 4, 5]],
+        "n": 4,
+        "k": 1
+      },
+      "expected": 4,
+      "explanation": "Node 2 hears at time 1. Node 3 is faster through 2 (1 + 2 = 3) than directly (4), and node 4 is faster through 3 (3 + 1 = 4) than through 2 (1 + 5 = 6). The last node to hear is node 4, at time 4."
+    },
+    {
+      "input": {
+        "times": [[1, 2, 3], [2, 3, 2], [4, 3, 1]],
+        "n": 4,
+        "k": 1
+      },
+      "expected": -1,
+      "explanation": "No link points into node 4, so the signal from node 1 can never reach it."
+    },
+    {
+      "input": {
+        "times": [[3, 1, 0], [3, 2, 5], [1, 2, 2]],
+        "n": 3,
+        "k": 3
+      },
+      "expected": 2,
+      "explanation": "Node 1 hears instantly over a link of length 0, and node 2 is reached through node 1 at time 0 + 2 = 2, sooner than the direct link's 5."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "times": [[1, 2, 7]],
+        "n": 2,
+        "k": 1
+      },
+      "expected": 7
+    },
+    {
+      "input": {
+        "times": [[2, 1, 5]],
+        "n": 2,
+        "k": 1
+      },
+      "expected": -1
+    },
+    {
+      "input": {
+        "times": [[1, 2, 0], [2, 3, 0], [3, 1, 0]],
+        "n": 3,
+        "k": 1
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "times": [[1, 2, 1], [2, 3, 1], [3, 1, 1]],
+        "n": 3,
+        "k": 2
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "times": [[3, 1, 10], [3, 2, 40], [3, 4, 25], [3, 5, 5]],
+        "n": 5,
+        "k": 3
+      },
+      "expected": 40
+    },
+    {
+      "input": {
+        "times": [[1, 2, 100], [2, 3, 100], [3, 4, 100], [4, 5, 100]],
+        "n": 5,
+        "k": 1
+      },
+      "expected": 400
+    },
+    {
+      "input": {
+        "times": [[1, 2, 1], [2, 3, 1]],
+        "n": 3,
+        "k": 3
+      },
+      "expected": -1
+    },
+    {
+      "input": {
+        "times": [[1, 2, 10], [1, 3, 3], [3, 2, 4], [2, 4, 2], [3, 4, 8], [4, 5, 1], [3, 5, 20], [2, 5, 9]],
+        "n": 5,
+        "k": 1
+      },
+      "expected": 10
+    },
+    {
+      "input": {
+        "times": [[1, 5, 50], [1, 4, 40], [1, 3, 30], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1]],
+        "n": 5,
+        "k": 1
+      },
+      "expected": 4
+    },
+    {
+      "input": {
+        "times": [[2, 1, 3], [1, 2, 3], [2, 3, 4], [3, 2, 4], [3, 4, 6], [4, 3, 6]],
+        "n": 4,
+        "k": 2
+      },
+      "expected": 10
+    },
+    {
+      "input": {
+        "times": [[1, 2, 2], [2, 3, 2], [1, 4, 1], [4, 5, 9], [5, 3, 1]],
+        "n": 6,
+        "k": 1
+      },
+      "expected": -1
+    },
+    {
+      "input": {
+        "times": [[1, 2, 5], [1, 3, 5], [2, 4, 0], [3, 4, 0]],
+        "n": 4,
+        "k": 1
+      },
+      "expected": 5
+    }
+  ]
+}

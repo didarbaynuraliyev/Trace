@@ -1,0 +1,14 @@
+{
+  "pattern": "2-D DP over two prefixes: match goes diagonal, mismatch takes the better neighbour",
+  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "signature": {
+    "method": "longestCommonSubsequence",
+    "params": [
+      { "name": "text1", "type": "String" },
+      { "name": "text2", "type": "String" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

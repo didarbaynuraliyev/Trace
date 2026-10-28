@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Look at the last letters",
+    "body": "Trying every sequence of edits explodes. Focus on the **last** letter of each word instead. If they are equal, what can you say? If they differ, some edit has to deal with the end of the word. There are only three kinds of edit, so what does each one leave you to solve?"
+  },
+  {
+    "title": "Three neighbours, one cell",
+    "body": "Watch the table of prefixes fill. Pay attention to the first cell where the two last letters differ deep inside the table.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Equal last letters copy the diagonal. Different ones cost 1 plus the cheapest of: the diagonal (replace), the cell above (delete) or the cell to the left (insert)."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `dist[i][j]` = fewest edits turning the first `i` letters of `word1` into the first `j` letters of `word2`.\n- `dist[i][0] = i` (delete everything) and `dist[0][j] = j` (insert everything).\n- If `word1[i-1] == word2[j-1]`: `dist[i][j] = dist[i-1][j-1]`.\n- Otherwise `dist[i][j] = 1 + min(dist[i-1][j-1], dist[i-1][j], dist[i][j-1])` for replace, delete and insert.\n- The answer is `dist[m][n]`. Each row only needs the row above, so two rows (or one row and a saved diagonal) are enough.\n\nTarget: **O(m · n)** time, **O(min(m, n))** space with the rolling rows."
+  }
+]

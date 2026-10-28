@@ -1,0 +1,14 @@
+{
+  "pattern": "Dijkstra: settle the earliest arrival first",
+  "complexity": { "time": "O(V + E log E)", "space": "O(V + E)" },
+  "signature": {
+    "method": "networkDelayTime",
+    "params": [
+      { "name": "times", "type": "int[][]" },
+      { "name": "n", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "timeLimitMs": 2000
+}

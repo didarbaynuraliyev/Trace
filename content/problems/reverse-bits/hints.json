@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One bit at a time",
+    "body": "You can read the lowest bit of `n` with `n & 1`. If you build the answer one bit at a time, where should that first bit end up after all 32 bits are placed, and how can shifts carry it there?"
+  },
+  {
+    "title": "Out of n, into result",
+    "body": "Watch three rounds: a bit leaves `n` at the right end and enters `result` at the right end, while `result` makes room by shifting left.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each round result shifts left and takes the lowest bit of n, then n shifts right. The first bit taken is pushed left in every later round, 31 times in total, so it lands at bit 31: a mirror image."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `result = 0`.\n- Repeat **exactly 32** times: `result = (result << 1) | (n & 1)`, then `n >>>= 1`.\n- Return `result` as is. If bit 31 ended up 1 it is negative, and that's expected.\n\nTarget: **O(1)** time (32 steps) and **O(1)** space."
+  }
+]

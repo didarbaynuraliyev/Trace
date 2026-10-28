@@ -1,0 +1,89 @@
+{
+  "examples": [
+    {
+      "input": {"nums": [3, 1, 5, 4, 3]},
+      "expected": true,
+      "explanation": "The total is 16, so each group needs 8: {3, 5} and {1, 4, 3}."
+    },
+    {
+      "input": {"nums": [2, 3, 7]},
+      "expected": false,
+      "explanation": "The total 12 is even, so each group would need 6, but the possible subset sums are 0, 2, 3, 5, 7, 9, 10 and 12. None of them is 6."
+    },
+    {
+      "input": {"nums": [4, 9, 2]},
+      "expected": false,
+      "explanation": "The total is 15. An odd total can never be split into two equal whole numbers."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"nums": [1]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [2]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [1, 1]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [1, 2]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [100, 100]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [99, 1]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [2, 2, 2, 2]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [1, 2, 5]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [2, 2, 3, 5]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [3, 3, 3, 4, 5]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [6, 6, 6, 6, 6, 6]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [7, 1, 2, 3, 9, 4]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [4, 4, 4, 4, 4, 4, 4, 4, 2]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [10, 20, 30, 40, 50, 60, 70]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [17, 5, 11, 3, 8, 2, 14]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [50, 1, 1, 1, 1]},
+      "expected": false
+    }
+  ]
+}

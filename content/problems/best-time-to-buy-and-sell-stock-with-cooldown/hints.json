@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What do you need to remember about yesterday?",
+    "body": "Trying every buy/sell/skip choice for every day is exponential. But to decide what you may do today, you only need to know which *situation* you ended yesterday in: do you own a share, did you just sell, or are you free? How many such situations are there?"
+  },
+  {
+    "title": "Three states, one column per day",
+    "body": "Watch the best profit for each state move from day to day until a sale first passes through its cooldown.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "hold, sold and rest are the three ways a day can end. Each one is computed from yesterday's column, and buying is only allowed out of rest, which is exactly how the cooldown is enforced."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "For each day keep the best profit in three states:\n\n- `hold[d] = max(hold[d-1], rest[d-1] - prices[d])`: keep the share, or buy today.\n- `sold[d] = hold[d-1] + prices[d]`: sell today.\n- `rest[d] = max(rest[d-1], sold[d-1])`: idle, or the cooldown day after a sale.\n\nStart with `hold = -prices[0]`, `sold = -∞`, `rest = 0` and return `max(sold, rest)` on the last day.\n\nTarget: **O(n)** time and **O(1)** space if you keep only yesterday's three numbers."
+  }
+]

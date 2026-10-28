@@ -1,0 +1,13 @@
+{
+  "pattern": "1-D DP: each answer is the sum of the two before it",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "climbStairs",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 1000
+}

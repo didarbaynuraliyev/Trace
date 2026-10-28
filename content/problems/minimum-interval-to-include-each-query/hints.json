@@ -1,0 +1,19 @@
+[
+  {
+    "title": "You may answer in any order",
+    "body": "Checking every interval for every query is **O(n·q)**, up to 10¹⁰ steps. All queries are known up front, and only the returned array has to be in the original order. What gets easier if you answer the queries from the smallest value to the largest?"
+  },
+  {
+    "title": "Sweep from left to right",
+    "body": "Watch the queries being answered from the smallest value up, with a heap of candidate intervals.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every interval that starts at or before the query goes into a min-heap ordered by size. An interval on top that already ended before the query can never contain this query or any larger one, so it is thrown away for good."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Sort the intervals by `left`. Sort the query indices by their value.\n- Keep a min-heap of `[size, right]`, ordered by size, and a pointer `i` into the intervals.\n- For each query `q` in increasing order:\n  - push every interval with `left <= q`;\n  - pop from the top while its `right < q`;\n  - the answer is the top's size, or `-1` if the heap is empty. Store it at the query's original index.\n\nTarget: **O(n log n + q log q)** time and **O(n + q)** space."
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "examples": [
+    {
+      "input": {"x": 3.0, "n": 13},
+      "expected": 1594323,
+      "explanation": "13 = 8 + 4 + 1, so 3¹³ = 3⁸ · 3⁴ · 3¹ = 6561 · 81 · 3 = 1594323."
+    },
+    {
+      "input": {"x": 2.0, "n": -3},
+      "expected": 0.125,
+      "explanation": "A negative power is the reciprocal: 2⁻³ = 1 / 2³ = 1/8 = 0.125."
+    },
+    {
+      "input": {"x": -1.5, "n": 3},
+      "expected": -3.375,
+      "explanation": "(-1.5)³ = -1.5 · 2.25 = -3.375. An odd power keeps the minus sign."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"x": 2.0, "n": 10},
+      "expected": 1024.0
+    },
+    {
+      "input": {"x": 2.5, "n": -1},
+      "expected": 0.4
+    },
+    {
+      "input": {"x": 0.5, "n": 0},
+      "expected": 1.0
+    },
+    {
+      "input": {"x": 0.0, "n": 7},
+      "expected": 0.0
+    },
+    {
+      "input": {"x": 1.0, "n": -2147483648},
+      "expected": 1.0
+    },
+    {
+      "input": {"x": -1.0, "n": -2147483648},
+      "expected": 1.0
+    },
+    {
+      "input": {"x": -1.0, "n": 2147483647},
+      "expected": -1.0
+    },
+    {
+      "input": {"x": 1.00000001, "n": 2147483647},
+      "expected": 2.1203269547844977E9
+    },
+    {
+      "input": {"x": 0.99999999, "n": -2147483648},
+      "expected": 2.1203279869605482E9
+    },
+    {
+      "input": {"x": -2.0, "n": 5},
+      "expected": -32.0
+    },
+    {
+      "input": {"x": -1.5, "n": -3},
+      "expected": -0.2962962962962963
+    },
+    {
+      "input": {"x": 10.0, "n": 9},
+      "expected": 1.0E9
+    },
+    {
+      "input": {"x": 0.1, "n": 8},
+      "expected": 1.0000000000000008E-8
+    },
+    {
+      "input": {"x": 99.9, "n": 4},
+      "expected": 9.960059960010004E7
+    },
+    {
+      "input": {"x": 1.1, "n": 100},
+      "expected": 13780.612339822364
+    },
+    {
+      "input": {"x": 0.9, "n": -150},
+      "expected": 7305056.581147877
+    }
+  ]
+}

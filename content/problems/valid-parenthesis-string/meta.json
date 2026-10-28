@@ -1,0 +1,13 @@
+{
+  "pattern": "Greedy: track the range of possible open counts",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "checkValidString",
+    "params": [
+      { "name": "s", "type": "String" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

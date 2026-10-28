@@ -1,0 +1,11 @@
+{
+  "pattern": "Four shrinking boundaries",
+  "complexity": { "time": "O(m·n)", "space": "O(1) besides the output" },
+  "signature": {
+    "method": "spiralOrder",
+    "params": [{ "name": "matrix", "type": "int[][]" }],
+    "returns": "List<Integer>"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

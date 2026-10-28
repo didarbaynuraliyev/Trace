@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "input": {"num1": "47", "num2": "86"},
+      "expected": "4042",
+      "explanation": "47 × 86 = 47 × 80 + 47 × 6 = 3760 + 282 = 4042."
+    },
+    {
+      "input": {"num1": "305", "num2": "29"},
+      "expected": "8845",
+      "explanation": "305 × 29 = 6100 + 2745 = 8845. The 0 in the middle of 305 still takes part, it just adds nothing."
+    },
+    {
+      "input": {"num1": "0", "num2": "9134"},
+      "expected": "0",
+      "explanation": "Anything times zero is zero. The answer is \"0\", not \"00000\"."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"num1": "1", "num2": "1"},
+      "expected": "1"
+    },
+    {
+      "input": {"num1": "9", "num2": "9"},
+      "expected": "81"
+    },
+    {
+      "input": {"num1": "0", "num2": "0"},
+      "expected": "0"
+    },
+    {
+      "input": {"num1": "99", "num2": "99"},
+      "expected": "9801"
+    },
+    {
+      "input": {"num1": "1000", "num2": "1000"},
+      "expected": "1000000"
+    },
+    {
+      "input": {"num1": "7", "num2": "123456789"},
+      "expected": "864197523"
+    },
+    {
+      "input": {"num1": "123456789", "num2": "987654321"},
+      "expected": "121932631112635269"
+    },
+    {
+      "input": {"num1": "25", "num2": "4"},
+      "expected": "100"
+    },
+    {
+      "input": {"num1": "999999999999999", "num2": "999999999999"},
+      "expected": "999999999998999000000000001"
+    },
+    {
+      "input": {"num1": "31415926535897932384", "num2": "27182818284590452353"},
+      "expected": "853973422267356706510386982199967699552"
+    },
+    {
+      "input": {"num1": "5040", "num2": "0"},
+      "expected": "0"
+    },
+    {
+      "input": {"num1": "100000000000000000001", "num2": "10"},
+      "expected": "1000000000000000000010"
+    }
+  ]
+}

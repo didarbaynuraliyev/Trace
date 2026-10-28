@@ -1,0 +1,73 @@
+{
+  "examples": [
+    {
+      "input": {"s": "abba"},
+      "expected": 6,
+      "explanation": "The four single letters, plus \"bb\" and \"abba\"."
+    },
+    {
+      "input": {"s": "abcb"},
+      "expected": 5,
+      "explanation": "The four single letters and \"bcb\". Neither \"bc\" nor \"cb\" is a palindrome, so no even-length one exists."
+    },
+    {
+      "input": {"s": "eeee"},
+      "expected": 10,
+      "explanation": "Four \"e\", three \"ee\", two \"eee\" and one \"eeee\". Equal text at different positions counts separately."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "q"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "qq"},
+      "expected": 3
+    },
+    {
+      "input": {"s": "qr"},
+      "expected": 2
+    },
+    {
+      "input": {"s": "aba"},
+      "expected": 4
+    },
+    {
+      "input": {"s": "abcba"},
+      "expected": 7
+    },
+    {
+      "input": {"s": "abacaba"},
+      "expected": 12
+    },
+    {
+      "input": {"s": "zzzzzzzzzz"},
+      "expected": 55
+    },
+    {
+      "input": {"s": "abcdefghij"},
+      "expected": 10
+    },
+    {
+      "input": {"s": "abababababab"},
+      "expected": 42
+    },
+    {
+      "input": {"s": "mississippi"},
+      "expected": 20
+    },
+    {
+      "input": {"s": "aabbaabbaabb"},
+      "expected": 30
+    },
+    {
+      "input": {"s": "kayakracecarlevelrotor"},
+      "expected": 32
+    },
+    {
+      "input": {"s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      "expected": 820
+    }
+  ]
+}

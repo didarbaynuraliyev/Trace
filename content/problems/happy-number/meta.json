@@ -1,0 +1,11 @@
+{
+  "pattern": "Cycle detection with slow and fast pointers",
+  "complexity": { "time": "O(log n)", "space": "O(1)" },
+  "signature": {
+    "method": "isHappy",
+    "params": [{ "name": "n", "type": "int" }],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

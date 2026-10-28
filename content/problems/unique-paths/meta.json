@@ -1,0 +1,14 @@
+{
+  "pattern": "2-D DP: routes into a cell come from above or from the left",
+  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "signature": {
+    "method": "uniquePaths",
+    "params": [
+      { "name": "m", "type": "int" },
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

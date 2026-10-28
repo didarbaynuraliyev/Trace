@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Don't check each substring from scratch",
+    "body": "Testing all n²/2 substrings one by one repeats a lot of work: `\"abcba\"` and its inside `\"bcb\"` are compared character by character separately. How is a palindrome related to the smaller palindrome in its middle, and could one walk discover both of them?"
+  },
+  {
+    "title": "One middle, many palindromes",
+    "body": "Watch the scan grow outward from each middle, and see what each successful step adds.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each step outward that finds two equal characters wraps the previous palindrome in one more layer, which is one more palindrome to count. Middles are single characters and the gaps between neighbours."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- For each index `c`, expand from `(c, c)` and from `(c, c + 1)`.\n- While `left >= 0`, `right < n` and `s[left] == s[right]`: count one palindrome, then `left--`, `right++`.\n- Sum the counts from all `2n - 1` middles.\n\nTarget: **O(n²)** time, **O(1)** extra space."
+  }
+]

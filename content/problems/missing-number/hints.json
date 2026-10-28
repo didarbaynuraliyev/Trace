@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Compare against the full range",
+    "body": "Searching the array for each of `0 … n` costs **O(n²)**, and a boolean array or a set costs **O(n)** memory. You know exactly which numbers *should* be there. How could you combine the full range and the actual values so that every number that is present disappears?"
+  },
+  {
+    "title": "Let twins cancel",
+    "body": "Watch the indices and the values being XOR-ed into one running number.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every number of 0…n enters once as an index (n enters up front), and every present number enters once more as a value. Because x ^ x = 0, present numbers cancel in pairs, wherever they sit."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Start with `missing = n` (the one number no index covers).\n- For every `i`: `missing ^= i ^ nums[i]`.\n- All present numbers appear twice and cancel, so `missing` ends as the absent number.\n\nThe Gauss sum `n(n+1)/2 − sum(nums)` works too, but compute it in `long` because `n·(n+1)` overflows an `int`. Target: **O(n)** time, **O(1)** space."
+  }
+]

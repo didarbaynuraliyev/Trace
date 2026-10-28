@@ -1,0 +1,14 @@
+{
+  "pattern": "Topological sort (Kahn's algorithm) that records the order",
+  "complexity": { "time": "O(V + E)", "space": "O(V + E)" },
+  "signature": {
+    "method": "findOrder",
+    "params": [
+      { "name": "numCourses", "type": "int" },
+      { "name": "prerequisites", "type": "int[][]" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "custom",
+  "timeLimitMs": 2000
+}

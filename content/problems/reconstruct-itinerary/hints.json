@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Why greedy alone fails",
+    "body": "Always flying to the alphabetically smallest destination feels right, but in the first example it lands you at BOS with five tickets left and no way out. Which airport can you get stuck at, and what does getting stuck tell you about where it belongs in the trip?"
+  },
+  {
+    "title": "A dead end belongs at the end",
+    "body": "Keep flying greedily and push each airport on a stack. When the airport on top has no unused tickets left, pop it.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Nothing leaves BOS, so every ticket still unused must be flown before the final arrival there. BOS is the last airport of the trip: write it at the back and keep going from JFK."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Map each airport to a min-heap (or sorted list) of its destinations.\n- Push `\"JFK\"` onto a stack. While the stack isn't empty: if the top airport still has a ticket, pop its smallest destination from the heap and push it onto the stack; otherwise pop the airport and add it to the **front** of the itinerary.\n- Every ticket is used exactly once, and the greedy order makes the result the smallest valid trip.\n\nThis is Hierholzer's algorithm for an Eulerian path. Target: **O(E log E)** time, **O(E)** space."
+  }
+]

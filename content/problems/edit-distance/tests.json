@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "input": {"word1": "cart", "word2": "chat"},
+      "expected": 2,
+      "explanation": "Insert 'h' after the 'c' (cart → chart), then delete the 'r' (chart → chat). One edit is not enough."
+    },
+    {
+      "input": {"word1": "stone", "word2": "tones"},
+      "expected": 2,
+      "explanation": "Delete the leading 's' (stone → tone), then insert an 's' at the end (tone → tones)."
+    },
+    {
+      "input": {"word1": "mug", "word2": ""},
+      "expected": 3,
+      "explanation": "The only way to reach the empty string is to delete all three letters."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"word1": "", "word2": ""},
+      "expected": 0
+    },
+    {
+      "input": {"word1": "", "word2": "xyz"},
+      "expected": 3
+    },
+    {
+      "input": {"word1": "a", "word2": "b"},
+      "expected": 1
+    },
+    {
+      "input": {"word1": "same", "word2": "same"},
+      "expected": 0
+    },
+    {
+      "input": {"word1": "abc", "word2": "xyz"},
+      "expected": 3
+    },
+    {
+      "input": {"word1": "ab", "word2": "ba"},
+      "expected": 2
+    },
+    {
+      "input": {"word1": "aaaa", "word2": "aa"},
+      "expected": 2
+    },
+    {
+      "input": {"word1": "abcdef", "word2": "azced"},
+      "expected": 3
+    },
+    {
+      "input": {"word1": "teacher", "word2": "cheater"},
+      "expected": 4
+    },
+    {
+      "input": {"word1": "algorithm", "word2": "altruistic"},
+      "expected": 6
+    },
+    {
+      "input": {"word1": "zzzzzzzzzz", "word2": "z"},
+      "expected": 9
+    },
+    {
+      "input": {"word1": "abcdefghijkl", "word2": "lkjihgfedcba"},
+      "expected": 12
+    }
+  ]
+}

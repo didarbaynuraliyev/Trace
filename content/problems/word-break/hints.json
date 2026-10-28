@@ -1,0 +1,19 @@
+[
+  {
+    "title": "The same suffix gets re-solved",
+    "body": "Trying every word that matches at the front and recursing on the rest is correct, but on `\"aaaa…ab\"` with words `a`, `aa`, `aaa`, … it explores an astronomical number of cuts, and every one of them dies at the `b`. Notice that whether a position can be reached is a yes/no fact about that position alone. How many such facts are there?"
+  },
+  {
+    "title": "Reachable cut points",
+    "body": "Watch a table `dp` of yes/no answers, one per prefix, fill from left to right.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "dp[3] = T because \"sea\" is a word. \"son\" is a word too, so the cut after \"sea\" extends to dp[6] = T: a reachable cut plus one word gives a new reachable cut."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Let `dp[i]` be true when the first `i` letters can be split into words, with `dp[0] = true`. Put the words in a hash set.\n\n- For `i = 1 … n`, set `dp[i] = true` if some `j < i` has `dp[j]` true and `s.substring(j, i)` in the set.\n- Only `j ≥ i - maxLen` can work, where `maxLen` is the longest word.\n- Return `dp[n]`.\n\nTarget: **O(n · L²)** time with `L` the longest word length (at most `L` starts per position, each substring costs O(L)), **O(n)** extra space besides the set."
+  }
+]

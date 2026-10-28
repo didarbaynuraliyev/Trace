@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does a failed attempt teach you?",
+    "body": "Simulating the drive from every station is **O(n²)**. Suppose you start at station `a` and the tank runs dry while leaving station `b`. Before trying `a + 1`, think about what you already know about the stations between `a` and `b`. Could any of them do better than `a` did?"
+  },
+  {
+    "title": "Skip the whole failed stretch",
+    "body": "Watch the shaded drive. When the tank goes negative, the next candidate start jumps past every station of that drive, not just one.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The drive from station 1 reached station 2 with fuel to spare and still failed. Starting at 2 with an empty tank would be even worse, so the next candidate is station 3."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Scan the stations once, keeping three numbers:\n\n- `total`: the sum of all `gas[i] - cost[i]`. If it is negative, no start works: return `-1`.\n- `tank`: the fuel of the current attempt. Add each gain; when it drops below `0`, set `start = i + 1` and `tank = 0`.\n- `start`: the current candidate.\n\nIf `total ≥ 0`, the last `start` is the answer. Target: **O(n)** time, **O(1)** space."
+  }
+]

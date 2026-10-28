@@ -1,0 +1,13 @@
+{
+  "pattern": "Greedy BFS: expand one window of indices per jump",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "jump",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

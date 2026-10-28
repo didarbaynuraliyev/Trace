@@ -1,0 +1,186 @@
+{
+  "examples": [
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "add", "count", "count", "add", "count"],
+        "args": [
+          [],
+          [[2, 1]],
+          [[5, 1]],
+          [[2, 4]],
+          [[5, 1]],
+          [[5, 4]],
+          [[3, 3]],
+          [[5, 4]],
+          [[2, 1]]
+        ]
+      },
+      "expected": [null, null, null, null, null, 2, 0, null, 2],
+      "explanation": "(5, 4) is the missing corner of the 3 × 3 square (2, 1), (2, 4), (5, 1). Because (5, 1) was added twice, that square can be formed in 2 ways. (3, 3) can't complete any square. Once (5, 4) is stored, querying (2, 1) finds the same square from the opposite corner, again 2 ways."
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "add", "add", "count", "add", "count"],
+        "args": [
+          [],
+          [[1, 1]],
+          [[1, 3]],
+          [[3, 1]],
+          [[5, 1]],
+          [[5, 3]],
+          [[3, 3]],
+          [[3, 3]],
+          [[3, 3]]
+        ]
+      },
+      "expected": [null, null, null, null, null, null, 2, null, 2],
+      "explanation": "(3, 3) completes one square to its left, with (1, 1), (1, 3), (3, 1), and one to its right, with (5, 1), (5, 3), (3, 1). Storing (3, 3) itself changes nothing, because a square needs a positive side length."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "ops": ["DetectSquares", "count"],
+        "args": [
+          [],
+          [[0, 0]]
+        ]
+      },
+      "expected": [null, 0]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "count"],
+        "args": [
+          [],
+          [[4, 4]],
+          [[4, 4]],
+          [[4, 4]],
+          [[4, 4]]
+        ]
+      },
+      "expected": [null, null, null, null, 0]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "add", "add", "add", "count"],
+        "args": [
+          [],
+          [[0, 0]],
+          [[0, 0]],
+          [[0, 1]],
+          [[0, 1]],
+          [[1, 0]],
+          [[1, 0]],
+          [[1, 1]]
+        ]
+      },
+      "expected": [null, null, null, null, null, null, null, 8]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "count"],
+        "args": [
+          [],
+          [[0, 0]],
+          [[0, 2]],
+          [[3, 0]],
+          [[3, 2]]
+        ]
+      },
+      "expected": [null, null, null, null, 0]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "count", "count"],
+        "args": [
+          [],
+          [[0, 0]],
+          [[1000, 0]],
+          [[0, 1000]],
+          [[1000, 1000]],
+          [[500, 500]]
+        ]
+      },
+      "expected": [null, null, null, null, 1, 0]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "add", "add", "add", "add", "add", "count"],
+        "args": [
+          [],
+          [[3, 3]],
+          [[3, 5]],
+          [[5, 3]],
+          [[7, 3]],
+          [[7, 5]],
+          [[3, 7]],
+          [[5, 7]],
+          [[7, 7]],
+          [[5, 5]]
+        ]
+      },
+      "expected": [null, null, null, null, null, null, null, null, null, 4]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "add", "add", "add", "count"],
+        "args": [
+          [],
+          [[1, 0]],
+          [[0, 1]],
+          [[1, 1]],
+          [[3, 0]],
+          [[0, 3]],
+          [[3, 3]],
+          [[0, 0]]
+        ]
+      },
+      "expected": [null, null, null, null, null, null, null, 2]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "count", "add", "count", "add", "count", "add", "count", "count"],
+        "args": [
+          [],
+          [[2, 2]],
+          [[4, 4]],
+          [[2, 4]],
+          [[4, 4]],
+          [[4, 2]],
+          [[4, 4]],
+          [[4, 2]],
+          [[4, 4]],
+          [[2, 2]]
+        ]
+      },
+      "expected": [null, null, 0, null, 0, null, 1, null, 2, 0]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "count"],
+        "args": [
+          [],
+          [[1, 1]],
+          [[2, 2]],
+          [[3, 3]],
+          [[0, 0]]
+        ]
+      },
+      "expected": [null, null, null, null, 0]
+    },
+    {
+      "input": {
+        "ops": ["DetectSquares", "add", "add", "add", "count"],
+        "args": [
+          [],
+          [[10, 10]],
+          [[10, 7]],
+          [[7, 10]],
+          [[7, 7]]
+        ]
+      },
+      "expected": [null, null, null, null, 1]
+    }
+  ]
+}

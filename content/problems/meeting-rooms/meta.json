@@ -1,0 +1,11 @@
+{
+  "pattern": "Sort by start, then compare each meeting with the one before it",
+  "complexity": { "time": "O(n log n)", "space": "O(1) besides the sort" },
+  "signature": {
+    "method": "canAttendMeetings",
+    "params": [{ "name": "intervals", "type": "int[][]" }],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

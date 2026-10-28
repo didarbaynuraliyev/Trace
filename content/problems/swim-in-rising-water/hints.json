@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does a route cost?",
+    "body": "A route can be swum at time `t` exactly when every square on it has elevation at most `t`. So a route's cost is not a sum. What is it? And which route are you looking for?"
+  },
+  {
+    "title": "Let the water open squares in order",
+    "body": "Keep the squares that border the area you have explored in a min-heap by elevation, and always step into the lowest one. Keep track of the highest elevation stepped into so far.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The water already had to rise to 10, so square 7 is under water and costs nothing extra. The time only goes up when the lowest way out is higher than the current water level."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Push the start square into a min-heap keyed by elevation and mark it seen.\n- Pop the lowest square and set `time = max(time, elevation)`. If it is the bottom-right square, return `time`.\n- Push every unseen neighbour and mark it seen right away.\n\nThis is Dijkstra's algorithm where a path costs its maximum instead of its sum. Target: **O(n² log n)** time, **O(n²)** space."
+  }
+]

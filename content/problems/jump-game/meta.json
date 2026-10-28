@@ -1,0 +1,13 @@
+{
+  "pattern": "Greedy: track the farthest reachable index",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "canJump",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

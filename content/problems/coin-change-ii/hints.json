@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Avoid counting the same combination twice",
+    "body": "If you count sequences of coins, `1 + 3` and `3 + 1` are both counted, but they are the same combination. How could you force every combination to be built in exactly one order? Think about deciding the coin values one at a time."
+  },
+  {
+    "title": "One coin value per row",
+    "body": "Watch the table until a cell first adds two non-zero counts in a row that allows more than one coin.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A combination of amount a either uses no coin of this row's value (the cell above) or uses at least one, so remove one copy and look at a − coin in the same row. The two groups never overlap."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `ways[i][a]` = combinations of amount `a` using only the first `i` coin values. `ways[0][0] = 1`.\n- `ways[i][a] = ways[i-1][a] + (a ≥ coin ? ways[i][a - coin] : 0)`.\n- Return `ways[n][amount]`.\n\nIn one dimension: `dp[0] = 1`, then **for each coin** (outer loop), **for a from coin to amount** (inner loop): `dp[a] += dp[a - coin]`. Swapping the loops counts orderings instead of combinations.\n\nTarget: **O(n·amount)** time and **O(amount)** space."
+  }
+]

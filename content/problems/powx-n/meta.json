@@ -1,0 +1,11 @@
+{
+  "pattern": "Fast exponentiation by squaring",
+  "complexity": { "time": "O(log n)", "space": "O(1)" },
+  "signature": {
+    "method": "myPow",
+    "params": [{ "name": "x", "type": "double" }, { "name": "n", "type": "int" }],
+    "returns": "double"
+  },
+  "compare": "exact",
+  "timeLimitMs": 1000
+}

@@ -1,0 +1,12 @@
+{
+  "pattern": "Transpose, then reverse every row",
+  "complexity": { "time": "O(n²)", "space": "O(1)" },
+  "signature": {
+    "method": "rotate",
+    "params": [{ "name": "matrix", "type": "int[][]" }],
+    "returns": "void"
+  },
+  "inPlace": "matrix",
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

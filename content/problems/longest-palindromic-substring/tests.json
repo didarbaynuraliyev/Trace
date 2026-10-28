@@ -1,0 +1,81 @@
+{
+  "examples": [
+    {
+      "input": {"s": "cabbad"},
+      "expected": "abba",
+      "explanation": "\"abba\" has an even length: its middle is the gap between the two b's."
+    },
+    {
+      "input": {"s": "banana"},
+      "expected": "anana",
+      "explanation": "\"anana\" is centered on the middle n. The shorter palindromes \"ana\" and \"nan\" sit inside it."
+    },
+    {
+      "input": {"s": "Noon"},
+      "expected": "oo",
+      "explanation": "Upper and lower case are different characters, so \"Noon\" itself is not a palindrome."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "q"},
+      "expected": "q"
+    },
+    {
+      "input": {"s": "zz"},
+      "expected": "zz"
+    },
+    {
+      "input": {"s": "aaaa"},
+      "expected": "aaaa"
+    },
+    {
+      "input": {"s": "abcdcbx"},
+      "expected": "bcdcb"
+    },
+    {
+      "input": {"s": "AbA1"},
+      "expected": "AbA"
+    },
+    {
+      "input": {"s": "1221x"},
+      "expected": "1221"
+    },
+    {
+      "input": {"s": "qwertyuiopp"},
+      "expected": "pp"
+    },
+    {
+      "input": {"s": "mmxyz"},
+      "expected": "mm"
+    },
+    {
+      "input": {"s": "abaxyzzyxq"},
+      "expected": "xyzzyx"
+    },
+    {
+      "input": {"s": "Z9a8a9Zk"},
+      "expected": "Z9a8a9Z"
+    },
+    {
+      "input": {"s": "tacocatQstats"},
+      "expected": "tacocat"
+    },
+    {
+      "input": {"s": "abababababaxy"},
+      "expected": "abababababa"
+    },
+    {
+      "input": {"s": "xyzzyxABCDEFGFEDCBAk"},
+      "expected": "ABCDEFGFEDCBA"
+    },
+    {
+      "input": {"s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "input": {"s": "pq7r8stuvwxyzzyxwvutsr"},
+      "expected": "stuvwxyzzyxwvuts"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "The list is already in order",
+    "body": "You could append `newInterval` and run a general merge, but that throws away the fact that the list is sorted and has no overlaps yet. Only one interval is new. Relative to it, where can each existing interval lie?"
+  },
+  {
+    "title": "Left, overlapping, right",
+    "body": "Watch the pass over the list, and how the new interval changes while it meets its neighbours.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Intervals that end before the new one starts are copied unchanged. The first interval that doesn't is either touching or overlapping it, and the new interval swallows it by taking the smaller start and the larger end."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Keep `start` and `end` of the new interval and an index `i`.\n- **Left:** while `intervals[i][1] < start`, copy `intervals[i]` into the result.\n- **Overlap:** while `intervals[i][0] <= end`, set `start = min(start, intervals[i][0])` and `end = max(end, intervals[i][1])`.\n- Add `[start, end]`.\n- **Right:** copy everything that is left.\n\nTarget: one pass, **O(n)** time and **O(n)** space for the result."
+  }
+]

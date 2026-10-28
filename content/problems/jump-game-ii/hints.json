@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Don't pick a landing spot yet",
+    "body": "A DP that, for every index, looks at all earlier indices is **O(n²)**. Jumping as far as possible each time is fast but can be wrong. Instead of deciding *where* to land, ask: which indices can be reached with exactly one jump? With exactly two? What shape do those groups have?"
+  },
+  {
+    "title": "Levels, like a BFS",
+    "body": "Watch the shaded window after the first jump.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Indices 1, 2 and 3 are all one jump away. There's no need to choose one: the next level is simply every index any of them can reach, and its right edge is the largest i + nums[i] in the window."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Run a BFS where each level is a contiguous window `left..right`:\n\n- Start with `left = right = 0` and `jumps = 0`.\n- While `right` is before the last index, scan the window and compute `farthest = max(i + nums[i])`.\n- The next window is `right + 1 .. farthest`; increase `jumps`.\n\nThe first window that contains the last index gives the answer. Every index is scanned once. Target: **O(n)** time, **O(1)** space."
+  }
+]

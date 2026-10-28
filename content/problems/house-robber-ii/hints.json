@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What makes the circle different?",
+    "body": "On a straight street you already know how to decide house by house. The circle adds exactly one extra pair of neighbours: the first and the last house. A good plan can't rob both of them. What does that tell you about which houses each plan has to leave out?"
+  },
+  {
+    "title": "Cut the circle open",
+    "body": "Watch the conflict between the two end houses, and what happens when one of them is left out.",
+    "visual": {
+      "example": 1,
+      "until": "insight",
+      "caption": "Once the last house is out of play, the remaining houses form an ordinary straight street. Do the same with the first house left out, and take the better of the two streets."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- If there is only one house, return its money.\n- Run the straight-street robber on houses `0..n - 2` (the last house left out).\n- Run it again on houses `1..n - 1` (the first house left out).\n- Return the larger result. Each run keeps two rolling variables: `current = max(oneBack, twoBack + nums[i])`.\n\nTarget: **O(n)** time, **O(1)** space."
+  }
+]

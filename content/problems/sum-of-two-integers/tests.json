@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"a": 7, "b": 5},
+      "expected": 12,
+      "explanation": "111 + 101 = 1100. The carries ripple through three rounds."
+    },
+    {
+      "input": {"a": -3, "b": 5},
+      "expected": 2,
+      "explanation": "-3 has every bit set except bit 1. The carry keeps running left until it falls off bit 31, leaving 2."
+    },
+    {
+      "input": {"a": -4, "b": -6},
+      "expected": -10,
+      "explanation": "Two negative numbers: the result is negative too."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"a": 0, "b": 0},
+      "expected": 0
+    },
+    {
+      "input": {"a": 0, "b": 9},
+      "expected": 9
+    },
+    {
+      "input": {"a": 9, "b": 0},
+      "expected": 9
+    },
+    {
+      "input": {"a": -1, "b": 1},
+      "expected": 0
+    },
+    {
+      "input": {"a": 1000, "b": 1000},
+      "expected": 2000
+    },
+    {
+      "input": {"a": -1000, "b": -1000},
+      "expected": -2000
+    },
+    {
+      "input": {"a": -1000, "b": 1000},
+      "expected": 0
+    },
+    {
+      "input": {"a": 123, "b": -456},
+      "expected": -333
+    },
+    {
+      "input": {"a": 512, "b": 511},
+      "expected": 1023
+    },
+    {
+      "input": {"a": 255, "b": 1},
+      "expected": 256
+    },
+    {
+      "input": {"a": -1, "b": -1},
+      "expected": -2
+    }
+  ]
+}

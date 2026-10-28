@@ -1,0 +1,13 @@
+{
+  "pattern": "Interval DP: choose the last balloon in each range",
+  "complexity": { "time": "O(n³)", "space": "O(n²)" },
+  "signature": {
+    "method": "maxCoins",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

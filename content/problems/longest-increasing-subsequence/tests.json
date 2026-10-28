@@ -1,0 +1,81 @@
+{
+  "examples": [
+    {
+      "input": {"nums": [3, 8, 4, 9, 2, 5, 6]},
+      "expected": 4,
+      "explanation": "3, 4, 5, 6 is increasing and has length 4. No increasing subsequence of length 5 exists."
+    },
+    {
+      "input": {"nums": [9, 1, 7, 2, 8, 3]},
+      "expected": 3,
+      "explanation": "1, 2, 3 works, and so do 1, 7, 8 and 1, 2, 8. Nothing longer does."
+    },
+    {
+      "input": {"nums": [4, 4, 1, 1]},
+      "expected": 1,
+      "explanation": "Equal values don't count as increasing, and every later value is smaller, so any single element is the best."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"nums": [7]},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [2, 1]},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [1, 2]},
+      "expected": 2
+    },
+    {
+      "input": {"nums": [5, 5, 5, 5, 5]},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
+      "expected": 10
+    },
+    {
+      "input": {"nums": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [-1000000000, 1000000000]},
+      "expected": 2
+    },
+    {
+      "input": {"nums": [1000000000, -1000000000, 0]},
+      "expected": 2
+    },
+    {
+      "input": {"nums": [0, -1, 0, -1, 0, 1, -2, 2]},
+      "expected": 4
+    },
+    {
+      "input": {"nums": [1, 3, 2, 4, 3, 5, 4, 6]},
+      "expected": 5
+    },
+    {
+      "input": {"nums": [5, 6, 7, 1, 2, 3, 4]},
+      "expected": 4
+    },
+    {
+      "input": {"nums": [2, 2, 3, 3, 4, 4, 1, 5]},
+      "expected": 4
+    },
+    {
+      "input": {"nums": [-5, -3, -8, -2, -9, -1, -7]},
+      "expected": 4
+    },
+    {
+      "input": {"nums": [6, 12, 6, 5, 10, 11]},
+      "expected": 3
+    },
+    {
+      "input": {"nums": [12, 3, 47, 5, 31, 9, 18, 40, 2, 27, 33, 6, 21, 44, 15, 38, 1, 29, 50, 11, 24, 36, 8, 42, 19, 46, 14, 35, 49, 26]},
+      "expected": 10
+    }
+  ]
+}

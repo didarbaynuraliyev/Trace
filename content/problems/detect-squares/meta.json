@@ -1,0 +1,14 @@
+{
+  "pattern": "Count map + try every diagonal corner",
+  "complexity": { "time": "O(1) add, O(p) count for p distinct points", "space": "O(p)" },
+  "kind": "design",
+  "design": {
+    "className": "DetectSquares",
+    "constructor": { "params": [] },
+    "methods": [
+      { "method": "add", "params": [{ "name": "point", "type": "int[]" }], "returns": "void" },
+      { "method": "count", "params": [{ "name": "point", "type": "int[]" }], "returns": "int" }
+    ]
+  },
+  "timeLimitMs": 2000
+}

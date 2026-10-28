@@ -29,5 +29,5 @@ For `piles = [4, 9, 6, 13]` and `h = 7`: speed 7 takes 6 hours (fits, `hi = 7`),
 ## Pitfalls
 
 - **Round up.** A pile of 9 at speed 4 takes 3 hours, not 2. Use `(pile + speed - 1) / speed` rather than floating-point `Math.ceil`.
-- **Count hours in a `long`.** At slow speeds the total explodes: 10⁴ piles of 10⁹ at speed 1 take 10¹³ hours, far beyond `int`.
+- **Prefer a `long` for the hour count.** The binary search never probes a speed below half the answer, so with `h ≤ 10⁹` the total stays under about 2·10⁹ and an `int` survives, but only barely. A linear scan that starts at speed 1 would overflow badly (10⁴ piles of 10⁹ take 10¹³ hours), and the `long` costs nothing.
 - **`hi = speed`, not `speed - 1`.** A speed that works may be the answer; dropping it can skip the minimum. With `lo < hi` and `hi = speed`, the loop still always shrinks.

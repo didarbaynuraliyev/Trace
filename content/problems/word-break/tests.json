@@ -1,0 +1,89 @@
+{
+  "examples": [
+    {
+      "input": {"s": "seasonsale", "wordDict": ["sea", "seas", "son", "sons", "ale"]},
+      "expected": true,
+      "explanation": "sea + sons + ale. Grabbing the longest word first (seas) leaves onsale, which can't be split, so a greedy cut fails here."
+    },
+    {
+      "input": {"s": "airplanes", "wordDict": ["air", "plane", "lane", "airp"]},
+      "expected": false,
+      "explanation": "air + plane and airp + lane both cover airplane, but no word covers the final s."
+    },
+    {
+      "input": {"s": "tomtom", "wordDict": ["to", "tom"]},
+      "expected": true,
+      "explanation": "tom + tom. A word may be used more than once."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "a", "wordDict": ["a"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "a", "wordDict": ["b"]},
+      "expected": false
+    },
+    {
+      "input": {"s": "ab", "wordDict": ["abc", "b"]},
+      "expected": false
+    },
+    {
+      "input": {"s": "aaaaaaab", "wordDict": ["a", "aa", "aaa"]},
+      "expected": false
+    },
+    {
+      "input": {"s": "aaaaaaa", "wordDict": ["aaaa", "aaa"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "bb", "wordDict": ["a", "b", "bbb", "bbbb"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "abcd", "wordDict": ["a", "abc", "b", "cd"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "cars", "wordDict": ["car", "ca", "rs"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "ccbb", "wordDict": ["bc", "cb"]},
+      "expected": false
+    },
+    {
+      "input": {"s": "goalspecial", "wordDict": ["go", "goal", "goals", "special"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "doghouse", "wordDict": ["doghouse"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "rainbowrain", "wordDict": ["rain", "bow", "rainbow", "wra"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "xyzxyzxyzx", "wordDict": ["xyz", "zx", "xy"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "sunflowerseed", "wordDict": ["sun", "flower", "flow", "erse", "seed", "ers", "ed"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "abababababababababababababababc", "wordDict": ["ab", "aba", "bab", "c"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "thequickbrownfoxjumpsoverthelazydog", "wordDict": ["the", "quick", "brown", "fox", "jumps", "over", "lazy", "dog", "quic", "kbrown"]},
+      "expected": true
+    },
+    {
+      "input": {"s": "mississippi", "wordDict": ["mis", "sis", "si", "ssi", "ppi", "issi"]},
+      "expected": true
+    }
+  ]
+}

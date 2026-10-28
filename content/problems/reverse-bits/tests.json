@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"n": 6},
+      "expected": 1610612736,
+      "explanation": "6 is 00000000000000000000000000000110. Reversed it becomes 01100000000000000000000000000000, which is 1610612736."
+    },
+    {
+      "input": {"n": 13},
+      "expected": -1342177280,
+      "explanation": "13 ends in 1101, so the reversed pattern starts with 1011 followed by 28 zeros. Bit 31 is now 1, so Java reads the pattern as the negative number -1342177280."
+    },
+    {
+      "input": {"n": -8},
+      "expected": 536870911,
+      "explanation": "-8 is 11111111111111111111111111111000 in two's complement. Reversed, the three 0s move to the front: 00011111111111111111111111111111 = 536870911."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"n": 0},
+      "expected": 0
+    },
+    {
+      "input": {"n": 1},
+      "expected": -2147483648
+    },
+    {
+      "input": {"n": -1},
+      "expected": -1
+    },
+    {
+      "input": {"n": -2147483648},
+      "expected": 1
+    },
+    {
+      "input": {"n": 2147483647},
+      "expected": -2
+    },
+    {
+      "input": {"n": 1431655765},
+      "expected": -1431655766
+    },
+    {
+      "input": {"n": -1431655766},
+      "expected": 1431655765
+    },
+    {
+      "input": {"n": 65535},
+      "expected": -65536
+    },
+    {
+      "input": {"n": -65536},
+      "expected": 65535
+    },
+    {
+      "input": {"n": 305419896},
+      "expected": 510274632
+    },
+    {
+      "input": {"n": 2},
+      "expected": 1073741824
+    }
+  ]
+}

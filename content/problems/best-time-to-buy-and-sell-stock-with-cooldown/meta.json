@@ -1,0 +1,13 @@
+{
+  "pattern": "State machine DP: hold, sold and rest for every day",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "maxProfit",
+    "params": [
+      { "name": "prices", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

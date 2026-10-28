@@ -1,0 +1,61 @@
+{
+  "examples": [
+    {
+      "input": {"m": 3, "n": 4},
+      "expected": 10,
+      "explanation": "Every route makes 2 moves down and 3 moves right, in some order. There are 10 orders, for example R R R D D, D R D R R and R D R R D."
+    },
+    {
+      "input": {"m": 2, "n": 3},
+      "expected": 3,
+      "explanation": "The routes are R R D, R D R and D R R."
+    },
+    {
+      "input": {"m": 1, "n": 6},
+      "expected": 1,
+      "explanation": "A board with a single row leaves only one choice: walk straight to the right."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"m": 1, "n": 1},
+      "expected": 1
+    },
+    {
+      "input": {"m": 100, "n": 1},
+      "expected": 1
+    },
+    {
+      "input": {"m": 1, "n": 100},
+      "expected": 1
+    },
+    {
+      "input": {"m": 2, "n": 2},
+      "expected": 2
+    },
+    {
+      "input": {"m": 5, "n": 5},
+      "expected": 70
+    },
+    {
+      "input": {"m": 7, "n": 3},
+      "expected": 28
+    },
+    {
+      "input": {"m": 10, "n": 10},
+      "expected": 48620
+    },
+    {
+      "input": {"m": 4, "n": 12},
+      "expected": 364
+    },
+    {
+      "input": {"m": 2, "n": 100},
+      "expected": 100
+    },
+    {
+      "input": {"m": 13, "n": 9},
+      "expected": 125970
+    }
+  ]
+}

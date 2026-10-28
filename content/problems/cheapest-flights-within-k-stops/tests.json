@@ -1,0 +1,143 @@
+{
+  "examples": [
+    {
+      "input": {
+        "n": 4,
+        "flights": [[0, 1, 100], [1, 2, 100], [0, 2, 500], [2, 3, 100], [1, 3, 600]],
+        "src": 0,
+        "dst": 3,
+        "k": 1
+      },
+      "expected": 600,
+      "explanation": "The cheapest route overall is 0 → 1 → 2 → 3 for 300, but it changes planes twice. With one stop allowed, 0 → 2 → 3 costs 600 and 0 → 1 → 3 costs 700."
+    },
+    {
+      "input": {
+        "n": 4,
+        "flights": [[0, 1, 100], [1, 2, 100], [0, 2, 500], [2, 3, 100], [1, 3, 600]],
+        "src": 0,
+        "dst": 3,
+        "k": 2
+      },
+      "expected": 300,
+      "explanation": "The same map with two stops allowed: 0 → 1 → 2 → 3 is now legal and costs 100 + 100 + 100 = 300."
+    },
+    {
+      "input": {
+        "n": 3,
+        "flights": [[0, 1, 40], [1, 2, 40]],
+        "src": 0,
+        "dst": 2,
+        "k": 0
+      },
+      "expected": -1,
+      "explanation": "With no stops only a direct flight would do, and there is no flight from 0 to 2."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "n": 2,
+        "flights": [[0, 1, 7]],
+        "src": 0,
+        "dst": 1,
+        "k": 0
+      },
+      "expected": 7
+    },
+    {
+      "input": {"n": 2, "flights": [], "src": 0, "dst": 1, "k": 1},
+      "expected": -1
+    },
+    {
+      "input": {
+        "n": 3,
+        "flights": [[1, 0, 5], [2, 1, 5]],
+        "src": 0,
+        "dst": 2,
+        "k": 2
+      },
+      "expected": -1
+    },
+    {
+      "input": {
+        "n": 4,
+        "flights": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 3, 100]],
+        "src": 0,
+        "dst": 3,
+        "k": 1
+      },
+      "expected": 100
+    },
+    {
+      "input": {
+        "n": 4,
+        "flights": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 3, 100]],
+        "src": 0,
+        "dst": 3,
+        "k": 2
+      },
+      "expected": 3
+    },
+    {
+      "input": {
+        "n": 4,
+        "flights": [[0, 1, 10], [1, 2, 10], [2, 0, 10], [2, 3, 50], [1, 3, 80]],
+        "src": 0,
+        "dst": 3,
+        "k": 3
+      },
+      "expected": 70
+    },
+    {
+      "input": {
+        "n": 5,
+        "flights": [[4, 3, 5], [3, 2, 5], [2, 1, 5], [1, 0, 5], [4, 0, 30]],
+        "src": 4,
+        "dst": 0,
+        "k": 2
+      },
+      "expected": 30
+    },
+    {
+      "input": {
+        "n": 5,
+        "flights": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [0, 4, 10], [1, 4, 8]],
+        "src": 0,
+        "dst": 4,
+        "k": 4
+      },
+      "expected": 4
+    },
+    {
+      "input": {
+        "n": 6,
+        "flights": [[0, 1, 5], [0, 2, 3], [1, 3, 4], [2, 1, 1], [2, 3, 9], [3, 4, 2], [1, 4, 10], [4, 5, 1], [3, 5, 7], [2, 5, 20]],
+        "src": 0,
+        "dst": 5,
+        "k": 2
+      },
+      "expected": 16
+    },
+    {
+      "input": {
+        "n": 3,
+        "flights": [[0, 1, 1], [1, 2, 1], [0, 2, 10]],
+        "src": 0,
+        "dst": 2,
+        "k": 0
+      },
+      "expected": 10
+    },
+    {
+      "input": {
+        "n": 4,
+        "flights": [[0, 1, 10000], [1, 2, 10000], [2, 3, 10000]],
+        "src": 0,
+        "dst": 3,
+        "k": 3
+      },
+      "expected": 30000
+    }
+  ]
+}

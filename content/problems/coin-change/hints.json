@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Greedy is a trap",
+    "body": "With coins `[1, 4, 5]` and amount 8, taking the biggest coin first gives 5 + 1 + 1 + 1, but 4 + 4 is better. Trying every coin at every step is correct, yet the same leftover amounts come up again and again, and the number of branches explodes. If you already knew the best answer for every **smaller** amount, how would you get the answer for `amount`?"
+  },
+  {
+    "title": "Try every coin as the last one",
+    "body": "Watch a table `dp`, where `dp[a]` is the fewest coins that pay exactly `a`, fill from 0 upward.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Paying 4 with a 1 last costs dp[3] + 1 = 4 coins, but a 4 last costs dp[0] + 1 = 1. Each amount keeps the cheapest last coin."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Let `dp[a]` be the fewest coins that pay `a`. Start with `dp[0] = 0` and every other entry at a sentinel `amount + 1` (meaning \"impossible\").\n\n- For `a = 1 … amount` and every `coin ≤ a`: `dp[a] = min(dp[a], dp[a - coin] + 1)`.\n- Return `dp[amount]`, or `-1` if it is still the sentinel.\n\nTarget: **O(amount · k)** time for `k` coin values, **O(amount)** space."
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "pattern": "1-D DP: fewest coins for every smaller amount",
+  "complexity": { "time": "O(amount · k)", "space": "O(amount)" },
+  "signature": {
+    "method": "coinChange",
+    "params": [
+      { "name": "coins", "type": "int[]" },
+      { "name": "amount", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

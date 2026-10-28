@@ -1,0 +1,11 @@
+{
+  "pattern": "Carry from the right, stop early",
+  "complexity": { "time": "O(n)", "space": "O(1), or O(n) when all digits are 9" },
+  "signature": {
+    "method": "plusOne",
+    "params": [{ "name": "digits", "type": "int[]" }],
+    "returns": "int[]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

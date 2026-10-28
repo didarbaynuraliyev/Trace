@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Reuse the work you've done",
+    "body": "Multiplying by `x` one step at a time takes `|n|` multiplications, about 2·10⁹ in the worst case. But once you know `x⁸`, you get `x¹⁶` with a single multiplication. How could big powers of `x` be put together from a few of those?"
+  },
+  {
+    "title": "Squaring doubles the power",
+    "body": "Watch the table: one row holds the bits of the exponent, the next holds `x`, `x²`, `x⁴`, ….",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each squaring doubles the exponent, so `x^(2^k)` is ready after k multiplications. Any n is a sum of powers of two (its binary digits), so xⁿ is a product of some of these squares."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Copy `n` into a `long`. If it is negative, set `x = 1 / x` and negate it. With an `int`, `-(-2³¹)` overflows.\n- `result = 1`, `base = x`.\n- While the exponent is positive: if its lowest bit is 1, `result *= base`; then `base *= base` and shift the exponent right by one.\n\nThe loop runs once per bit, at most 32 times.\n\nTarget: **O(log n)** time, **O(1)** space."
+  }
+]

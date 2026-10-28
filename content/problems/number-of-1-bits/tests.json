@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "input": {"n": 44},
+      "expected": 3,
+      "explanation": "44 is 101100 in binary: three bits are set."
+    },
+    {
+      "input": {"n": 128},
+      "expected": 1,
+      "explanation": "128 is 10000000 in binary: a single 1 followed by seven 0s."
+    },
+    {
+      "input": {"n": 2147483645},
+      "expected": 30,
+      "explanation": "2147483645 is 31 bits long and every bit except bit 1 is set, so 30 of them are 1."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"n": 1},
+      "expected": 1
+    },
+    {
+      "input": {"n": 2},
+      "expected": 1
+    },
+    {
+      "input": {"n": 3},
+      "expected": 2
+    },
+    {
+      "input": {"n": 255},
+      "expected": 8
+    },
+    {
+      "input": {"n": 256},
+      "expected": 1
+    },
+    {
+      "input": {"n": 2147483647},
+      "expected": 31
+    },
+    {
+      "input": {"n": 1073741824},
+      "expected": 1
+    },
+    {
+      "input": {"n": 1431655765},
+      "expected": 16
+    },
+    {
+      "input": {"n": 715827882},
+      "expected": 15
+    },
+    {
+      "input": {"n": 65535},
+      "expected": 16
+    },
+    {
+      "input": {"n": 1000000},
+      "expected": 7
+    },
+    {
+      "input": {"n": 4096},
+      "expected": 1
+    }
+  ]
+}

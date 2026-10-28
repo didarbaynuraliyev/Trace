@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does the set of reachable indices look like?",
+    "body": "You could mark every landing spot from every reachable index, but with long jumps that is **O(n²)**. Before coding, picture which indices are reachable. If you can land on index `j`, can you also land on index `j - 1`? What shape does that force on the whole set?"
+  },
+  {
+    "title": "One number describes the whole zone",
+    "body": "Watch the shaded zone of reachable indices while the scan walks through it.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Index 1 can't jump at all, yet nothing is lost: index 0 already covers everything up to 2. The zone is always a single block starting at 0, so only its right edge, reach, needs to be remembered."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep `reach`, the farthest index you can get to so far. Scan `i` from left to right:\n\n- If `i > reach`, index `i` is unreachable and so is the end: return `false`.\n- Otherwise update `reach = max(reach, i + nums[i])`.\n\nIf the scan finishes, every index was reachable: return `true`. Target: **O(n)** time, **O(1)** space."
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Does the route in matter?",
+    "body": "Trying every path from every cell is exponential, because the same cells get re-explored again and again. Suppose a search reaches cell `(r, c)`. Does the longest climb *onward* from that cell depend on how you got there? And since every step goes strictly up, can a path ever loop back on itself?"
+  },
+  {
+    "title": "Solve each cell once",
+    "body": "Watch the searches from the first two starting cells. Pay attention to the moment the second search reaches a cell the first one already solved.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The best climb out of a cell is fixed, whoever asks. Once memo[r][c] is filled, any later search that reaches the cell just reads the number."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `longestFrom(r, c)` returns the number of cells on the longest climb starting at `(r, c)`.\n- It is `1 + max(longestFrom(neighbour))` over the side neighbours with a strictly larger value, or `1` if there are none.\n- Cache it in `memo[r][c]`. Values strictly increase along a path, so no cycles exist and no `visited` set is needed.\n- The answer is the maximum of `longestFrom(r, c)` over all cells.\n\nTarget: **O(m · n)** time and **O(m · n)** space. Each cell is solved once, and each solve looks at four neighbours."
+  }
+]

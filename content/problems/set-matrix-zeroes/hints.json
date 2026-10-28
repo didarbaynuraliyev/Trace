@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Don't clear while you scan",
+    "body": "If you clear a row and a column the moment you see a `0`, the new zeros look exactly like original ones and end up wiping out the whole grid. Clearing a full row and column for every zero also repeats a lot of work when there are many zeros. All you really need to know is **which rows** and **which columns** contain a zero. Where could you keep that information without allocating anything new?"
+  },
+  {
+    "title": "The matrix is its own notebook",
+    "body": "Watch where the reminders for the first interior zero are written.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A zero at (r, c) writes 0 into matrix[r][0] (\"clear row r\") and matrix[0][c] (\"clear column c\"). Those cells will be cleared anyway, so overwriting them loses nothing."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- **Record:** scan the grid. For each `0` at `(r, c)`, set `matrix[0][c] = 0`; for `r > 0` also set `matrix[r][0] = 0`. A zero in row 0 sets a boolean `firstRowHasZero` instead, because `matrix[0][0]` already speaks for column 0.\n- **Apply to the inside:** for `r, c ≥ 1`, clear the cell if `matrix[r][0] == 0` or `matrix[0][c] == 0`.\n- **Column 0:** if `matrix[0][0] == 0`, clear the whole column.\n- **Row 0 last:** if `firstRowHasZero`, clear the whole row. Doing it earlier would destroy the column marks.\n\nTarget: **O(m·n)** time, **O(1)** extra space."
+  }
+]

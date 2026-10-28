@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Too many pairs",
+    "body": "Checking every pair of meetings for a clash is **O(n²)**. In what order would you look at a calendar to spot a clash at a glance, and how many other meetings would you then need to compare each meeting with?"
+  },
+  {
+    "title": "Only the previous meeting matters",
+    "body": "Watch the meetings after they are put in time order.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Sorted by start, each meeting only has to be compared with the one right before it. If all earlier checks passed, every earlier meeting was already over when that one began, so it is the only one that can still be running."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Sort the meetings by `start`.\n- For each `i ≥ 1`: if `intervals[i][0] < intervals[i - 1][1]`, the meeting starts before the previous one is over, so return `false`.\n- Back to back (`start == previous end`) is fine.\n- Return `true` after the loop.\n\nTarget: **O(n log n)** time for the sort and **O(1)** extra space."
+  }
+]

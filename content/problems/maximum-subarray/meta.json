@@ -1,0 +1,13 @@
+{
+  "pattern": "Kadane: drop a run once its sum turns negative",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "maxSubArray",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

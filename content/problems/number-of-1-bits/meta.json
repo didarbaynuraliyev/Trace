@@ -1,0 +1,13 @@
+{
+  "pattern": "n & (n − 1) drops the lowest set bit",
+  "complexity": { "time": "O(number of 1-bits)", "space": "O(1)" },
+  "signature": {
+    "method": "hammingWeight",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

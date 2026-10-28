@@ -1,0 +1,11 @@
+{
+  "pattern": "Grade-school multiplication into a digit array",
+  "complexity": { "time": "O(m·n)", "space": "O(m + n)" },
+  "signature": {
+    "method": "multiply",
+    "params": [{ "name": "num1", "type": "String" }, { "name": "num2", "type": "String" }],
+    "returns": "String"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Ending at each element",
+    "body": "Ask, for every index `i`, how long the longest increasing subsequence that **ends at `nums[i]`** is. It extends the best one ending at some earlier, smaller element. Checking all earlier elements gives **O(n²)**, which is too slow for 10⁵ numbers. For each possible length, which earlier subsequence is the most useful one to keep around?"
+  },
+  {
+    "title": "Keep the smallest tail for every length",
+    "body": "Watch `tails[k]`, the smallest value that ends any increasing subsequence of length `k + 1` seen so far.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "4 can't extend 3, 8, but it can follow 3. So 3, 4 is a length-2 subsequence with a smaller tail than 3, 8, and 4 replaces 8. A smaller tail is easier to extend later."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a sorted array `tails` (initially empty).\n\n- For each `x`, binary-search the first index `lo` with `tails[lo] ≥ x`.\n- Set `tails[lo] = x`. If `lo` was the end of the array, the array grows by one.\n- The answer is the final length of `tails`.\n\n`tails` stays sorted, which is what makes the binary search valid. Target: **O(n log n)** time, **O(n)** space."
+  }
+]

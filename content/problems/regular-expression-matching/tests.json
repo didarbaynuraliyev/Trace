@@ -1,0 +1,81 @@
+{
+  "examples": [
+    {
+      "input": {"s": "baaac", "p": "ba*c"},
+      "expected": true,
+      "explanation": "b matches b, a* takes all three a's, and c matches c."
+    },
+    {
+      "input": {"s": "mood", "p": "m.*e"},
+      "expected": false,
+      "explanation": ".* can take \"ood\" or any part of it, but the pattern still needs a final e, and s ends in d."
+    },
+    {
+      "input": {"s": "", "p": "x*y*"},
+      "expected": true,
+      "explanation": "Both starred pieces may match zero letters, so the pattern matches the empty string."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "a", "p": "a"},
+      "expected": true
+    },
+    {
+      "input": {"s": "a", "p": "b"},
+      "expected": false
+    },
+    {
+      "input": {"s": "", "p": "a"},
+      "expected": false
+    },
+    {
+      "input": {"s": "aa", "p": "a"},
+      "expected": false
+    },
+    {
+      "input": {"s": "aaa", "p": "a*a"},
+      "expected": true
+    },
+    {
+      "input": {"s": "xyz", "p": ".*"},
+      "expected": true
+    },
+    {
+      "input": {"s": "abcd", "p": "d*"},
+      "expected": false
+    },
+    {
+      "input": {"s": "bbb", "p": "ba*b*c*b"},
+      "expected": true
+    },
+    {
+      "input": {"s": "a", "p": "ab*"},
+      "expected": true
+    },
+    {
+      "input": {"s": "ab", "p": ".*c"},
+      "expected": false
+    },
+    {
+      "input": {"s": "a", "p": ".*..a*"},
+      "expected": false
+    },
+    {
+      "input": {"s": "ba", "p": "b*a*.a"},
+      "expected": true
+    },
+    {
+      "input": {"s": "abcabc", "p": "a.c.*"},
+      "expected": true
+    },
+    {
+      "input": {"s": "committee", "p": "co.m*it*e*"},
+      "expected": true
+    },
+    {
+      "input": {"s": "aaaaaaaaab", "p": "a*a*a*a*c"},
+      "expected": false
+    }
+  ]
+}

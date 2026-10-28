@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does one pair of words tell you?",
+    "body": "Take two neighbouring words in the list. Which of their letters actually tells you something about the alphabet, and which tell you nothing at all? Is there a pair that no alphabet could ever put in that order?"
+  },
+  {
+    "title": "Only the first difference counts",
+    "body": "Compare each word with the next one and turn what you learn into a directed edge between letters.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "\"cabe\" and \"caed\" agree on \"ca\" and first differ at b vs e, so b comes before e. The trailing e and d tell nothing. Every pair gives at most one edge, and the alphabet is an order that respects every edge."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- For each neighbouring pair, find the first position where they differ and add the edge `a[j] → b[j]` (count each edge once).\n- If there is no difference and the first word is longer, return `\"\"`: a word can't come after its own prefix.\n- Run Kahn's algorithm on the letters that appear: queue every letter with in-degree 0, repeatedly take one, append it, and decrement its successors.\n- If fewer letters were placed than appear in the words, the rules contain a cycle: return `\"\"`.\n\nTarget: **O(C)** time for `C` total letters, and **O(1)** extra space for a 26-letter alphabet."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "pattern": "DFS with memoization on a grid",
+  "complexity": { "time": "O(m · n)", "space": "O(m · n)" },
+  "signature": {
+    "method": "longestIncreasingPath",
+    "params": [
+      { "name": "matrix", "type": "int[][]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

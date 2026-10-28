@@ -81,7 +81,16 @@ export function TreeView({ item }: { item: TreeItem }) {
                 <g key={`${e.from}-${e.to}`}>
                   <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--c-line-strong)" strokeWidth={1.6} />
                   {e.label && (
-                    <text x={(a.x + b.x) / 2 + 6} y={(a.y + b.y) / 2} fontSize="11" fill="var(--c-fg-2)" fontFamily="var(--font-mono)">
+                    <text
+                      x={a.x + (b.x - a.x) * 0.62 + 6}
+                      y={a.y + (b.y - a.y) * 0.62}
+                      fontSize="11"
+                      fill="var(--c-fg-2)"
+                      fontFamily="var(--font-mono)"
+                      stroke="var(--c-panel)"
+                      strokeWidth={3}
+                      paintOrder="stroke"
+                    >
                       {e.label}
                     </text>
                   )}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where did you come from?",
+    "body": "Trying every route doubles the work with each step. Flip the question around: to be standing on step `i`, which step did you leave last, and what did that cost? If you already knew the cheapest way to stand on those earlier steps, could you price step `i` immediately?"
+  },
+  {
+    "title": "Price each step once",
+    "body": "Watch the cheapest cost to stand on each step being filled in from the bottom.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "reach[i] = min(reach[i − 1] + cost[i − 1], reach[i − 2] + cost[i − 2]). The green source is the cheaper way in."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `reach[0] = reach[1] = 0`: both are free starting points.\n- For `i` from 2 to `n`: `reach[i] = min(reach[i - 1] + cost[i - 1], reach[i - 2] + cost[i - 2])`.\n- The answer is `reach[n]`, the top.\n- Each value reads only the two before it, so two rolling variables replace the array.\n\nTarget: **O(n)** time, **O(1)** space."
+  }
+]

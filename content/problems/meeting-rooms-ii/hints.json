@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Hand out rooms in time order",
+    "body": "Imagine you are the receptionist and the meetings arrive in order of their start time. When a meeting arrives, can it reuse a room, or do you need a new one? Checking every open room each time is **O(n)** per meeting, **O(n²)** overall. Which single room is the only one worth checking?"
+  },
+  {
+    "title": "The room that frees up first",
+    "body": "Watch the rooms fill up and the heap of times at which they become free.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Only the room that becomes free earliest matters. If it is free by the time the meeting starts, the meeting takes it. If it is still busy, every other room is busy too, and a new room is needed. A min-heap of end times keeps that earliest room on top."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Sort the meetings by `start`.\n- Keep a min-heap `ends` with one end time per room in use.\n- For each meeting: if the heap is not empty and `ends.peek() <= start`, that room is free, so `poll` it.\n- Then `offer(end)`: the meeting occupies a room until `end`, either the reused one or a new one.\n- Return `ends.size()`, the number of rooms ever opened.\n\nTarget: **O(n log n)** time and **O(n)** space."
+  }
+]

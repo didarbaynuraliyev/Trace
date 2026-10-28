@@ -1,0 +1,15 @@
+{
+  "pattern": "2-D DP over two prefixes: the next letter of s3 comes from s1 or from s2",
+  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "signature": {
+    "method": "isInterleave",
+    "params": [
+      { "name": "s1", "type": "String" },
+      { "name": "s2", "type": "String" },
+      { "name": "s3", "type": "String" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

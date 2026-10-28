@@ -1,0 +1,77 @@
+{
+  "examples": [
+    {
+      "input": {"hand": [3, 1, 2, 5, 4, 6, 2, 3, 4], "groupSize": 3},
+      "expected": true,
+      "explanation": "The nine cards split into 1, 2, 3 and 2, 3, 4 and 4, 5, 6."
+    },
+    {
+      "input": {"hand": [1, 2, 4, 5, 3, 7], "groupSize": 3},
+      "expected": false,
+      "explanation": "The 1 can only go into 1, 2, 3. That leaves 4, 5, 7, and the group starting at 4 would need a 6."
+    },
+    {
+      "input": {"hand": [1, 2, 3, 4], "groupSize": 3},
+      "expected": false,
+      "explanation": "Four cards can't be split into groups of three, whatever their numbers are."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"hand": [1], "groupSize": 1},
+      "expected": true
+    },
+    {
+      "input": {"hand": [5, 5, 5], "groupSize": 1},
+      "expected": true
+    },
+    {
+      "input": {"hand": [1, 1, 2, 2, 3, 3], "groupSize": 3},
+      "expected": true
+    },
+    {
+      "input": {"hand": [1, 2, 3, 3, 4, 5], "groupSize": 3},
+      "expected": true
+    },
+    {
+      "input": {"hand": [1, 1, 2, 3], "groupSize": 2},
+      "expected": false
+    },
+    {
+      "input": {"hand": [1000000000, 999999999], "groupSize": 2},
+      "expected": true
+    },
+    {
+      "input": {"hand": [2, 3, 4, 6, 7, 8], "groupSize": 3},
+      "expected": true
+    },
+    {
+      "input": {"hand": [1, 2, 3, 4, 5, 6], "groupSize": 2},
+      "expected": true
+    },
+    {
+      "input": {"hand": [8, 10, 12], "groupSize": 3},
+      "expected": false
+    },
+    {
+      "input": {"hand": [4, 3, 2, 1], "groupSize": 4},
+      "expected": true
+    },
+    {
+      "input": {"hand": [0, 0, 1, 1, 2, 3], "groupSize": 3},
+      "expected": false
+    },
+    {
+      "input": {"hand": [3, 3, 2, 2, 1, 1, 4, 4], "groupSize": 4},
+      "expected": true
+    },
+    {
+      "input": {"hand": [9, 7, 11, 5, 9, 6, 10, 7, 8], "groupSize": 3},
+      "expected": true
+    },
+    {
+      "input": {"hand": [2, 2, 2, 3, 3, 4], "groupSize": 3},
+      "expected": false
+    }
+  ]
+}

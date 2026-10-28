@@ -1,0 +1,89 @@
+{
+  "examples": [
+    {
+      "input": {"coins": [1, 4, 5], "amount": 8},
+      "expected": 2,
+      "explanation": "4 + 4 = 8 uses two coins. Grabbing the 5 first leaves 3, which needs three 1s, for four coins in total."
+    },
+    {
+      "input": {"coins": [3, 5], "amount": 7},
+      "expected": -1,
+      "explanation": "Sums of 3s and 5s give 3, 5, 6, 8, 9, 10, … but never 7."
+    },
+    {
+      "input": {"coins": [6], "amount": 0},
+      "expected": 0,
+      "explanation": "Paying nothing needs no coins."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"coins": [1], "amount": 0},
+      "expected": 0
+    },
+    {
+      "input": {"coins": [1], "amount": 1},
+      "expected": 1
+    },
+    {
+      "input": {"coins": [2], "amount": 1},
+      "expected": -1
+    },
+    {
+      "input": {"coins": [2147483647], "amount": 2},
+      "expected": -1
+    },
+    {
+      "input": {"coins": [1, 2147483647], "amount": 3},
+      "expected": 3
+    },
+    {
+      "input": {"coins": [5, 10, 25], "amount": 30},
+      "expected": 2
+    },
+    {
+      "input": {"coins": [2, 5, 10, 1], "amount": 27},
+      "expected": 4
+    },
+    {
+      "input": {"coins": [3, 7], "amount": 11},
+      "expected": -1
+    },
+    {
+      "input": {"coins": [9, 6, 5, 1], "amount": 11},
+      "expected": 2
+    },
+    {
+      "input": {"coins": [4, 6], "amount": 23},
+      "expected": -1
+    },
+    {
+      "input": {"coins": [1, 7, 10], "amount": 14},
+      "expected": 2
+    },
+    {
+      "input": {"coins": [7, 3], "amount": 13},
+      "expected": 3
+    },
+    {
+      "input": {"coins": [2], "amount": 100},
+      "expected": 50
+    },
+    {
+      "input": {"coins": [1, 2, 5], "amount": 29},
+      "expected": 7
+    },
+    {
+      "input": {"coins": [11, 13, 17, 19], "amount": 97},
+      "expected": 7
+    },
+    {
+      "input": {"coins": [25, 10, 1], "amount": 40},
+      "expected": 4
+    },
+    {
+      "input": {"coins": [12, 14, 16, 18, 20], "amount": 99},
+      "expected": -1
+    }
+  ]
+}

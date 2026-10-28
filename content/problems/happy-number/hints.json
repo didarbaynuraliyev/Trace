@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where can the sequence go?",
+    "body": "Simulating until you hit `1` works for happy numbers, but for the others the loop would never end. Each number has exactly **one** next number, and from any big number the next one is much smaller (a 10-digit number goes to at most `10 · 81 = 810`). So the values can't grow forever. What must eventually happen if `1` is never reached?"
+  },
+  {
+    "title": "A path that bites its own tail",
+    "body": "Watch the sequence for the unhappy example until a number shows up a second time.",
+    "visual": {
+      "example": 1,
+      "until": "insight",
+      "caption": "The moment a value repeats, the rest of the sequence is a loop that goes round forever. Deciding happiness is the same as detecting a cycle, like in a linked list."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Write `next(x)`: the sum of the squares of the digits, peeled off with `% 10` and `/ 10`.\n- Run two pointers along the sequence: `slow` takes one step, `fast` takes two.\n- Stop when `fast == 1` (happy) or `fast == slow` (they met inside a loop that doesn't contain 1).\n- A `HashSet` of seen numbers works too, at the cost of memory.\n\nTarget: **O(log n)** time, **O(1)** space."
+  }
+]

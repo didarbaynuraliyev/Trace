@@ -1,0 +1,14 @@
+{
+  "pattern": "2-D DP over running sums: merge sign patterns that reach the same sum",
+  "complexity": { "time": "O(n·total)", "space": "O(n·total)" },
+  "signature": {
+    "method": "findTargetSumWays",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

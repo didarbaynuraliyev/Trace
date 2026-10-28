@@ -1,0 +1,14 @@
+{
+  "pattern": "Greedy: merge every triplet that can't overshoot",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "mergeTriplets",
+    "params": [
+      { "name": "triplets", "type": "int[][]" },
+      { "name": "target", "type": "int[]" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

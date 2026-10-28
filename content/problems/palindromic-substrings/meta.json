@@ -1,0 +1,13 @@
+{
+  "pattern": "Expand around every center and count",
+  "complexity": { "time": "O(n²)", "space": "O(1)" },
+  "signature": {
+    "method": "countSubstrings",
+    "params": [
+      { "name": "s", "type": "String" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

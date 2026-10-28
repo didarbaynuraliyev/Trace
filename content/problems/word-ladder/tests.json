@@ -1,0 +1,60 @@
+{
+  "examples": [
+    {
+      "input": {"beginWord": "cat", "endWord": "dog", "wordList": ["bat", "cot", "cog", "dot", "dog", "cut"]},
+      "expected": 4,
+      "explanation": "cat → cot → cog → dog uses 4 words, and so does cat → cot → dot → dog. No ladder with 3 words exists, because cat and dog differ in all three letters."
+    },
+    {
+      "input": {"beginWord": "ant", "endWord": "bee", "wordList": ["and", "bed", "bee", "aid"]},
+      "expected": 0,
+      "explanation": "From ant you can reach and, and from there aid. bee only connects to bed, and neither of those is one letter away from ant, and or aid, so no ladder exists."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"beginWord": "ab", "endWord": "cb", "wordList": ["cb"]},
+      "expected": 2
+    },
+    {
+      "input": {"beginWord": "ab", "endWord": "cd", "wordList": ["ad", "cb"]},
+      "expected": 0
+    },
+    {
+      "input": {"beginWord": "abc", "endWord": "abd", "wordList": ["abc", "abd"]},
+      "expected": 2
+    },
+    {
+      "input": {"beginWord": "a", "endWord": "c", "wordList": ["a", "b", "c"]},
+      "expected": 2
+    },
+    {
+      "input": {"beginWord": "lead", "endWord": "gold", "wordList": ["load", "goad", "gold", "lend", "bold", "bald"]},
+      "expected": 4
+    },
+    {
+      "input": {"beginWord": "aaa", "endWord": "ccc", "wordList": ["aab", "abb", "bbb", "bbc", "bcc", "ccc", "aac", "acc"]},
+      "expected": 4
+    },
+    {
+      "input": {"beginWord": "pin", "endWord": "cup", "wordList": ["pan", "pen", "pun", "cup", "cut", "cat"]},
+      "expected": 0
+    },
+    {
+      "input": {"beginWord": "ace", "endWord": "bed", "wordList": ["ice", "icd", "bcd", "bed", "ade"]},
+      "expected": 5
+    },
+    {
+      "input": {"beginWord": "aa", "endWord": "bb", "wordList": ["ab", "ba", "bb", "ac"]},
+      "expected": 3
+    },
+    {
+      "input": {"beginWord": "xyz", "endWord": "abc", "wordList": ["abc", "abd", "abe"]},
+      "expected": 0
+    },
+    {
+      "input": {"beginWord": "cold", "endWord": "warm", "wordList": ["cord", "card", "ward", "warm", "worm", "word", "wold", "corm"]},
+      "expected": 5
+    }
+  ]
+}

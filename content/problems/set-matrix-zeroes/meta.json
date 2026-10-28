@@ -1,0 +1,12 @@
+{
+  "pattern": "First row and column as marker storage",
+  "complexity": { "time": "O(m·n)", "space": "O(1)" },
+  "signature": {
+    "method": "setZeroes",
+    "params": [{ "name": "matrix", "type": "int[][]" }],
+    "returns": "void"
+  },
+  "inPlace": "matrix",
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

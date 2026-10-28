@@ -1,0 +1,14 @@
+{
+  "pattern": "Greedy: restart after the tank runs dry",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "canCompleteCircuit",
+    "params": [
+      { "name": "gas", "type": "int[]" },
+      { "name": "cost", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,64 @@
+{
+  "examples": [
+    {
+      "input": {"gas": [2, 4, 1, 3, 5, 2], "cost": [3, 2, 4, 2, 3, 3]},
+      "expected": 3,
+      "explanation": "Start at station 3 with an empty tank. The tank holds 1, 3, 2, 1, 3 and finally 0 after each leg, so it never runs dry and the car arrives back at station 3."
+    },
+    {
+      "input": {"gas": [3, 1, 2], "cost": [2, 3, 2]},
+      "expected": -1,
+      "explanation": "Altogether the stations offer 6 units of gas but the loop costs 7, so no starting point can work."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"gas": [5], "cost": [3]},
+      "expected": 0
+    },
+    {
+      "input": {"gas": [1], "cost": [2]},
+      "expected": -1
+    },
+    {
+      "input": {"gas": [2, 2], "cost": [3, 1]},
+      "expected": 1
+    },
+    {
+      "input": {"gas": [1, 2, 3, 4], "cost": [2, 3, 4, 1]},
+      "expected": 3
+    },
+    {
+      "input": {"gas": [6, 1, 1, 1], "cost": [1, 2, 2, 2]},
+      "expected": 0
+    },
+    {
+      "input": {"gas": [0, 0, 5, 0], "cost": [1, 1, 1, 2]},
+      "expected": 2
+    },
+    {
+      "input": {"gas": [10000, 0, 0], "cost": [0, 5000, 5000]},
+      "expected": 0
+    },
+    {
+      "input": {"gas": [3, 3, 3], "cost": [4, 4, 4]},
+      "expected": -1
+    },
+    {
+      "input": {"gas": [1, 1, 1, 1, 10], "cost": [2, 2, 2, 2, 5]},
+      "expected": 4
+    },
+    {
+      "input": {"gas": [4, 1, 3, 2, 6, 1, 0, 3], "cost": [2, 4, 2, 4, 2, 2, 2, 2]},
+      "expected": 4
+    },
+    {
+      "input": {"gas": [2, 2, 1], "cost": [1, 1, 4]},
+      "expected": -1
+    },
+    {
+      "input": {"gas": [0, 4, 0, 4], "cost": [3, 0, 3, 2]},
+      "expected": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "pattern": "Topological sort of letters (Kahn's algorithm)",
+  "complexity": { "time": "O(C)", "space": "O(1)" },
+  "signature": {
+    "method": "alienOrder",
+    "params": [{ "name": "words", "type": "String[]" }],
+    "returns": "String"
+  },
+  "compare": "custom",
+  "timeLimitMs": 2000
+}

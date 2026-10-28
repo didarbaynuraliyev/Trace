@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Peel digits off the end",
+    "body": "Converting to a string and back works only if you can detect overflow, and you may not use `long`. Which two arithmetic operations give you the **last digit** of `x` and **`x` without its last digit**? How would you append a digit to the end of another number?"
+  },
+  {
+    "title": "Pop and push",
+    "body": "Watch the first two digits move from the end of `x` to the end of `result`.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "x % 10 pops the last digit and x / 10 removes it. result · 10 + digit pushes it onto the end of result. The one dangerous moment is the multiplication: it can overflow, so check before you do it."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `result = 0`. While `x != 0`: `digit = x % 10`, `x /= 10`.\n- **Before** `result * 10 + digit`, check against `Integer.MAX_VALUE / 10 = 214748364`:\n  - if `result > 214748364`, or `result == 214748364 && digit > 7`, return 0;\n  - symmetrically, if `result < -214748364`, or `result == -214748364 && digit < -8`, return 0.\n- Otherwise `result = result * 10 + digit`.\n\nNegative numbers need no special case because Java's `%` and `/` keep the sign. Target: **O(log |x|)** time (at most 10 digits), **O(1)** space."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "pattern": "Pop and push digits with an overflow guard",
+  "complexity": { "time": "O(log |x|)", "space": "O(1)" },
+  "signature": {
+    "method": "reverse",
+    "params": [
+      { "name": "x", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

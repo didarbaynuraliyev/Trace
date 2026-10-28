@@ -1,0 +1,16 @@
+{
+  "pattern": "Bellman-Ford limited to k + 1 rounds",
+  "complexity": { "time": "O(k · (n + E))", "space": "O(n)" },
+  "signature": {
+    "method": "findCheapestPrice",
+    "params": [
+      { "name": "n", "type": "int" },
+      { "name": "flights", "type": "int[][]" },
+      { "name": "src", "type": "int" },
+      { "name": "dst", "type": "int" },
+      { "name": "k", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "timeLimitMs": 2000
+}

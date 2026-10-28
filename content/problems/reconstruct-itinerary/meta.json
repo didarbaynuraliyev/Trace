@@ -1,0 +1,10 @@
+{
+  "pattern": "Eulerian path (Hierholzer's algorithm)",
+  "complexity": { "time": "O(E log E)", "space": "O(E)" },
+  "signature": {
+    "method": "findItinerary",
+    "params": [{ "name": "tickets", "type": "List<List<String>>" }],
+    "returns": "List<String>"
+  },
+  "timeLimitMs": 2000
+}

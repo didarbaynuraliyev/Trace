@@ -1,0 +1,13 @@
+{
+  "pattern": "Shift bits out of n and into the result",
+  "complexity": { "time": "O(1) (32 steps)", "space": "O(1)" },
+  "signature": {
+    "method": "reverseBits",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

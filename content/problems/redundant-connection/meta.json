@@ -1,0 +1,11 @@
+{
+  "pattern": "Union-find: the first edge inside one group closes the cycle",
+  "complexity": { "time": "O(n·α(n))", "space": "O(n)" },
+  "signature": {
+    "method": "findRedundantConnection",
+    "params": [{ "name": "edges", "type": "int[][]" }],
+    "returns": "int[]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "How far must the first piece reach?",
+    "body": "The first piece contains `s[0]`, so it must also contain every other copy of that letter. And every letter you pull in that way brings its own copies along. What single fact about each letter decides how far a piece has to stretch?"
+  },
+  {
+    "title": "Stretch, then cut as soon as you can",
+    "body": "Watch `end`, the farthest last copy of any letter in the current piece, until the first cut.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The 'a' pulls the piece to index 3, then the 'b' pushes it to 5. When i reaches end, nothing inside the piece appears later, so the cut is safe, and cutting at the first safe spot leaves the most room for more pieces."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- First pass: store `last[c]`, the index of the last copy of each letter.\n- Second pass: keep `start` and `end`. For each `i`, set `end = max(end, last[s[i]])`.\n- When `i == end`, close the piece: record `end - start + 1` and set `start = i + 1`.\n\nTarget: **O(n)** time, **O(1)** extra space (26 counters)."
+  }
+]

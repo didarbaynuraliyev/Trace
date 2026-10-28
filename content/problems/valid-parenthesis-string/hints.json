@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Too many branches",
+    "body": "Each `'*'` has three meanings, so trying them all costs **O(3ᵏ)**. Without stars, a single counter of unclosed `'('` decides everything. With stars, the counter isn't one number any more. What does the *set* of numbers it could be look like after each character?"
+  },
+  {
+    "title": "A range instead of a tree",
+    "body": "Watch the shaded range of possible counts when the first star arrives.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Before the star exactly 2 brackets are open. The star turns that into 1, 2 or 3 at once, and the range [lo, hi] holds all of them. No branching needed."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep `lo` and `hi`, the fewest and most unclosed `'('` over all choices so far.\n\n- `'('`: both go up by one. `')'`: both go down by one. `'*'`: `lo` goes down, `hi` goes up.\n- If `hi < 0`, even treating every star as `'('` fails: return `false`.\n- Clamp `lo` to at least `0`, because a negative count is a dead scenario.\n\nAt the end return `lo == 0`. Target: **O(n)** time, **O(1)** space."
+  }
+]

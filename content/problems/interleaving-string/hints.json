@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Greedy is not enough",
+    "body": "When the next letter of `s3` matches the next unused letter of both `s1` and `s2`, you have to pick one, and a wrong pick may only fail much later. Trying both every time is exponential. What is the *smallest* piece of information that describes where you are after matching some prefix of `s3`?"
+  },
+  {
+    "title": "Track how many letters came from each string",
+    "body": "Watch the table until one cell can be reached in two different ways.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "After using i letters of s1 and j letters of s2, exactly i + j letters of s3 are matched, so the pair (i, j) is the whole state. The next letter s3[i+j-1] arrived either from s1 (the cell above) or from s2 (the cell to the left)."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- If `s1.length + s2.length != s3.length`, return `false`.\n- `dp[i][j]` = the first `i` letters of `s1` and the first `j` of `s2` can form the first `i + j` of `s3`. `dp[0][0] = true`.\n- `dp[i][j]` is true if `dp[i-1][j]` is true and `s1[i-1] == s3[i+j-1]`, **or** `dp[i][j-1]` is true and `s2[j-1] == s3[i+j-1]`.\n- Return `dp[m][n]`.\n\nTarget: **O(m·n)** time, and **O(n)** space with a single row."
+  }
+]

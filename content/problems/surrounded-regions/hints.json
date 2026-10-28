@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Ask the opposite question",
+    "body": "Proving that a region is fenced in means exploring all of it and checking that none of its cells is on the edge. Which O cells are *obviously* safe from capture, and which other cells inherit that safety from them?"
+  },
+  {
+    "title": "Flood in from the edge",
+    "body": "Start from the edge of the board instead of from the regions, and see what the search reaches.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every O on the edge is safe, and so is every O connected to one. A flood that starts from all edge O's at once marks them S. When it stops, the O's it never reached are exactly the surrounded ones."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Scan the board. Every `'O'` on the outer edge is safe: set it to a temporary mark such as `'S'` and queue it.\n- Run a BFS (or DFS) from the queue. Each neighbour that is still `'O'` is connected to the edge, so mark it `'S'` and queue it.\n- Sweep the whole board once more: `'S'` becomes `'O'` again, and everything else (the `'O'` cells the flood never reached, plus the walls) becomes `'X'`.\n\nEvery cell is marked and queued at most once: **O(m·n)** time and **O(m·n)** space for the queue."
+  }
+]

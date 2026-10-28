@@ -1,0 +1,14 @@
+{
+  "pattern": "2-D DP over prefixes: replace, delete or insert",
+  "complexity": { "time": "O(m · n)", "space": "O(m · n)" },
+  "signature": {
+    "method": "minDistance",
+    "params": [
+      { "name": "word1", "type": "String" },
+      { "name": "word2", "type": "String" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

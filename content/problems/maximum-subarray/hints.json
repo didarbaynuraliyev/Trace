@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Fix the end of the subarray",
+    "body": "Checking every start and end pair costs **O(n²)**. Instead, fix where the subarray *ends*. If you already knew the best sum of a subarray ending at `i - 1`, what are the only two sensible ways to build the best one ending at `i`?"
+  },
+  {
+    "title": "A negative head start is dead weight",
+    "body": "Watch the running sum `current` and the shaded run. It extends through the negative numbers, until one moment where it throws everything away.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The run 2, −4 sums to −2. Any subarray that kept it would be 2 smaller than the same subarray started fresh at the 3, so the run is dropped and current restarts at 0."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Scan once, keeping two numbers:\n\n- `current`: the best sum of a subarray ending at the current index. Before adding `nums[i]`, reset it to `0` if it is negative, because a negative prefix only lowers whatever follows.\n- `best`: the largest `current` ever seen, initialised to `nums[0]` so all-negative arrays work.\n\nReturn `best`. Target: **O(n)** time, **O(1)** space."
+  }
+]

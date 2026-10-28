@@ -1,0 +1,98 @@
+{
+  "examples": [
+    {
+      "input": {
+        "tickets": [["JFK", "LAX"], ["ORD", "JFK"], ["JFK", "BOS"], ["LAX", "ORD"], ["ORD", "DEN"], ["DEN", "ORD"]]
+      },
+      "expected": ["JFK", "LAX", "ORD", "DEN", "ORD", "JFK", "BOS"],
+      "explanation": "BOS comes first alphabetically, but nothing leaves BOS, so flying there first would strand the other five tickets. The trip has to go round LAX, ORD and DEN and end at BOS. At ORD, DEN comes before JFK."
+    },
+    {
+      "input": {
+        "tickets": [["MIA", "JFK"], ["JFK", "MIA"], ["JFK", "ATL"], ["ATL", "MIA"]]
+      },
+      "expected": ["JFK", "ATL", "MIA", "JFK", "MIA"],
+      "explanation": "JFK → MIA → JFK → ATL → MIA also uses every ticket, but its second airport MIA comes after ATL."
+    },
+    {
+      "input": {
+        "tickets": [["JFK", "SFO"], ["SFO", "JFK"], ["JFK", "SFO"]]
+      },
+      "expected": ["JFK", "SFO", "JFK", "SFO"],
+      "explanation": "The same ticket JFK → SFO appears twice, and each copy is used once."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "tickets": [["JFK", "AAA"]]
+      },
+      "expected": ["JFK", "AAA"]
+    },
+    {
+      "input": {
+        "tickets": [["JFK", "ZZZ"], ["ZZZ", "JFK"]]
+      },
+      "expected": ["JFK", "ZZZ", "JFK"]
+    },
+    {
+      "input": {
+        "tickets": [["JFK", "AAA"], ["JFK", "BBB"], ["BBB", "JFK"], ["JFK", "CCC"], ["CCC", "JFK"]]
+      },
+      "expected": ["JFK", "BBB", "JFK", "CCC", "JFK", "AAA"]
+    },
+    {
+      "input": {
+        "tickets": [["JFK", "ATL"], ["ATL", "BOS"], ["BOS", "CHI"], ["CHI", "DEN"], ["DEN", "EWR"]]
+      },
+      "expected": ["JFK", "ATL", "BOS", "CHI", "DEN", "EWR"]
+    },
+    {
+      "input": {
+        "tickets": [["JFK", "LHR"], ["LHR", "JFK"], ["JFK", "LHR"], ["LHR", "JFK"], ["JFK", "CDG"]]
+      },
+      "expected": ["JFK", "LHR", "JFK", "LHR", "JFK", "CDG"]
+    },
+    {
+      "input": {
+        "tickets": [["JFK", "AAA"], ["AAA", "BBB"], ["BBB", "AAA"], ["AAA", "JFK"], ["JFK", "CCC"]]
+      },
+      "expected": ["JFK", "AAA", "BBB", "AAA", "JFK", "CCC"]
+    },
+    {
+      "input": {
+        "tickets": [["SEA", "JFK"], ["JFK", "SEA"], ["SEA", "PDX"], ["PDX", "SEA"], ["JFK", "PDX"]]
+      },
+      "expected": ["JFK", "PDX", "SEA", "JFK", "SEA", "PDX"]
+    },
+    {
+      "input": {
+        "tickets": [
+          ["JFK", "AXA"],
+          ["AXA", "EZE"],
+          ["EZE", "AXA"],
+          ["AXA", "TIA"],
+          ["TIA", "ANU"],
+          ["ANU", "EZE"],
+          ["EZE", "TIA"],
+          ["TIA", "JFK"],
+          ["JFK", "ANU"],
+          ["ANU", "AXA"]
+        ]
+      },
+      "expected": ["JFK", "ANU", "AXA", "EZE", "AXA", "TIA", "ANU", "EZE", "TIA", "JFK", "AXA"]
+    },
+    {
+      "input": {
+        "tickets": [["JFK", "ABC"], ["ABC", "JFK"], ["JFK", "ABC"], ["ABC", "JFK"], ["JFK", "ABC"]]
+      },
+      "expected": ["JFK", "ABC", "JFK", "ABC", "JFK", "ABC"]
+    },
+    {
+      "input": {
+        "tickets": [["JFK", "MUC"], ["MUC", "AMS"], ["MUC", "BER"], ["BER", "MUC"]]
+      },
+      "expected": ["JFK", "MUC", "BER", "MUC", "AMS"]
+    }
+  ]
+}

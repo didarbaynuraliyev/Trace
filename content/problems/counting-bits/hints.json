@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Reuse smaller answers",
+    "body": "Counting the bits of every number from scratch costs about **log n** steps each. Since you fill the array from `0` upward, every smaller answer is already known. Which smaller number has *almost* the same bits as `i`?"
+  },
+  {
+    "title": "Drop the last bit",
+    "body": "Watch `i` and `i >> 1` side by side in binary.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Shifting right by one removes only the last bit, so i has exactly the 1-bits of i >> 1, plus one more if that last bit was a 1. And i >> 1 is smaller than i, so its count is already in the table."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Create `bits` of length `n + 1`; `bits[0] = 0`.\n- For `i` from `1` to `n`: `bits[i] = bits[i >> 1] + (i & 1)`.\n- Return `bits`.\n\nTarget: **O(n)** time and no extra space besides the output."
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "examples": [
+    {
+      "input": {"nums": [2, -4, 3, -1, 4, -6, 2]},
+      "expected": 6,
+      "explanation": "The block 3, −1, 4 (indices 2 to 4) sums to 6. Stretching it left to include the 2 would also pull in the −4, a net loss of 2."
+    },
+    {
+      "input": {"nums": [-3, -1, -2]},
+      "expected": -1,
+      "explanation": "Every number is negative, so adding more elements only lowers the sum. The best subarray is the single element −1."
+    },
+    {
+      "input": {"nums": [5, -2, 6]},
+      "expected": 9,
+      "explanation": "Taking all three gives 9. The −2 in the middle costs 2, but it is the only way to connect the 5 with the 6."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"nums": [1]},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [-7]},
+      "expected": -7
+    },
+    {
+      "input": {"nums": [0, 0, 0]},
+      "expected": 0
+    },
+    {
+      "input": {"nums": [-2, -3, -1, -5]},
+      "expected": -1
+    },
+    {
+      "input": {"nums": [4, -1, 2, 1]},
+      "expected": 6
+    },
+    {
+      "input": {"nums": [1, 2, 3, 4]},
+      "expected": 10
+    },
+    {
+      "input": {"nums": [10000, -10000, 10000]},
+      "expected": 10000
+    },
+    {
+      "input": {"nums": [-10000]},
+      "expected": -10000
+    },
+    {
+      "input": {"nums": [8, -19, 5, -4, 20]},
+      "expected": 21
+    },
+    {
+      "input": {"nums": [1, -1, 1, -1, 1]},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [-1, 0, -2]},
+      "expected": 0
+    },
+    {
+      "input": {"nums": [3, -2, -2, 3]},
+      "expected": 3
+    },
+    {
+      "input": {"nums": [-5, 4, -1, -2, 6, -10, 3, 2, 1, -1, 7, -20, 5]},
+      "expected": 12
+    },
+    {
+      "input": {"nums": [10000, 10000, 10000, 10000, 10000, -1, 10000]},
+      "expected": 59999
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What is the answer really?",
+    "body": "The signal reaches every node along its fastest route. So the answer is the **largest** of the shortest travel times from `k`. How would you find all of those shortest times without trying every route?"
+  },
+  {
+    "title": "Handle the earliest arrival first",
+    "body": "Keep every arrival you have heard about in a min-heap and always look at the earliest one next. Watch what happens to node 3.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Node 3 first heard about arriving at time 4, but the route through node 2 gets there at 3. A node's time is only final when it is the earliest entry in the heap."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Build adjacency lists `node → (next, w)` and a `dist` array filled with ∞, with `dist[k] = 0`.\n- Push `(k, 0)` into a min-heap ordered by time.\n- Pop the earliest entry. If its time is larger than `dist[node]` it is stale: skip it. Otherwise the node is settled; count it and remember its time.\n- For each link, if `time + w < dist[next]`, lower `dist[next]` and push `(next, time + w)`.\n- If every node was settled, return the time of the last one; otherwise return `-1`.\n\nTarget: **O(V + E log E)** time, **O(V + E)** space (Dijkstra's algorithm)."
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "examples": [
+    {
+      "input": {"s": "banana", "t": "ban"},
+      "expected": 3,
+      "explanation": "The b is at position 0. Then a at 1 with n at 2, a at 1 with n at 4, or a at 3 with n at 4."
+    },
+    {
+      "input": {"s": "aaaa", "t": "aa"},
+      "expected": 6,
+      "explanation": "Any 2 of the 4 positions spell \"aa\", and there are 6 ways to choose 2 positions out of 4."
+    },
+    {
+      "input": {"s": "dog", "t": "god"},
+      "expected": 0,
+      "explanation": "s has every letter of t, but not in the right order. Picked letters must keep their order in s."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "a", "t": "a"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "a", "t": "b"},
+      "expected": 0
+    },
+    {
+      "input": {"s": "ab", "t": "abc"},
+      "expected": 0
+    },
+    {
+      "input": {"s": "AbAb", "t": "Ab"},
+      "expected": 3
+    },
+    {
+      "input": {"s": "aAaA", "t": "aa"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "abcde", "t": "ace"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "ababab", "t": "ab"},
+      "expected": 6
+    },
+    {
+      "input": {"s": "xyzxyz", "t": "zyx"},
+      "expected": 0
+    },
+    {
+      "input": {"s": "aabbccdd", "t": "abcd"},
+      "expected": 16
+    },
+    {
+      "input": {"s": "mississippi", "t": "issip"},
+      "expected": 16
+    },
+    {
+      "input": {"s": "aaaaaaaaaa", "t": "aaaaa"},
+      "expected": 252
+    },
+    {
+      "input": {"s": "zzzzzzzzzzzzzzzzzzzz", "t": "zzzzzzzzzz"},
+      "expected": 184756
+    },
+    {
+      "input": {"s": "abc", "t": "abc"},
+      "expected": 1
+    }
+  ]
+}

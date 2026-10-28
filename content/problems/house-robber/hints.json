@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One decision per house",
+    "body": "Simply taking every other house, or always grabbing the richest house left, both fail on small examples. Walk the street from left to right instead: at house `i` there are only two options. What does each option allow for house `i - 1`, and what earlier result would you need to judge it?"
+  },
+  {
+    "title": "Rob it or skip it",
+    "body": "Watch the best haul being recorded house by house, until skipping a house turns out to be the better choice.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "best[i] = max(best[i − 1], best[i − 2] + nums[i]): skip house i and keep the best so far, or rob it on top of the best that ends two houses back."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Let `best[i]` be the most money from houses `0..i`.\n- `best[i] = max(best[i - 1], best[i - 2] + nums[i])`, treating indices below 0 as 0.\n- The answer is `best[n - 1]`.\n- Only the last two values are read, so keep two variables, `twoBack` and `oneBack`, and slide them along.\n\nTarget: **O(n)** time, **O(1)** space."
+  }
+]

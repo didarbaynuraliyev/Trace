@@ -1,0 +1,77 @@
+{
+  "examples": [
+    {
+      "input": {"s1": "aab", "s2": "axy", "s3": "aaxaby"},
+      "expected": true,
+      "explanation": "Take a from s1, a from s2, x from s2, a from s1, b from s1, y from s2. Greedily taking both leading a's from s1 would get stuck at the x."
+    },
+    {
+      "input": {"s1": "aab", "s2": "axy", "s3": "abaaxy"},
+      "expected": false,
+      "explanation": "The b in s3 can only come from s1, but in s1 it follows two a's, while s3 has only one a before its b."
+    },
+    {
+      "input": {"s1": "ab", "s2": "c", "s3": "abcd"},
+      "expected": false,
+      "explanation": "s1 and s2 have 3 letters together, but s3 has 4, so some letter would be left over."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s1": "", "s2": "", "s3": ""},
+      "expected": true
+    },
+    {
+      "input": {"s1": "", "s2": "abc", "s3": "abc"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "abc", "s2": "", "s3": "abd"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "a", "s2": "b", "s3": "ab"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "a", "s2": "b", "s3": "ba"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "a", "s2": "b", "s3": "aa"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "abc", "s2": "def", "s3": "adbecf"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "abc", "s2": "def", "s3": "abcdfe"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "aaaa", "s2": "aaaa", "s3": "aaaaaaab"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "cat", "s2": "cat", "s3": "ccaatt"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "xy", "s2": "yx", "s3": "xyyx"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "abcabc", "s2": "bcabca", "s3": "abcbcaabcabc"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "aabd", "s2": "abdc", "s3": "aabdbadc"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "abababab", "s2": "babababa", "s3": "abababababababab"},
+      "expected": true
+    }
+  ]
+}

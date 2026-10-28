@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Pairs should disappear",
+    "body": "Comparing every element with every other one costs **O(n²)**, and a counting map costs **O(n)** memory. Is there an operation that *undoes itself* when you apply the same value twice, no matter what happened in between?"
+  },
+  {
+    "title": "Watch a value arrive twice",
+    "body": "Follow the bits of `result` while the numbers stream in. Pay attention to what happens when `9` shows up for the second time.",
+    "visual": {
+      "example": 1,
+      "until": "insight",
+      "caption": "XOR flips the columns where the number has a 1. Flipping the same columns twice restores them, so the second copy erases the first one: x ^ x = 0, and the order of the XORs doesn't matter."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Start with `result = 0` (since `x ^ 0 = x`).\n- XOR every number into `result`.\n- Each pair cancels (`x ^ x = 0`) wherever its two copies sit, because XOR is commutative and associative.\n- What remains is the value that has no partner.\n\nTarget: **O(n)** time, **O(1)** extra space."
+  }
+]

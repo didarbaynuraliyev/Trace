@@ -1,0 +1,97 @@
+{
+  "examples": [
+    {
+      "input": {"s": "2326"},
+      "expected": 4,
+      "explanation": "The cuts are 2·3·2·6, 23·2·6, 2·3·26 and 23·26. The middle pair 32 is above 26, so it never forms a letter."
+    },
+    {
+      "input": {"s": "1205"},
+      "expected": 1,
+      "explanation": "The 0 can't stand alone, so it must join the 2 before it as 20. That forces 1·20·5. The piece 05 is not allowed because of its leading zero."
+    },
+    {
+      "input": {"s": "1050"},
+      "expected": 0,
+      "explanation": "The first 0 pairs with the 1 to make 10, but the last 0 would have to pair with the 5, and 50 is above 26."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "0"},
+      "expected": 0
+    },
+    {
+      "input": {"s": "7"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "10"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "27"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "08"},
+      "expected": 0
+    },
+    {
+      "input": {"s": "100"},
+      "expected": 0
+    },
+    {
+      "input": {"s": "230"},
+      "expected": 0
+    },
+    {
+      "input": {"s": "101"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "2101"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "11011"},
+      "expected": 2
+    },
+    {
+      "input": {"s": "301"},
+      "expected": 0
+    },
+    {
+      "input": {"s": "1111111111"},
+      "expected": 89
+    },
+    {
+      "input": {"s": "262626"},
+      "expected": 8
+    },
+    {
+      "input": {"s": "9999999999"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "1201234"},
+      "expected": 3
+    },
+    {
+      "input": {"s": "2611055971756562"},
+      "expected": 4
+    },
+    {
+      "input": {"s": "123456789123456789"},
+      "expected": 9
+    },
+    {
+      "input": {"s": "1212121212121212121212121212121212121212"},
+      "expected": 165580141
+    },
+    {
+      "input": {"s": "1020102010201020102010201020102010201020"},
+      "expected": 1
+    }
+  ]
+}

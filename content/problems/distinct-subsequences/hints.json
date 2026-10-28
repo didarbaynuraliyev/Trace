@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One letter, two fates",
+    "body": "Listing every subsequence of `s` is exponential. Look only at the last letter of `s` instead. Every way of spelling `t` either ignores that letter or uses it. When can it be used, and what is left to solve in each case?"
+  },
+  {
+    "title": "Skip it or use it",
+    "body": "Watch the table fill row by row. Stop on the second `a` of \"banana\", where both choices count.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "When s[i-1] equals t[j-1], ways[i][j] = ways[i-1][j] (skip the letter) + ways[i-1][j-1] (use it). Otherwise only the skip option exists."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `ways[i][j]` = number of ways the first `i` letters of `s` spell the first `j` letters of `t`.\n- `ways[i][0] = 1` (spell the empty string by picking nothing), and `ways[0][j] = 0` for `j > 0`.\n- `ways[i][j] = ways[i-1][j]`, plus `ways[i-1][j-1]` when `s[i-1] == t[j-1]`.\n- The answer is `ways[m][n]`. Only the previous row is ever read, so one array of length `n + 1` filled from right to left is enough.\n\nTarget: **O(m · n)** time, **O(n)** space with the one-row version."
+  }
+]

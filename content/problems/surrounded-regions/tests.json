@@ -1,0 +1,128 @@
+{
+  "examples": [
+    {
+      "input": {
+        "board": [["X", "X", "X", "O", "X"], ["X", "O", "X", "O", "X"], ["X", "O", "X", "O", "X"], ["X", "X", "O", "O", "X"], ["X", "X", "X", "X", "X"]]
+      },
+      "expected": [["X", "X", "X", "O", "X"], ["X", "X", "X", "O", "X"], ["X", "X", "X", "O", "X"], ["X", "X", "O", "O", "X"], ["X", "X", "X", "X", "X"]],
+      "explanation": "(1,1) and (2,1) are fenced in, so they are captured. The O's in column 3 run up to the top edge at (0,3), and (3,2) is joined to them, so all of those stay. (2,1) and (3,2) only touch at a corner, which does not connect them."
+    },
+    {
+      "input": {
+        "board": [["O", "O", "O", "O", "O"], ["O", "X", "X", "X", "O"], ["O", "X", "O", "X", "O"], ["O", "X", "X", "X", "O"], ["O", "O", "O", "O", "O"]]
+      },
+      "expected": [["O", "O", "O", "O", "O"], ["O", "X", "X", "X", "O"], ["O", "X", "X", "X", "O"], ["O", "X", "X", "X", "O"], ["O", "O", "O", "O", "O"]],
+      "explanation": "The outer ring lies on the edge and survives. The single O in the middle has an X on all four sides, so it is captured even though plenty of O's sit just beyond those X's."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "board": [["X"]]
+      },
+      "expected": [["X"]]
+    },
+    {
+      "input": {
+        "board": [["O"]]
+      },
+      "expected": [["O"]]
+    },
+    {
+      "input": {
+        "board": [["O", "O"], ["O", "O"]]
+      },
+      "expected": [["O", "O"], ["O", "O"]]
+    },
+    {
+      "input": {
+        "board": [["X", "X", "X"], ["X", "O", "X"], ["X", "X", "X"]]
+      },
+      "expected": [["X", "X", "X"], ["X", "X", "X"], ["X", "X", "X"]]
+    },
+    {
+      "input": {
+        "board": [["O", "X", "O", "O", "X", "O"]]
+      },
+      "expected": [["O", "X", "O", "O", "X", "O"]]
+    },
+    {
+      "input": {
+        "board": [["X"], ["O"], ["X"], ["O"]]
+      },
+      "expected": [["X"], ["O"], ["X"], ["O"]]
+    },
+    {
+      "input": {
+        "board": [["X", "O", "X"], ["O", "O", "O"], ["X", "O", "X"]]
+      },
+      "expected": [["X", "O", "X"], ["O", "O", "O"], ["X", "O", "X"]]
+    },
+    {
+      "input": {
+        "board": [
+          ["X", "X", "X", "X", "X", "X"],
+          ["X", "O", "O", "O", "O", "X"],
+          ["X", "O", "X", "X", "O", "X"],
+          ["X", "O", "X", "O", "O", "X"],
+          ["X", "O", "O", "O", "O", "X"],
+          ["X", "X", "X", "X", "X", "X"]
+        ]
+      },
+      "expected": [
+        ["X", "X", "X", "X", "X", "X"],
+        ["X", "X", "X", "X", "X", "X"],
+        ["X", "X", "X", "X", "X", "X"],
+        ["X", "X", "X", "X", "X", "X"],
+        ["X", "X", "X", "X", "X", "X"],
+        ["X", "X", "X", "X", "X", "X"]
+      ]
+    },
+    {
+      "input": {
+        "board": [
+          ["X", "X", "X", "X", "X", "X", "X"],
+          ["X", "O", "O", "O", "O", "O", "X"],
+          ["X", "X", "X", "X", "X", "O", "X"],
+          ["X", "O", "O", "O", "X", "O", "X"],
+          ["X", "O", "X", "O", "O", "O", "X"],
+          ["X", "O", "X", "X", "X", "X", "X"],
+          ["X", "O", "X", "X", "X", "X", "X"]
+        ]
+      },
+      "expected": [
+        ["X", "X", "X", "X", "X", "X", "X"],
+        ["X", "O", "O", "O", "O", "O", "X"],
+        ["X", "X", "X", "X", "X", "O", "X"],
+        ["X", "O", "O", "O", "X", "O", "X"],
+        ["X", "O", "X", "O", "O", "O", "X"],
+        ["X", "O", "X", "X", "X", "X", "X"],
+        ["X", "O", "X", "X", "X", "X", "X"]
+      ]
+    },
+    {
+      "input": {
+        "board": [["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"]]
+      },
+      "expected": [["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"], ["X", "X", "X", "X"]]
+    },
+    {
+      "input": {
+        "board": [["X", "O", "X", "X", "X"], ["X", "O", "X", "O", "X"], ["X", "X", "X", "O", "X"], ["X", "O", "X", "X", "X"], ["X", "X", "X", "X", "O"]]
+      },
+      "expected": [["X", "O", "X", "X", "X"], ["X", "O", "X", "X", "X"], ["X", "X", "X", "X", "X"], ["X", "X", "X", "X", "X"], ["X", "X", "X", "X", "O"]]
+    },
+    {
+      "input": {
+        "board": [["O", "O", "O", "O"], ["O", "O", "O", "O"], ["O", "O", "O", "O"]]
+      },
+      "expected": [["O", "O", "O", "O"], ["O", "O", "O", "O"], ["O", "O", "O", "O"]]
+    },
+    {
+      "input": {
+        "board": [["X", "X", "X", "X", "X"], ["X", "O", "X", "O", "X"], ["X", "X", "O", "X", "X"], ["X", "O", "X", "O", "X"], ["X", "X", "X", "X", "X"]]
+      },
+      "expected": [["X", "X", "X", "X", "X"], ["X", "X", "X", "X", "X"], ["X", "X", "X", "X", "X"], ["X", "X", "X", "X", "X"], ["X", "X", "X", "X", "X"]]
+    }
+  ]
+}

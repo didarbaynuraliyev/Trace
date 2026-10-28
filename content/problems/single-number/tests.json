@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"nums": [6, 3, 6]},
+      "expected": 3,
+      "explanation": "6 shows up twice, 3 shows up only once."
+    },
+    {
+      "input": {"nums": [5, 9, 2, 9, 5]},
+      "expected": 2,
+      "explanation": "5 and 9 each have a partner somewhere in the array; 2 has none."
+    },
+    {
+      "input": {"nums": [10]},
+      "expected": 10,
+      "explanation": "A single element has no partner, so it is the answer."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"nums": [-1]},
+      "expected": -1
+    },
+    {
+      "input": {"nums": [0, 7, 7]},
+      "expected": 0
+    },
+    {
+      "input": {"nums": [1, 2, 3, 4, 5, 4, 3, 2, 1]},
+      "expected": 5
+    },
+    {
+      "input": {"nums": [255, 256, 255]},
+      "expected": 256
+    },
+    {
+      "input": {"nums": [-3, 4, 4]},
+      "expected": -3
+    },
+    {
+      "input": {"nums": [1000000000, -1000000000, 1000000000]},
+      "expected": -1000000000
+    },
+    {
+      "input": {"nums": [-5, 3, -5, 3, -6]},
+      "expected": -6
+    },
+    {
+      "input": {"nums": [8, 8, 16, 32, 32]},
+      "expected": 16
+    },
+    {
+      "input": {"nums": [-1, -1, 2]},
+      "expected": 2
+    },
+    {
+      "input": {"nums": [65535, 1, 65535]},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [12, 30, 41, 12, 41]},
+      "expected": 30
+    }
+  ]
+}
