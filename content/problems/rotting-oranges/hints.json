@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Who spreads this minute?",
+    "body": "You could rescan the whole crate every minute to find rotten oranges next to fresh ones. But only a few oranges actually matter in any given minute. Which ones, and how could you keep them handy?"
+  },
+  {
+    "title": "One queue level per minute",
+    "body": "Watch which oranges are in the queue when minute 2 begins.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "All rotten oranges start in one queue. Each minute takes exactly the oranges that were in the queue when it began, and those spoil their fresh neighbours, which join the back of the queue for the next minute."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Scan once: queue every rotten orange and count the fresh ones.\n- While `fresh > 0` and the queue isn't empty: add a minute, then process exactly `queue.size()` oranges. Each one turns its fresh neighbours to `2`, queues them and lowers `fresh`.\n- Return `minutes` if `fresh == 0`, otherwise `-1`.\n\n**O(m·n)** time and **O(m·n)** space for the queue."
+  }
+]

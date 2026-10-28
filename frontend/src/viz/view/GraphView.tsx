@@ -62,6 +62,19 @@ export function GraphView({ item }: { item: GraphItem }) {
               const a = pos.get(e.from);
               const b = pos.get(e.to);
               if (!a || !b) return null;
+              if (e.from === e.to) {
+                const mark = edgeMark(item, e.from, e.to);
+                return (
+                  <path
+                    key={`${e.from}-${e.to}`}
+                    d={`M ${a.x + 12} ${a.y - 14} C ${a.x + 44} ${a.y - 54} ${a.x + 58} ${a.y + 4} ${a.x + 18} ${a.y + 4}`}
+                    fill="none"
+                    stroke={mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)'}
+                    strokeWidth={1.5}
+                    markerEnd={item.directed ? `url(#${marker})` : undefined}
+                  />
+                );
+              }
               const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
               const [ux, uy] = [(b.x - a.x) / len, (b.y - a.y) / len];
               const mark = edgeMark(item, e.from, e.to);

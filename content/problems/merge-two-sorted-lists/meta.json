@@ -1,0 +1,14 @@
+{
+  "pattern": "Dummy head + tail pointer: splice the smaller front",
+  "complexity": { "time": "O(m + n)", "space": "O(1)" },
+  "signature": {
+    "method": "mergeTwoLists",
+    "params": [
+      { "name": "list1", "type": "ListNode" },
+      { "name": "list2", "type": "ListNode" }
+    ],
+    "returns": "ListNode"
+  },
+  "supportClasses": ["ListNode"],
+  "timeLimitMs": 2000
+}

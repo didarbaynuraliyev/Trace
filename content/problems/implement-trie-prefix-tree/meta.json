@@ -1,0 +1,15 @@
+{
+  "pattern": "Trie: one node per prefix, one child link per letter",
+  "complexity": { "time": "O(L) per call, L = length of the argument", "space": "O(total letters inserted)" },
+  "kind": "design",
+  "design": {
+    "className": "Trie",
+    "constructor": { "params": [] },
+    "methods": [
+      { "method": "insert", "params": [{ "name": "word", "type": "String" }], "returns": "void" },
+      { "method": "search", "params": [{ "name": "word", "type": "String" }], "returns": "boolean" },
+      { "method": "startsWith", "params": [{ "name": "prefix", "type": "String" }], "returns": "boolean" }
+    ]
+  },
+  "timeLimitMs": 2000
+}

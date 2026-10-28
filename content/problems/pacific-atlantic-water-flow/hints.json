@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Start from the water",
+    "body": "Following the rain downhill from each cell can wander across most of the grid, and you'd do that for every cell. Turn the question around: instead of asking where a cell's water can go, ask which cells can send water to a given ocean. Where would you start that search?"
+  },
+  {
+    "title": "Climb uphill from each coast",
+    "body": "Watch the first step of the search that starts from the Pacific edges.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Run the flow backwards. Start from every cell on the Pacific edges and step only to neighbours that are at least as high. Every cell you reach can drain into the Pacific. Do the same from the Atlantic edges."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Make two boolean grids, `pacific` and `atlantic`.\n- Seed a BFS (or DFS) for the Pacific with the top row and left column, and one for the Atlantic with the bottom row and right column.\n- From a cell, move to a neighbour whose height is `>=` the current one, if it isn't marked yet.\n- Return every cell that is marked in both grids.\n\nEach search visits a cell at most once: **O(m·n)** time and space."
+  }
+]

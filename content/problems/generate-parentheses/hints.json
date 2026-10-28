@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Don't build what you'll throw away",
+    "body": "You could generate all `2²ⁿ` strings of brackets and keep the balanced ones, but most of them are broken from early on: `)…` can never be fixed. While you build a string one character at a time, what do you need to know to tell whether `(` or `)` is still a legal next character?"
+  },
+  {
+    "title": "Two counters decide every step",
+    "body": "Watch the partial string grow, shrink back, and grow again. Notice which characters are refused and why.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "An opener is allowed while fewer than n have been used. A closer is allowed only while some opener is still unmatched (close < open). Following just these two rules, every full-length string is balanced, so nothing is ever checked or discarded."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Backtrack with a recursive `build(current, open, close)`:\n\n- If `current` has length `2n`, add it to the result.\n- If `open < n`, append `(`, recurse with `open + 1`, then remove it.\n- If `close < open`, append `)`, recurse with `close + 1`, then remove it.\n\nOne `StringBuilder` is shared by all calls, so undo each append after the recursive call returns. The work is proportional to the number of answers times their length, about **O(4ⁿ / √n)**, and the recursion is **O(n)** deep."
+  }
+]

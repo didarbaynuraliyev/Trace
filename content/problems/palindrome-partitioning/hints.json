@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Decide the first piece",
+    "body": "Every split starts with some first piece `s[0..end]`. If that piece is a palindrome, what is left to solve? If it is not, can any split begin with it?"
+  },
+  {
+    "title": "Cut a palindrome, recurse on the rest",
+    "body": "Watch the search cut single letters first, then back up and try a longer piece.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each call chooses the next piece by extending `end` from `start`. Only palindromes are cut off, and the rest of the string is the same problem again, starting at `end + 1`."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "`backtrack(start, parts)`:\n\n- If `start == s.length()`, store a copy of `parts`.\n- For `end` from `start`: if `s[start..end]` is a palindrome (check with two pointers), append it, recurse with `end + 1`, then remove it.\n\nThere can be up to `2ⁿ⁻¹` splits and each costs O(n) to check and copy: **O(n · 2ⁿ)** time and **O(n)** extra space besides the output."
+  }
+]

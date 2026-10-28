@@ -1,0 +1,14 @@
+{
+  "pattern": "Recursion: try every start, compare in lockstep",
+  "complexity": { "time": "O(n·m)", "space": "O(h)" },
+  "signature": {
+    "method": "isSubtree",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "subRoot", "type": "TreeNode" }
+    ],
+    "returns": "boolean"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

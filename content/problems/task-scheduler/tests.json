@@ -1,0 +1,73 @@
+{
+  "examples": [
+    {
+      "input": {"tasks": ["A", "A", "A", "B", "B", "C"], "n": 2},
+      "expected": 7,
+      "explanation": "One best order is A B C A B idle A. The three A's need two units between them, which forces at least 7 units."
+    },
+    {
+      "input": {"tasks": ["A", "B", "A", "B", "C", "D", "E", "A"], "n": 1},
+      "expected": 8,
+      "explanation": "There are enough different tasks to fill every cooldown, for example A B C E A B D A, so the processor never idles."
+    },
+    {
+      "input": {"tasks": ["X", "X", "Y", "Y"], "n": 3},
+      "expected": 6,
+      "explanation": "X Y idle idle X Y. Both letters run twice, so the last round holds two tasks."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"tasks": ["A"], "n": 0},
+      "expected": 1
+    },
+    {
+      "input": {"tasks": ["A"], "n": 100},
+      "expected": 1
+    },
+    {
+      "input": {"tasks": ["A", "A", "A"], "n": 0},
+      "expected": 3
+    },
+    {
+      "input": {"tasks": ["A", "A", "A"], "n": 2},
+      "expected": 7
+    },
+    {
+      "input": {"tasks": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "n": 5},
+      "expected": 26
+    },
+    {
+      "input": {"tasks": ["A", "A", "B", "B", "C", "C"], "n": 2},
+      "expected": 6
+    },
+    {
+      "input": {"tasks": ["A", "A", "A", "A", "B", "B", "B", "C", "C", "D"], "n": 3},
+      "expected": 13
+    },
+    {
+      "input": {"tasks": ["A", "A", "A", "B", "B", "B", "C", "C", "C", "D", "D", "E"], "n": 2},
+      "expected": 12
+    },
+    {
+      "input": {"tasks": ["B", "A", "A"], "n": 100},
+      "expected": 102
+    },
+    {
+      "input": {"tasks": ["Z", "Z", "Z", "Z", "Z", "Z"], "n": 1},
+      "expected": 11
+    },
+    {
+      "input": {"tasks": ["A", "A", "A", "B", "B", "B"], "n": 0},
+      "expected": 6
+    },
+    {
+      "input": {"tasks": ["Q", "W", "Q", "E", "R", "Q", "T", "Y", "Q", "W", "E", "Q", "R", "T", "Q", "Y", "W", "E", "Q", "R"], "n": 4},
+      "expected": 31
+    },
+    {
+      "input": {"tasks": ["A", "A", "A", "B", "B", "B", "C", "C", "C"], "n": 1},
+      "expected": 9
+    }
+  ]
+}

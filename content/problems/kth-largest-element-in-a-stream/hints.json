@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Most values stop mattering",
+    "body": "Re-sorting everything after every `add` costs **O(n log n)** per call. Suppose you already know the current `k`-th largest value `x`. Can a value smaller than `x` ever become the answer again? How many values do you actually need to remember?"
+  },
+  {
+    "title": "Keep the top k, watch the weakest",
+    "body": "Watch what happens the first time the heap grows past `k` values.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Only the k largest values can ever be the answer. A min-heap keeps the weakest of them at the root, which is both the answer and the first value to throw away."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Keep a **min-heap** that holds at most `k` values.\n- `add(val)`: push `val`; if the heap now has `k + 1` values, pop the root.\n- Return the root: the smallest of the `k` largest values is the `k`-th largest.\n- The constructor just calls `add` for every value in `nums`.\n\nTarget: **O(log k)** per `add`, **O(k)** space."
+  }
+]

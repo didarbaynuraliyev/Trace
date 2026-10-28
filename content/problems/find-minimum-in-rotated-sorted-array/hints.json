@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Find the drop",
+    "body": "Scanning for the smallest value is **O(n)**. Picture the array as bars: it climbs, drops once, then climbs again, and the minimum sits right after the drop. Pick a middle position and compare it with the **last** element of the range. What does that tell you about where the drop can be?"
+  },
+  {
+    "title": "Compare with the right end",
+    "body": "Watch the first comparison between `nums[mid]` and `nums[hi]`.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "nums[mid] = 3 is not bigger than nums[hi] = 12, so the bars from mid to hi only climb. Nothing right of mid can be smaller than nums[mid], so those bars are dropped."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep `[lo, hi]` around the minimum. While `lo < hi`:\n\n- `mid = lo + (hi - lo) / 2`.\n- If `nums[mid] > nums[hi]`, the drop is between them, after `mid`: `lo = mid + 1`.\n- Otherwise `mid … hi` is sorted, so the minimum is `mid` or to its left: `hi = mid`.\n\nWhen `lo == hi`, return `nums[lo]`. Target: **O(log n)** time, **O(1)** space."
+  }
+]

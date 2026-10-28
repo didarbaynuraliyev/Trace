@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Read it like a book",
+    "body": "Checking every cell costs **O(m·n)**. Now read the matrix row by row, left to right, as if it were a page of text. Thanks to the two ordering rules, what kind of sequence do you get?"
+  },
+  {
+    "title": "One index, two coordinates",
+    "body": "Watch how a position in the row-by-row list is turned into a cell of the matrix.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Index 5 of the flattened list is row 5 / 4 = 1, column 5 % 4 = 1. Division and remainder convert between the two views, so the list never has to be built."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Run an ordinary binary search over indices `0 … m·n − 1`:\n\n- `mid = lo + (hi - lo) / 2`.\n- Read `value = matrix[mid / n][mid % n]`, where `n` is the number of columns.\n- Equal: return `true`. Smaller: `lo = mid + 1`. Bigger: `hi = mid - 1`.\n\nReturn `false` when the window is empty. Target: **O(log(m·n))** time, **O(1)** space."
+  }
+]

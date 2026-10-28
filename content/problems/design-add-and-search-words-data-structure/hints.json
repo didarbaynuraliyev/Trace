@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Why a list or a hash set falls short",
+    "body": "A list of words makes every `search` compare against every stored word. A hash set answers exact lookups instantly, but it cannot hash a pattern with blanks in it. You want a structure where a fixed letter narrows the search to one branch, and a blank only fans out at the place where it appears."
+  },
+  {
+    "title": "A dot tries every child",
+    "body": "Store the words in a trie and watch the first search with a dot.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A fixed letter has exactly one edge to follow. A dot has to try every child; when one branch dies, back up and try the next."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Build a trie: `addWord` is an ordinary trie insert that flags the last node as a word end.\n\n`search` runs `matches(word, i, node)`:\n\n- `i == word.length()`: return `node.end` (the whole pattern must be used up *on a stored word*).\n- a letter: follow that single child, or return `false` if it is missing.\n- a dot: for every non-null child, recurse with `i + 1` and return `true` as soon as one succeeds; return `false` if none does.\n\n`addWord` is **O(L)**. A search with `d` dots visits at most about **26ᵈ · L** nodes, and never more than the trie holds. Space is **O(total letters added)**."
+  }
+]

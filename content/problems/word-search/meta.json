@@ -1,0 +1,14 @@
+{
+  "pattern": "Grid DFS with backtracking: mark, explore, unmark",
+  "complexity": { "time": "O(m · n · 3^L)", "space": "O(L)" },
+  "signature": {
+    "method": "exist",
+    "params": [
+      { "name": "board", "type": "char[][]" },
+      { "name": "word", "type": "String" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One choice per digit",
+    "body": "For two digits a pair of nested loops would do. But the number of digits is only known at run time, so you can't write a fixed number of loops. What structure lets you nest \"one loop per digit\" to any depth?"
+  },
+  {
+    "title": "A tree of choices",
+    "body": "Watch every completion of `g` get recorded before the search moves on to `h`.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each level of the tree is one digit and each branch is one of its letters. A depth-first walk appends a letter, finishes everything below it, then removes it and takes the next letter."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Return `[]` for empty input. Otherwise `backtrack(index, path)`:\n\n- If `index == digits.length()`, add `path` to the answer.\n- For each letter on key `digits[index]`: append it, recurse with `index + 1`, then delete it.\n\nWith up to 4 letters per key there are at most `4ⁿ` strings of length `n`: **O(n · 4ⁿ)** time and **O(n)** extra space besides the output."
+  }
+]

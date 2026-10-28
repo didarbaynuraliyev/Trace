@@ -1,0 +1,11 @@
+{
+  "pattern": "Recursion: return a height, record a path",
+  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "signature": {
+    "method": "diameterOfBinaryTree",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "int"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

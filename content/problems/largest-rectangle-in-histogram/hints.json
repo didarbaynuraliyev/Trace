@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Fix the height, not the edges",
+    "body": "Every candidate rectangle is as tall as its shortest bar. So for each bar, imagine the widest rectangle that uses exactly that bar's height. How far can it stretch to the left and right? Finding both walls by scanning outwards from every bar is **O(n²)**. What could tell you the walls without rescanning?"
+  },
+  {
+    "title": "A lower bar is a wall",
+    "body": "Watch the stack of bars and what happens when a lower bar arrives.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Bars wait on the stack in increasing height. When a lower bar arrives, it is the right wall for every taller bar on top. The bar just below a popped bar on the stack is its left wall, so the popped bar's rectangle is known right away."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a stack of indices whose heights strictly increase from bottom to top. Walk `i` from `0` to `n`, treating position `n` as a bar of height `0` so everything left gets measured.\n\n- While the top bar is at least as tall as the current bar, pop it. Its rectangle runs from just after the new top (`left`, or `-1` if the stack is empty) to just before `i`: area `height × (i - left - 1)`.\n- Push `i`.\n\nEvery index is pushed and popped once. Target: **O(n)** time, **O(n)** space."
+  }
+]

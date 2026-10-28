@@ -1,0 +1,14 @@
+{
+  "pattern": "Binary search on the answer",
+  "complexity": { "time": "O(n · log m)", "space": "O(1)" },
+  "signature": {
+    "method": "minEatingSpeed",
+    "params": [
+      { "name": "piles", "type": "int[]" },
+      { "name": "h", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

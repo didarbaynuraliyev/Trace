@@ -1,0 +1,21 @@
+{
+  "pattern": "Hash map + doubly linked list in recency order",
+  "complexity": { "time": "O(1) per operation", "space": "O(capacity)" },
+  "kind": "design",
+  "design": {
+    "className": "LRUCache",
+    "constructor": { "params": [{ "name": "capacity", "type": "int" }] },
+    "methods": [
+      { "method": "get", "params": [{ "name": "key", "type": "int" }], "returns": "int" },
+      {
+        "method": "put",
+        "params": [
+          { "name": "key", "type": "int" },
+          { "name": "value", "type": "int" }
+        ],
+        "returns": "void"
+      }
+    ]
+  },
+  "timeLimitMs": 2000
+}

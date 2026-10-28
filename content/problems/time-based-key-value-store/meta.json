@@ -1,0 +1,29 @@
+{
+  "pattern": "Per-key history + binary search for the last timestamp ≤ t",
+  "complexity": { "time": "O(1) set, O(log n) get", "space": "O(n)" },
+  "kind": "design",
+  "design": {
+    "className": "TimeMap",
+    "constructor": { "params": [] },
+    "methods": [
+      {
+        "method": "set",
+        "params": [
+          { "name": "key", "type": "String" },
+          { "name": "value", "type": "String" },
+          { "name": "timestamp", "type": "int" }
+        ],
+        "returns": "void"
+      },
+      {
+        "method": "get",
+        "params": [
+          { "name": "key", "type": "String" },
+          { "name": "timestamp", "type": "int" }
+        ],
+        "returns": "String"
+      }
+    ]
+  },
+  "timeLimitMs": 2000
+}

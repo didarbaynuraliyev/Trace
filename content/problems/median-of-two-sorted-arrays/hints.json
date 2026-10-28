@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Think in halves",
+    "body": "Merging both arrays and picking the middle is **O(m + n)**. Instead, think about what the median *does*: it splits all values into a left half and a right half where everything on the left is ≤ everything on the right. If you decide how many values of `nums1` go into the left half, how many must come from `nums2`?"
+  },
+  {
+    "title": "Check the four values around the cuts",
+    "body": "Watch the first cut being tested. Only the values right next to the two cuts matter.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "With i = 1, nums2's left side ends with 7 but nums1's right side starts with 4. 7 can't come before 4 in sorted order, so too few values came from nums1 and the cut moves right."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Make `nums1` the shorter array, let `half = (m + n + 1) / 2`, and binary search the cut `i` in `[0, m]` with `j = half - i`:\n\n- `leftA = nums1[i-1]`, `rightA = nums1[i]`, `leftB = nums2[j-1]`, `rightB = nums2[j]`, using `−∞`/`+∞` past the ends.\n- If `leftA > rightB`, too many from `nums1`: `hi = i - 1`.\n- If `leftB > rightA`, too few: `lo = i + 1`.\n- Otherwise the split is right: the median is `max(leftA, leftB)` for an odd total, or its average with `min(rightA, rightB)` for an even one.\n\nTarget: **O(log min(m, n))** time, **O(1)** space."
+  }
+]

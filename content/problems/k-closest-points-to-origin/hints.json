@@ -1,0 +1,19 @@
+[
+  {
+    "title": "You only need k candidates",
+    "body": "Sorting every point by distance works but costs **O(n log n)** and sorts far more than needed. Imagine you keep only `k` candidate points at a time. When a new point arrives, which candidate is the one it should try to replace?"
+  },
+  {
+    "title": "Evict the farthest candidate",
+    "body": "Watch the first moment the heap holds more than `k` points.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A max-heap keyed by squared distance keeps the farthest candidate at the root, exactly the point to throw out when there are too many."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Order points by `x² + y²`; square roots are unnecessary because they don't change the order.\n- Push each point into a **max-heap** by that key; whenever the heap holds `k + 1` points, pop the root (the farthest one).\n- After the scan the heap holds exactly the `k` closest points: pop them into the result.\n\nTarget: **O(n log k)** time, **O(k)** space."
+  }
+]

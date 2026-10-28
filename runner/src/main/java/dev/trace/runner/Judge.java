@@ -8,7 +8,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.Callable;
 
 final class Judge {
     private static final long REFERENCE_LIMIT_MS = 15_000;
@@ -98,21 +97,31 @@ final class Judge {
         Map<String, Object> input = Jobs.map(test.get("input"));
         Expected expected = expected(test, input);
         if (expected.problem() != null) return expected.problem();
-        Callable<Object> call;
+        Invoker.Prepared prepared;
         try {
-            call = Invoker.prepare(user.cls(), spec, input, user.loader());
+            prepared = Invoker.prepare(user.cls(), spec, input, user.loader());
         } catch (InvalidInputException e) {
             return TestReport.invalid(test, input, e.getMessage(), full);
         }
-        Execution.Outcome out = Execution.run(call, limitFor(test, expected.millis()));
-        return grade(test, input, expected.value(), out);
+        Execution.Outcome out = Execution.run(prepared.call(), limitFor(test, expected.millis()));
+        return grade(test, input, expected.value(), finished(out, prepared));
+    }
+
+    private static Execution.Outcome finished(Execution.Outcome out, Invoker.Prepared prepared) {
+        if (out.timedOut() || out.error() != null) return out;
+        try {
+            return new Execution.Outcome(prepared.finish().apply(out.value()), null, false, out.millis(), out.stdout());
+        } catch (RuntimeException e) {
+            return new Execution.Outcome(null, e, false, out.millis(), out.stdout());
+        }
     }
 
     private Expected expected(Map<String, Object> test, Map<String, Object> input) throws Exception {
         if (test.containsKey("expected")) return new Expected(test.get("expected"), 0, null);
         if ("roundtrip".equals(spec.get("kind"))) return new Expected(firstArgument(input), 0, null);
         try {
-            Execution.Outcome out = Execution.run(Invoker.prepare(ref.cls(), spec, input, ref.loader()), REFERENCE_LIMIT_MS);
+            Invoker.Prepared prepared = Invoker.prepare(ref.cls(), spec, input, ref.loader());
+            Execution.Outcome out = finished(Execution.run(prepared.call(), REFERENCE_LIMIT_MS), prepared);
             return referenceOutcome(test, input, out);
         } catch (InvalidInputException e) {
             return new Expected(null, 0, TestReport.invalid(test, input, e.getMessage(), full));

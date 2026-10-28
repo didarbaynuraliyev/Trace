@@ -1,0 +1,11 @@
+{
+  "pattern": "Min-heap of the front node of every list",
+  "complexity": { "time": "O(N log k)", "space": "O(k)" },
+  "signature": {
+    "method": "mergeKLists",
+    "params": [{ "name": "lists", "type": "ListNode[]" }],
+    "returns": "ListNode"
+  },
+  "supportClasses": ["ListNode"],
+  "timeLimitMs": 2000
+}

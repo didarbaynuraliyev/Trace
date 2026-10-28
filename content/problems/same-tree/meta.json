@@ -1,0 +1,14 @@
+{
+  "pattern": "Recursion: walk two trees in lockstep",
+  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "signature": {
+    "method": "isSameTree",
+    "params": [
+      { "name": "p", "type": "TreeNode" },
+      { "name": "q", "type": "TreeNode" }
+    ],
+    "returns": "boolean"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Grow the word letter by letter",
+    "body": "Pick a cell that matches the first letter. Which cells could hold the second letter? Each step leaves you with a smaller version of the same question. What extra information does that smaller question need so the path never steps on a cell twice?"
+  },
+  {
+    "title": "Mark, explore, unmark",
+    "body": "Watch the search follow an O that cannot lead to a P, and what it does to the board when it gives up.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A cell on the current path is overwritten with # so the path cannot reuse it. When every neighbour fails, the letter is put back, so a different path may still use that cell."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "For every cell, call `search(r, c, 0)`:\n\n- If `index == word.length()`, return `true`.\n- If `(r, c)` is off the board or `board[r][c] != word.charAt(index)`, return `false`.\n- Save the letter, write `#`, try the four neighbours with `index + 1`, restore the letter, and return whether any neighbour succeeded.\n\nEach of the `m · n` starts branches at most 3 ways for `L` levels: **O(m · n · 3^L)** time and **O(L)** recursion space."
+  }
+]

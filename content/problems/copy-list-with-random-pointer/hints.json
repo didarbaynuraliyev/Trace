@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Which copy does random point to?",
+    "body": "Copying values and `next` pointers is easy. The trouble is `random`: when you copy a node, its random target may not have a copy yet, and values can repeat, so you can't find the target by value. What would let you jump from any original node straight to *its* copy?"
+  },
+  {
+    "title": "Create first, wire later",
+    "body": "Watch the copies get created, then the first random arrow get copied.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Pass 1 creates a copy of every node and records original → copy in a map. In pass 2 every target already has a copy, so copy.random = map[original.random] always works, even when the target lies ahead."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- **Pass 1:** for every node, `copies.put(node, new Node(node.val))`.\n- **Pass 2:** for every node, set `copy.next = copies.get(node.next)` and `copy.random = copies.get(node.random)`. Looking up `null` returns `null`, so no special cases.\n- Return `copies.get(head)`.\n\nTarget: **O(n)** time, **O(n)** space. For O(1) extra space, weave each copy right after its original instead of using a map."
+  }
+]

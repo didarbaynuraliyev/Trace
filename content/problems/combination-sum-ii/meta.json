@@ -1,0 +1,14 @@
+{
+  "pattern": "Backtracking: sort, then skip equal values at the same depth",
+  "complexity": { "time": "O(n · 2ⁿ)", "space": "O(n)" },
+  "signature": {
+    "method": "combinationSum2",
+    "params": [
+      { "name": "candidates", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returns": "List<List<Integer>>"
+  },
+  "compare": "unordered-deep",
+  "timeLimitMs": 2000
+}

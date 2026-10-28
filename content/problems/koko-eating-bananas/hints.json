@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Search the speeds, not the piles",
+    "body": "For one fixed speed `k` it is easy to count the hours: each pile takes `⌈pile / k⌉`. The answer lies between `1` and the biggest pile, but trying every speed in that range can mean 10⁹ attempts. If speed `k` is fast enough, what can you say about speed `k + 1`?"
+  },
+  {
+    "title": "Fast enough stays fast enough",
+    "body": "Watch the first speed being tested and what happens to the range of candidate speeds afterwards.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Speed 7 finishes in 6 hours, within h = 7. Any faster speed finishes at least as early, so every speed above 7 is ruled out at once."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Binary search the answer in `[1, max(piles)]`:\n\n- `speed = lo + (hi - lo) / 2`.\n- Count `hours = Σ ⌈pile / speed⌉`, computed as `(pile + speed - 1) / speed`, in a `long`.\n- If `hours ≤ h`, this speed works and so might a slower one: `hi = speed`.\n- Otherwise it is too slow, and so is everything slower: `lo = speed + 1`.\n\nWhen `lo == hi`, that is the answer. Target: **O(n · log max)** time, **O(1)** space."
+  }
+]

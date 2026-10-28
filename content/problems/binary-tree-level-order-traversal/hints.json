@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Who comes next?",
+    "body": "Recursion naturally dives deep into one side before visiting the other. Here you need to finish a whole row before starting the next one. Which data structure hands nodes back in the order they were discovered?"
+  },
+  {
+    "title": "Count before you pull",
+    "body": "Watch the queue at the start of the second pass.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "When a level begins, the queue holds exactly that level's nodes. Reading its size first tells you how many nodes to take before the next level starts."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Breadth-first search with a queue, one level per pass:\n\n- Put the root in the queue (return `[]` for an empty tree).\n- While the queue isn't empty: read `size = queue.size()`, then poll exactly `size` nodes. Add each value to the current level's list and enqueue its existing children.\n- Append the list to the answer.\n\n**O(n)** time and **O(n)** space. The widest level can hold about half of all nodes."
+  }
+]

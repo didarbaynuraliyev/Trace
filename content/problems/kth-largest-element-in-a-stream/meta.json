@@ -1,0 +1,18 @@
+{
+  "pattern": "Min-heap of size k: the root is the answer",
+  "complexity": { "time": "O(log k) per add", "space": "O(k)" },
+  "kind": "design",
+  "design": {
+    "className": "KthLargest",
+    "constructor": {
+      "params": [
+        { "name": "k", "type": "int" },
+        { "name": "nums", "type": "int[]" }
+      ]
+    },
+    "methods": [
+      { "method": "add", "params": [{ "name": "val", "type": "int" }], "returns": "int" }
+    ]
+  },
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Ask the children",
+    "body": "Standing at one node, you can't see how far down the tree goes. But if each child could tell you how deep *its* subtree is, how would you get your own answer from theirs?"
+  },
+  {
+    "title": "Answers flow upward",
+    "body": "Watch a leaf report its depth and its parent build on it.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A leaf is 1 deep. Every other node takes the larger of its children's depths and adds 1 for itself."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `maxDepth(null) = 0`.\n- Otherwise compute the depths of the left and right subtrees recursively and return `1 + max(left, right)`.\n\n**O(n)** time because each node is visited once, and **O(h)** stack space, where `h` is the height of the tree."
+  }
+]

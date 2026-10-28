@@ -1,0 +1,11 @@
+{
+  "pattern": "Flood fill: sink each island the moment you find it",
+  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "signature": {
+    "method": "numIslands",
+    "params": [{ "name": "grid", "type": "char[][]" }],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

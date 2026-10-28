@@ -1,0 +1,10 @@
+{
+  "pattern": "Floyd's cycle detection on the links i → nums[i]",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "findDuplicate",
+    "params": [{ "name": "nums", "type": "int[]" }],
+    "returns": "int"
+  },
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "The back of the list, backwards",
+    "body": "The answer alternates between a node from the front and a node from the back. Walking backwards is impossible in a singly linked list, and searching for the last node every time costs O(n²). How could you make the nodes from the back come to you in order?"
+  },
+  {
+    "title": "Split, then reverse the back half",
+    "body": "Watch what the list looks like just before the two halves are woven together.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Fast and slow pointers find the middle, the list is cut there, and the second half is reversed. Now the top row is the front of the list and the bottom row is the back, last node first."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "1. **Middle:** `slow = head`, `fast = head.next`; move them one and two steps until `fast` can't move. `slow` ends the first half.\n2. **Cut and reverse:** `second = slow.next`, `slow.next = null`, then reverse `second` with `prev`/`next` pointers.\n3. **Weave:** while `second != null`, save both `next` pointers, set `first.next = second` and `second.next = nextFirst`, then advance both.\n\nTarget: **O(n)** time, **O(1)** extra space."
+  }
+]

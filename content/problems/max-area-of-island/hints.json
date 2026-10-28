@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Measure each island once",
+    "body": "Starting a fresh search from every land cell measures the same island again and again. When you first reach an island, how can you measure all of it in one go and make sure none of its cells start another search later?"
+  },
+  {
+    "title": "Sizes bubble up",
+    "body": "Follow the calls on the stack while the first island is measured.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each call sinks its own cell, counts 1, and adds whatever its four neighbours report. Water, the edge of the grid and already-sunk cells report 0, so the first call ends up holding the island's whole area."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `area(r, c)` returns 0 if `(r, c)` is outside the grid or not `1`.\n- Otherwise it sets the cell to `0` and returns `1 + area` of the four neighbours.\n- Scan every cell. On a `1`, call `area` and keep the maximum.\n\nEvery cell is sunk at most once: **O(m·n)** time and **O(m·n)** space for the recursion in the worst case."
+  }
+]

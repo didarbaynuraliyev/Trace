@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Flip the question",
+    "body": "Looking forward from every day costs **O(n²)** when the weather keeps getting colder. Turn it around: when a new day arrives, which of the earlier days does it answer? Which earlier days are still waiting at that moment, and what order are their temperatures in?"
+  },
+  {
+    "title": "One warm day settles many",
+    "body": "Watch the days that are still waiting, and what a warm day does to them.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Waiting days sit on a stack, and their temperatures never rise from bottom to top: a warmer day would already have settled the colder ones below it. So a new day only has to look at the top, settling days until it meets one that is at least as warm."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a stack of **indices** of days that haven't found a warmer day yet.\n\n- For each `day`, while the top index has a lower temperature than `temperatures[day]`, pop it and set `answer[top] = day - top`.\n- Then push `day`.\n- Indices left on the stack at the end keep the answer `0`.\n\nEvery index is pushed and popped at most once. Target: **O(n)** time, **O(n)** space."
+  }
+]

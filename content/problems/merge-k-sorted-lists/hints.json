@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Which nodes could come next?",
+    "body": "Because every list is sorted, the next node of the answer is always the front of *some* list. So you only ever need to compare `k` candidates. Comparing all `k` of them by hand for every node costs O(k) per node. How can you get the smallest of `k` changing values faster?"
+  },
+  {
+    "title": "Keep the fronts in a heap",
+    "body": "Watch what happens to the heap after the first node is taken.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The heap holds one node per list. Taking the smallest front removes it, and the next node of that same list takes its place."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "1. Put the head of every non-empty list into a min-heap ordered by `val`.\n2. Keep a dummy head and a `tail`.\n3. While the heap is not empty: poll the smallest node, link it after `tail`, move `tail`, and offer `node.next` if it exists.\n4. Return `dummy.next`.\n\nWith `N` nodes in total, **O(N log k)** time and **O(k)** space for the heap."
+  }
+]

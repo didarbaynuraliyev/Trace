@@ -1,0 +1,37 @@
+{
+  "pattern": "Merge k sorted lists with a max-heap",
+  "complexity": { "time": "O(f log f) per feed, O(1) otherwise", "space": "O(tweets + follows)" },
+  "kind": "design",
+  "design": {
+    "className": "Twitter",
+    "constructor": { "params": [] },
+    "methods": [
+      {
+        "method": "postTweet",
+        "params": [
+          { "name": "userId", "type": "int" },
+          { "name": "tweetId", "type": "int" }
+        ],
+        "returns": "void"
+      },
+      { "method": "getNewsFeed", "params": [{ "name": "userId", "type": "int" }], "returns": "List<Integer>" },
+      {
+        "method": "follow",
+        "params": [
+          { "name": "followerId", "type": "int" },
+          { "name": "followeeId", "type": "int" }
+        ],
+        "returns": "void"
+      },
+      {
+        "method": "unfollow",
+        "params": [
+          { "name": "followerId", "type": "int" },
+          { "name": "followeeId", "type": "int" }
+        ],
+        "returns": "void"
+      }
+    ]
+  },
+  "timeLimitMs": 2000
+}

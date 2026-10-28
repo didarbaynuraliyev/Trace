@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does an operator act on?",
+    "body": "Read the tokens left to right. When an operator shows up, which two values does it combine? They are not necessarily the two tokens right before it: in `3 4 5 * -`, the `-` combines the 3 with the *result* of `4 5 *`. What do you need to remember about the values you've seen so far?"
+  },
+  {
+    "title": "The two newest values",
+    "body": "Watch where the numbers go and what the first operator takes.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "An operator always takes the two most recent values that are still unused. The top one was pushed last, so it is the right operand: 8 - 3, not 3 - 8. The result goes back on top, ready for the next operator."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a stack of integers.\n\n- A number is pushed.\n- An operator pops `right` first, then `left`, and pushes `left op right`.\n- When the tokens run out, the stack holds exactly one value: the answer.\n\nJava's `/` on `int` already truncates toward zero. Target: **O(n)** time, **O(n)** space."
+  }
+]

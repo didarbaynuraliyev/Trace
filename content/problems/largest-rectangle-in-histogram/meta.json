@@ -1,0 +1,13 @@
+{
+  "pattern": "Monotonic stack: each bar learns its left and right walls",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "largestRectangleArea",
+    "params": [
+      { "name": "heights", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

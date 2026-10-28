@@ -1,0 +1,11 @@
+{
+  "pattern": "Post-order DFS: return one branch, score both",
+  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "signature": {
+    "method": "maxPathSum",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "int"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

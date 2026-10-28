@@ -1,0 +1,14 @@
+{
+  "pattern": "Digit-by-digit addition with a carry",
+  "complexity": { "time": "O(max(m, n))", "space": "O(1) extra" },
+  "signature": {
+    "method": "addTwoNumbers",
+    "params": [
+      { "name": "l1", "type": "ListNode" },
+      { "name": "l2", "type": "ListNode" }
+    ],
+    "returns": "ListNode"
+  },
+  "supportClasses": ["ListNode"],
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where do repeats come from?",
+    "body": "With `[1, 3, 3]` and target `4`, picking \"the first 3\" or \"the second 3\" after the 1 gives the same answer. Generating everything and removing duplicates afterwards is wasteful. At which moment in the search could you tell that a branch will only repeat work already done?"
+  },
+  {
+    "title": "Equal values at the same depth",
+    "body": "Watch what happens when one call reaches a second 3 after it has already tried a 3 in the same slot.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "After sorting, equal values sit side by side. Inside one call, the first copy of a value already explored every combination that value can start, so later copies are skipped. Deeper calls may still take the next copy."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Sort `candidates`, then `backtrack(remaining, start, path)`:\n\n- If `remaining == 0`, store a copy of `path`.\n- For `i` from `start`: if `i > start` and `candidates[i] == candidates[i - 1]`, **skip** it. If `candidates[i] > remaining`, **break**.\n- Otherwise append it, recurse with `i + 1` (each position once), then remove it.\n\nAt worst every subset is visited, so the bound is **O(n · 2ⁿ)** time and **O(n)** extra space; in practice the target and the duplicate skip cut most branches."
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "examples": [
+    {
+      "input": {"preorder": [4, 7, 9, 2, 6, 1, 5], "inorder": [9, 7, 6, 2, 4, 1, 5]},
+      "expected": [4, 7, 1, 9, 2, null, 5, null, null, 6],
+      "explanation": "preorder starts with the root 4. In inorder, 9, 7, 6, 2 lie left of 4 and 1, 5 lie right of it, so those are its two subtrees. Repeating the split inside each part gives the tree."
+    },
+    {
+      "input": {"preorder": [10, 20, 30], "inorder": [10, 30, 20]},
+      "expected": [10, null, 20, 30],
+      "explanation": "10 is first in inorder, so it has no left subtree. 20 roots the remaining part, and 30, left of 20 in inorder, is its left child."
+    },
+    {
+      "input": {"preorder": [-1], "inorder": [-1]},
+      "expected": [-1]
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"preorder": [1, 2], "inorder": [2, 1]},
+      "expected": [1, 2]
+    },
+    {
+      "input": {"preorder": [1, 2], "inorder": [1, 2]},
+      "expected": [1, null, 2]
+    },
+    {
+      "input": {"preorder": [1, 2, 4, 5, 3, 6, 7], "inorder": [4, 2, 5, 1, 6, 3, 7]},
+      "expected": [1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "input": {"preorder": [5, 4, 3, 2, 1], "inorder": [1, 2, 3, 4, 5]},
+      "expected": [5, 4, null, 3, null, 2, null, 1]
+    },
+    {
+      "input": {"preorder": [1, 2, 3, 4, 5], "inorder": [1, 2, 3, 4, 5]},
+      "expected": [1, null, 2, null, 3, null, 4, null, 5]
+    },
+    {
+      "input": {"preorder": [1, 2, 3, 4, 5], "inorder": [2, 4, 5, 3, 1]},
+      "expected": [1, 2, null, null, 3, 4, null, null, 5]
+    },
+    {
+      "input": {"preorder": [-3000, 3000, 0, -1], "inorder": [3000, 0, -3000, -1]},
+      "expected": [-3000, 3000, -1, null, 0]
+    },
+    {
+      "input": {"preorder": [10, 7, 3, 1, 9, 8, 15, 20, 18, 25], "inorder": [1, 3, 7, 8, 9, 10, 15, 18, 20, 25]},
+      "expected": [10, 7, 15, 3, 9, null, 20, 1, null, 8, null, 18, 25]
+    },
+    {
+      "input": {"preorder": [42, 17, 99, 6, 23, 8, -5, 11], "inorder": [17, 6, 99, 23, 42, -5, 11, 8]},
+      "expected": [42, 17, 8, null, 99, -5, null, 6, 23, null, 11]
+    },
+    {
+      "input": {"preorder": [1000000000, -1000000000], "inorder": [-1000000000, 1000000000]},
+      "expected": [1000000000, -1000000000]
+    },
+    {
+      "input": {"preorder": [9, 2, 1, 5, 4, 3, 7, 6, 8, 14, 11, 13, 20, 16, 30], "inorder": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 16, 20, 30]},
+      "expected": [9, 2, 14, 1, 5, 11, 20, null, null, 4, 7, null, 13, 16, 30, 3, null, 6, 8]
+    }
+  ]
+}

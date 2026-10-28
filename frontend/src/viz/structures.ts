@@ -8,7 +8,7 @@ function setMark(table: MarkTable, key: string, mark: Mark | null) {
   else table[key] = mark;
 }
 
-const ids = <T,>(value: T | T[]): T[] => (Array.isArray(value) ? value : [value]);
+const ids = <T,>(value: T | readonly T[]): readonly T[] => (Array.isArray(value) ? (value as readonly T[]) : [value as T]);
 
 function setPointer(pointers: Record<string, string>, name: string, id: string | null) {
   if (id === null) delete pointers[name];

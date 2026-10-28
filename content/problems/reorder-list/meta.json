@@ -1,0 +1,12 @@
+{
+  "pattern": "Find the middle, reverse the second half, weave",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "reorderList",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returns": "void"
+  },
+  "supportClasses": ["ListNode"],
+  "inPlace": "head",
+  "timeLimitMs": 2000
+}

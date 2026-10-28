@@ -1,0 +1,13 @@
+{
+  "pattern": "Fast & slow pointers (Floyd's cycle detection)",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "hasCycle",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returns": "boolean"
+  },
+  "supportClasses": ["ListNode"],
+  "cycle": { "list": "head", "pos": "pos" },
+  "extraInputs": [{ "name": "pos", "type": "int" }],
+  "timeLimitMs": 2000
+}

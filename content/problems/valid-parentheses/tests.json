@@ -1,0 +1,81 @@
+{
+  "examples": [
+    {
+      "input": {"s": "{[]()}"},
+      "expected": true,
+      "explanation": "The `[]` and `()` groups both open and close inside the outer `{}`, which closes last."
+    },
+    {
+      "input": {"s": "{(})"},
+      "expected": false,
+      "explanation": "`}` arrives while `(` is still the newest open bracket. The two groups cross, so the string is not balanced."
+    },
+    {
+      "input": {"s": "[[]"},
+      "expected": false,
+      "explanation": "The inner `[]` is fine, but the first `[` is never closed."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "("},
+      "expected": false
+    },
+    {
+      "input": {"s": ")"},
+      "expected": false
+    },
+    {
+      "input": {"s": "()"},
+      "expected": true
+    },
+    {
+      "input": {"s": "]["},
+      "expected": false
+    },
+    {
+      "input": {"s": "(("},
+      "expected": false
+    },
+    {
+      "input": {"s": "{]"},
+      "expected": false
+    },
+    {
+      "input": {"s": "[](){}"},
+      "expected": true
+    },
+    {
+      "input": {"s": "((((((((((()))))))))))"},
+      "expected": true
+    },
+    {
+      "input": {"s": "(((((((((())))))))))))"},
+      "expected": false
+    },
+    {
+      "input": {"s": "([{}])[]"},
+      "expected": true
+    },
+    {
+      "input": {"s": "[(])"},
+      "expected": false
+    },
+    {
+      "input": {"s": "())("},
+      "expected": false
+    },
+    {
+      "input": {"s": "{}{}{}{}{}{}]"},
+      "expected": false
+    },
+    {
+      "input": {"s": "{[(([]))]}()"},
+      "expected": true
+    },
+    {
+      "input": {"s": "(){}}{"},
+      "expected": false
+    }
+  ]
+}

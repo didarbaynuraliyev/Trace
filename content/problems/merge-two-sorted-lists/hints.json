@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where is the smallest node?",
+    "body": "Both lists are sorted. Where can the smallest node of the combined list possibly be? Once you have taken it, where can the next smallest one be?"
+  },
+  {
+    "title": "Two fronts and a growing tail",
+    "body": "Watch the first two nodes join the answer.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Compare the two front nodes, hook the smaller one after tail, then advance that list and tail. The placeholder node at the start means the first node is handled like every other."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Create a placeholder `dummy` node and set `tail = dummy`.\n- While both lists are non-empty, attach the smaller front to `tail.next`, advance that list, then advance `tail`.\n- When one list runs out, attach the other one in a single step: `tail.next = list1 != null ? list1 : list2`.\n- Return `dummy.next`.\n\nTarget: **O(m + n)** time, **O(1)** extra space."
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "pattern": "Trie of the words + backtracking DFS over the board",
+  "complexity": { "time": "O(m · n · 4 · 3ᴸ⁻¹) for words of length at most L", "space": "O(total letters in words)" },
+  "signature": {
+    "method": "findWords",
+    "params": [
+      { "name": "board", "type": "char[][]" },
+      { "name": "words", "type": "String[]" }
+    ],
+    "returns": "List<String>"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

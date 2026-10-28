@@ -1,0 +1,13 @@
+{
+  "pattern": "Backtracking: fill each position with an unused number",
+  "complexity": { "time": "O(n · n!)", "space": "O(n)" },
+  "signature": {
+    "method": "permute",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "List<List<Integer>>"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

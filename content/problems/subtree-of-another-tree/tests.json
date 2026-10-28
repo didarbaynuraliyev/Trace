@@ -1,0 +1,87 @@
+{
+  "examples": [
+    {
+      "input": {"root": [5, 3, 8, 1, 4, null, 9], "subRoot": [3, 1, 4]},
+      "expected": true,
+      "explanation": "The node 3 together with its children 1 and 4 is an exact copy of subRoot."
+    },
+    {
+      "input": {"root": [5, 3, 8, 1, 4, null, 9, null, null, 2], "subRoot": [3, 1, 4]},
+      "expected": false,
+      "explanation": "Node 3 starts out like subRoot, but its child 4 has an extra child 2, so the copy is not exact."
+    },
+    {
+      "input": {"root": [2, 2, 2, null, null, 2], "subRoot": [2, 2]},
+      "expected": true,
+      "explanation": "The right child of the root, with its single left child, matches. The other two candidates differ in shape."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"root": [1], "subRoot": [1]},
+      "expected": true
+    },
+    {
+      "input": {"root": [1], "subRoot": [2]},
+      "expected": false
+    },
+    {
+      "input": {"root": [1, 2], "subRoot": [2]},
+      "expected": true
+    },
+    {
+      "input": {"root": [1, 2], "subRoot": [1]},
+      "expected": false
+    },
+    {
+      "input": {"root": [1, 1], "subRoot": [1]},
+      "expected": true
+    },
+    {
+      "input": {
+        "root": [2, -5, -6, -5, 7, -7, 10, 4, 7, -3, 9, 9, -6, 3, -4, null, null, -2, 9, -8, -4, -3, 2, -2, -8, 5, 3, null, null, -2, 3, 2, 5, null, -3, 3, 5, -1, 2, 6, 8, null, 1, 4, 8, -8, -1, -2, null, null, null, null, null, null, null, null, -8, -4, 1, null, null, -10, null, -8, null, -8, 2, null, null, null, null, null, -10, null, -6, -8, null, null, null, -9, -2, 5, -3, null, -3, null, null, null, null, null, 8, null, -1, -9, null, -2, -8, -7, 3, -10, 1, null, null, null, null, -4, null, null, null, -3, -3, null, null, null, 4, null, 2, null, null, null, null, -1, 10, -10, null, 6, -7, -3, -1, 5, null, -5, null, null, null, 1, null, null, null, null, -4, null, null, null, -8, null, 9, null, null, 10, -3, -7, -5, 5, 2, 1, null, null, null, null, null, null, -8, null, null, null, null, null, null, null, null, null, null, -8, -4, null, 5, 5, 5, null, null, null, null, null, null, null, null, 7, null, -3, 4],
+        "subRoot": [10]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "root": [2, -5, -6, -5, 7, -7, 10, 4, 7, -3, 9, 9, -6, 3, -4, null, null, -2, 9, -8, -4, -3, 2, -2, -8, 5, 3, null, null, -2, 3, 2, 5, null, -3, 3, 5, -1, 2, 6, 8, null, 1, 4, 8, -8, -1, -2, null, null, null, null, null, null, null, null, -8, -4, 1, null, null, -10, null, -8, null, -8, 2, null, null, null, null, null, -10, null, -6, -8, null, null, null, -9, -2, 5, -3, null, -3, null, null, null, null, null, 8, null, -1, -9, null, -2, -8, -7, 3, -10, 1, null, null, null, null, -4, null, null, null, -3, -3, null, null, null, 4, null, 2, null, null, null, null, -1, 10, -10, null, 6, -7, -3, -1, 5, null, -5, null, null, null, 1, null, null, null, null, -4, null, null, null, -8, null, 9, null, null, 10, -3, -7, -5, 5, 2, 1, null, null, null, null, null, null, -8, null, null, null, null, null, null, null, null, null, null, -8, -4, null, 5, 5, 5, null, null, null, null, null, null, null, null, 7, null, -3, 4],
+        "subRoot": [110]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "root": [0, 0, 0, 0, 0, 0, 0, null, 0, 0, 0, 0, null, 0, 0, null, null, 0, 0, 0, 0, null, 0, 0, 0, 0, null, 0, 0, null, 0, 0, 0, null, null, 0, 0, null, 0, null, 0, null, null, 0, 0, 0, 0, null, null, null, null, null, null, null, null, 0, 0, null, 0, null, 0, null, 0, null, 0, 0, 0, null, 0, null, null, null, null, 0, null, null, 0, null, null, 0, null, null, null, null, null, 0, 0, null, null, 0, null, 0],
+        "subRoot": [0, null, 0, 0, 0, 0]
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "root": [-91, 18, 47, 16, 28, -4, -68, 99, 55, null, null, null, -58, 71, 52, 72, null, -86, -34, -24, -12, null, null, 14, -16, 21, null, 51, null, null, null, null, 83, null, null, null, null, 41, null, 100, 13, null, -43, null, null, null, -2, null, null, -63, -33, null, null, null, -51],
+        "subRoot": [-91, 18, 47, 16, 28, -4, -68, 99, 55, null, null, null, -58, 71, 52, 72, null, -86, -34, -24, -12, null, null, 14, -16, 21, null, 51, null, null, null, null, 83, null, null, null, null, 41, null, 100, 13, null, -43, null, null, null, -2, null, null, -63, -33, null, null, null, -51]
+      },
+      "expected": true
+    },
+    {
+      "input": {"root": [1, 2, 3], "subRoot": [1, 2, 3, 4]},
+      "expected": false
+    },
+    {
+      "input": {
+        "root": [1, 2, null, 3, null, 4, null, 5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null, 13, null, 14, null, 15, null, 16, null, 17, null, 18, null, 19, null, 20, null, 21, null, 22, null, 23, null, 24, null, 25, null, 26, null, 27, null, 28, null, 29, null, 30, null, 31, null, 32, null, 33, null, 34, null, 35, null, 36, null, 37, null, 38, null, 39, null, 40],
+        "subRoot": [39, 40]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "root": [1, 2, null, 3, null, 4, null, 5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null, 13, null, 14, null, 15, null, 16, null, 17, null, 18, null, 19, null, 20, null, 21, null, 22, null, 23, null, 24, null, 25, null, 26, null, 27, null, 28, null, 29, null, 30, null, 31, null, 32, null, 33, null, 34, null, 35, null, 36, null, 37, null, 38, null, 39, null, 40, null, null, 99],
+        "subRoot": [39, 40]
+      },
+      "expected": false
+    }
+  ]
+}

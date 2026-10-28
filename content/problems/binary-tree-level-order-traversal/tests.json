@@ -1,0 +1,96 @@
+{
+  "examples": [
+    {
+      "input": {"root": [6, 4, 9, 1, 5, null, 12, null, 3]},
+      "expected": [[6], [4, 9], [1, 5, 12], [3]],
+      "explanation": "Read the tree one row at a time, left to right: 6, then 4 and 9, then 1, 5 and 12, then 3."
+    },
+    {
+      "input": {"root": [2, null, 7, 3]},
+      "expected": [[2], [7], [3]],
+      "explanation": "Every row holds a single node, so every level is a one-element list."
+    },
+    {
+      "input": {"root": []},
+      "expected": [],
+      "explanation": "An empty tree has no levels."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"root": [1]},
+      "expected": [[1]]
+    },
+    {
+      "input": {"root": [1, 2]},
+      "expected": [[1], [2]]
+    },
+    {
+      "input": {"root": [1, null, 2]},
+      "expected": [[1], [2]]
+    },
+    {
+      "input": {"root": [1, 2, 9, 3, 6, 10, 13, 4, 5, 7, 8, 11, 12, 14, 15]},
+      "expected": [[1], [2, 9], [3, 6, 10, 13], [4, 5, 7, 8, 11, 12, 14, 15]]
+    },
+    {
+      "input": {"root": [0, 1, null, 2, null, 3, null, 4, null, 5, null, 6, null, 7, null, 8, null, 9, null, 10, null, 11, null, 12, null, 13, null, 14, null, 15, null, 16, null, 17, null, 18, null, 19]},
+      "expected": [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14], [15], [16], [17], [18], [19]]
+    },
+    {
+      "input": {"root": [0, null, 1, 2, null, null, 3, 4, null, null, 5, 6, null, null, 7, 8, null, null, 9, 10, null, null, 11, 12, null, null, 13, 14]},
+      "expected": [[0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14]]
+    },
+    {
+      "input": {
+        "root": [-502, 681, 897, -642, 498, -379, -208, 207, 908, 565, -933, null, null, null, -248, null, -386, null, 718, -103, -410, null, 661, -8, 14, null, null, -200, null, 926, null, -880, null, null, null, -112, -605, 310, null, null, null, -759, 687, null, null, -29, -540, 729, null, -287, 79, null, null, 393, 302, 72, 96, -340, 815, null, null, 236, null, null, null, null, null, -106, -939, 126, -564, -408, 812, -671, -585, null, -483, null, -528, null, null, null, null, null, -714, 157, 491, 760, -531, -770, 851, null, null, 387, -163, 370, null, null, -908, -506, -879, null, null, 567, -847, null, null, null, null, null, null, 557, -21, 227, -541, null, -145, 912, null, -640, null, null, -620, 979, null, null, null, null, null, null, null, null, null, null, 821, 741, null, null, -831, null, null, null, null, null, null, -947, null, null, 368, -187, null, null, 310]
+      },
+      "expected": [
+        [-502],
+        [681, 897],
+        [-642, 498, -379, -208],
+        [207, 908, 565, -933, -248],
+        [-386, 718, -103, -410, 661, -8, 14],
+        [-200, 926, -880, -112, -605, 310],
+        [-759, 687, -29, -540, 729, -287, 79],
+        [393, 302, 72, 96, -340, 815, 236],
+        [-106, -939, 126, -564, -408, 812, -671, -585, -483, -528],
+        [-714, 157, 491, 760, -531, -770, 851, 387, -163, 370, -908],
+        [-506, -879, 567, -847, 557, -21, 227, -541, -145, 912, -640],
+        [-620, 979, 821, 741, -831],
+        [-947, 368, -187, 310]
+      ]
+    },
+    {
+      "input": {
+        "root": [-451, 635, 751, 976, -149, 840, -931, 483, -104, -331, 83, -427, -163, -187, 291, -224, 691, 179, 113, -42, null, -240, null, -737, 226, null, -678, 560, -981, -737, -471, null, null, null, -582, null, -253, -252, -65, 139, null, 990, 328, -457, null, -663, -200, null, null, -767, -640, -867, -438, 679, 65, -881, 401, null, null, 979, 69, 468, -251, 663, 699, null, null, 768, null, -750, null, 764, 33, 413, 694, -710, null, 500, null, null, null, 762, null, 460, -483, null, 864, 70, 48, null, null, -9, 618, -572, 521, -29, null, -674, -561, null, null, null, null, null, -41, null, -655, null, null, 1, 70, 215, null, 541, -558, null, null, null, null, 132, null, null, -647, null, 381, -763, -278, -189, 428, null, -601, null, -468, null, 647, null, null, null, -480, 881, null, 755, null, -401, 891, null, 567, -144, 133, -502, -586, -580, 753, 347, null, null, null, null, null, -264, 787, null, null, null, null, null, null, null, null, null, 150, null, -636, null, null, 309, -519, null, null, 725, null, 881, 664, null, null, null, null, null, -364, -798, null, 947, -665, null, null, -849, 766, -701, null, null, null, null, null, null, null, 14, null, null, null, null, null, null, null, -865, null, 914, -822, null, -404, null, -441, null, 722, null, 290, null, 814, null, null, 71, -103, 888, -542, null, null, null, null, null, -225, null, null, null, null, -835, -566, 644, -378, null, 484, -737, null, null, null, null, null, null, null, null, -315, -748, -131, -744, null, null, null, null, null, null, null, -555, null, null, null, null, null, null, -750, 271, null, null, null, null, -150, null, null, null, null, null, null, null, null, -809, 268, -514]
+      },
+      "expected": [
+        [-451],
+        [635, 751],
+        [976, -149, 840, -931],
+        [483, -104, -331, 83, -427, -163, -187, 291],
+        [-224, 691, 179, 113, -42, -240, -737, 226, -678, 560, -981, -737, -471],
+        [-582, -253, -252, -65, 139, 990, 328, -457, -663, -200, -767, -640, -867, -438, 679, 65, -881, 401],
+        [979, 69, 468, -251, 663, 699, 768, -750, 764, 33, 413, 694, -710, 500, 762, 460, -483, 864, 70, 48, -9, 618],
+        [-572, 521, -29, -674, -561, -41, -655, 1, 70, 215, 541, -558, 132, -647, 381, -763, -278, -189, 428, -601, -468, 647],
+        [-480, 881, 755, -401, 891, 567, -144, 133, -502, -586, -580, 753, 347, -264, 787, 150, -636, 309, -519, 725],
+        [881, 664, -364, -798, 947, -665, -849, 766, -701, 14, -865, 914, -822, -404, -441],
+        [722, 290, 814, 71, -103, 888, -542, -225, -835, -566, 644, -378, 484, -737],
+        [-315, -748, -131, -744, -555, -750, 271],
+        [-150, -809, 268],
+        [-514]
+      ]
+    },
+    {
+      "input": {
+        "root": [0, 0, 0, 0, null, 0, 0, 0, null, 0, 0, null, null, 0, null, 0, 0, null, 0, null, null, 0, null, 0, 0, null, 0, 0, 0, null, null, 0, 0, 0, 0, null, 0, null, 0, null, null, null, 0, null, null, null, 0, null, null, null, 0, null, 0, null, null, 0]
+      },
+      "expected": [[0], [0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0], [0, 0], [0]]
+    },
+    {
+      "input": {"root": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]},
+      "expected": [[1], [2, 3], [4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14, 15], [16, 17, 18, 19, 20]]
+    }
+  ]
+}

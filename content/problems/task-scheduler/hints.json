@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Who causes the idling?",
+    "body": "Idle time only appears when the processor is forced to wait for a cooldown. Which letter is hardest to spread out? Think about the letter that must run the most times, and how much time its runs alone require."
+  },
+  {
+    "title": "The most frequent letter builds a frame",
+    "body": "Watch the schedule laid out as rounds of `n + 1` slots.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The most frequent letter opens every round, and rounds have n + 1 slots. The other tasks only fill the holes, so the frame's size is a lower bound you can compute without simulating."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Count each letter. Let `maxCount` be the largest count and `tiedForMax` the number of letters with that count.\n- The frame needs `(maxCount - 1) · (n + 1) + tiedForMax` units: `maxCount - 1` full rounds plus a last round of the tied letters.\n- If there are more tasks than that, they fill every hole and no idling is needed.\n- Answer: `max(frameLength, tasks.length)`.\n\nTarget: **O(m)** time for `m` tasks, **O(1)** extra space (26 counters)."
+  }
+]

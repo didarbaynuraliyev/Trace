@@ -1,0 +1,141 @@
+{
+  "examples": [
+    {
+      "input": {
+        "board": [["R", "O", "A", "D"], ["O", "T", "E", "S"], ["P", "E", "A", "K"]],
+        "word": "TOP"
+      },
+      "expected": true,
+      "explanation": "T at (1, 1), O to its left at (1, 0), then P below that at (2, 0). The O above the T is a dead end, because no P touches it."
+    },
+    {
+      "input": {
+        "board": [["C", "A", "T"], ["A", "R", "T"]],
+        "word": "CATA"
+      },
+      "expected": false,
+      "explanation": "C, A, T can be spelled along the top row, but the only A next to that T is the one already used, and a cell may not be visited twice."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "board": [["A"]],
+        "word": "A"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "board": [["A"]],
+        "word": "B"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "board": [["a", "A"]],
+        "word": "Aa"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "board": [["a", "A"]],
+        "word": "AA"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "board": [["A", "B"], ["C", "D"]],
+        "word": "ABDC"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "board": [["A", "B"], ["C", "D"]],
+        "word": "ABCD"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "board": [["A", "A"]],
+        "word": "AAA"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "board": [["A", "B", "C", "D", "E", "F"]],
+        "word": "FEDCBA"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "board": [["Q"], ["U"], ["E"], ["U"], ["E"], ["S"]],
+        "word": "SEUEUQ"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "board": [
+          ["A", "B", "C", "D", "E", "F"],
+          ["L", "K", "J", "I", "H", "G"],
+          ["M", "N", "O", "P", "Q", "R"],
+          ["X", "W", "V", "U", "T", "S"],
+          ["Y", "Z", "a", "b", "c", "d"],
+          ["j", "i", "h", "g", "f", "e"]
+        ],
+        "word": "ABCDEFGHIJKLMNO"
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "board": [
+          ["A", "B", "C", "D", "E", "F"],
+          ["L", "K", "J", "I", "H", "G"],
+          ["M", "N", "O", "P", "Q", "R"],
+          ["X", "W", "V", "U", "T", "S"],
+          ["Y", "Z", "a", "b", "c", "d"],
+          ["j", "i", "h", "g", "f", "e"]
+        ],
+        "word": "ABCDEFGHIJKLMNz"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "board": [
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"]
+        ],
+        "word": "AAAAAAAAAAAAAAB"
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "board": [
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "A"],
+          ["A", "A", "A", "A", "A", "B"]
+        ],
+        "word": "AAAAAAAAAAAAAAB"
+      },
+      "expected": true
+    }
+  ]
+}

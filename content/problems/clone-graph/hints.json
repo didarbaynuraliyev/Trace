@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One copy per node",
+    "body": "Walking the graph and creating a new node at every step goes wrong as soon as two nodes share a neighbour, or the graph has a cycle. What do you need to be able to ask about an original node before you create anything for it?"
+  },
+  {
+    "title": "Ask the map first",
+    "body": "Watch what happens the first time a neighbour turns up that has already been copied.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A map from each original node to its copy answers \"was this node copied already?\". A new neighbour gets a fresh copy and is queued. A neighbour that is already in the map gets its existing copy reused, so each node is copied exactly once and the walk never loops."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- If `node` is `null`, return `null`.\n- Copy `node`, put `node → copy` in a hash map and queue `node`.\n- While the queue isn't empty, take a node `cur`. For each neighbour: if it isn't in the map, copy it, map it and queue it. Then append the neighbour's copy to `copies.get(cur).neighbors`.\n- Return the copy of `node`.\n\n**O(V + E)** time and **O(V)** space for the map and the queue."
+  }
+]

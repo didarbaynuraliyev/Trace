@@ -1,0 +1,81 @@
+{
+  "examples": [
+    {
+      "input": {"tokens": ["8", "3", "-", "2", "4", "+", "*"]},
+      "expected": 30,
+      "explanation": "In usual notation this is (8 - 3) * (2 + 4) = 5 * 6 = 30."
+    },
+    {
+      "input": {"tokens": ["-7", "2", "/", "3", "*"]},
+      "expected": -9,
+      "explanation": "-7 / 2 = -3.5 truncates toward zero to -3, not -4. Then -3 * 3 = -9."
+    },
+    {
+      "input": {"tokens": ["3", "4", "5", "*", "-"]},
+      "expected": -17,
+      "explanation": "The 3 waits while 4 * 5 = 20 is computed. Then 3 - 20 = -17."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"tokens": ["0"]},
+      "expected": 0
+    },
+    {
+      "input": {"tokens": ["-200"]},
+      "expected": -200
+    },
+    {
+      "input": {"tokens": ["3", "10", "-"]},
+      "expected": -7
+    },
+    {
+      "input": {"tokens": ["2", "20", "/"]},
+      "expected": 0
+    },
+    {
+      "input": {"tokens": ["-9", "2", "/"]},
+      "expected": -4
+    },
+    {
+      "input": {"tokens": ["-1", "2", "/"]},
+      "expected": 0
+    },
+    {
+      "input": {"tokens": ["-8", "-3", "/"]},
+      "expected": 2
+    },
+    {
+      "input": {"tokens": ["200", "200", "*", "200", "*", "50", "*"]},
+      "expected": 400000000
+    },
+    {
+      "input": {"tokens": ["-200", "200", "*", "200", "*", "200", "*"]},
+      "expected": -1600000000
+    },
+    {
+      "input": {"tokens": ["1", "2", "3", "4", "5", "+", "+", "+", "+"]},
+      "expected": 15
+    },
+    {
+      "input": {"tokens": ["5", "1", "-", "1", "-", "1", "-"]},
+      "expected": 2
+    },
+    {
+      "input": {"tokens": ["7", "0", "*", "-3", "+"]},
+      "expected": -3
+    },
+    {
+      "input": {"tokens": ["12", "-4", "/", "6", "-"]},
+      "expected": -9
+    },
+    {
+      "input": {"tokens": ["4", "2", "5", "*", "+", "1", "3", "2", "*", "+", "/"]},
+      "expected": 2
+    },
+    {
+      "input": {"tokens": ["100", "7", "/", "7", "*", "100", "-"]},
+      "expected": -2
+    }
+  ]
+}

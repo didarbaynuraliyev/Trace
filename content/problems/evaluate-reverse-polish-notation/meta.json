@@ -1,0 +1,13 @@
+{
+  "pattern": "Stack of operands: operators consume the two newest values",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "evalRPN",
+    "params": [
+      { "name": "tokens", "type": "String[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

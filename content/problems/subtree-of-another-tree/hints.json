@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where could the copy start?",
+    "body": "If `subRoot` appears inside `root`, its top node lines up with some node of `root`. You don't know which one. And once you pick a candidate, how do you decide whether the copy really starts there?"
+  },
+  {
+    "title": "Try a start, then move on",
+    "body": "Watch the first candidate being checked.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "From each candidate, both trees are compared in lockstep, just like Same Tree. When the comparison fails, the search moves down to the candidate's children."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `isSubtree(null, subRoot)` is `false`.\n- If `sameTree(root, subRoot)`, return `true`.\n- Otherwise return `isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot)`.\n\n`sameTree` is the lockstep check: both `null` → `true`; one `null` or different values → `false`; else recurse on left/left and right/right.\n\n**O(n·m)** time in the worst case and **O(h)** stack space. Most failed comparisons stop after a node or two."
+  }
+]

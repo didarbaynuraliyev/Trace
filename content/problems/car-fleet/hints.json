@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Who can slow down whom?",
+    "body": "A car is only ever held up by cars **in front** of it. If you looked at the cars starting from the one nearest the target, what single number per car would tell you whether it catches the fleet ahead of it before the finish? Comparing every car with every car ahead of it works, but is **O(n²)**."
+  },
+  {
+    "title": "Compare arrival times, not speeds",
+    "body": "Watch the cars being handled from the target backwards, each with the time it would need on an empty road.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A car that would arrive no later than the fleet just ahead of it must catch that fleet by the target, and from then on it arrives exactly when the fleet does. It merges. Only a strictly later arrival time starts a new fleet."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Sort the cars by position, **nearest the target first**.\n- For each car compute `arrival = (target - position) / speed` as a `double`.\n- Keep a stack of fleet arrival times. If the stack is empty or `arrival > top`, push it: a new fleet. Otherwise the car joins the fleet on top.\n- The answer is the size of the stack.\n\nTarget: **O(n log n)** time for the sort, **O(n)** space."
+  }
+]

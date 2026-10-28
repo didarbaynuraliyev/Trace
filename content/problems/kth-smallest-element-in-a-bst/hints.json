@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Which traversal is sorted?",
+    "body": "Collecting every value and sorting works, but it ignores what a BST gives you for free. Of preorder, in-order and postorder, which one visits a BST's values in increasing order? And can you stop as soon as you've seen `k` of them?"
+  },
+  {
+    "title": "Pop in sorted order",
+    "body": "Watch the stack dive left and then hand out the first values.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Push nodes while walking left; when there is no left child, the top of the stack is the smallest value not yet visited. Each pop is the next value in sorted order."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Iterative in-order traversal:\n\n- While `node != null`, push it and go to `node.left`.\n- Pop the top: it is the next smallest value, so increment `count`. If `count == k`, return its value.\n- Otherwise continue from `node.right`.\n\nTarget: **O(h + k)** time, **O(h)** space for the stack, where `h` is the tree's height."
+  }
+]

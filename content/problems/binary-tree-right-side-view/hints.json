@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One node per depth",
+    "body": "From the right you see exactly one node at each depth. Following `right` pointers is not enough: a level may have no right-side node at all. Which node of a level is the visible one, and how could you look at the tree one whole level at a time?"
+  },
+  {
+    "title": "Read the tree level by level",
+    "body": "Watch a queue hand out the tree one level at a time until a node from the left half shows up in the view.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The visible node is simply the last node of its level. When nothing on the right reaches a depth, that last node comes from the left half."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Breadth-first search with a queue that starts with the root.\n- At the start of each round, `size = queue.size()` is exactly the number of nodes on the current level.\n- Poll `size` nodes, queueing their children left before right. The node polled at `i == size - 1` is the rightmost of the level: add it to the answer.\n\nAn equivalent DFS visits the right child first and records the first node it meets at each new depth.\n\nTarget: **O(n)** time, **O(w)** extra space, where `w` is the widest level."
+  }
+]

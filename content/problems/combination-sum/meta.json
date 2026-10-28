@@ -1,0 +1,14 @@
+{
+  "pattern": "Backtracking: reuse allowed, pick in sorted order",
+  "complexity": { "time": "O(n^(t/m))", "space": "O(t/m)" },
+  "signature": {
+    "method": "combinationSum",
+    "params": [
+      { "name": "candidates", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returns": "List<List<Integer>>"
+  },
+  "compare": "unordered-deep",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Values alone are ambiguous",
+    "body": "Writing just the preorder values `6, 3, 5` doesn't say whether 5 is the left or the right child of 3. What could you add to the string so the shape becomes unambiguous, even without a second traversal?"
+  },
+  {
+    "title": "Mark the missing children",
+    "body": "Watch the string being written, then the reader hit its first `#`.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every missing child is written as #. When the reader meets one, it knows the current branch has ended, so the next value must belong to the right side."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- **serialize:** preorder DFS. For a node append `val,`, then serialize the left and the right subtree. For `null` append `#,`.\n- **deserialize:** split on commas and read tokens front to back with the same recursion: a `#` returns `null`; a number becomes a node whose left subtree is read next, then its right subtree.\n\nUse a `StringBuilder` and a queue (or an index) of tokens. Target: **O(n)** time and space for both methods."
+  }
+]

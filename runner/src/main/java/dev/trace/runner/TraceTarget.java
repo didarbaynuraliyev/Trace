@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.Callable;
 
 public final class TraceTarget {
     private TraceTarget() {
@@ -17,8 +16,8 @@ public final class TraceTarget {
         Map<String, Object> out = new LinkedHashMap<>();
         try {
             Class<?> cls = Class.forName(Invoker.className(spec), false, TraceTarget.class.getClassLoader());
-            Callable<Object> call = Invoker.prepare(cls, spec, Jobs.map(spec.get("input")), cls.getClassLoader());
-            out.put("result", Types.toJson(call.call()));
+            Invoker.Prepared prepared = Invoker.prepare(cls, spec, Jobs.map(spec.get("input")), cls.getClassLoader());
+            out.put("result", Types.toJson(prepared.runNow()));
         } catch (Throwable t) {
             Throwable cause = Execution.unwrap(t);
             out.put("error", cause instanceof RunnerException ? cause.getMessage() : Results.describe(cause));

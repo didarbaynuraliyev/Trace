@@ -1,0 +1,12 @@
+{
+  "pattern": "Hash map from original node to its copy, two passes",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "copyRandomList",
+    "params": [{ "name": "head", "type": "Node" }],
+    "returns": "Node"
+  },
+  "supportClasses": ["RandomNode"],
+  "distinctFrom": "head",
+  "timeLimitMs": 2000
+}

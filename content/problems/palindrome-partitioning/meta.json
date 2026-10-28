@@ -1,0 +1,13 @@
+{
+  "pattern": "Backtracking: cut a palindromic prefix, partition the rest",
+  "complexity": { "time": "O(n · 2ⁿ)", "space": "O(n)" },
+  "signature": {
+    "method": "partition",
+    "params": [
+      { "name": "s", "type": "String" }
+    ],
+    "returns": "List<List<String>>"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

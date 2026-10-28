@@ -1,0 +1,11 @@
+{
+  "pattern": "DFS: carry the path maximum down",
+  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "signature": {
+    "method": "goodNodes",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "int"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

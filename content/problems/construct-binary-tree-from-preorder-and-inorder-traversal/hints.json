@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does each array tell you?",
+    "body": "Preorder always starts with the root. Once you know the root's value, what does its position in `inorder` tell you about which values belong to the left subtree and which to the right? Could the same reasoning repeat inside each part?"
+  },
+  {
+    "title": "Root from preorder, split from inorder",
+    "body": "Watch the first two roots get placed.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The next unused preorder value is always the root of the current inorder range, and its position splits that range into the left and right subtrees."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Map every value to its index in `inorder` so a root's position is an O(1) lookup.\n- Keep a pointer `next` into `preorder`.\n- `build(lo, hi)`: if `lo > hi` return `null`. Otherwise take `preorder[next++]` as the root, find its index `mid`, then build the left subtree from `[lo, mid - 1]` **before** the right one from `[mid + 1, hi]`, because preorder lists the left subtree first.\n\nTarget: **O(n)** time and **O(n)** space for the map and the recursion."
+  }
+]

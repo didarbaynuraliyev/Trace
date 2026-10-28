@@ -1,0 +1,11 @@
+{
+  "pattern": "Reverse BFS uphill from each ocean, then intersect",
+  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "signature": {
+    "method": "pacificAtlantic",
+    "params": [{ "name": "heights", "type": "int[][]" }],
+    "returns": "List<List<Integer>>"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

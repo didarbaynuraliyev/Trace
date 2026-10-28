@@ -1,0 +1,14 @@
+{
+  "pattern": "Trie + DFS that branches on every child at a wildcard",
+  "complexity": { "time": "O(L) per addWord, O(26ᵈ · L) per search with d dots", "space": "O(total letters added)" },
+  "kind": "design",
+  "design": {
+    "className": "WordDictionary",
+    "constructor": { "params": [] },
+    "methods": [
+      { "method": "addWord", "params": [{ "name": "word", "type": "String" }], "returns": "void" },
+      { "method": "search", "params": [{ "name": "word", "type": "String" }], "returns": "boolean" }
+    ]
+  },
+  "timeLimitMs": 2000
+}

@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 final class Structures {
-    static final int MAX_NODES = 200_000;
+    static final int MAX_NODES = 1_000_000;
 
     private Structures() {
     }

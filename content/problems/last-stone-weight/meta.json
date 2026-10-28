@@ -1,0 +1,10 @@
+{
+  "pattern": "Max-heap: always take the two largest",
+  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "signature": {
+    "method": "lastStoneWeight",
+    "params": [{ "name": "stones", "type": "int[]" }],
+    "returns": "int"
+  },
+  "timeLimitMs": 2000
+}

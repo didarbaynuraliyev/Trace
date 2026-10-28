@@ -1,0 +1,11 @@
+{
+  "pattern": "Iterative in-order traversal with a stack",
+  "complexity": { "time": "O(h + k)", "space": "O(h)" },
+  "signature": {
+    "method": "kthSmallest",
+    "params": [{ "name": "root", "type": "TreeNode" }, { "name": "k", "type": "int" }],
+    "returns": "int"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

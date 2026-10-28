@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Measure from the end without knowing the end",
+    "body": "Counting the length first and walking again is correct but takes two passes. If two walkers move at the same speed and one starts some distance ahead, where is the other one when the leader reaches the end?"
+  },
+  {
+    "title": "Open a gap, then slide",
+    "body": "Watch how far ahead `right` gets before both pointers start moving together.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "right runs n steps ahead first. Keeping that distance fixed, right reaching null means left is exactly one node before the one to remove. The placeholder gives left somewhere to stand when the head itself must go."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Create `dummy` with `dummy.next = head`; set `left = dummy`, `right = head`.\n- Move `right` forward `n` times.\n- While `right != null`, move both `left` and `right` one step.\n- Unlink the target: `left.next = left.next.next`.\n- Return `dummy.next`.\n\nTarget: **one pass**, **O(L)** time, **O(1)** space."
+  }
+]

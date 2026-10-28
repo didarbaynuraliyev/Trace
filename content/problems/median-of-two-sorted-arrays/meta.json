@@ -1,0 +1,14 @@
+{
+  "pattern": "Binary search on a partition of the shorter array",
+  "complexity": { "time": "O(log min(m, n))", "space": "O(1)" },
+  "signature": {
+    "method": "findMedianSortedArrays",
+    "params": [
+      { "name": "nums1", "type": "int[]" },
+      { "name": "nums2", "type": "int[]" }
+    ],
+    "returns": "double"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"stones": [6, 3, 9, 2, 5]},
+      "expected": 1,
+      "explanation": "9 and 6 leave a 3. Then 5 and 3 leave a 2, 3 and 2 leave a 1, and 2 and 1 leave a 1, which is the last stone."
+    },
+    {
+      "input": {"stones": [4, 4, 2, 2]},
+      "expected": 0,
+      "explanation": "Equal stones destroy each other: first the two 4s, then the two 2s. Nothing is left."
+    },
+    {
+      "input": {"stones": [7]},
+      "expected": 7,
+      "explanation": "A single stone is never smashed."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"stones": [1]},
+      "expected": 1
+    },
+    {
+      "input": {"stones": [1, 1]},
+      "expected": 0
+    },
+    {
+      "input": {"stones": [1000, 1]},
+      "expected": 999
+    },
+    {
+      "input": {"stones": [2, 2, 2]},
+      "expected": 2
+    },
+    {
+      "input": {"stones": [3, 7, 2]},
+      "expected": 2
+    },
+    {
+      "input": {"stones": [5, 5, 5, 5, 5]},
+      "expected": 5
+    },
+    {
+      "input": {"stones": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
+      "expected": 1
+    },
+    {
+      "input": {"stones": [9, 1, 1, 1, 1, 1, 1, 1, 1, 1]},
+      "expected": 0
+    },
+    {
+      "input": {"stones": [1000, 999, 998, 997, 996, 995, 994, 993, 992, 991, 990, 989, 988, 987, 986, 985, 984, 983, 982, 981, 980, 979, 978, 977, 976, 975, 974, 973, 972, 971]},
+      "expected": 1
+    },
+    {
+      "input": {"stones": [31, 26, 85, 4, 77, 12, 58, 63, 9, 40, 2, 91, 17, 70, 36, 48, 55, 23, 88, 6, 14, 67, 29, 51, 80, 3, 44, 96, 19, 72]},
+      "expected": 0
+    },
+    {
+      "input": {"stones": [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]},
+      "expected": 0
+    }
+  ]
+}

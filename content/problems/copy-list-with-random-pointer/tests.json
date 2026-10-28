@@ -1,0 +1,85 @@
+{
+  "examples": [
+    {
+      "input": {
+        "head": [[4, 2], [9, 0], [2, null], [7, 1]]
+      },
+      "expected": [[4, 2], [9, 0], [2, null], [7, 1]],
+      "explanation": "4's random points ahead to 2, 9's and 7's point back to 4 and 9, and 2 has none. The copy has the same shape but is built from new nodes."
+    },
+    {
+      "input": {
+        "head": [[3, 1], [8, 1]]
+      },
+      "expected": [[3, 1], [8, 1]],
+      "explanation": "Both random pointers aim at the second node, which points at itself."
+    },
+    {
+      "input": {
+        "head": [[5, 2], [5, 0], [5, null]]
+      },
+      "expected": [[5, 2], [5, 0], [5, null]],
+      "explanation": "All values are equal, so a random target can't be found by its value. You need to know which node it is."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"head": []},
+      "expected": []
+    },
+    {
+      "input": {
+        "head": [[1, null]]
+      },
+      "expected": [[1, null]]
+    },
+    {
+      "input": {
+        "head": [[1, 0]]
+      },
+      "expected": [[1, 0]]
+    },
+    {
+      "input": {
+        "head": [[1, null], [2, null], [3, null]]
+      },
+      "expected": [[1, null], [2, null], [3, null]]
+    },
+    {
+      "input": {
+        "head": [[1, 2], [2, 2], [3, 2]]
+      },
+      "expected": [[1, 2], [2, 2], [3, 2]]
+    },
+    {
+      "input": {
+        "head": [[0, 0], [1, 1], [2, 2], [3, 3]]
+      },
+      "expected": [[0, 0], [1, 1], [2, 2], [3, 3]]
+    },
+    {
+      "input": {
+        "head": [[7, 1], [7, 0]]
+      },
+      "expected": [[7, 1], [7, 0]]
+    },
+    {
+      "input": {
+        "head": [[-10000, 4], [10000, 3], [0, null], [-1, 0], [1, 1]]
+      },
+      "expected": [[-10000, 4], [10000, 3], [0, null], [-1, 0], [1, 1]]
+    },
+    {
+      "input": {
+        "head": [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1], [1, 0]]
+      },
+      "expected": [[6, 5], [5, 4], [4, 3], [3, 2], [2, 1], [1, 0]]
+    },
+    {
+      "input": {
+        "head": [[1, 9], [2, 8], [3, 7], [4, 6], [5, 5], [6, 4], [7, 3], [8, 2], [9, 1], [10, 0], [11, null], [12, 11], [13, 0], [14, 13], [15, 7]]
+      },
+      "expected": [[1, 9], [2, 8], [3, 7], [4, 6], [5, 5], [6, 4], [7, 3], [8, 2], [9, 1], [10, 0], [11, null], [12, 11], [13, 0], [14, 13], [15, 7]]
+    }
+  ]
+}

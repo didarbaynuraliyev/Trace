@@ -1,0 +1,13 @@
+{
+  "pattern": "Min-heap of size k (or quickselect)",
+  "complexity": { "time": "O(n log k)", "space": "O(k)" },
+  "signature": {
+    "method": "findKthLargest",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "timeLimitMs": 2000
+}

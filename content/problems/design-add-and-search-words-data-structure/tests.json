@@ -1,0 +1,131 @@
+{
+  "examples": [
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search"],
+        "args": [[], ["bed"], ["cat"], ["cot"], [".ot"], [".."], ["c.t"]]
+      },
+      "expected": [null, null, null, null, true, false, true],
+      "explanation": "\".ot\" matches \"cot\" (the dot stands for c). \"..\" is false because no stored word has two letters, even though \"be\", \"ca\" and \"co\" are all beginnings of words. \"c.t\" matches \"cat\"."
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "search", "search", "addWord", "search", "search"],
+        "args": [[], ["pen"], ["p.n"], [".e"], ["pet"], ["pe."], ["p..s"]]
+      },
+      "expected": [null, null, true, false, null, true, false],
+      "explanation": "\"p.n\" matches \"pen\". \".e\" would need a two-letter word ending in e. After \"pet\" is added, \"pe.\" matches \"pen\" straight away, while \"p..s\" fails: both pen and pet are tried, and neither ends in s."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "ops": ["WordDictionary", "search", "search"],
+        "args": [[], ["a"], ["."]]
+      },
+      "expected": [null, false, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "search", "search", "search", "search"],
+        "args": [[], ["a"], ["."], ["a"], ["b"], [".."]]
+      },
+      "expected": [null, null, true, true, false, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "addWord", "search", "search", "search", "search"],
+        "args": [[], ["go"], ["go"], ["g."], [".o"], ["go"], ["."]]
+      },
+      "expected": [null, null, null, true, true, true, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "search", "search", "search", "search", "search"],
+        "args": [[], ["card"], ["car"], ["ca."], ["card"], ["c..d"], ["card."]]
+      },
+      "expected": [null, null, false, false, true, true, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "addWord", "addWord", "addWord", "search", "search", "search", "search", "search"],
+        "args": [[], ["abx"], ["aby"], ["abz"], ["acq"], ["a.q"], [".bq"], ["..z"], ["..q"], ["a.w"]]
+      },
+      "expected": [null, null, null, null, null, true, false, true, true, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "search", "search", "search", "search"],
+        "args": [
+          [],
+          ["abcdefghijklmnopqrstuvwxy"],
+          ["abcdefghijklmnopqrstuvwxy"],
+          [".bcdefghijklmnopqrstuvwx."],
+          ["abcdefghijklmnopqrstuvw."],
+          ["abcdefghijkl.nopqrstuvwxz"]
+        ]
+      },
+      "expected": [null, null, true, true, false, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "addWord", "addWord", "addWord", "search", "search", "search", "search", "search", "search"],
+        "args": [[], ["a"], ["ab"], ["abc"], ["abcd"], ["a."], ["ab."], ["abc."], [".b"], ["..c"], ["abcd."]]
+      },
+      "expected": [null, null, null, null, null, true, true, true, true, true, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "search", "addWord", "search", "search", "addWord", "search", "search", "search"],
+        "args": [[], ["z.z"], ["zoz"], ["z.z"], ["zo."], ["zaz"], ["z.z"], [".a."], [".b."]]
+      },
+      "expected": [null, false, null, true, true, null, true, true, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "addWord", "search", "search", "search", "search"],
+        "args": [
+          [],
+          ["a"],
+          ["b"],
+          ["c"],
+          ["d"],
+          ["e"],
+          ["f"],
+          ["g"],
+          ["h"],
+          ["i"],
+          ["j"],
+          ["k"],
+          ["l"],
+          ["m"],
+          ["n"],
+          ["o"],
+          ["p"],
+          ["q"],
+          ["r"],
+          ["s"],
+          ["t"],
+          ["u"],
+          ["v"],
+          ["w"],
+          ["x"],
+          ["y"],
+          ["z"],
+          ["."],
+          [".."],
+          ["q"],
+          [".q"]
+        ]
+      },
+      "expected": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, true, false, true, false]
+    },
+    {
+      "input": {
+        "ops": ["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search", "search", "search"],
+        "args": [[], ["mask"], ["mast"], ["mash"], ["mas."], ["ma.e"], ["m..h"], [".ask"], [".asp"]]
+      },
+      "expected": [null, null, null, null, true, false, true, true, false]
+    }
+  ]
+}

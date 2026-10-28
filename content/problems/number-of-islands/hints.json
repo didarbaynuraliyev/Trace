@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Count each island once",
+    "body": "Scanning the grid and counting every `'1'` counts cells, not islands. When the scan reaches the first cell of an island, what could you do right away so that the island's other cells are never counted later?"
+  },
+  {
+    "title": "Claim the whole island",
+    "body": "Watch what happens after the scan finds the first piece of land.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Finding unclaimed land counts one island. A search then spreads from it through every edge-connected land cell and sinks each one to '0'. When the queue runs dry the whole island is gone, so the scan can't count it again."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Scan every cell. Skip anything that isn't `'1'`.\n- On a `'1'`, add one to the count, set it to `'0'` and put it in a queue.\n- While the queue isn't empty, take a cell and look at its four neighbours. Every neighbour that is inside the grid and still `'1'` gets set to `'0'` and queued.\n- Return the count.\n\nSink a cell when you queue it, not when you take it out, so no cell is queued twice. **O(m·n)** time, **O(m·n)** space in the worst case for the queue."
+  }
+]

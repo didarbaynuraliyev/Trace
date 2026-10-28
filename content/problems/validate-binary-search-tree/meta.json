@@ -1,0 +1,11 @@
+{
+  "pattern": "DFS with a shrinking (low, high) window",
+  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "signature": {
+    "method": "isValidBST",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "boolean"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

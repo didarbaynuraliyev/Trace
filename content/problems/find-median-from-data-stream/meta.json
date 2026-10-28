@@ -1,0 +1,14 @@
+{
+  "pattern": "Two heaps: smaller half and larger half",
+  "complexity": { "time": "O(log n) per addNum, O(1) per findMedian", "space": "O(n)" },
+  "kind": "design",
+  "design": {
+    "className": "MedianFinder",
+    "constructor": { "params": [] },
+    "methods": [
+      { "method": "addNum", "params": [{ "name": "num", "type": "int" }], "returns": "void" },
+      { "method": "findMedian", "params": [], "returns": "double" }
+    ]
+  },
+  "timeLimitMs": 2000
+}

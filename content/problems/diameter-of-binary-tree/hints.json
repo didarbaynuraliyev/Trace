@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where does a path bend?",
+    "body": "Every path has one highest node, where it stops going up and starts going down. If you knew how far you could walk down from that node on each side, how long would the path be? Computing those depths from scratch at every node costs **O(n²)** on a long chain."
+  },
+  {
+    "title": "One walk, two answers",
+    "body": "Watch a node combine its children's heights.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The longest path bending at 2 is left height + right height. The same two numbers also give 2's own height for its parent."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Write `height(node)` that returns the number of nodes on the longest downward path, with `height(null) = 0`.\n\n- Compute `left` and `right` recursively.\n- Update a shared `best = max(best, left + right)`: the edge count of the longest path that bends here.\n- Return `1 + max(left, right)`.\n\nCall it on the root and return `best`. **O(n)** time, **O(h)** stack space."
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Flip the direction",
+    "body": "Searching outward from every empty room, or from every gate one at a time, repeats the same work over and over. Is there a single search that could reach each room exactly once, and reach it from whichever gate is closest?"
+  },
+  {
+    "title": "All gates start together",
+    "body": "Watch the queue while the first rooms are filled in.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every gate goes into one queue at distance 0. The search then grows one ring at a time around all gates at once, so the first gate to reach a room is its nearest one, and that first value never has to change."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Put the position of every gate in a queue.\n- Take a cell from the queue. For each neighbour that is inside the grid and still `2147483647`, set it to the cell's value + 1 and queue it.\n- Skip walls, gates and rooms that already have a value: they were reached earlier, by a path that is just as short or shorter.\n\nEach cell is queued at most once: **O(m·n)** time and **O(m·n)** space for the queue."
+  }
+]

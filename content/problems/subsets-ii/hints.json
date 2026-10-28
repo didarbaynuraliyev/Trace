@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where do repeats come from?",
+    "body": "With `[3, 1, 3]`, the plain subsets algorithm builds `[3]` twice, once from each 3. Rather than removing repeats afterwards, ask: what would make two equal values easy to recognise, and at which moment of the search is choosing the second one guaranteed to repeat earlier work?"
+  },
+  {
+    "title": "Skip equal values in the same slot",
+    "body": "Watch one call reach the second 3 after it has already tried the first 3 as its next element.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "After sorting, a call that already extended its path with a 3 has recorded every subset that 3 leads to. Choosing the next 3 for the same slot would rebuild them, so it is skipped. A deeper call may still take it as an additional 3."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Sort `nums`, then `backtrack(start, path)`:\n\n- Record a copy of `path` (every node of the search is a subset).\n- For `i` from `start`: if `i > start` and `nums[i] == nums[i - 1]`, **skip** it. Otherwise append `nums[i]`, recurse with `i + 1`, then remove it.\n\nTarget: **O(n · 2ⁿ)** time and **O(n)** extra space besides the output."
+  }
+]

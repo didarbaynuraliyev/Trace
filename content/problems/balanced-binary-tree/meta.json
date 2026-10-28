@@ -1,0 +1,11 @@
+{
+  "pattern": "Recursion: bottom-up heights with early failure",
+  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "signature": {
+    "method": "isBalanced",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "boolean"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Don't order what you don't need",
+    "body": "Sorting answers the question in **O(n log n)**, and pulling out the maximum `k` times costs **O(n·k)**, which is about 5·10⁹ steps when `k` is half of 10⁵. You never need the order of the small values. Which values can you safely forget while scanning?"
+  },
+  {
+    "title": "A club of the k largest",
+    "body": "Watch the first time the heap holds more than `k` values.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A min-heap of size k keeps the k largest values seen so far. Its root is the weakest member: the one to drop when a newcomer arrives, and the answer at the end."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Scan `nums` and push each value into a **min-heap**.\n- Whenever the heap holds `k + 1` values, pop the root.\n- After the scan, the root is the `k`-th largest.\n\nTarget: **O(n log k)** time, **O(k)** space. Quickselect (partition around a random pivot and recurse into one side only) gets **O(n)** on average."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "pattern": "Backtracking: take it or leave it",
+  "complexity": { "time": "O(n · 2ⁿ)", "space": "O(n)" },
+  "signature": {
+    "method": "subsets",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "List<List<Integer>>"
+  },
+  "compare": "unordered-deep",
+  "timeLimitMs": 2000
+}

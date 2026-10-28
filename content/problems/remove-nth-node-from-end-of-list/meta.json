@@ -1,0 +1,14 @@
+{
+  "pattern": "Two pointers with a fixed gap + dummy head",
+  "complexity": { "time": "O(L)", "space": "O(1)" },
+  "signature": {
+    "method": "removeNthFromEnd",
+    "params": [
+      { "name": "head", "type": "ListNode" },
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "ListNode"
+  },
+  "supportClasses": ["ListNode"],
+  "timeLimitMs": 2000
+}

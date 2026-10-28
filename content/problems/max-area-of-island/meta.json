@@ -1,0 +1,11 @@
+{
+  "pattern": "DFS flood fill that returns the size it covered",
+  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "signature": {
+    "method": "maxAreaOfIsland",
+    "params": [{ "name": "grid", "type": "int[][]" }],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

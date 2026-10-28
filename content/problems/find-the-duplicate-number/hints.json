@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Use the values as directions",
+    "body": "You can't sort and you can't keep a set, so the array itself must be the data structure. Every value is a valid index. What do you get if you treat `nums[i]` as \"go to index `nums[i]` next\"? What does a repeated value mean in that picture?"
+  },
+  {
+    "title": "A walk that has to loop",
+    "body": "Follow the arrows `i → nums[i]` from index 0 with a slow and a fast pointer.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The repeated value has two arrows coming in, so it is exactly where the walk from 0 joins a loop. slow moves one step, fast moves two, and they are bound to meet on the loop."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "This is cycle detection on a linked list hidden in the array.\n\n1. `slow = fast = 0`. Repeat `slow = nums[slow]`, `fast = nums[nums[fast]]` until they are equal.\n2. Put `finder = 0`. Step `finder` and `slow` one at a time until they are equal.\n3. That node is the loop's entrance, which is the duplicate.\n\n**O(n)** time, **O(1)** space, and `nums` is never written."
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Don't search word by word",
+    "body": "Running a separate board search for each word repeats the same walks: \"stop\" and \"star\" both walk s → t before they differ. With thousands of words that share beginnings, that waste dominates. Can a single walk over the board check every word at once?"
+  },
+  {
+    "title": "Walk the board and the trie together",
+    "body": "Put every word into a trie, then let a board walk move only when the trie has a child for the next letter.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "One walk from s found \"stop\", backed up to \"st\", and found \"star\" without walking s → t again. Neighbours whose letter has no trie child are never entered."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "1. Insert every word into a trie and store the whole word on its last node.\n2. Run a DFS from every cell, starting at the root. At cell `(r, c)` with trie node `parent`:\n   - stop if the cell is off the board, is already on the path (`'#'`), or `parent` has no child for its letter;\n   - move to that child. If the child holds a word, add it to the answer and set the word to `null`, so it is never reported twice;\n   - mark the cell `'#'`, recurse into the four neighbours, then restore the letter.\n3. **Prune:** when a node has no children left and no word, remove it from its parent, so later walks skip finished branches.\n\nTime is **O(m · n · 4 · 3ᴸ⁻¹)** in the worst case for words of length at most `L`, and in practice far less because the trie cuts walks short. Space is **O(total letters in words)** for the trie."
+  }
+]

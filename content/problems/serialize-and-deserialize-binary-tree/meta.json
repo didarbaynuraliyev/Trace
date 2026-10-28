@@ -1,0 +1,21 @@
+{
+  "pattern": "Preorder with null markers",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "serialize",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "String"
+  },
+  "kind": "roundtrip",
+  "roundtrip": {
+    "signature": {
+      "method": "deserialize",
+      "params": [{ "name": "data", "type": "String" }],
+      "returns": "TreeNode"
+    }
+  },
+  "className": "Codec",
+  "supportClasses": ["TreeNode"],
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

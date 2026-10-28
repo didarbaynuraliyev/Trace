@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Which opener does a closer belong to?",
+    "body": "Counting brackets isn't enough: `([)]` has one of each kind and is still broken. When you meet a closing bracket, exactly one of the open brackets before it is allowed to match it. Which one, and how could you always have it at hand?"
+  },
+  {
+    "title": "Last opened, first closed",
+    "body": "Watch what happens to the open brackets while the string is scanned.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A closer must match the newest bracket that is still open. Older openers wait underneath until everything opened after them has closed: that is exactly a stack."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Scan `s` once with a stack of open brackets.\n\n- An opening bracket is pushed.\n- A closing bracket needs a non-empty stack whose top is the opener of the same kind. Pop it, or return `false` if the stack is empty or the kinds differ.\n- At the end, the string is balanced only if the stack is empty.\n\nTarget: **O(n)** time, **O(n)** space."
+  }
+]

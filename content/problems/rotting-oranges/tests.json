@@ -1,0 +1,98 @@
+{
+  "examples": [
+    {
+      "input": {
+        "grid": [[2, 1, 1, 0, 0], [1, 1, 0, 0, 1], [0, 1, 1, 1, 1], [0, 0, 0, 1, 2]]
+      },
+      "expected": 3,
+      "explanation": "The rot spreads from both corners at once. Minute 1 spoils (1,0), (0,1), (2,4) and (3,3). Minute 2 spoils (1,1), (0,2), (1,4) and (2,3). Minute 3 spoils the last two, (2,1) and (2,2), where the two fronts meet."
+    },
+    {
+      "input": {
+        "grid": [[2, 1, 0, 1], [1, 1, 0, 1], [0, 0, 0, 1]]
+      },
+      "expected": -1,
+      "explanation": "Column 2 is empty, so the rot can never cross it. The three oranges in column 3 stay fresh forever."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "grid": [[0]]
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "grid": [[1]]
+      },
+      "expected": -1
+    },
+    {
+      "input": {
+        "grid": [[2]]
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "grid": [[2, 2], [2, 2]]
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "grid": [[1, 1, 1]]
+      },
+      "expected": -1
+    },
+    {
+      "input": {
+        "grid": [[2, 1, 1, 1, 1, 1]]
+      },
+      "expected": 5
+    },
+    {
+      "input": {
+        "grid": [[1], [1], [2], [1]]
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "grid": [[2, 1, 1, 1, 1, 2]]
+      },
+      "expected": 2
+    },
+    {
+      "input": {
+        "grid": [[0, 2, 0], [0, 0, 0]]
+      },
+      "expected": 0
+    },
+    {
+      "input": {
+        "grid": [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 2, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]
+      },
+      "expected": 4
+    },
+    {
+      "input": {
+        "grid": [[2, 1, 1, 1, 1], [0, 0, 0, 0, 1], [1, 1, 1, 1, 1], [1, 0, 0, 0, 0], [1, 1, 1, 1, 1]]
+      },
+      "expected": 16
+    },
+    {
+      "input": {
+        "grid": [[2, 1, 0, 1, 1, 0], [1, 1, 0, 1, 2, 1], [0, 1, 1, 0, 1, 1], [1, 0, 1, 1, 0, 0], [1, 1, 0, 1, 1, 1], [0, 1, 1, 0, 1, 2]]
+      },
+      "expected": -1
+    },
+    {
+      "input": {
+        "grid": [[1, 1, 0, 2, 1, 1, 1], [1, 0, 0, 1, 0, 0, 1], [1, 1, 1, 1, 1, 0, 1], [0, 0, 1, 0, 1, 1, 1], [2, 1, 1, 0, 0, 0, 0], [0, 0, 1, 1, 1, 1, 0]]
+      },
+      "expected": 8
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Children aren't the whole story",
+    "body": "Checking `left.val < node.val < right.val` at every node is not enough. Try to build a tree that passes that check everywhere but still isn't a BST. What does a node deep in the tree need to know about its ancestors?"
+  },
+  {
+    "title": "Every node lives in a window",
+    "body": "Watch the allowed range shrink as the walk goes down, until a node falls outside it.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Going left caps the window from above, going right raises its floor. 11 fits under its parent 8 but not under the root 10, whose bound it inherited."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Write `valid(node, low, high)`:\n\n- `null` is valid.\n- If `node.val <= low` or `node.val >= high`, return `false`.\n- Otherwise return `valid(node.left, low, node.val) && valid(node.right, node.val, high)`.\n\nStart with the widest window. Values can be `Integer.MIN_VALUE` or `Integer.MAX_VALUE`, so use `long` bounds (or `null` for \"no bound\").\n\nTarget: **O(n)** time, **O(h)** stack space."
+  }
+]

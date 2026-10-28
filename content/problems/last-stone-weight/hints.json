@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does each round ask for?",
+    "body": "Every round needs the two largest values, and then a new value may join the pile. Sorting the pile again after each round works, but costs **O(n log n)** per round. Which structure gives you the maximum quickly *and* accepts new values cheaply?"
+  },
+  {
+    "title": "Smash, then put the leftover back",
+    "body": "Watch the first round where the two stones have different weights.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Take the root twice to get the two heaviest. A leftover is just another push, and the heap restores its order in O(log n)."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Push every stone into a **max-heap**.\n- While the heap holds at least two stones: pop `heaviest`, pop `second`; if they differ, push `heaviest - second`.\n- Return the remaining root, or `0` if the heap is empty.\n\nTarget: **O(n log n)** time, **O(n)** space."
+  }
+]

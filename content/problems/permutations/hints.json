@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Position by position",
+    "body": "Think of filling the answer one position at a time. How many numbers can go in the first position? Once that is fixed, what is left for the second one? What do you need to remember so you never put the same number in twice?"
+  },
+  {
+    "title": "Choose, explore, un-choose",
+    "body": "Watch the search finish everything that starts with `[7, 2]` and then take 2 back out.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A used[] flag blocks numbers already in the path. Undoing a choice clears the flag, so the same position can try the next number and the freed one can appear later."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a `path` and a `used` array, then `backtrack()`:\n\n- If `path.size() == n`, store a copy of `path`.\n- For every `i` with `used[i] == false`: set `used[i] = true`, append `nums[i]`, recurse, then remove it and set `used[i] = false`.\n\nThere are `n!` orderings and copying each costs `n`, so the target is **O(n · n!)** time and **O(n)** extra space besides the output."
+  }
+]

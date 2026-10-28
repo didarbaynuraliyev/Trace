@@ -1,0 +1,135 @@
+{
+  "examples": [
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "set", "get", "set", "get", "get", "get"],
+        "args": [[], ["door", "closed", 3], ["light", "on", 4], ["door", 2], ["door", "open", 8], ["door", 5], ["door", 8], ["light", 100]]
+      },
+      "expected": [null, null, null, "", null, "closed", "open", "on"],
+      "explanation": "At time 2 the door had no value yet. At time 5 the latest version is the one from time 3. At time 8 the new version counts, because its timestamp is not later than 8. The light keeps its value from time 4 forever."
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "set", "set", "set", "set", "set", "get", "get", "get"],
+        "args": [
+          [],
+          ["temp", "frost", 1],
+          ["temp", "cold", 4],
+          ["temp", "cool", 7],
+          ["temp", "mild", 10],
+          ["temp", "warm", 13],
+          ["temp", "hot", 16],
+          ["temp", 11],
+          ["temp", 16],
+          ["city", 5]
+        ]
+      },
+      "expected": [null, null, null, null, null, null, null, "mild", "hot", ""],
+      "explanation": "Time 11 falls between the versions from 10 and 13, so the one from 10 applies. Time 16 matches a version exactly. \"city\" was never set."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "ops": ["TimeMap", "get"],
+        "args": [[], ["a", 1]]
+      },
+      "expected": [null, ""]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "get"],
+        "args": [[], ["k", "v", 5], ["k", 5]]
+      },
+      "expected": [null, null, "v"]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "get"],
+        "args": [[], ["k", "v", 5], ["k", 4]]
+      },
+      "expected": [null, null, ""]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "set", "set", "set", "set", "get"],
+        "args": [[], ["k", "a", 1], ["k", "b", 2], ["k", "c", 3], ["k", "d", 4], ["k", "e", 5], ["k", 10000000]]
+      },
+      "expected": [null, null, null, null, null, null, "e"]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "set", "set", "set", "set", "get", "get", "get", "get", "get", "get", "get"],
+        "args": [
+          [],
+          ["s", "a", 10],
+          ["s", "b", 20],
+          ["s", "c", 30],
+          ["s", "d", 40],
+          ["s", "e", 50],
+          ["s", 9],
+          ["s", 10],
+          ["s", 15],
+          ["s", 20],
+          ["s", 49],
+          ["s", 50],
+          ["s", 51]
+        ]
+      },
+      "expected": [null, null, null, null, null, null, "", "a", "a", "b", "d", "e", "e"]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "set", "set", "get", "get", "get"],
+        "args": [[], ["x", "1", 5], ["y", "2", 5], ["x", "3", 9], ["y", 9], ["x", 8], ["z", 9]]
+      },
+      "expected": [null, null, null, null, "2", "1", ""]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "set", "get", "get", "get"],
+        "args": [[], ["t", "low", 1], ["t", "high", 10000000], ["t", 1], ["t", 9999999], ["t", 10000000]]
+      },
+      "expected": [null, null, null, "low", "low", "high"]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "set", "get", "get"],
+        "args": [[], ["a", "same", 2], ["a", "same", 4], ["a", 3], ["a", 1]]
+      },
+      "expected": [null, null, null, "same", ""]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "get", "set", "get", "get", "set", "get"],
+        "args": [[], ["p", "x", 1], ["p", 1], ["p", "y", 2], ["p", 1], ["p", 2], ["p", "z", 3], ["p", 5]]
+      },
+      "expected": [null, null, "x", null, "x", "y", null, "z"]
+    },
+    {
+      "input": {
+        "ops": ["TimeMap", "set", "set", "set", "set", "set", "set", "set", "set", "set", "set", "set", "set", "get", "get", "get", "get"],
+        "args": [
+          [],
+          ["log", "e1", 3],
+          ["log", "e2", 8],
+          ["log", "e3", 12],
+          ["log", "e4", 19],
+          ["log", "e5", 25],
+          ["log", "e6", 31],
+          ["log", "e7", 40],
+          ["log", "e8", 47],
+          ["log", "e9", 55],
+          ["log", "e10", 60],
+          ["log", "e11", 72],
+          ["log", "e12", 90],
+          ["log", 2],
+          ["log", 46],
+          ["log", 90],
+          ["log", 1000]
+        ]
+      },
+      "expected": [null, null, null, null, null, null, null, null, null, null, null, null, null, "", "e7", "e12", "e12"]
+    }
+  ]
+}

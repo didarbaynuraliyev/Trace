@@ -1,0 +1,11 @@
+{
+  "pattern": "BFS: drain the queue one level at a time",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "levelOrder",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "List<List<Integer>>"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

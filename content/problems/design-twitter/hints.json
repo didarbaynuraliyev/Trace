@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does a feed really merge?",
+    "body": "Collecting every tweet of every followee and sorting them all is wasteful when you only need 10. Each user's own tweets are already in time order if you append them as they arrive. So a feed is a merge of several **already sorted** lists. Which tweets can possibly be the newest one overall?"
+  },
+  {
+    "title": "One candidate per user",
+    "body": "Watch what happens right after the first tweet is taken into the feed.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Only each user's newest unread tweet can come next. A max-heap by time holds exactly those candidates; when one is taken, the same user's next older tweet replaces it."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Stamp every tweet with a global counter and append `(time, tweetId)` to the poster's list.\n- Keep a hash set of followees per user. `follow` ignores self-follows; `unfollow` removes if present.\n- `getNewsFeed(u)`: the sources are `u` plus their followees. Push each source's newest tweet into a **max-heap by time**. Pop up to 10 times; after each pop, push the same user's next older tweet.\n\nTarget: O(1) for post, follow and unfollow; **O(f log f)** per feed for `f` sources."
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"root": [4, 6, 2, 5, 8, 3, 4]},
+      "expected": 4,
+      "explanation": "The good nodes are the root 4, then 6, 8 and the bottom-right 4 (a tie with the root counts). 5 sits below 6, and 2 and 3 sit below the root 4, so they are not good, even though 3 is larger than its parent."
+    },
+    {
+      "input": {"root": [5, 3, null, 7, null, 6]},
+      "expected": 2,
+      "explanation": "Along the single path 5 → 3 → 7 → 6, only 5 and 7 are at least as large as everything above them."
+    },
+    {
+      "input": {"root": [-3, -3, -7, -1]},
+      "expected": 3,
+      "explanation": "The root, the second -3 (a tie) and -1 are good. -7 is smaller than the root."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"root": [1]},
+      "expected": 1
+    },
+    {
+      "input": {"root": [-10000]},
+      "expected": 1
+    },
+    {
+      "input": {"root": [1, 2, 3, 4, 5, 6, 7]},
+      "expected": 7
+    },
+    {
+      "input": {"root": [7, 6, 5, 4, 3, 2, 1]},
+      "expected": 1
+    },
+    {
+      "input": {"root": [2, 2, 2, 2, 2, null, 2]},
+      "expected": 6
+    },
+    {
+      "input": {"root": [10000, -10000, 10000, null, null, -10000, 10000]},
+      "expected": 3
+    },
+    {
+      "input": {"root": [5, 4, null, 3, null, 6, null, 5, null, 7]},
+      "expected": 3
+    },
+    {
+      "input": {"root": [1, null, 3, 2, 4, null, null, null, 0]},
+      "expected": 3
+    },
+    {
+      "input": {"root": [3, 1, 4, 3, null, 1, 5]},
+      "expected": 4
+    },
+    {
+      "input": {"root": [0, -1, 1, -2, 2, 0, -3, null, 3, null, -4, 1, null, null, 4]},
+      "expected": 6
+    },
+    {
+      "input": {"root": [9, 8, null, 10, null, 1, null, 11, null, 10]},
+      "expected": 3
+    }
+  ]
+}

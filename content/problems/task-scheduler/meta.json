@@ -1,0 +1,13 @@
+{
+  "pattern": "Greedy counting: the most frequent task sets the frame",
+  "complexity": { "time": "O(m), m = tasks.length", "space": "O(1)" },
+  "signature": {
+    "method": "leastInterval",
+    "params": [
+      { "name": "tasks", "type": "char[]" },
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "timeLimitMs": 2000
+}

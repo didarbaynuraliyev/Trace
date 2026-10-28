@@ -1,0 +1,14 @@
+{
+  "pattern": "Max-heap of size k: evict the farthest",
+  "complexity": { "time": "O(n log k)", "space": "O(k)" },
+  "signature": {
+    "method": "kClosest",
+    "params": [
+      { "name": "points", "type": "int[][]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returns": "int[][]"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

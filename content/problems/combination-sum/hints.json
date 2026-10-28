@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Avoid counting orders",
+    "body": "If you pick numbers one at a time, `2, 2, 5`, `2, 5, 2` and `5, 2, 2` are three different sequences but one combination. What rule about the *order* of picks would make every combination come out exactly one way?"
+  },
+  {
+    "title": "Pick in sorted order, allow repeats",
+    "body": "Watch the path grow with the same number until it overshoots, and see where the next call is allowed to start.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each call may only pick candidates from index `start` onward, and passing `i` (not `i + 1`) lets the same number repeat. Sorted order also lets the loop stop at the first candidate that is too big."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Sort `candidates`, then write `backtrack(remaining, start, path)`:\n\n- If `remaining == 0`, store a copy of `path`.\n- For `i` from `start`: if `candidates[i] > remaining`, **break**. Otherwise append it, recurse with `remaining - candidates[i]` and the same `i`, then remove it.\n\nThe depth is at most `target / min(candidates)`, so the search is roughly **O(n^(t/m))** time with **O(t/m)** extra space, where `t` is the target and `m` the smallest candidate."
+  }
+]

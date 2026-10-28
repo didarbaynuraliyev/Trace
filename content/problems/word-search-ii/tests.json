@@ -1,0 +1,120 @@
+{
+  "examples": [
+    {
+      "input": {
+        "board": [["s", "t", "a", "r"], ["p", "o", "t", "e"], ["a", "n", "e", "w"]],
+        "words": ["star", "stop", "pot", "pond", "tea", "new", "rat"]
+      },
+      "expected": ["stop", "star", "rat", "pot", "new"],
+      "explanation": "star, stop, pot, new and rat can all be traced. pond needs a d, which the board does not have. tea fails because neither e next to a t has an a beside it."
+    },
+    {
+      "input": {
+        "board": [["n", "o", "o"], ["t", "e", "n"]],
+        "words": ["noon", "no", "nono", "one", "toe"]
+      },
+      "expected": ["no", "noon", "one"],
+      "explanation": "noon runs along the top row and down the right column. no can be traced in two places but is reported once. nono would have to step back onto an n it already used, and no o touches the t, so toe is impossible."
+    },
+    {
+      "input": {
+        "board": [["c", "a"], ["r", "t"]],
+        "words": ["cat", "car", "tact"]
+      },
+      "expected": ["cat"],
+      "explanation": "car would need a diagonal step from a to r, and tact needs the only t twice."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "board": [["a"]],
+        "words": ["a"]
+      },
+      "expected": ["a"]
+    },
+    {
+      "input": {
+        "board": [["a"]],
+        "words": ["b", "aa"]
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "board": [["h", "e", "l", "l", "o"]],
+        "words": ["hello", "hell", "lo", "oll", "help"]
+      },
+      "expected": ["hell", "hello", "lo", "oll"]
+    },
+    {
+      "input": {
+        "board": [["w"], ["o"], ["r"], ["l"], ["d"]],
+        "words": ["world", "dl", "row", "lord", "w"]
+      },
+      "expected": ["w", "world", "row", "dl"]
+    },
+    {
+      "input": {
+        "board": [["a", "a", "a"], ["a", "a", "a"]],
+        "words": ["a", "aa", "aaaa", "aaaaaa", "aaaaaaa"]
+      },
+      "expected": ["a", "aa", "aaaa", "aaaaaa"]
+    },
+    {
+      "input": {
+        "board": [["a", "b", "a"], ["b", "a", "b"]],
+        "words": ["ab", "ba", "aba", "bab", "abab", "ababab", "aaa"]
+      },
+      "expected": ["ab", "aba", "abab", "ababab", "ba", "bab"]
+    },
+    {
+      "input": {
+        "board": [["t", "h", "e"], ["r", "e", "a"], ["s", "t", "y"]],
+        "words": ["the", "then", "there", "three", "tree", "trees", "rest", "seat", "eat", "hat", "yes"]
+      },
+      "expected": ["the"]
+    },
+    {
+      "input": {
+        "board": [["a", "b"], ["c", "d"]],
+        "words": ["abdce", "acdb", "dcab", "bd"]
+      },
+      "expected": ["acdb", "bd", "dcab"]
+    },
+    {
+      "input": {
+        "board": [["a", "b", "c"], ["f", "e", "d"], ["g", "h", "i"]],
+        "words": ["abcdefghi", "ihgfedcba", "abed", "adg", "cfi"]
+      },
+      "expected": ["abed", "abcdefghi", "ihgfedcba"]
+    },
+    {
+      "input": {
+        "board": [["a", "n", "t"], ["x", "y", "z"]],
+        "words": ["an", "ant", "ants", "nat", "tan", "zyx"]
+      },
+      "expected": ["an", "ant", "zyx"]
+    },
+    {
+      "input": {
+        "board": [
+          ["k", "e", "m", "u", "b", "c", "r", "d", "l", "s", "b", "q"],
+          ["g", "b", "c", "n", "n", "c", "h", "c", "r", "n", "b", "s"],
+          ["d", "h", "u", "u", "s", "b", "s", "s", "m", "b", "h", "b"],
+          ["r", "e", "j", "n", "e", "r", "d", "s", "j", "r", "v", "f"],
+          ["d", "s", "s", "u", "g", "l", "d", "r", "w", "c", "s", "b"],
+          ["t", "g", "p", "v", "r", "n", "y", "k", "o", "s", "o", "l"],
+          ["j", "h", "z", "f", "w", "y", "h", "c", "s", "j", "q", "p"],
+          ["k", "x", "o", "j", "t", "c", "d", "q", "n", "f", "y", "k"],
+          ["e", "p", "n", "b", "v", "c", "y", "r", "s", "z", "k", "k"],
+          ["w", "l", "t", "p", "s", "z", "o", "c", "c", "i", "p", "w"],
+          ["v", "c", "b", "x", "w", "j", "u", "s", "v", "o", "j", "w"],
+          ["m", "v", "l", "a", "o", "l", "f", "t", "d", "p", "b", "g"]
+        ],
+        "words": ["kebgdhucmu", "gbpdvojwwp", "yddshrdcsm", "qsbbsnrcdr", "kebgdh", "pwwjovdpbg", "wqtuv", "oyv", "mmmdpumbg", "gofd", "tbdaserd", "tacgtmeu", "ltlpddp", "ppjcedxkxi", "wfqagqlewr", "yqj", "wiql", "lyhrr"]
+      },
+      "expected": ["kebgdh", "kebgdhucmu", "qsbbsnrcdr", "yddshrdcsm", "yqj", "pwwjovdpbg", "gbpdvojwwp"]
+    }
+  ]
+}

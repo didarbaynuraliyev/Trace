@@ -1,0 +1,13 @@
+{
+  "pattern": "Backtracking: one letter per digit",
+  "complexity": { "time": "O(n · 4ⁿ)", "space": "O(n)" },
+  "signature": {
+    "method": "letterCombinations",
+    "params": [
+      { "name": "digits", "type": "String" }
+    ],
+    "returns": "List<String>"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

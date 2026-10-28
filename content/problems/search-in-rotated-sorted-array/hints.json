@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Half of it is still sorted",
+    "body": "A plain scan is **O(n)**. Split the current range at `mid`. The single drop can only be on one side of `mid`, so at least one of the two halves climbs without a break. For a half that is sorted, how can you tell in O(1) whether `target` could be inside it?"
+  },
+  {
+    "title": "Check the sorted half",
+    "body": "Watch which half is identified as sorted, and how its first and last values decide where to continue.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The left half climbs from 13 to 26 without a drop. 2 is outside that range, so the whole left half is ruled out and the search continues on the right."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "While `lo ≤ hi`, take `mid`. If `nums[mid] == target`, return `mid`. Otherwise:\n\n- If `nums[lo] ≤ nums[mid]`, the left half is sorted. If `nums[lo] ≤ target < nums[mid]`, set `hi = mid - 1`; else `lo = mid + 1`.\n- Otherwise the right half is sorted. If `nums[mid] < target ≤ nums[hi]`, set `lo = mid + 1`; else `hi = mid - 1`.\n\nReturn `-1` when the range is empty. Target: **O(log n)** time, **O(1)** space."
+  }
+]

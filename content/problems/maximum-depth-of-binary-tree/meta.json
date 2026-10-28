@@ -1,0 +1,11 @@
+{
+  "pattern": "Recursion: one more than the deeper child",
+  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "signature": {
+    "method": "maxDepth",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "int"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

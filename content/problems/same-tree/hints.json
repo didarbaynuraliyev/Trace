@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What has to match?",
+    "body": "Two trees are equal when their roots hold the same value *and* something is true about their left subtrees *and* their right subtrees. What is that something, and what should happen when one side is missing?"
+  },
+  {
+    "title": "Walk in lockstep",
+    "body": "Watch both trees being walked side by side.",
+    "visual": {
+      "example": 1,
+      "until": "insight",
+      "caption": "The pointers p and q always move the same way. Here p finds a left child where q has none, so the shapes differ even though the values look alike."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Both `null`: return `true`.\n- Exactly one `null`, or the values differ: return `false`.\n- Otherwise return `isSameTree(p.left, q.left) && isSameTree(p.right, q.right)`.\n\n**O(n)** time, where `n` is the size of the smaller tree, and **O(h)** stack space."
+  }
+]

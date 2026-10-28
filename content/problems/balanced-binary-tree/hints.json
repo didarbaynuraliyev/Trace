@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Checking the root is not enough",
+    "body": "Both sides of the root can have the same height while a node deep inside is lopsided. So every node needs its own check. Calling a separate `height()` at every node repeats work: a node gets measured again by each of its ancestors. Could one walk measure heights *and* check balance at the same time?"
+  },
+  {
+    "title": "Fail upward",
+    "body": "Watch the heights travel up from the leaves until one node fails its check.",
+    "visual": {
+      "example": 1,
+      "until": "insight",
+      "caption": "Node 2's sides have heights 2 and 0. Instead of a height it reports -1, and every ancestor that sees -1 can stop at once."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Write `height(node)` that returns the real height, or `-1` if the subtree is unbalanced.\n\n- `height(null) = 0`.\n- Get `left`; if it is `-1`, return `-1` before looking right.\n- Get `right`; if it is `-1`, return `-1`.\n- If `|left - right| > 1`, return `-1`; otherwise return `1 + max(left, right)`.\n\nThe tree is balanced when `height(root) != -1`. **O(n)** time, **O(h)** stack space."
+  }
+]

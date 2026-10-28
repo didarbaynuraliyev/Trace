@@ -1,0 +1,13 @@
+{
+  "pattern": "Stack: the newest opener closes first",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "isValid",
+    "params": [
+      { "name": "s", "type": "String" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

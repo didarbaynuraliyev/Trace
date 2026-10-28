@@ -1,0 +1,11 @@
+{
+  "pattern": "Divide and conquer: preorder picks the root, inorder splits",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "buildTree",
+    "params": [{ "name": "preorder", "type": "int[]" }, { "name": "inorder", "type": "int[]" }],
+    "returns": "TreeNode"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

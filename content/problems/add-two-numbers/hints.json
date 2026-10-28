@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Why not turn them into numbers?",
+    "body": "A list can hold 100 digits, far more than a `long` can store. Think about how you add two numbers on paper instead. Which digit do you start with, and where is that digit in the list?"
+  },
+  {
+    "title": "Column addition, left to right",
+    "body": "Because the ones digits sit at the heads, walking both lists together is the same as adding column by column. Watch what happens when a column overflows.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "7 + 5 = 12 does not fit in one digit: 2 stays in this column and 1 is carried into the next one."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a dummy head, a `tail` pointer and `carry = 0`. While either list has a node **or** `carry` is not 0:\n\n1. `sum = carry`, plus the current digit of each list that is not used up (advance that list).\n2. `carry = sum / 10`.\n3. Attach a new node `sum % 10` after `tail` and move `tail` onto it.\n\nReturn `dummy.next`. **O(max(m, n))** time and **O(1)** extra space besides the answer."
+  }
+]

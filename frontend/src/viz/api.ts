@@ -10,8 +10,8 @@ export interface ArrayHandle {
   pop(): Scalar | undefined;
   swap(i: number, j: number): ArrayHandle;
   pointer(name: string, index: number | null): ArrayHandle;
-  mark(index: number | number[], mark: Mark): ArrayHandle;
-  keep(index: number | number[], mark: Mark | null): ArrayHandle;
+  mark(index: number | readonly number[], mark: Mark): ArrayHandle;
+  keep(index: number | readonly number[], mark: Mark | null): ArrayHandle;
   range(lo: number | null, hi?: number): ArrayHandle;
   fill(index: number, level: number): ArrayHandle;
 }
@@ -84,8 +84,8 @@ export interface LinkedHandle {
   move(id: string, at: { row?: number; col?: number }): LinkedHandle;
   remove(id: string): LinkedHandle;
   pointer(name: string, id: string | null): LinkedHandle;
-  mark(id: string | string[], mark: Mark): LinkedHandle;
-  keep(id: string | string[], mark: Mark | null): LinkedHandle;
+  mark(id: string | readonly string[], mark: Mark): LinkedHandle;
+  keep(id: string | readonly string[], mark: Mark | null): LinkedHandle;
 }
 
 export interface TreeHandle {
@@ -105,8 +105,8 @@ export interface TreeHandle {
   setLevelOrder(values: readonly (Scalar | null)[]): string[];
   remove(id: string): TreeHandle;
   pointer(name: string, id: string | null): TreeHandle;
-  mark(id: string | string[], mark: Mark): TreeHandle;
-  keep(id: string | string[], mark: Mark | null): TreeHandle;
+  mark(id: string | readonly string[], mark: Mark): TreeHandle;
+  keep(id: string | readonly string[], mark: Mark | null): TreeHandle;
 }
 
 export interface GraphHandle {
@@ -117,8 +117,8 @@ export interface GraphHandle {
   hasEdge(from: string | number, to: string | number): boolean;
   badge(id: string | number, text: Scalar | null): GraphHandle;
   pointer(name: string, id: string | number | null): GraphHandle;
-  mark(id: string | number | (string | number)[], mark: Mark): GraphHandle;
-  keep(id: string | number | (string | number)[], mark: Mark | null): GraphHandle;
+  mark(id: string | number | readonly (string | number)[], mark: Mark): GraphHandle;
+  keep(id: string | number | readonly (string | number)[], mark: Mark | null): GraphHandle;
   markEdge(from: string | number, to: string | number, mark: Mark): GraphHandle;
   keepEdge(from: string | number, to: string | number, mark: Mark | null): GraphHandle;
 }

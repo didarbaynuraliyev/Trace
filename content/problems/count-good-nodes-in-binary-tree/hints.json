@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does a node need to know?",
+    "body": "Deciding whether one node is good means comparing it with *every* node above it. Rechecking the whole path for each node costs O(n · h). As you walk down from the root, what single number summarises the path so far well enough to answer the question?"
+  },
+  {
+    "title": "Carry one number down",
+    "body": "Watch a node that beats its parent but still fails.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Comparing with the parent is not enough: the largest value anywhere above decides. That maximum is all a call needs to receive from its parent."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Write `count(node, maxOnPath)`:\n\n- `null` contributes 0.\n- The node is good when `node.val >= maxOnPath`.\n- Recurse into both children with `max(maxOnPath, node.val)` and add their counts.\n\nStart with `count(root, root.val)`. Target: **O(n)** time, **O(h)** stack space."
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Use the ordering",
+    "body": "In an ordinary binary tree you would have to search everywhere for `p` and `q`. Here, comparing a value with the current node tells you which side it's on. What does it mean when `p` and `q` are on the *same* side of a node, and what does it mean when they aren't?"
+  },
+  {
+    "title": "Follow both targets at once",
+    "body": "Watch the first comparison at the root.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Both targets are smaller than 20, so they share the whole path into the left subtree, and the right side can be ignored."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Start with `node = root` and loop:\n\n- If both `p.val` and `q.val` are smaller than `node.val`, go left.\n- If both are larger, go right.\n- Otherwise they split here, or `node` is one of them: return `node`.\n\n**O(h)** time and **O(1)** extra space. No recursion or parent pointers are needed."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "pattern": "BFS: the last node of every level",
+  "complexity": { "time": "O(n)", "space": "O(w)" },
+  "signature": {
+    "method": "rightSideView",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "List<Integer>"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

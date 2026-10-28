@@ -1,0 +1,92 @@
+{
+  "examples": [
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "put", "get", "put", "get", "get", "put", "get"],
+        "args": [[3], [1, 7], [2, 4], [3, 9], [1], [4, 6], [2], [3], [1, 8], [1]]
+      },
+      "expected": [null, null, null, null, 7, null, -1, 9, null, 8],
+      "explanation": "Reading key 1 makes it recent, so when key 4 arrives the cache evicts key 2, the one unused the longest. Writing key 1 again replaces its value."
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "get", "put", "get", "get"],
+        "args": [[1], [2, 3], [2], [4, 5], [2], [4]]
+      },
+      "expected": [null, null, 3, null, -1, 5],
+      "explanation": "With room for one entry, storing key 4 pushes key 2 out."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "ops": ["LRUCache", "get", "get"],
+        "args": [[2], [0], [5]]
+      },
+      "expected": [null, -1, -1]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "put", "get"],
+        "args": [[1], [3, 1], [3, 2], [3, 0], [3]]
+      },
+      "expected": [null, null, null, null, 0]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "put", "put", "get", "get", "get", "get"],
+        "args": [[10], [1, 1], [2, 2], [3, 3], [4, 4], [1], [2], [3], [4]]
+      },
+      "expected": [null, null, null, null, null, 1, 2, 3, 4]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "put", "put", "get", "get", "get"],
+        "args": [[2], [1, 10], [2, 20], [1, 11], [3, 30], [1], [2], [3]]
+      },
+      "expected": [null, null, null, null, null, 11, -1, 30]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "get", "put", "get", "get"],
+        "args": [[2], [0, 0], [1000000, 1000000000], [0], [5, 5], [1000000], [0]]
+      },
+      "expected": [null, null, null, 0, null, -1, 0]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "put", "get", "get", "put", "get", "get", "get"],
+        "args": [[3], [1, 1], [2, 2], [3, 3], [2], [1], [4, 4], [3], [2], [4]]
+      },
+      "expected": [null, null, null, null, 2, 1, null, -1, 2, 4]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "get", "put", "get", "put", "put", "get", "get"],
+        "args": [[2], [2], [2, 6], [1], [1, 5], [1, 2], [1], [2]]
+      },
+      "expected": [null, -1, null, -1, null, null, 2, 6]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "put", "put", "put", "get", "get", "get", "get", "get"],
+        "args": [[1], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [1], [2], [3], [4], [5]]
+      },
+      "expected": [null, null, null, null, null, null, -1, -1, -1, -1, 5]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "get", "put", "get", "get", "put", "put", "get", "get", "get"],
+        "args": [[2], [8, 1], [9, 2], [9], [10, 3], [8], [10], [9, 7], [11, 4], [10], [9], [11]]
+      },
+      "expected": [null, null, null, 2, null, -1, 3, null, null, -1, 7, 4]
+    },
+    {
+      "input": {
+        "ops": ["LRUCache", "put", "put", "put", "get", "put", "put", "get", "get", "get", "get"],
+        "args": [[3], [5, 50], [6, 60], [7, 70], [5], [8, 80], [6, 61], [7], [6], [5], [8]]
+      },
+      "expected": [null, null, null, null, 50, null, null, -1, 61, 50, 80]
+    }
+  ]
+}

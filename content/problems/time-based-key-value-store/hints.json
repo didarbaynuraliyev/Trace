@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What order are the versions in?",
+    "body": "Store every version of a key in a list, and `get` could scan the whole list for the latest timestamp ≤ `t`. That is **O(n)** per call, and with 10⁵ versions and 10⁵ reads it is far too slow. Timestamps for a key only ever grow. What does that tell you about the list you build by appending?"
+  },
+  {
+    "title": "Remember the best version so far",
+    "body": "Watch the first read of `temp`. Its timestamps are already sorted, so a binary search looks for the last one that is not later than the query.",
+    "visual": {
+      "example": 1,
+      "until": "insight",
+      "caption": "Time 7 ≤ 11, so the version from time 7 is a valid answer. It is remembered, and the search continues to the right in case a later version also qualifies."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Keep a hash map from key to a list of `(timestamp, value)` pairs. `set` appends, and the list stays sorted because timestamps grow.\n- `get` binary searches that list with `answer = \"\"`:\n  - if `entries[mid].timestamp ≤ t`, set `answer = entries[mid].value` and move right: `lo = mid + 1`;\n  - otherwise move left: `hi = mid - 1`.\n- Return `answer`.\n\nTarget: **O(1)** per `set`, **O(log n)** per `get`, **O(n)** space."
+  }
+]

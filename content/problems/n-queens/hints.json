@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One queen per row",
+    "body": "Two queens in the same row attack each other, so a valid board has exactly one queen in every row. That turns the problem into choosing a column for row 0, then row 1, and so on. What do you need to check before putting a queen in a column, and how can you check it in O(1)?"
+  },
+  {
+    "title": "Columns and diagonals as numbers",
+    "body": "Watch the first queens go down until a row has no safe square left.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Squares on one ↘ diagonal share the same row − col, and squares on one ↙ diagonal share the same row + col. Three sets of numbers answer \"is this square attacked?\" instantly. When a row has no safe square, the search backs up and moves the previous queen."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "`place(row)`:\n\n- If `row == n`, convert the board to strings and store it.\n- For each `col`: skip it if `col`, `row - col` or `row + col` is already in its set. Otherwise put a queen there, add the three values, recurse with `row + 1`, then remove the queen and the three values.\n\nRow `r` has at most `n − r` free columns, so the search is bounded by **O(n!)** placements; the board and sets take **O(n²)** space."
+  }
+]

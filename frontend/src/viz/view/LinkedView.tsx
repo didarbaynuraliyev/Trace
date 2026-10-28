@@ -12,9 +12,13 @@ const at = (n: LinkedNode) => ({ x: PAD + n.col * (W + GAP_X), y: PAD + n.row * 
 function arrowPath(a: LinkedNode, b: LinkedNode, lane: 'below' | 'above'): string {
   const p = at(a);
   const q = at(b);
-  if (a.row === b.row && b.col > a.col) {
+  if (a.row === b.row && b.col === a.col + 1) {
     const y = p.y + H / 2 + (lane === 'above' ? -6 : 0);
     return `M ${p.x + W} ${y} L ${q.x - 2} ${y}`;
+  }
+  if (a.row === b.row && b.col > a.col) {
+    const lift = 22 + 10 * (b.col - a.col);
+    return `M ${p.x + W / 2} ${p.y} C ${p.x + W / 2} ${p.y - lift} ${q.x + W / 2} ${q.y - lift} ${q.x + W / 2 - 3} ${q.y - 2}`;
   }
   if (a.row === b.row) {
     const dy = lane === 'above' ? -34 : 34;

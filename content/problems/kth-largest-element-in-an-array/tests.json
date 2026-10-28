@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"nums": [7, 2, 9, 4, 6], "k": 2},
+      "expected": 7,
+      "explanation": "Sorted from largest to smallest the array is 9, 7, 6, 4, 2, so the 2nd largest is 7."
+    },
+    {
+      "input": {"nums": [5, 5, 1, 5, 3], "k": 3},
+      "expected": 5,
+      "explanation": "Sorted: 5, 5, 5, 3, 1. Equal values count separately, so the 3rd largest is still 5."
+    },
+    {
+      "input": {"nums": [-1, -8, -3], "k": 3},
+      "expected": -8,
+      "explanation": "With k equal to the length, the answer is the smallest value."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"nums": [1], "k": 1},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [2, 1], "k": 1},
+      "expected": 2
+    },
+    {
+      "input": {"nums": [2, 1], "k": 2},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [4, 4, 4, 4], "k": 3},
+      "expected": 4
+    },
+    {
+      "input": {"nums": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "k": 4},
+      "expected": 7
+    },
+    {
+      "input": {"nums": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1], "k": 7},
+      "expected": 4
+    },
+    {
+      "input": {"nums": [10000, -10000, 0, 10000, -10000], "k": 3},
+      "expected": 0
+    },
+    {
+      "input": {"nums": [-5, -2, -9, -1, -7, -3], "k": 2},
+      "expected": -2
+    },
+    {
+      "input": {"nums": [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9], "k": 5},
+      "expected": 7
+    },
+    {
+      "input": {"nums": [0, 0, 1, 0, 0], "k": 1},
+      "expected": 1
+    },
+    {
+      "input": {"nums": [6, 2, 8, 2, 6, 8, 1, 9], "k": 8},
+      "expected": 1
+    }
+  ]
+}

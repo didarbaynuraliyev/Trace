@@ -224,3 +224,13 @@ cd frontend && npx tsc --noEmit                                               # 
 ```
 
 All three must pass.
+
+To prove a Generator really separates complexities, write a deliberately slow solution somewhere outside the repository and judge it against the problem's full test set (examples, hidden tests and stress tests) with the real reference:
+
+```bash
+java -jar runner/build/libs/runner.jar check content/problems/<slug> /tmp/SlowSolution.java   # expect time_limit on a stress test
+```
+
+`verify` can't do this, because it uses `Solution.java` as both the reference and the submission.
+
+TypeScript tip: inside a loop, `const insight = !labelled && …; labelled ||= insight;` triggers error TS7022 (circular type inference). Annotate it: `const insight: boolean = …`.

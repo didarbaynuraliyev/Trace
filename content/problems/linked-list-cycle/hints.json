@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What does a loop look like from inside?",
+    "body": "Remembering every visited node answers the question, but costs O(n) memory. Without memory, how could two walkers moving through the same list tell whether it loops? Think of runners on a circular track."
+  },
+  {
+    "title": "A fast and a slow runner",
+    "body": "Watch both pointers until they are inside the loop.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "slow moves one node per step, fast moves two. Once both are on the loop, fast closes the distance by exactly one node per step, so it must land on slow rather than skip past it."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Start `slow` and `fast` at `head`.\n- While `fast != null && fast.next != null`: move `slow` one node and `fast` two nodes.\n- If they ever point to the same node, return `true`.\n- If the loop ends, `fast` reached `null`, so return `false`.\n\nTarget: **O(n)** time, **O(1)** space."
+  }
+]

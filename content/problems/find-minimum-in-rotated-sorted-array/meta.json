@@ -1,0 +1,13 @@
+{
+  "pattern": "Binary search: compare mid with the right end",
+  "complexity": { "time": "O(log n)", "space": "O(1)" },
+  "signature": {
+    "method": "findMin",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

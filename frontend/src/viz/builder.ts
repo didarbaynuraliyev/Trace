@@ -24,7 +24,7 @@ function setMark<K extends string | number>(table: MarkTable<K>, key: K, mark: M
   else table[key] = mark;
 }
 
-const list = (i: number | number[]) => (Array.isArray(i) ? i : [i]);
+const list = (i: number | readonly number[]): readonly number[] => (typeof i === 'number' ? [i] : i);
 const keyOf = (k: Scalar) => String(k);
 
 export function createViz(): Viz {

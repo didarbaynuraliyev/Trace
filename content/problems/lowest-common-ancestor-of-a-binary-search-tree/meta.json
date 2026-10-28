@@ -1,0 +1,17 @@
+{
+  "pattern": "BST walk: descend until p and q split",
+  "complexity": { "time": "O(h)", "space": "O(1)" },
+  "signature": {
+    "method": "lowestCommonAncestor",
+    "params": [
+      { "name": "root", "type": "TreeNode" },
+      { "name": "p", "type": "TreeNode" },
+      { "name": "q", "type": "TreeNode" }
+    ],
+    "returns": "TreeNode"
+  },
+  "supportClasses": ["TreeNode"],
+  "nodeRefs": { "p": "root", "q": "root" },
+  "output": "nodeValue",
+  "timeLimitMs": 2000
+}

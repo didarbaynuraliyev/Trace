@@ -1,0 +1,120 @@
+{
+  "examples": [
+    {
+      "input": {
+        "matrix": [[1, 4, 6, 9], [11, 15, 18, 22], [27, 30, 34, 41]],
+        "target": 18
+      },
+      "expected": true,
+      "explanation": "18 is in row 1, column 2."
+    },
+    {
+      "input": {
+        "matrix": [[-3, 0, 5], [8, 12, 14], [21, 25, 33], [40, 41, 47]],
+        "target": 26
+      },
+      "expected": false,
+      "explanation": "26 would sit between 25 and 33 in row 2, but no cell holds it."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {
+        "matrix": [[5]],
+        "target": 5
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "matrix": [[5]],
+        "target": 4
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "matrix": [[1, 3, 5, 7, 9]],
+        "target": 9
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "matrix": [[1], [3], [5], [7]],
+        "target": 4
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "matrix": [[1], [3], [5], [7]],
+        "target": 1
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "matrix": [[10, 20], [30, 40]],
+        "target": 5
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "matrix": [[10, 20], [30, 40]],
+        "target": 50
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "matrix": [[1, 2, 3], [10, 11, 12]],
+        "target": 6
+      },
+      "expected": false
+    },
+    {
+      "input": {
+        "matrix": [[-50, -40, -30], [-20, -10, 0], [10, 20, 30]],
+        "target": -10
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "matrix": [[-10000, 10000]],
+        "target": 10000
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "matrix": [
+          [0, 3, 6, 9, 12, 15, 18, 21],
+          [24, 27, 30, 33, 36, 39, 42, 45],
+          [48, 51, 54, 57, 60, 63, 66, 69],
+          [72, 75, 78, 81, 84, 87, 90, 93],
+          [96, 99, 102, 105, 108, 111, 114, 117],
+          [120, 123, 126, 129, 132, 135, 138, 141]
+        ],
+        "target": 141
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "matrix": [
+          [0, 3, 6, 9, 12, 15, 18, 21],
+          [24, 27, 30, 33, 36, 39, 42, 45],
+          [48, 51, 54, 57, 60, 63, 66, 69],
+          [72, 75, 78, 81, 84, 87, 90, 93],
+          [96, 99, 102, 105, 108, 111, 114, 117],
+          [120, 123, 126, 129, 132, 135, 138, 141]
+        ],
+        "target": 47
+      },
+      "expected": false
+    }
+  ]
+}

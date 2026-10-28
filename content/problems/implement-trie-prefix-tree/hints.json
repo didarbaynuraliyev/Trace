@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Why a list is too slow",
+    "body": "Keeping the words in a list means every `search` or `startsWith` compares against every stored word: O(n) per call. With 5·10⁴ words and 5·10⁴ queries that is billions of comparisons. Many words begin with the same letters. Can those shared beginnings be stored only once?"
+  },
+  {
+    "title": "Shared beginnings, shared nodes",
+    "body": "Watch the second word follow the first word's path until the two spellings disagree.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "\"nose\" reuses the nodes for \"n\" and \"no\" that \"note\" created, and only branches off at the first letter that differs."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Each node has 26 child links (one per letter) and a flag `end`.\n\n- `insert`: from the root, follow the link for each letter, creating a node when the link is empty. Set `end = true` on the last node.\n- `walk(text)`: follow the links; return `null` as soon as one is missing, otherwise the final node.\n- `search` = the walk reaches a node **and** that node has `end` set.\n- `startsWith` = the walk reaches a node.\n\nEvery call is **O(L)** for an argument of length `L`, independent of how many words are stored. Space is **O(total letters inserted)**."
+  }
+]

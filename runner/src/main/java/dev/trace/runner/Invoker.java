@@ -4,23 +4,31 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 
 final class Invoker {
+    record Prepared(Callable<Object> call, UnaryOperator<Object> finish) {
+        Object runNow() throws Exception {
+            return finish.apply(call.call());
+        }
+    }
+
     private Invoker() {
     }
 
-    static Callable<Object> prepare(Class<?> cls, Map<String, Object> spec, Map<String, Object> input, ClassLoader loader) {
-        if (isDesign(spec)) return Design.prepare(cls, Jobs.map(spec.get("design")), input, loader);
+    static Prepared prepare(Class<?> cls, Map<String, Object> spec, Map<String, Object> input, ClassLoader loader) {
+        if (isDesign(spec)) return new Prepared(Design.prepare(cls, Jobs.map(spec.get("design")), input, loader), UnaryOperator.identity());
         Map<String, Object> signature = Jobs.map(spec.get("signature"));
         Method method = method(cls, signature);
         Object[] args = Adapters.arguments(signature, spec, input, loader);
         if ("roundtrip".equals(spec.get("kind"))) return roundtrip(cls, spec, method, args);
         int inPlace = spec.get("inPlace") instanceof String name ? Adapters.index(signature, name) : -1;
-        return () -> {
+        Callable<Object> call = () -> {
             Object result = method.invoke(instance(cls), args);
-            return Adapters.output(spec, signature, inPlace >= 0 ? args[inPlace] : result, args);
+            return inPlace >= 0 ? args[inPlace] : result;
         };
+        return new Prepared(call, value -> Adapters.output(spec, signature, value, args));
     }
 
     static void validate(Class<?> cls, Map<String, Object> spec) {
@@ -66,11 +74,12 @@ final class Invoker {
         return "design".equals(spec.get("kind"));
     }
 
-    private static Callable<Object> roundtrip(Class<?> cls, Map<String, Object> spec, Method encode, Object[] args) {
+    private static Prepared roundtrip(Class<?> cls, Map<String, Object> spec, Method encode, Object[] args) {
         Map<String, Object> decodeSignature = decodeSignature(spec);
         Method decode = method(cls, decodeSignature);
         String type = Jobs.text(decodeSignature.get("returns"), "");
-        return () -> Adapters.emptyIfMissing(decode.invoke(instance(cls), encode.invoke(instance(cls), args)), type);
+        return new Prepared(() -> decode.invoke(instance(cls), encode.invoke(instance(cls), args)),
+                value -> Adapters.emptyIfMissing(value, type));
     }
 
     private static Map<String, Object> decodeSignature(Map<String, Object> spec) {

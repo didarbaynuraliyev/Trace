@@ -1,0 +1,84 @@
+{
+  "examples": [
+    {
+      "input": {
+        "lists": [[2, 5, 9], [1, 6], [3, 4, 8]]
+      },
+      "expected": [1, 2, 3, 4, 5, 6, 8, 9],
+      "explanation": "All eight values in sorted order, taken one at a time from whichever list has the smallest front."
+    },
+    {
+      "input": {
+        "lists": [[4], [], [1, 4, 7]]
+      },
+      "expected": [1, 4, 4, 7],
+      "explanation": "The empty list adds nothing, and the two 4s both end up in the result."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"lists": []},
+      "expected": []
+    },
+    {
+      "input": {
+        "lists": [[]]
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "lists": [[], []]
+      },
+      "expected": []
+    },
+    {
+      "input": {
+        "lists": [[-3]]
+      },
+      "expected": [-3]
+    },
+    {
+      "input": {
+        "lists": [[1, 1, 1], [1, 1]]
+      },
+      "expected": [1, 1, 1, 1, 1]
+    },
+    {
+      "input": {
+        "lists": [[5], [4], [3], [2], [1]]
+      },
+      "expected": [1, 2, 3, 4, 5]
+    },
+    {
+      "input": {
+        "lists": [[-10000, -5, 0, 10000], [-10000, 10000]]
+      },
+      "expected": [-10000, -10000, -5, 0, 10000, 10000]
+    },
+    {
+      "input": {
+        "lists": [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+      },
+      "expected": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    {
+      "input": {
+        "lists": [[1, 10, 20], [2, 11], [], [3, 12, 21, 30], [0]]
+      },
+      "expected": [0, 1, 2, 3, 10, 11, 12, 20, 21, 30]
+    },
+    {
+      "input": {
+        "lists": [[], [7, 8, 9], []]
+      },
+      "expected": [7, 8, 9]
+    },
+    {
+      "input": {
+        "lists": [[0, 3, 6, 9, 12], [1, 4, 7, 10], [2, 5, 8, 11], [-1], [13, 14], [6, 6, 6], [], [-7, 20], [5], [9, 9]]
+      },
+      "expected": [-7, -1, 0, 1, 2, 3, 4, 5, 5, 6, 6, 6, 6, 7, 8, 9, 9, 9, 10, 11, 12, 13, 14, 20]
+    }
+  ]
+}

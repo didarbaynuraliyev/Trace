@@ -1,0 +1,14 @@
+{
+  "pattern": "Binary search over a flattened index",
+  "complexity": { "time": "O(log(m·n))", "space": "O(1)" },
+  "signature": {
+    "method": "searchMatrix",
+    "params": [
+      { "name": "matrix", "type": "int[][]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

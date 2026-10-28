@@ -1,0 +1,13 @@
+{
+  "pattern": "Backtracking: one queen per row, sets for columns and diagonals",
+  "complexity": { "time": "O(n!)", "space": "O(n²)" },
+  "signature": {
+    "method": "solveNQueens",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "List<List<String>>"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

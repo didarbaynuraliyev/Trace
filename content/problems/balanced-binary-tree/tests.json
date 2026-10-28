@@ -1,0 +1,73 @@
+{
+  "examples": [
+    {
+      "input": {"root": [10, 5, 15, 3, 7, null, 20, 1]},
+      "expected": true,
+      "explanation": "At every node the two sides differ in height by at most one. The largest gaps are at 3, 5 and 15, each exactly one."
+    },
+    {
+      "input": {"root": [1, 2, 3, 4, null, null, 5, 6, null, null, 7]},
+      "expected": false,
+      "explanation": "Both sides of the root are three tall, yet node 2 has a two-node chain on its left and nothing on its right."
+    },
+    {
+      "input": {"root": []},
+      "expected": true,
+      "explanation": "An empty tree has no node that could be out of balance."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"root": [1]},
+      "expected": true
+    },
+    {
+      "input": {"root": [1, 2]},
+      "expected": true
+    },
+    {
+      "input": {"root": [1, 2, null, 3]},
+      "expected": false
+    },
+    {
+      "input": {"root": [1, null, 2, null, 3]},
+      "expected": false
+    },
+    {
+      "input": {"root": [1, 2, 17, 3, 10, 18, 25, 4, 7, 11, 14, 19, 22, 26, 29, 5, 6, 8, 9, 12, 13, 15, 16, 20, 21, 23, 24, 27, 28, 30, 31]},
+      "expected": true
+    },
+    {
+      "input": {
+        "root": [-100, -93, 47, -86, -2, 54, -98, -79, -30, 5, 33, 61, 89, -91, -77, -72, -44, -23, -9, 12, 26, 40, null, 68, 82, 96, null, -84, null, null, null, -65, -51, -37, null, -16, null, null, null, 19, null, null, null, null, null, 75, null, null, null, null, null, null, null, -58]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "root": [0, -97, -95, -90, -6, -88, -60, -83, -34, 1, 29, -81, -67, -53, null, -76, -48, -27, -13, 8, 22, 36, null, -74, null, null, null, null, null, -69, -55, -41, null, -20, null, null, null, 15, null, null, null, null, null, null, null, -62]
+      },
+      "expected": false
+    },
+    {
+      "input": {"root": [1, 10, 2, 11, 14, 3, null, 12, 13, 15, 16, 4, null, null, null, null, null, null, null, null, null, 5]},
+      "expected": false
+    },
+    {
+      "input": {
+        "root": [-4595, -4792, -784, -4051, 9830, 5553, 8315, null, null, null, null, 6550, -6206, -6616, -333, -5252, -8884, 1181, null, -5046, null, null, null, null, 4788, -4298, -9239, -4080, 9570, null, null, 4642, -9908, 7028, -8861, 8088, -1294, null, null, null, null, null, null, 8036, -1900, 2083, -8382, null, null, 7223, 418, 9350, -4761, 8727, -1816, -5625, 5832, null, -445, -3051, -5452, null, null, 9788, null, null, -7920, null, null, 4392, null, null, -1573, null, null, null, 9042, null, null, -9744, 8775, null, null, null, null, -7912, null, null, null, null, null, null, -5436]
+      },
+      "expected": false
+    },
+    {
+      "input": {"root": [-65, 56, -80, 79, -88, null, null, 41, -88, 0, -21, 7, 81, null, null, null, null, null, null, null, null, -54]},
+      "expected": false
+    },
+    {
+      "input": {
+        "root": [-96, -89, -59, -82, 58, -52, 32, -75, 9, 65, -87, -45, 4, 39, 67, -68, -19, 16, 44, 72, 100, -80, -66, -38, -10, 11, 25, 46, 60, 74, null, -61, -33, -12, 2, 23, 37, 51, null, 79, 93, -94, null, -73, null, null, null, -31, -17, -3, null, 18, null, null, null, 53, null, null, null, null, null, -54, -40, -26, null, -5, null, null, null, 30, null, null, null, null, null, 86, null, null, null, null, null, null, null, -24, null, null, null, null, null, null, null, null, null, -47]
+      },
+      "expected": true
+    }
+  ]
+}

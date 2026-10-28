@@ -1,0 +1,13 @@
+{
+  "pattern": "Backtracking on open and close counts",
+  "complexity": { "time": "O(4ⁿ / √n)", "space": "O(n) besides the output" },
+  "signature": {
+    "method": "generateParenthesis",
+    "params": [
+      { "name": "n", "type": "int" }
+    ],
+    "returns": "List<String>"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

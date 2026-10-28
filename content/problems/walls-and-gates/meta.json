@@ -1,0 +1,12 @@
+{
+  "pattern": "Multi-source BFS from every gate at once",
+  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "signature": {
+    "method": "wallsAndGates",
+    "params": [{ "name": "rooms", "type": "int[][]" }],
+    "returns": "void"
+  },
+  "inPlace": "rooms",
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

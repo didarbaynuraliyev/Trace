@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "input": {"root": [6, 3, 8, null, 5, 7]},
+      "expected": [6, 3, 8, null, 5, 7],
+      "explanation": "deserialize(serialize(root)) must rebuild this exact tree: 3 has only a right child and 8 has only a left child, so the string has to record where children are missing."
+    },
+    {
+      "input": {"root": []},
+      "expected": [],
+      "explanation": "An empty tree must come back empty."
+    },
+    {
+      "input": {"root": [-12, null, 40, 9]},
+      "expected": [-12, null, 40, 9],
+      "explanation": "Negative and multi-digit values have to survive the round trip too."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"root": [1]},
+      "expected": [1]
+    },
+    {
+      "input": {"root": [1, 2]},
+      "expected": [1, 2]
+    },
+    {
+      "input": {"root": [1, null, 2]},
+      "expected": [1, null, 2]
+    },
+    {
+      "input": {"root": [-1000, 1000]},
+      "expected": [-1000, 1000]
+    },
+    {
+      "input": {"root": [0, 0, 0]},
+      "expected": [0, 0, 0]
+    },
+    {
+      "input": {"root": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]},
+      "expected": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    },
+    {
+      "input": {"root": [5, 4, null, 3, null, 2, null, 1]},
+      "expected": [5, 4, null, 3, null, 2, null, 1]
+    },
+    {
+      "input": {"root": [1, null, 2, 3, null, null, 4, 5]},
+      "expected": [1, null, 2, 3, null, null, 4, 5]
+    },
+    {
+      "input": {"root": [7, -7, 7, -7, 7, -7, 7]},
+      "expected": [7, -7, 7, -7, 7, -7, 7]
+    },
+    {
+      "input": {"root": [100, -50, null, 25, -75, null, null, null, 12]},
+      "expected": [100, -50, null, 25, -75, null, null, null, 12]
+    },
+    {
+      "input": {"root": [1, 2, 3, null, null, 4, 5, 6, 7]},
+      "expected": [1, 2, 3, null, null, 4, 5, 6, 7]
+    },
+    {
+      "input": {"root": [-1, -1, -1, null, -1, -1]},
+      "expected": [-1, -1, -1, null, -1, -1]
+    }
+  ]
+}

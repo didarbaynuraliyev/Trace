@@ -3,6 +3,7 @@ package dev.trace.runner;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -22,6 +23,20 @@ final class Verify {
         boolean ok = report(problem.getFileName().toString(), result);
         if (ok && fill) fill(problem, testsJson, Jobs.maps(result.get("tests")));
         return ok ? 0 : 1;
+    }
+
+    static int check(Path problem, Path solution) throws Exception {
+        Map<String, Object> meta = Json.parseObject(Files.readString(problem.resolve("meta.json")));
+        Map<String, Object> testsJson = Json.parseObject(Files.readString(problem.resolve("tests.json")));
+        Path job = stage(problem, JobSpecs.of(meta, JobSpecs.labelled(testsJson), "submit", false));
+        Files.copy(solution, job.resolve("user/Solution.java"), StandardCopyOption.REPLACE_EXISTING);
+        Map<String, Object> result = Judge.run(job).result();
+        for (Map<String, Object> t : Jobs.maps(result.get("tests"))) {
+            log.info("{}: {} {} ms", t.get("label"), t.get("status"), t.get("timeMs"));
+        }
+        log.info("{} against {}: {} {}", solution.getFileName(), problem.getFileName(), result.get("status"),
+                result.getOrDefault("message", ""));
+        return "accepted".equals(result.get("status")) ? 0 : 1;
     }
 
     private static Path stage(Path problem, Map<String, Object> spec) throws IOException {

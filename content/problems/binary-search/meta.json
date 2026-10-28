@@ -1,0 +1,14 @@
+{
+  "pattern": "Binary search: halve the window each step",
+  "complexity": { "time": "O(log n)", "space": "O(1)" },
+  "signature": {
+    "method": "search",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

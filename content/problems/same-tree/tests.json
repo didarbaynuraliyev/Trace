@@ -1,0 +1,74 @@
+{
+  "examples": [
+    {
+      "input": {"p": [4, 2, 6, 1, 3], "q": [4, 2, 6, 1, 3]},
+      "expected": true,
+      "explanation": "Every position holds the same value in both trees, and no position is filled in only one of them."
+    },
+    {
+      "input": {"p": [1, 2], "q": [1, null, 2]},
+      "expected": false,
+      "explanation": "Both trees hold 1 and 2, but 2 is the left child in p and the right child in q."
+    },
+    {
+      "input": {"p": [7, 3, 9, 1, null, null, 4], "q": [7, 3, 9, 1, null, null, 5]},
+      "expected": false,
+      "explanation": "The shapes agree and the whole left side matches, but the right child of 9 is 4 in p and 5 in q."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"p": [], "q": []},
+      "expected": true
+    },
+    {
+      "input": {"p": [1], "q": []},
+      "expected": false
+    },
+    {
+      "input": {"p": [], "q": [1]},
+      "expected": false
+    },
+    {
+      "input": {"p": [5], "q": [5]},
+      "expected": true
+    },
+    {
+      "input": {"p": [5], "q": [-5]},
+      "expected": false
+    },
+    {
+      "input": {"p": [1, 2, 3], "q": [1, 3, 2]},
+      "expected": false
+    },
+    {
+      "input": {
+        "p": [-9598, 2872, 7238, 9434, 5510, -3253, 1956, 9706, 9093, null, null, -3108, -387, 3642, 5788, 942, -8410, -2136, -686, 984, -3650, -6265, -3016, -3193, -3196, 37, null, 5123, -3724, -1229, 8301, null, 6379, -8423, null, -3666, 2202, 2474, -4230, 6323, 1426, null, null, null, null, null, null, null, 1325, -264, -1519, null, null, null, 8997, null, -4051, null, null, null, null, -7771, -3977, null, null, 4249, 7892, null, null, -6330, null, 3149, 28, null, null, null, null, null, null, null, null, -9325, null, 8161, 7017, null, 7745, null, 3220, null, -2295, null, -2564, 7725, null, 126, null, null, -5390, null, null, 740, 3041],
+        "q": [-9598, 2872, 7238, 9434, 5510, -3253, 1956, 9706, 9093, null, null, -3108, -387, 3642, 5788, 942, -8410, -2136, -686, 984, -3650, -6265, -3016, -3193, -3196, 37, null, 5123, -3724, -1229, 8301, null, 6379, -8423, null, -3666, 2202, 2474, -4230, 6323, 1426, null, null, null, null, null, null, null, 1325, -264, -1519, null, null, null, 8997, null, -4051, null, null, null, null, -7771, -3977, null, null, 4249, 7892, null, null, -6330, null, 3149, 28, null, null, null, null, null, null, null, null, -9325, null, 8161, 7017, null, 7745, null, 3220, null, -2295, null, -2564, 7725, null, 126, null, null, -5390, null, null, 740, 3041]
+      },
+      "expected": true
+    },
+    {
+      "input": {
+        "p": [-9598, 2872, 7238, 9434, 5510, -3253, 1956, 9706, 9093, null, null, -3108, -387, 3642, 5788, 942, -8410, -2136, -686, 984, -3650, -6265, -3016, -3193, -3196, 37, null, 5123, -3724, -1229, 8301, null, 6379, -8423, null, -3666, 2202, 2474, -4230, 6323, 1426, null, null, null, null, null, null, null, 1325, -264, -1519, null, null, null, 8997, null, -4051, null, null, null, null, -7771, -3977, null, null, 4249, 7892, null, null, -6330, null, 3149, 28, null, null, null, null, null, null, null, null, -9325, null, 8161, 7017, null, 7745, null, 3220, null, -2295, null, -2564, 7725, null, 126, null, null, -5390, null, null, 740, 3041],
+        "q": [-9598, 2872, 7238, 9434, 5510, -3253, 1956, 9706, 9093, null, null, -3108, -387, 3642, 5788, 942, -8410, -2136, -686, 984, -3650, -6265, -3016, -3193, -3196, 37, null, 5123, -3724, -1229, 8301, null, 6379, -8423, null, -3666, 2202, 2474, -4230, 6323, 1426, null, null, null, null, null, null, null, 1325, -264, -1519, null, null, null, 8997, null, -4051, null, null, null, null, -7771, -3977, null, null, 4249, 7892, null, null, -6330, null, 3149, 28, null, null, null, null, null, null, null, null, -9325, null, 8161, 7017, null, 7745, null, 3220, null, -2295, null, -2564, 7725, null, 126, null, null, -5390, null, null, 740, 3042]
+      },
+      "expected": false
+    },
+    {
+      "input": {"p": [0, 0, 0, 0, null, 0], "q": [0, 0, 0, null, 0, 0]},
+      "expected": false
+    },
+    {
+      "input": {
+        "p": [-81, -23, -94, 34, -63, -75, -86, null, -26, null, null, 19, -49, 38, -6, -75, null, 59, 22, null, null, 34, null, -38, -59, null, null, null, null, null, 83, -15, 34, 16, null, null, null, null, null, 97, null, -99, -4, null, null, -51, -98, null, null, null, null, 25, null, -73, -4, -100, 65, null, 99, null, 80, null, -96, -67, null, -91, null, null, null, null, -53, null, null, null, null, 92, 66],
+        "q": [-81, -23, -94, 34, -63, -75, -86, null, -26, null, null, 19, -49, 38, -6, -75, null, 59, 22, null, null, 34, null, -38, -59, null, 7, null, null, null, 83, -15, 34, 16, null, null, null, null, null, null, null, 97, null, -99, -4, null, null, -51, -98, null, null, null, null, 25, null, -73, -4, -100, 65, null, 99, null, 80, null, -96, -67, null, -91, null, null, null, null, -53, null, null, null, null, 92, 66]
+      },
+      "expected": false
+    },
+    {
+      "input": {"p": [-10000, 10000], "q": [-10000, 10000]},
+      "expected": true
+    }
+  ]
+}

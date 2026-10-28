@@ -1,0 +1,19 @@
+[
+  {
+    "title": "You only ever need the middle",
+    "body": "Keeping the numbers fully sorted means sorting or shifting on every call, which is **O(n)** or worse each time. The median only depends on one or two values: the largest of the smaller half and the smallest of the larger half. What structures give you exactly those two values instantly?"
+  },
+  {
+    "title": "Two halves, two roots",
+    "body": "Watch where each new number travels, and what the median is read from.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A max-heap holds the smaller half and a min-heap the larger half. Their roots are the two values next to the middle, so the median is read straight from the tops."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- `low`: max-heap with the smaller half. `high`: min-heap with the larger half. Keep `low.size()` equal to `high.size()` or one more.\n- `addNum(num)`: push `num` into `low`, then move `low`'s root into `high`. If `high` is now bigger, move `high`'s root back into `low`.\n- `findMedian()`: an odd count returns `low`'s root; an even count returns the average of both roots.\n\nTarget: **O(log n)** per `addNum`, **O(1)** per `findMedian`, **O(n)** space."
+  }
+]

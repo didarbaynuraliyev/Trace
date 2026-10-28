@@ -1,0 +1,13 @@
+{
+  "pattern": "Monotonic stack: days waiting for a warmer one",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "dailyTemperatures",
+    "params": [
+      { "name": "temperatures", "type": "int[]" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

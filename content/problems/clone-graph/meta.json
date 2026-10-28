@@ -1,0 +1,13 @@
+{
+  "pattern": "BFS with an original → copy map",
+  "complexity": { "time": "O(V + E)", "space": "O(V)" },
+  "signature": {
+    "method": "cloneGraph",
+    "params": [{ "name": "node", "type": "Node" }],
+    "returns": "Node"
+  },
+  "supportClasses": ["GraphNode"],
+  "distinctFrom": "node",
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

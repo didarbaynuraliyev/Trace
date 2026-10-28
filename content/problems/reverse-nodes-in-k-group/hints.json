@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One group is a list you already know how to reverse",
+    "body": "Reversing a whole list flips every arrow. Here you flip the arrows of just `k` nodes, then reconnect the group to what comes before and after it. Before reversing anything, how do you know a full group of `k` nodes is still there? And which node does the group need to stay attached to on each side?"
+  },
+  {
+    "title": "Reverse inside fixed borders",
+    "body": "Watch the first arrow of the first group flip.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The group is checked to have k nodes first. Then prev starts at groupNext instead of null, so the first node of the group immediately points past the group and nothing gets lost."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Use a dummy node and `groupPrev = dummy`. Repeat:\n\n1. Walk `k` steps from `groupPrev` to find `kth`. If the list ends first, stop.\n2. `groupNext = kth.next`. Reverse the group with `prev = groupNext`, `curr = groupPrev.next`, until `curr == groupNext`.\n3. Remember `first = groupPrev.next` (now the group's last node), set `groupPrev.next = kth`, then `groupPrev = first`.\n\nReturn `dummy.next`. **O(n)** time, **O(1)** extra space."
+  }
+]

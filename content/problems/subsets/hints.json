@@ -1,0 +1,19 @@
+[
+  {
+    "title": "One question per number",
+    "body": "Building a subset means answering one small question for every element: is it in, or is it out? How many different ways are there to answer all `n` questions, and how could you walk through every one of them?"
+  },
+  {
+    "title": "Branch, then undo",
+    "body": "Watch the search reach its first full subset and then step back one level.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "After exploring everything that contains 9, the search removes 9 from the path and explores the same prefix without it. Every number splits the search in two, so each subset is reached exactly once."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Write `backtrack(index, path)`:\n\n- If `index == n`, every number has been decided: add a **copy** of `path` to the answer.\n- Otherwise add `nums[index]` to `path` and recurse with `index + 1`.\n- Remove it again and recurse with `index + 1` a second time.\n\nThere are `2ⁿ` subsets and copying one costs up to `n`, so the target is **O(n · 2ⁿ)** time and **O(n)** extra space besides the output."
+  }
+]

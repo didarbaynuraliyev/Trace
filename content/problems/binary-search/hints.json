@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Use the order",
+    "body": "Checking every element works, but it costs **O(n)** and ignores that the array is sorted. Pick one element in the middle and compare it with `target`. What does that single comparison tell you about *every* element on one side of it?"
+  },
+  {
+    "title": "One comparison, half the array",
+    "body": "Watch the shaded window of candidates after the first comparison.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "nums[mid] = 18 is already bigger than 12, and everything to its right is bigger still, so the whole right half is ruled out in one step."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a window `[lo, hi]` that must contain `target` if it exists, starting with the whole array. While `lo ≤ hi`:\n\n- `mid = lo + (hi - lo) / 2`.\n- If `nums[mid] == target`, return `mid`.\n- If `nums[mid] < target`, the answer is to the right: `lo = mid + 1`.\n- Otherwise it is to the left: `hi = mid - 1`.\n\nWhen the window is empty, return `-1`. Target: **O(log n)** time, **O(1)** space."
+  }
+]

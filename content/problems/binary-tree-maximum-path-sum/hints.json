@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where does a path turn?",
+    "body": "Every path has exactly one highest node, where it can bend from the left branch into the right one. If you knew, for each child, the best sum of a path that *starts at that child and goes only downward*, how would you score the best path whose highest node is the current one? And what should the current node report to its own parent?"
+  },
+  {
+    "title": "Two different numbers per node",
+    "body": "Watch a node score a bent path but report only one branch upward.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "At 2, the path 7 → 2 → 8 is scored with both children, but the parent can extend only one branch, so 2 returns 2 + max(7, 8)."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Post-order DFS, `gain(node)` = best sum of a downward path starting at `node`:\n\n- `left = max(0, gain(node.left))`, `right = max(0, gain(node.right))`: a negative branch is dropped.\n- Update `best = max(best, node.val + left + right)`: the best path that peaks here.\n- Return `node.val + max(left, right)`.\n\nStart `best` at `Integer.MIN_VALUE` so all-negative trees work. Target: **O(n)** time, **O(h)** stack space."
+  }
+]

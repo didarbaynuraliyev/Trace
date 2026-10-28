@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Two jobs, two structures",
+    "body": "A hash map answers \"what is the value for this key?\" in O(1), but it has no idea which key was used longest ago. Keeping keys in order of use solves that, until you have to move a key from the middle of the order to the end. What kind of list lets you remove a node from the middle in O(1) if you already hold a reference to it?"
+  },
+  {
+    "title": "Keep the nodes in order of use",
+    "body": "The map points at nodes of a doubly linked list. Watch where a key goes after it is used, and which one is evicted.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Every use moves a node to the right end, just before tail. So the node right after head is always the least recently used one, and it is the one to evict."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a `HashMap<Integer, Node>` and a doubly linked list with dummy `head` and `tail`; each node stores its key and value.\n\n- `get`: look the node up; if missing return -1, otherwise unlink it, append it before `tail` and return its value.\n- `put` on an existing key: update the value, unlink, append.\n- `put` on a new key: if the map is full, unlink `head.next` and remove its key from the map. Then create the node, map it, append it.\n\nUnlink and append are four pointer changes each, so every operation is **O(1)**; space is **O(capacity)**."
+  }
+]
