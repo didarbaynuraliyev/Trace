@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Use the order",
+    "body": "Checking every pair is **O(n²)**, and the hash-map trick from Two Sum needs **O(n)** memory. The array is sorted, though. Add the smallest and the largest value. If the result is too small, can the smallest value be part of *any* valid pair?"
+  },
+  {
+    "title": "Rule out one end at a time",
+    "body": "Watch the first comparison: the two ends are added, the sum is compared with the target, and one end is ruled out for good.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "1 + 11 = 12 is too big. 11 is too large even with the smallest partner, so it can be dropped and r moves left."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Start with `l = 0` and `r = n - 1`. While `l < r`:\n\n- `sum = numbers[l] + numbers[r]`.\n- If `sum == target`, return `[l + 1, r + 1]`.\n- If `sum < target`, move `l` right: `numbers[l]` is too small for every partner left.\n- If `sum > target`, move `r` left: `numbers[r]` is too big for every partner left.\n\nTarget: **O(n)** time, **O(1)** space."
+  }
+]

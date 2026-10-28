@@ -1,0 +1,14 @@
+{
+  "pattern": "Monotonic deque: drop values that can never win",
+  "complexity": { "time": "O(n)", "space": "O(k)" },
+  "signature": {
+    "method": "maxSlidingWindow",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

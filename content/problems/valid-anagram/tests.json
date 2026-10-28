@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "input": {"s": "dusty", "t": "study"},
+      "expected": true,
+      "explanation": "Both words use d, s, t, u and y exactly once each."
+    },
+    {
+      "input": {"s": "apple", "t": "paper"},
+      "expected": false,
+      "explanation": "Same length, but \"paper\" needs an r that \"apple\" doesn't have."
+    },
+    {
+      "input": {"s": "aacc", "t": "ccac"},
+      "expected": false,
+      "explanation": "t has three c's while s has only two."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "a", "t": "a"},
+      "expected": true
+    },
+    {
+      "input": {"s": "a", "t": "b"},
+      "expected": false
+    },
+    {
+      "input": {"s": "ab", "t": "a"},
+      "expected": false
+    },
+    {
+      "input": {"s": "a", "t": "aa"},
+      "expected": false
+    },
+    {
+      "input": {"s": "zzzz", "t": "zzzz"},
+      "expected": true
+    },
+    {
+      "input": {"s": "abcdefghijklmnopqrstuvwxyz", "t": "zyxwvutsrqponmlkjihgfedcba"},
+      "expected": true
+    },
+    {
+      "input": {"s": "xyzx", "t": "xzyy"},
+      "expected": false
+    },
+    {
+      "input": {"s": "aabbcc", "t": "abcabc"},
+      "expected": true
+    },
+    {
+      "input": {"s": "aabbcc", "t": "aabbcd"},
+      "expected": false
+    },
+    {
+      "input": {"s": "ab", "t": "ba"},
+      "expected": true
+    },
+    {
+      "input": {"s": "mississippi", "t": "ssimipsipis"},
+      "expected": true
+    },
+    {
+      "input": {"s": "mississippi", "t": "ssimipsipps"},
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { Json } from '../api/types';
+import { ErrorBox, Spinner } from '../components/ui';
+import type { TraceFn } from '../viz/api';
+import { loadTrace } from '../viz/registry';
+import { framesUntil, runTrace } from '../viz/run';
+import { Player } from '../viz/view/Player';
+
+export function ReferencePlayer({
+  slug,
+  input,
+  code,
+  until,
+  autoPlay = false,
+  title,
+}: {
+  slug: string;
+  input: Record<string, Json>;
+  code?: string;
+  until?: string | null;
+  autoPlay?: boolean;
+  title?: string;
+}) {
+  const [trace, setTrace] = useState<TraceFn<unknown> | null | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+    setTrace(undefined);
+    loadTrace(slug)
+      .then((fn) => !cancelled && setTrace(() => fn))
+      .catch(() => !cancelled && setTrace(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
+
+  const inputKey = JSON.stringify(input);
+  const run = useMemo(() => (trace ? runTrace(trace, JSON.parse(inputKey) as unknown) : null), [trace, inputKey]);
+  const frames = useMemo(() => {
+    if (!run) return [];
+    return until === undefined ? run.frames : framesUntil(run.frames, until);
+  }, [run, until]);
+
+  if (trace === undefined) return <Spinner label="Preparing the animation" />;
+  if (trace === null) return <p className="text-sm text-fg-3">There is no animation for this problem yet.</p>;
+  if (run?.error) {
+    return <ErrorBox message={`The animation can't run on this input: ${run.error}. Check that it follows the constraints.`} />;
+  }
+  return <Player frames={frames} code={code} autoPlay={autoPlay} title={title} />;
+}

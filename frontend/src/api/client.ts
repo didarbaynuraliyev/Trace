@@ -1,0 +1,53 @@
+import type {
+  Attempt,
+  Json,
+  JudgeResult,
+  ProblemDetail,
+  Progress,
+  ProgressUpdate,
+  Roadmap,
+  SystemInfo,
+  TraceResult,
+} from './types';
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`, {
+      ...init,
+      headers: { 'Content-Type': 'application/json', ...init?.headers },
+    });
+  } catch {
+    throw new ApiError('Cannot reach the Trace server. Is it running?', 0);
+  }
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw new ApiError(body?.message ?? `Request failed (${response.status})`, response.status);
+  return body as T;
+}
+
+const post = <T>(path: string, body: unknown) => request<T>(path, { method: 'POST', body: JSON.stringify(body) });
+const slugPath = (slug: string) => `/problems/${encodeURIComponent(slug)}`;
+
+export const api = {
+  roadmap: () => request<Roadmap>('/roadmap'),
+  system: () => request<SystemInfo>('/system'),
+  problem: (slug: string) => request<ProblemDetail>(slugPath(slug)),
+  progress: (slug: string) => request<Progress>(`${slugPath(slug)}/progress`),
+  updateProgress: (slug: string, update: ProgressUpdate) =>
+    request<Progress>(`${slugPath(slug)}/progress`, { method: 'PUT', body: JSON.stringify(update) }),
+  attempts: (slug: string) => request<Attempt[]>(`${slugPath(slug)}/attempts`),
+  run: (slug: string, code: string, customInputs: Record<string, Json>[]) =>
+    post<JudgeResult>(`${slugPath(slug)}/run`, { code, customInputs }),
+  submit: (slug: string, code: string) => post<JudgeResult>(`${slugPath(slug)}/submit`, { code }),
+  trace: (slug: string, code: string, input: Record<string, Json>) =>
+    post<TraceResult>(`${slugPath(slug)}/trace`, { code, input }),
+};

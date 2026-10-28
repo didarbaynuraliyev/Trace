@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Three kinds of groups",
+    "body": "There are 9 rows, 9 columns and 9 boxes, and every filled cell belongs to exactly one of each. Rescanning a cell's row, column and box for every digit works, but repeats a lot of reading. What could you remember about each group so that a repeat is noticed the moment it appears?"
+  },
+  {
+    "title": "File every digit three times",
+    "body": "Watch the first few digits being recorded. Pay attention to how a cell finds its box.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each digit goes into the set of its row, its column and its box, where box = (r / 3) · 3 + c / 3. A digit that is already in any of the three sets is a repeat."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Keep 27 hash sets: `rows[9]`, `cols[9]`, `boxes[9]`.\n- Scan every cell and skip `'.'`.\n- Compute `box = (r / 3) * 3 + c / 3`.\n- If the digit is already in `rows[r]`, `cols[c]` or `boxes[box]`, return `false`. Otherwise add it to all three.\n- Return `true` after the scan.\n\nTarget: one pass, **O(n²)** time and space for an `n × n` board. For the fixed 9 × 9 board that is constant."
+  }
+]

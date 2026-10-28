@@ -1,0 +1,14 @@
+{
+  "pattern": "Two pointers: shrink a sorted window",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "twoSum",
+    "params": [
+      { "name": "numbers", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

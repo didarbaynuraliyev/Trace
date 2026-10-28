@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Don't restart from scratch",
+    "body": "A brute force picks every start and extends until it hits a repeat, redoing almost the same work for neighbouring starts. Suppose the substring from `left` to `right` has no repeats and `s[right + 1]` is a character already inside it. Which starts can you rule out immediately, without trying them?"
+  },
+  {
+    "title": "Jump past the old copy",
+    "body": "Watch the window grow until a character comes back while its earlier copy is still inside the window.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Any window that still contains the earlier copy is invalid, so the left edge jumps straight past it. Remembering where each character was last seen makes the jump instant."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a window `[left, right]` with no repeats and a map `lastSeen` from character to its latest index.\n\n- For each `right`, look up `s[right]` in `lastSeen`.\n- If its last index is **inside** the window (`≥ left`), move `left` to that index `+ 1`. If it's left of the window, ignore it: it's stale.\n- Store `s[right] → right` and update `best = max(best, right - left + 1)`.\n\nTarget: **O(n)** time, **O(min(n, alphabet))** space."
+  }
+]

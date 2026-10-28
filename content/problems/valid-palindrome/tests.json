@@ -1,0 +1,85 @@
+{
+  "examples": [
+    {
+      "input": {"s": "Was it a rat I saw?"},
+      "expected": true,
+      "explanation": "Keeping only letters and digits in lowercase gives \"wasitaratisaw\", which is the same in both directions."
+    },
+    {
+      "input": {"s": "Race, the car"},
+      "expected": false,
+      "explanation": "Cleaned up it becomes \"racethecar\". The first four letters mirror the last four, but the fifth letter from the left is 't' and the fifth from the right is 'h'."
+    },
+    {
+      "input": {"s": ". , !"},
+      "expected": true,
+      "explanation": "There are no letters or digits at all. The cleaned string is empty, and an empty string is a palindrome."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "a"},
+      "expected": true
+    },
+    {
+      "input": {"s": " "},
+      "expected": true
+    },
+    {
+      "input": {"s": "ab"},
+      "expected": false
+    },
+    {
+      "input": {"s": "Aa"},
+      "expected": true
+    },
+    {
+      "input": {"s": "9z"},
+      "expected": false
+    },
+    {
+      "input": {"s": "a_"},
+      "expected": true
+    },
+    {
+      "input": {"s": "_a_b_"},
+      "expected": false
+    },
+    {
+      "input": {"s": "....a"},
+      "expected": true
+    },
+    {
+      "input": {"s": "8,8"},
+      "expected": true
+    },
+    {
+      "input": {"s": "12321"},
+      "expected": true
+    },
+    {
+      "input": {"s": "a1b2c1a"},
+      "expected": false
+    },
+    {
+      "input": {"s": "No lemon, no melon"},
+      "expected": true
+    },
+    {
+      "input": {"s": "x\\'\"X"},
+      "expected": true
+    },
+    {
+      "input": {"s": "Abc1x1CbA"},
+      "expected": true
+    },
+    {
+      "input": {"s": "abca"},
+      "expected": false
+    },
+    {
+      "input": {"s": "Step on no pets!"},
+      "expected": true
+    }
+  ]
+}

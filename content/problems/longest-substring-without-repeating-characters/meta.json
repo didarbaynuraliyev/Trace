@@ -1,0 +1,13 @@
+{
+  "pattern": "Sliding window: jump the left edge past the repeat",
+  "complexity": { "time": "O(n)", "space": "O(min(n, m))" },
+  "signature": {
+    "method": "lengthOfLongestSubstring",
+    "params": [
+      { "name": "s", "type": "String" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

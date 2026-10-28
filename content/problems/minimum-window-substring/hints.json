@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Valid windows have a shape",
+    "body": "If a window `[left, right]` covers `t`, then any window that extends further to the right also covers `t`. So for each `left`, there's a smallest `right` that works, and as `left` moves forward that `right` never moves back. How can you use that instead of restarting the search for every `left`?"
+  },
+  {
+    "title": "Grow, then squeeze",
+    "body": "Watch the window grow until it covers every letter of `t`, then tighten from the left.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Once every letter of t is covered, drop letters from the left while the window stays valid, recording each valid length. When a needed letter drops out, go back to growing on the right."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Count `t` into a map `target`. Let `need` be the number of distinct letters in `t`, and `have` the number of them the window covers with a high enough count.\n\n- Move `right`: if `s[right]` is in `target`, bump `window[s[right]]`. If it just reached `target[s[right]]`, then `have++`.\n- While `have == need`: record the window if it's the shortest so far, then remove `s[left]`. If its count drops below the target, `have--`. Move `left` forward.\n- Return the recorded window, or `\"\"` if none was found.\n\nTarget: **O(n + m)** time, **O(k)** space for `k` distinct letters."
+  }
+]

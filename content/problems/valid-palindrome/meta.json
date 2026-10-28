@@ -1,0 +1,13 @@
+{
+  "pattern": "Two pointers: walk inward from both ends",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "isPalindrome",
+    "params": [
+      { "name": "s", "type": "String" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

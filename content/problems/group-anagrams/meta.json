@@ -1,0 +1,13 @@
+{
+  "pattern": "Hash map: group by a canonical key",
+  "complexity": { "time": "O(n · k log k)", "space": "O(n · k)" },
+  "signature": {
+    "method": "groupAnagrams",
+    "params": [
+      { "name": "strs", "type": "String[]" }
+    ],
+    "returns": "List<List<String>>"
+  },
+  "compare": "unordered-deep",
+  "timeLimitMs": 2000
+}

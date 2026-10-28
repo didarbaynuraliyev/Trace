@@ -1,0 +1,85 @@
+{
+  "examples": [
+    {
+      "input": {"s1": "tea", "s2": "lovetoeat"},
+      "expected": true,
+      "explanation": "The last three letters of s2, \"eat\", are a rearrangement of \"tea\"."
+    },
+    {
+      "input": {"s1": "abc", "s2": "cbxab"},
+      "expected": false,
+      "explanation": "s2 contains a, b and c, but every block of length 3 also contains the x."
+    },
+    {
+      "input": {"s1": "aab", "s2": "babba"},
+      "expected": false,
+      "explanation": "s1 needs two a's next to one b. Every block of length 3 in s2 has only one a."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s1": "abcd", "s2": "abc"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "a", "s2": "a"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "a", "s2": "b"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "ab", "s2": "ba"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "zz", "s2": "zaz"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "abc", "s2": "aaaaaaaaaaaaaaaaabc"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "ba", "s2": "abxxxxxxxxx"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "xyz", "s2": "zyx"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "aabbcc", "s2": "abcabcabc"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "listen", "s2": "thesilentnight"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "night", "s2": "thingsnight"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "aaab", "s2": "abaabaa"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "qwerty", "s2": "ytrewzqwertzytrewz"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "abcdefghijklmnopqrstuvwxyz", "s2": "zyxwvutsrqponmlkjihgfedcbaa"},
+      "expected": true
+    },
+    {
+      "input": {"s1": "aaa", "s2": "aabaabaab"},
+      "expected": false
+    },
+    {
+      "input": {"s1": "cab", "s2": "ccaabb"},
+      "expected": false
+    }
+  ]
+}

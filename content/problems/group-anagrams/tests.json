@@ -1,0 +1,107 @@
+{
+  "examples": [
+    {
+      "input": {"strs": ["tops", "spot", "cat", "pots", "act", "dog"]},
+      "expected": [
+        ["tops", "spot", "pots"],
+        ["cat", "act"],
+        ["dog"]
+      ],
+      "explanation": "\"tops\", \"spot\" and \"pots\" use the same four letters, \"cat\" and \"act\" form a second group, and \"dog\" has no partner."
+    },
+    {
+      "input": {"strs": ["aab", "aba", "abb"]},
+      "expected": [
+        ["aab", "aba"],
+        ["abb"]
+      ],
+      "explanation": "\"abb\" uses the same letters as the others, but not the same number of each, so it is not their anagram."
+    },
+    {
+      "input": {"strs": ["", "x", ""]},
+      "expected": [
+        ["", ""],
+        ["x"]
+      ],
+      "explanation": "The two empty strings are anagrams of each other."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"strs": [""]},
+      "expected": [
+        [""]
+      ]
+    },
+    {
+      "input": {"strs": ["q"]},
+      "expected": [
+        ["q"]
+      ]
+    },
+    {
+      "input": {"strs": ["ab", "ba", "ab"]},
+      "expected": [
+        ["ab", "ba", "ab"]
+      ]
+    },
+    {
+      "input": {"strs": ["abc", "def", "ghi"]},
+      "expected": [
+        ["abc"],
+        ["def"],
+        ["ghi"]
+      ]
+    },
+    {
+      "input": {"strs": ["aab", "aba", "baa", "abb", "bab"]},
+      "expected": [
+        ["abb", "bab"],
+        ["aab", "aba", "baa"]
+      ]
+    },
+    {
+      "input": {"strs": ["z", "z", "z", "z"]},
+      "expected": [
+        ["z", "z", "z", "z"]
+      ]
+    },
+    {
+      "input": {"strs": ["ab", "a", "b", "ba"]},
+      "expected": [
+        ["a"],
+        ["ab", "ba"],
+        ["b"]
+      ]
+    },
+    {
+      "input": {"strs": ["abcd", "dcba", "bcda", "abdc", "abce"]},
+      "expected": [
+        ["abce"],
+        ["abcd", "dcba", "bcda", "abdc"]
+      ]
+    },
+    {
+      "input": {"strs": ["a", ""]},
+      "expected": [
+        [""],
+        ["a"]
+      ]
+    },
+    {
+      "input": {"strs": ["eel", "lee", "leee", "ele", "eell"]},
+      "expected": [
+        ["leee"],
+        ["eel", "lee", "ele"],
+        ["eell"]
+      ]
+    },
+    {
+      "input": {"strs": ["listen", "silent", "enlist", "tinsel", "inlets", "google"]},
+      "expected": [
+        ["google"],
+        ["listen", "silent", "enlist", "tinsel", "inlets"]
+      ]
+    }
+  ]
+}

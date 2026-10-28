@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "input": {"s": "BAAACAB", "k": 1},
+      "expected": 5,
+      "explanation": "Overwrite the C in \"AAACA\" (indices 1 to 5) to get \"AAAAA\"."
+    },
+    {
+      "input": {"s": "ABBC", "k": 2},
+      "expected": 4,
+      "explanation": "Turn the A and the C into B and the whole string becomes \"BBBB\"."
+    },
+    {
+      "input": {"s": "AABBBA", "k": 0},
+      "expected": 3,
+      "explanation": "With no changes allowed, the answer is just the longest existing run, \"BBB\"."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "A", "k": 0},
+      "expected": 1
+    },
+    {
+      "input": {"s": "A", "k": 1},
+      "expected": 1
+    },
+    {
+      "input": {"s": "AB", "k": 0},
+      "expected": 1
+    },
+    {
+      "input": {"s": "ABCDE", "k": 5},
+      "expected": 5
+    },
+    {
+      "input": {"s": "AAAA", "k": 2},
+      "expected": 4
+    },
+    {
+      "input": {"s": "ABABAB", "k": 0},
+      "expected": 1
+    },
+    {
+      "input": {"s": "ABABAB", "k": 1},
+      "expected": 3
+    },
+    {
+      "input": {"s": "ZYXWVUTSRQ", "k": 3},
+      "expected": 4
+    },
+    {
+      "input": {"s": "AAABBBCCCAAA", "k": 3},
+      "expected": 6
+    },
+    {
+      "input": {"s": "BBBBABBBBCBBBB", "k": 2},
+      "expected": 14
+    },
+    {
+      "input": {"s": "QWERTYQQQWQQQ", "k": 2},
+      "expected": 8
+    },
+    {
+      "input": {"s": "ABCABCAACBBACCCABACABCCABBBACABACCAACBACBBCAACABCBACABCBAA", "k": 4},
+      "expected": 9
+    }
+  ]
+}

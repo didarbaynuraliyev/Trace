@@ -1,0 +1,69 @@
+import { memo, useEffect, useMemo, useRef } from 'react';
+import { tokenizeLine } from '../lib/highlight';
+
+export const CodeView = memo(function CodeView({
+  code,
+  activeLine,
+  errorLine,
+  label = 'Code',
+}: {
+  code: string;
+  activeLine?: number | null;
+  errorLine?: number | null;
+  label?: string;
+}) {
+  const lines = useMemo(() => code.replace(/\s+$/, '').split('\n').map(tokenizeLine), [code]);
+  const container = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const row = container.current?.querySelector<HTMLElement>(`[data-line="${activeLine}"]`);
+    if (!row || !container.current) return;
+    const box = container.current.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.top < box.top + 24 || r.bottom > box.bottom - 24) {
+      container.current.scrollTop += r.top - box.top - box.height / 3;
+    }
+  }, [activeLine]);
+
+  return (
+    <div
+      ref={container}
+      aria-label={label}
+      className="relative h-full overflow-auto rounded-lg border border-line bg-panel-2 py-2 font-mono text-[12.5px] leading-[1.7]"
+    >
+      <pre className="min-w-max">
+        {lines.map((tokens, index) => {
+          const n = index + 1;
+          const active = n === activeLine;
+          const error = n === errorLine;
+          return (
+            <div
+              key={n}
+              data-line={n}
+              aria-current={active ? 'step' : undefined}
+              className={`flex pr-4 transition-colors duration-200 ${active ? 'bg-[var(--c-code-line)]' : ''} ${
+                error ? 'bg-bad/15' : ''
+              }`}
+            >
+              <span
+                className={`w-10 shrink-0 select-none border-l-2 pr-3 text-right ${
+                  active ? 'border-accent text-accent' : 'border-transparent text-fg-3/60'
+                }`}
+              >
+                {n}
+              </span>
+              <code>
+                {tokens.map((t, i) => (
+                  <span key={i} className={t.kind === 'plain' ? undefined : `tok-${t.kind}`}>
+                    {t.text}
+                  </span>
+                ))}
+                {tokens.length === 0 && ' '}
+              </code>
+            </div>
+          );
+        })}
+      </pre>
+    </div>
+  );
+});

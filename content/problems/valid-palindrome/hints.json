@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Do you need a copy?",
+    "body": "Building a lowercased copy with only letters and digits, then reversing it, is correct but costs **O(n)** extra memory. In a palindrome, the first real character must equal the last real character. Can you check that pairing directly in `s`, without building anything?"
+  },
+  {
+    "title": "Mirror from both ends",
+    "body": "Watch the first steps: one marker starts at each end, steps over anything that isn't a letter or digit, and then the two characters are compared.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Two pointers close in from both ends. The '?' is skipped, and 'W' matches 'w' because case is ignored."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep `l` at the start and `r` at the end. While `l < r`:\n\n- Move `l` right past characters that aren't letters or digits, and `r` left the same way, never letting them cross.\n- Compare `s[l]` and `s[r]` in lowercase. If they differ, return `false`.\n- Otherwise step both inward.\n\nIf the loop finishes, return `true`. Target: **O(n)** time, **O(1)** space."
+  }
+]

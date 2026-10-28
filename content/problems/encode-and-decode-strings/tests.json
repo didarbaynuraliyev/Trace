@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"strs": ["cat", "a#b", "12"]},
+      "expected": ["cat", "a#b", "12"],
+      "explanation": "decode(encode(strs)) must return this exact list, even though one string contains # and another consists of digits."
+    },
+    {
+      "input": {"strs": ["", "hi", ""]},
+      "expected": ["", "hi", ""],
+      "explanation": "Empty strings have to survive the round trip as well."
+    },
+    {
+      "input": {"strs": []},
+      "expected": [],
+      "explanation": "An empty list must decode back to an empty list."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"strs": [""]},
+      "expected": [""]
+    },
+    {
+      "input": {"strs": ["#"]},
+      "expected": ["#"]
+    },
+    {
+      "input": {"strs": ["##", "#3#"]},
+      "expected": ["##", "#3#"]
+    },
+    {
+      "input": {"strs": ["5#hello"]},
+      "expected": ["5#hello"]
+    },
+    {
+      "input": {"strs": ["0", "00", "000"]},
+      "expected": ["0", "00", "000"]
+    },
+    {
+      "input": {"strs": ["a", "b", "c", "d", "e", "f"]},
+      "expected": ["a", "b", "c", "d", "e", "f"]
+    },
+    {
+      "input": {"strs": [" ", "  ", "a b", "x, y; z!"]},
+      "expected": [" ", "  ", "a b", "x, y; z!"]
+    },
+    {
+      "input": {"strs": ["abcdefghijklmnop", "x"]},
+      "expected": ["abcdefghijklmnop", "x"]
+    },
+    {
+      "input": {"strs": ["1#a", "", "#1", "9"]},
+      "expected": ["1#a", "", "#1", "9"]
+    },
+    {
+      "input": {"strs": ["01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789", "#"]},
+      "expected": ["01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789", "#"]
+    },
+    {
+      "input": {"strs": ["", "", "", ""]},
+      "expected": ["", "", "", ""]
+    }
+  ]
+}

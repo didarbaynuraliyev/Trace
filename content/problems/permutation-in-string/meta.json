@@ -1,0 +1,14 @@
+{
+  "pattern": "Fixed-size sliding window with letter counts",
+  "complexity": { "time": "O(n + m)", "space": "O(1)" },
+  "signature": {
+    "method": "checkInclusion",
+    "params": [
+      { "name": "s1", "type": "String" },
+      { "name": "s2", "type": "String" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

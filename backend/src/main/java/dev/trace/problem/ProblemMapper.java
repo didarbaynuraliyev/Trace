@@ -1,0 +1,67 @@
+package dev.trace.problem;
+
+import dev.trace.content.Hint;
+import dev.trace.content.ProblemContent;
+import dev.trace.content.ProblemMeta;
+import dev.trace.content.RoadmapFile;
+import dev.trace.content.TestsFile;
+import dev.trace.problem.dto.CategoryResponse;
+import dev.trace.problem.dto.ProblemDetailResponse;
+import dev.trace.problem.dto.ProblemDetailResponse.Neighbor;
+import dev.trace.problem.dto.ProblemSummaryResponse;
+import dev.trace.progress.ProgressRecord;
+import java.util.List;
+import java.util.Objects;
+
+public final class ProblemMapper {
+    private ProblemMapper() {
+    }
+
+    public static ProblemSummaryResponse toSummary(int number, RoadmapFile.Entry entry, boolean available, ProgressRecord progress) {
+        String status = progress == null ? ProgressRecord.NEW : progress.status();
+        boolean clean = progress != null && progress.solvedClean();
+        return new ProblemSummaryResponse(number, entry.slug(), entry.title(), entry.difficulty(), available, status, clean);
+    }
+
+    public static CategoryResponse toCategory(RoadmapFile.Category category, List<ProblemSummaryResponse> problems) {
+        return new CategoryResponse(category.id(), category.title(), category.summary(), problems);
+    }
+
+    public static ProblemDetailResponse toDetail(ProblemContent p, String starterCode, String leetcodeUrl,
+                                                 Neighbor previous, Neighbor next) {
+        ProblemMeta meta = p.meta();
+        return new ProblemDetailResponse(
+                p.number(), p.entry().slug(), p.entry().title(), p.entry().difficulty(),
+                p.category().id(), p.category().title(), leetcodeUrl, p.statement(),
+                examples(p.tests()), meta.pattern(), complexity(meta.complexity()), signature(meta.signature()),
+                starterCode, p.hints().stream().map(ProblemMapper::hint).toList(),
+                new ProblemDetailResponse.Solution(p.solution(), p.referenceCode()), previous, next);
+    }
+
+    public static Neighbor toNeighbor(RoadmapFile.Entry entry) {
+        return entry == null ? null : new Neighbor(entry.slug(), entry.title());
+    }
+
+    private static List<ProblemDetailResponse.Example> examples(TestsFile tests) {
+        return Objects.requireNonNullElse(tests.examples(), List.<TestsFile.TestCase>of()).stream()
+                .map(t -> new ProblemDetailResponse.Example(t.input(), t.expected(), t.explanation()))
+                .toList();
+    }
+
+    private static ProblemDetailResponse.Complexity complexity(ProblemMeta.Complexity c) {
+        return c == null ? null : new ProblemDetailResponse.Complexity(c.time(), c.space());
+    }
+
+    private static ProblemDetailResponse.Signature signature(ProblemMeta.Signature s) {
+        List<ProblemDetailResponse.Param> params = s.params().stream()
+                .map(p -> new ProblemDetailResponse.Param(p.name(), p.type()))
+                .toList();
+        return new ProblemDetailResponse.Signature(s.method(), params, s.returns());
+    }
+
+    private static ProblemDetailResponse.HintView hint(Hint h) {
+        ProblemDetailResponse.VisualHint visual = h.visual() == null ? null : new ProblemDetailResponse.VisualHint(
+                Objects.requireNonNullElse(h.visual().example(), 0), h.visual().until(), h.visual().caption());
+        return new ProblemDetailResponse.HintView(h.title(), h.body(), visual);
+    }
+}

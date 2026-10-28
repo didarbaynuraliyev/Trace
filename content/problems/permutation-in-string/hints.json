@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What makes two strings rearrangements?",
+    "body": "Two strings are rearrangements of each other exactly when every letter appears the same number of times in both. Only blocks of length `s1.length` can qualify. When you move from one such block in `s2` to the next, how much of the letter count actually changes?"
+  },
+  {
+    "title": "One letter in, one letter out",
+    "body": "Watch the window fill up to the length of `s1` and then take its first step.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The window always has the length of s1. Each step adds one letter on the right and removes one on the left, so a single counter of letters still missing can be updated in O(1)."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Count the letters of `s1` into `need[26]` and set `missing = s1.length`.\n\n- For each `right`: if `need[s2[right]] > 0`, the letter fills a gap, so `missing--`. Then `need[s2[right]]--` (it goes negative for surplus letters).\n- Once the window is longer than `s1`, remove `s2[right - s1.length]`: `need[...]++`, and if it becomes positive a needed letter was lost, so `missing++`.\n- If `missing == 0`, the window is a rearrangement of `s1`.\n\nTarget: **O(n + m)** time, **O(1)** space (26 counters)."
+  }
+]

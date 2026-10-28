@@ -1,0 +1,105 @@
+{
+  "examples": [
+    {
+      "input": {"s": "XAYBZCAB", "t": "ABC"},
+      "expected": "CAB",
+      "explanation": "\"AYBZC\" and \"BZCA\" also contain A, B and C, but \"CAB\" (indices 5 to 7) is the shortest."
+    },
+    {
+      "input": {"s": "BAXAAB", "t": "AAB"},
+      "expected": "AAB",
+      "explanation": "t needs two A's. \"BAXA\" works but has length 4. \"AAB\" at the end has length 3."
+    },
+    {
+      "input": {"s": "hello", "t": "lll"},
+      "expected": "",
+      "explanation": "s has only two l's, so no substring can supply three."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": "a", "t": "a"},
+      "expected": "a"
+    },
+    {
+      "input": {"s": "a", "t": "b"},
+      "expected": ""
+    },
+    {
+      "input": {"s": "a", "t": "aa"},
+      "expected": ""
+    },
+    {
+      "input": {"s": "aA", "t": "A"},
+      "expected": "A"
+    },
+    {
+      "input": {"s": "abcdef", "t": "fa"},
+      "expected": "abcdef"
+    },
+    {
+      "input": {"s": "zzzazbzzc", "t": "abc"},
+      "expected": "azbzzc"
+    },
+    {
+      "input": {"s": "aaabbbccc", "t": "abc"},
+      "expected": "abbbc"
+    },
+    {
+      "input": {"s": "BACBXAB", "t": "ABA"},
+      "expected": "ACBXA"
+    },
+    {
+      "input": {"s": "aabdbcaxb", "t": "aab"},
+      "expected": "aab"
+    },
+    {
+      "input": {"s": "thequickbrownfoxjumpsoverthelazydog", "t": "tvy"},
+      "expected": "verthelazy"
+    },
+    {
+      "input": {"s": "xyzzyxzyxxzy", "t": "xxz"},
+      "expected": "xxz"
+    },
+    {
+      "input": {"s": "MmNnMmMNNm", "t": "MN"},
+      "expected": "MN"
+    },
+    {
+      "input": {"s": "abcabcabcabd", "t": "dab"},
+      "expected": "abd"
+    },
+    {
+      "input": {"s": "ZZZZZZZZZZY", "t": "YZZ"},
+      "expected": "ZZY"
+    },
+    {
+      "input": {"s": "pqrstuvwxyzpq", "t": "rp"},
+      "expected": "pqr"
+    },
+    {
+      "input": {"s": "qazwsxedcrfvtgbyhnujmikolpqazwsx", "t": "pqz"},
+      "expected": "pqaz"
+    },
+    {
+      "input": {"s": "aaaaaaaaaaaaaaaaaaaaaaab", "t": "ab"},
+      "expected": "ab"
+    },
+    {
+      "input": {"s": "Banana", "t": "ab"},
+      "expected": ""
+    },
+    {
+      "input": {"s": "KLMKKLLMMKMLK", "t": "KKM"},
+      "expected": "MKK"
+    },
+    {
+      "input": {"s": "PPQRPQQRRPPRQ", "t": "PQRR"},
+      "expected": "QRRP"
+    },
+    {
+      "input": {"s": "zyxwzzyxwzyzwx", "t": "wzzx"},
+      "expected": "xwzz"
+    }
+  ]
+}

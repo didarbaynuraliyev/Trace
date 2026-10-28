@@ -1,0 +1,14 @@
+{
+  "pattern": "Bucket sort: index by frequency",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "topKFrequent",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "k", "type": "int" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

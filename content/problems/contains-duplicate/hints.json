@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Start from brute force",
+    "body": "Comparing every pair `(i, j)` is correct but costs **O(n²)**. When you reach a number, the only question is *\"did I already pass this value?\"*. What could you keep while scanning so that question takes constant time?"
+  },
+  {
+    "title": "Keep a record of what you passed",
+    "body": "Watch the first steps: every value the scan passes is written down before moving on.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A set of the values seen so far answers \"have I met this number before?\" with a single O(1) lookup."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Scan `nums` once with an empty hash set `seen`.\n\n- If `num` is already in `seen`, you found a repeat: return `true`.\n- Otherwise add `num` to `seen` and continue.\n- If the loop ends, every value was unique: return `false`.\n\nTarget: **O(n)** time, **O(n)** space."
+  }
+]

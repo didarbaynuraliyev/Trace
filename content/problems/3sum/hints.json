@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Reduce it to a pair problem",
+    "body": "Trying every triple is **O(n³)**, and removing repeated triplets afterwards is messy. Suppose you decide that `a` is the smallest value of the triplet. What is left is a familiar question: find pairs to its right that add up to `-a`. Which preparation step makes that pair search fast *and* puts equal values next to each other?"
+  },
+  {
+    "title": "Fix one, squeeze the other two",
+    "body": "Watch the array get sorted, then one value gets fixed while two pointers search the rest of the array for a matching pair.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "With -2 fixed, a sum below 0 moves l right to a bigger value. The pointers close in until -2 + 0 + 2 = 0."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Sort `nums`. For each `i`:\n\n- Stop if `nums[i] > 0`; skip `i` if `nums[i] == nums[i - 1]`.\n- Set `l = i + 1`, `r = n - 1`. While `l < r`, compute the sum of the three values: below 0 moves `l` right, above 0 moves `r` left.\n- On 0, record the triplet, move both pointers inward, and keep moving `l` while it repeats the value just used.\n\nTarget: **O(n²)** time, **O(1)** extra space besides the output."
+  }
+]

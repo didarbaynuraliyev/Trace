@@ -1,0 +1,13 @@
+{
+  "pattern": "Sort, fix one value, two pointers for the rest",
+  "complexity": { "time": "O(n²)", "space": "O(1)" },
+  "signature": {
+    "method": "threeSum",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "List<List<Integer>>"
+  },
+  "compare": "unordered-deep",
+  "timeLimitMs": 2000
+}

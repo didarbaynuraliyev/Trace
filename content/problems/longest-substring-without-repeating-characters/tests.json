@@ -1,0 +1,77 @@
+{
+  "examples": [
+    {
+      "input": {"s": "cadbzabcde"},
+      "expected": 6,
+      "explanation": "\"zabcde\" (indices 4 to 9) has no repeated character. Every longer substring contains some letter twice."
+    },
+    {
+      "input": {"s": "zzzz"},
+      "expected": 1,
+      "explanation": "Any substring longer than one character contains two z's."
+    },
+    {
+      "input": {"s": "no lemon"},
+      "expected": 6,
+      "explanation": "The space counts as a character. Both \"no lem\" and \" lemon\" have 6 different characters."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"s": ""},
+      "expected": 0
+    },
+    {
+      "input": {"s": "a"},
+      "expected": 1
+    },
+    {
+      "input": {"s": "ab"},
+      "expected": 2
+    },
+    {
+      "input": {"s": "abba"},
+      "expected": 2
+    },
+    {
+      "input": {"s": "abccdefa"},
+      "expected": 5
+    },
+    {
+      "input": {"s": "qwertyuiop"},
+      "expected": 10
+    },
+    {
+      "input": {"s": "aAbBaA"},
+      "expected": 4
+    },
+    {
+      "input": {"s": "1234512345678"},
+      "expected": 8
+    },
+    {
+      "input": {"s": "!@#!@#$%^"},
+      "expected": 6
+    },
+    {
+      "input": {"s": "a b c a b c"},
+      "expected": 3
+    },
+    {
+      "input": {"s": "привет, мир"},
+      "expected": 9
+    },
+    {
+      "input": {"s": "数据结构和算法数据"},
+      "expected": 7
+    },
+    {
+      "input": {"s": "kjhgfdsaqwertkjhyuiopzxcvbnmasdfghjklpoiuytrewq"},
+      "expected": 26
+    },
+    {
+      "input": {"s": "xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyz"},
+      "expected": 3
+    }
+  ]
+}

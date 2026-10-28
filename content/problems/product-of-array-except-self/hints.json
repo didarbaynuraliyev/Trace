@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Split the product in two",
+    "body": "Recomputing each product from scratch is **O(n²)**, and dividing the total by `nums[i]` is not allowed (and breaks on zeros anyway). Everything except `nums[i]` falls into two parts: what lies to its left and what lies to its right. Can each part be updated in O(1) as `i` moves?"
+  },
+  {
+    "title": "One sweep per side",
+    "body": "Watch the first sweep from left to right. The shaded cells are the numbers already multiplied into `prefix`.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "After one left-to-right sweep, answer[i] holds the product of everything to its left. A mirror sweep from the right can multiply in the rest."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Sweep left to right with `prefix = 1`: first set `answer[i] = prefix`, **then** `prefix *= nums[i]`.\n- Sweep right to left with `suffix = 1`: first `answer[i] *= suffix`, **then** `suffix *= nums[i]`.\n- Updating *after* using the running product is what keeps `nums[i]` out of its own answer.\n\nTarget: **O(n)** time, **O(1)** extra space besides the output."
+  }
+]

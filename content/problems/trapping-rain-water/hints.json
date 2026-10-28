@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Think about one bar",
+    "body": "Forget the whole landscape and look at a single bar. How high can the water above it rise before it spills to the left or to the right? That level depends on two numbers. Scanning in both directions to find them for every bar works, but costs **O(n²)**."
+  },
+  {
+    "title": "The lower side already knows",
+    "body": "Watch two pointers settle bars from the outside in. Each step settles the bar on whichever side is lower.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The 3 on the left guarantees the water can't escape that way, so the water on the right side stands at rightMax = 2."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep `l`, `r`, `leftMax`, `rightMax` and `water`. While `l < r`:\n\n- If `height[l] < height[r]`, update `leftMax` with `height[l]`, add `leftMax - height[l]`, and move `l` right.\n- Otherwise update `rightMax` with `height[r]`, add `rightMax - height[r]`, and move `r` left.\n\nThe taller wall at the other pointer guarantees that the lower side's own maximum decides the level. Target: **O(n)** time, **O(1)** space."
+  }
+]

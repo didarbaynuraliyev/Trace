@@ -1,0 +1,149 @@
+package dev.trace.runner;
+
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.Callable;
+
+final class Judge {
+    private static final long REFERENCE_LIMIT_MS = 15_000;
+    private static final long STRESS_FLOOR_MS = 1_000;
+
+    private final Path job;
+    private final Map<String, Object> spec;
+    private final String mode;
+    private final String compare;
+    private final long timeLimit;
+    private final boolean full;
+    private Loaded ref;
+    private Loaded user;
+    private boolean halt;
+
+    record Outcome(Map<String, Object> result, boolean halt) {
+    }
+
+    private record Loaded(Class<?> cls, ClassLoader loader) {
+    }
+
+    private record Expected(Object value, double millis, TestReport problem) {
+    }
+
+    private Judge(Path job, Map<String, Object> spec) {
+        this.job = job;
+        this.spec = spec;
+        this.mode = Jobs.text(spec.get("mode"), "run");
+        this.compare = Jobs.text(spec.get("compare"), "exact");
+        this.timeLimit = Jobs.number(spec.get("timeLimitMs"), 2000);
+        this.full = Boolean.TRUE.equals(spec.get("fullValues"));
+    }
+
+    static Outcome run(Path job) throws Exception {
+        Judge judge = new Judge(job, Jobs.readSpec(job));
+        Map<String, Object> result = judge.judge();
+        return new Outcome(result, judge.halt);
+    }
+
+    private Map<String, Object> judge() throws Exception {
+        List<String> support = Jobs.strings(spec.get("supportClasses"));
+        Workspace.Compiled refBuild = Workspace.compile(job.resolve("ref"), job.resolve("work/ref"), support);
+        if (!refBuild.ok()) throw new ReferenceException("Reference solution does not compile: " + Json.write(refBuild.errors()));
+        Workspace.Compiled userBuild = Workspace.compile(job.resolve("user"), job.resolve("work/user"), support);
+        if (!userBuild.ok()) return Results.compileError(userBuild.errors());
+        try {
+            ref = load(refBuild);
+            user = load(userBuild);
+            Invoker.validate(user.cls(), spec);
+        } catch (SignatureException e) {
+            return Results.failure("signature_error", e.getMessage());
+        }
+        return runTests(tests());
+    }
+
+    private Loaded load(Workspace.Compiled build) throws Exception {
+        URLClassLoader loader = new URLClassLoader(new URL[]{build.out().toUri().toURL()}, Judge.class.getClassLoader());
+        try {
+            return new Loaded(Class.forName("Solution", false, loader), loader);
+        } catch (ClassNotFoundException e) {
+            throw new SignatureException("Your code must define a class named Solution");
+        }
+    }
+
+    private List<Map<String, Object>> tests() throws Exception {
+        List<Map<String, Object>> tests = new ArrayList<>(Jobs.maps(spec.get("tests")));
+        boolean generator = Files.exists(job.resolve("ref/Generator.java"));
+        if (!mode.equals("run") && generator) tests.addAll(Generated.tests(ref.loader()));
+        return tests;
+    }
+
+    private Map<String, Object> runTests(List<Map<String, Object>> tests) throws Exception {
+        List<Map<String, Object>> reports = new ArrayList<>();
+        String status = "accepted";
+        for (Map<String, Object> test : tests) {
+            TestReport report = runTest(test);
+            reports.add(report.data());
+            if (!report.passed() && status.equals("accepted")) status = report.status();
+            if (report.fatal() || !report.passed() && mode.equals("submit")) break;
+        }
+        return Results.summary(mode, status, reports, tests.size());
+    }
+
+    private TestReport runTest(Map<String, Object> test) throws Exception {
+        Map<String, Object> input = Jobs.map(test.get("input"));
+        Expected expected = expected(test, input);
+        if (expected.problem() != null) return expected.problem();
+        Callable<Object> call;
+        try {
+            call = Invoker.prepare(user.cls(), spec, input, user.loader());
+        } catch (InvalidInputException e) {
+            return TestReport.invalid(test, input, e.getMessage(), full);
+        }
+        Execution.Outcome out = Execution.run(call, limitFor(test, expected.millis()));
+        return grade(test, input, expected.value(), out);
+    }
+
+    private Expected expected(Map<String, Object> test, Map<String, Object> input) throws Exception {
+        if (test.containsKey("expected")) return new Expected(test.get("expected"), 0, null);
+        if ("roundtrip".equals(spec.get("kind"))) return new Expected(firstArgument(input), 0, null);
+        try {
+            Execution.Outcome out = Execution.run(Invoker.prepare(ref.cls(), spec, input, ref.loader()), REFERENCE_LIMIT_MS);
+            return referenceOutcome(test, input, out);
+        } catch (InvalidInputException e) {
+            return new Expected(null, 0, TestReport.invalid(test, input, e.getMessage(), full));
+        }
+    }
+
+    private Expected referenceOutcome(Map<String, Object> test, Map<String, Object> input, Execution.Outcome out) {
+        if (out.timedOut()) {
+            halt = true;
+            throw new ReferenceException("Reference solution timed out on " + test.get("label"));
+        }
+        if (out.error() == null) return new Expected(Types.toJson(out.value()), out.millis(), null);
+        String message = "This input breaks the problem constraints (reference solution threw "
+                + Results.describe(out.error()) + ")";
+        return new Expected(null, 0, TestReport.invalid(test, input, message, full));
+    }
+
+    private Object firstArgument(Map<String, Object> input) {
+        return input.isEmpty() ? null : input.values().iterator().next();
+    }
+
+    private long limitFor(Map<String, Object> test, double referenceMillis) {
+        if (!Boolean.TRUE.equals(test.get("generated"))) return timeLimit;
+        return Math.max(STRESS_FLOOR_MS, (long) (referenceMillis * 10) + 500);
+    }
+
+    private TestReport grade(Map<String, Object> test, Map<String, Object> input, Object expected, Execution.Outcome out) {
+        if (out.timedOut()) {
+            halt = true;
+            return TestReport.graded("time_limit", test, input, expected, null, out, full);
+        }
+        if (out.error() != null) return TestReport.graded("runtime_error", test, input, expected, null, out, full);
+        Object actual = Types.toJson(out.value());
+        String status = Compare.matches(expected, actual, compare) ? "passed" : "wrong_answer";
+        return TestReport.graded(status, test, input, expected, actual, out, full);
+    }
+}

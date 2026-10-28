@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Who can still win?",
+    "body": "Rescanning all `k` values of each window costs **O(n · k)**. Suppose a value `x` arrives and an older value `y ≤ x` is still in the window. Can `y` ever be the maximum of a later window? What does that tell you about which values are worth remembering?"
+  },
+  {
+    "title": "Bigger newcomers evict smaller elders",
+    "body": "Watch what happens to the remembered values when a larger number arrives.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A newer value that is at least as large stays in the window longer, so every smaller value before it can never be a maximum again. Pop those from the back. The deque stays decreasing, with the current maximum at the front."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a deque of **indices** whose values decrease from front to back.\n\n- For each `right`, pop indices from the back while their value is `≤ nums[right]`, then push `right`.\n- If the front index has slid out of the window (`≤ right - k`), pop it from the front.\n- Once `right ≥ k - 1`, the window is full and its maximum is `nums[front]`.\n\nEvery index is pushed and popped at most once. Target: **O(n)** time, **O(k)** space."
+  }
+]

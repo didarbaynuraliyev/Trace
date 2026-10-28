@@ -1,0 +1,23 @@
+{
+  "pattern": "Length-prefix encoding",
+  "complexity": { "time": "O(L)", "space": "O(L)" },
+  "signature": {
+    "method": "encode",
+    "params": [
+      { "name": "strs", "type": "List<String>" }
+    ],
+    "returns": "String"
+  },
+  "kind": "roundtrip",
+  "roundtrip": {
+    "signature": {
+      "method": "decode",
+      "params": [
+        { "name": "encoded", "type": "String" }
+      ],
+      "returns": "List<String>"
+    }
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

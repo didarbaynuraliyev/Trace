@@ -1,0 +1,53 @@
+import { loader } from '@monaco-editor/react';
+import * as monaco from 'monaco-editor';
+import { cssVar } from '../lib/theme';
+import EditorWorker from './editor.worker.ts?worker';
+
+self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
+loader.config({ monaco });
+
+export function hex6(value: string): string {
+  const v = value.trim();
+  const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])?$/i.exec(v);
+  if (!short) return v;
+  return `#${short.slice(1).filter(Boolean).map((c) => c + c).join('')}`;
+}
+
+const color = (name: string) => hex6(cssVar(name));
+const token = (name: string) => color(name).replace('#', '');
+
+export function applyEditorTheme(theme: 'dark' | 'light'): string {
+  const name = `trace-${theme}`;
+  const base = theme === 'dark' ? 'vs-dark' : 'vs';
+  try {
+    monaco.editor.defineTheme(name, {
+      base,
+      inherit: true,
+      rules: [
+        { token: 'keyword', foreground: token('--c-kw') },
+        { token: 'string', foreground: token('--c-str') },
+        { token: 'number', foreground: token('--c-num') },
+        { token: 'comment', foreground: token('--c-comment'), fontStyle: 'italic' },
+        { token: 'type', foreground: token('--c-type') },
+        { token: 'type.identifier', foreground: token('--c-type') },
+      ],
+      colors: {
+        'editor.background': color('--c-panel'),
+        'editor.foreground': color('--c-fg'),
+        'editorLineNumber.foreground': color('--c-fg-3'),
+        'editorLineNumber.activeForeground': color('--c-accent'),
+        'editor.lineHighlightBackground': color('--c-panel-2'),
+        'editor.selectionBackground': `${color('--c-accent')}33`,
+        'editorCursor.foreground': color('--c-accent'),
+        'editorIndentGuide.background1': color('--c-line'),
+        'editorWidget.background': color('--c-raised'),
+        'editorWidget.border': color('--c-line-strong'),
+      },
+    });
+    return name;
+  } catch {
+    return base;
+  }
+}
+
+export { monaco };

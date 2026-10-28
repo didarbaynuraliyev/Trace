@@ -1,0 +1,48 @@
+package dev.trace.problem.dto;
+
+import java.util.List;
+import tools.jackson.databind.JsonNode;
+
+public record ProblemDetailResponse(
+        int number,
+        String slug,
+        String title,
+        String difficulty,
+        String categoryId,
+        String categoryTitle,
+        String leetcodeUrl,
+        String statement,
+        List<Example> examples,
+        String pattern,
+        Complexity complexity,
+        Signature signature,
+        String starterCode,
+        List<HintView> hints,
+        Solution solution,
+        Neighbor previous,
+        Neighbor next) {
+
+    public record Example(JsonNode input, JsonNode expected, String explanation) {
+    }
+
+    public record Complexity(String time, String space) {
+    }
+
+    public record Signature(String method, List<Param> params, String returns) {
+    }
+
+    public record Param(String name, String type) {
+    }
+
+    public record HintView(String title, String body, VisualHint visual) {
+    }
+
+    public record VisualHint(int example, String until, String caption) {
+    }
+
+    public record Solution(String explanation, String code) {
+    }
+
+    public record Neighbor(String slug, String title) {
+    }
+}

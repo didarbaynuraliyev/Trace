@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Fix the sell day",
+    "body": "Trying every buy day against every later sell day is **O(n²)**. Turn it around: if you decide to sell on day `i`, which single earlier day should you have bought on? What do you need to remember about the days you've already passed to answer that instantly?"
+  },
+  {
+    "title": "Only the cheapest day matters",
+    "body": "Watch the buy pointer. It never looks back: it only jumps forward when a cheaper day shows up.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A new low beats the old buy day for every future sale, so the window's left edge jumps there. The best profit found so far is remembered separately, so nothing is lost."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Scan the days once, keeping two numbers:\n\n- `minPrice`: the cheapest price seen so far (the best day to have bought).\n- `best`: the largest `prices[day] - minPrice` seen so far.\n\nFor each day, either it sets a new `minPrice`, or it's a candidate sell day and may improve `best`. Return `best`, which stays `0` if prices only fall. Target: **O(n)** time, **O(1)** space."
+  }
+]

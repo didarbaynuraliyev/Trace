@@ -1,0 +1,14 @@
+{
+  "pattern": "Counting: compare letter frequencies",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "isAnagram",
+    "params": [
+      { "name": "s", "type": "String" },
+      { "name": "t", "type": "String" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

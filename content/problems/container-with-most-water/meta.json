@@ -1,0 +1,13 @@
+{
+  "pattern": "Two pointers: always drop the shorter wall",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "maxArea",
+    "params": [
+      { "name": "height", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

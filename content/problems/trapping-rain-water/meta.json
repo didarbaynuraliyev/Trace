@@ -1,0 +1,13 @@
+{
+  "pattern": "Two pointers with running maxima",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "trap",
+    "params": [
+      { "name": "height", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

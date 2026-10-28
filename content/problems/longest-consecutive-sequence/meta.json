@@ -1,0 +1,13 @@
+{
+  "pattern": "Hash set: only count from run starts",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "longestConsecutive",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

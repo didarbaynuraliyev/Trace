@@ -1,0 +1,14 @@
+{
+  "pattern": "Hash map: remember what you've seen",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "twoSum",
+    "params": [
+      { "name": "nums", "type": "int[]" },
+      { "name": "target", "type": "int" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "unordered",
+  "timeLimitMs": 2000
+}

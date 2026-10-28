@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What caps a container?",
+    "body": "The water is `min(left wall, right wall) × width`. Checking every pair is **O(n²)**. Start with the widest container, the two outer walls. Any other container is narrower, so it has to be taller to win. Which of the two current walls is holding the level down?"
+  },
+  {
+    "title": "Drop the shorter wall",
+    "body": "Watch the first container get measured, then see which wall is given up and why.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The wall of height 2 caps the water at 2. Any narrower container that keeps it is still capped at 2, so none can beat 12. That wall is done, so l moves in."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Start with `l = 0`, `r = n - 1`, `best = 0`. While `l < r`:\n\n- `area = min(height[l], height[r]) × (r - l)`; update `best`.\n- Move the pointer at the **shorter** wall inward (either one on a tie).\n\nThe shorter wall has already been paired with the farthest partner it will ever get, so dropping it loses nothing. Target: **O(n)** time, **O(1)** space."
+  }
+]

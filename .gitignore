@@ -6,3 +6,10 @@ frontend/dist/
 .DS_Store
 *.log
 .idea/
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+bin/
+.claude/worktrees/

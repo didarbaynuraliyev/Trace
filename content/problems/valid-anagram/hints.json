@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What actually has to match?",
+    "body": "The order of the letters doesn't matter at all. Sorting both strings and comparing works, but costs **O(n log n)**. What could you record about `s`, independent of order, that `t` would have to reproduce exactly?"
+  },
+  {
+    "title": "Count, don't arrange",
+    "body": "Watch `s` being turned into one counter per letter.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Once s is counted, t must use up exactly that stock of letters: never more of any letter, and nothing left over."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- If the lengths differ, return `false` right away.\n- Make an `int[26]` and add 1 for every letter of `s`.\n- Walk `t` and subtract 1 for each letter. If a counter drops below 0, `t` uses a letter more often than `s`: return `false`.\n- If you get through `t`, return `true`. Equal lengths plus no negative counter means every counter ended at exactly 0.\n\nTarget: **O(n)** time, **O(1)** extra space (26 counters)."
+  }
+]

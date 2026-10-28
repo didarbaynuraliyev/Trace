@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Counting is the easy half",
+    "body": "A hash map gives you every value's count in one pass. Choosing the `k` largest counts is the real question: sorting them costs **O(n log n)**. What do you know about the *range* of possible counts in an array of length `n`?"
+  },
+  {
+    "title": "Let the count be the address",
+    "body": "Watch where each value is placed once the counting is done.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A count is a whole number from 1 to n, so it can index a list of buckets directly. No comparison sort is needed."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Count every value with a hash map.\n- Make `n + 1` buckets, one per possible frequency, and put each distinct value into `buckets[count]`.\n- Walk the buckets from `n` down to `1`, collecting values until you have `k` of them.\n\nTarget: **O(n)** time, **O(n)** space."
+  }
+]

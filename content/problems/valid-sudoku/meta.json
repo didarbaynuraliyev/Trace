@@ -1,0 +1,13 @@
+{
+  "pattern": "Hash sets per row, column and box",
+  "complexity": { "time": "O(n²)", "space": "O(n²)" },
+  "signature": {
+    "method": "isValidSudoku",
+    "params": [
+      { "name": "board", "type": "char[][]" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

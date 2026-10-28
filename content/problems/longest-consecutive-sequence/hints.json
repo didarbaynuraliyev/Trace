@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Avoid counting the same run twice",
+    "body": "With a hash set you can ask \"is `x + 1` present?\" in O(1), so you could count upward from **every** number. But in a run of length `L`, that walks the run from each of its `L` members, which is **O(n²)** on one long run. Which single member of a run is the right place to start counting?"
+  },
+  {
+    "title": "Only the first in line counts",
+    "body": "Watch what the algorithm does with a number whose left neighbour is present.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "If num − 1 is in the set, num sits inside a run that starts further left. Only numbers without a left neighbour start counting, so every run is walked exactly once."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- Put all values into a hash set (duplicates disappear).\n- For each value `num` **in the set**: if `num − 1` is also in the set, skip it.\n- Otherwise `num` starts a run: count `num + 1, num + 2, …` while they are in the set, and update the best length.\n\nEach value is visited once by the outer loop and at most once by a counting walk. Target: **O(n)** time, **O(n)** space."
+  }
+]

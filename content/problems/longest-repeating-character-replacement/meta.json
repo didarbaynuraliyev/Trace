@@ -1,0 +1,14 @@
+{
+  "pattern": "Sliding window: length − most frequent ≤ k",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "characterReplacement",
+    "params": [
+      { "name": "s", "type": "String" },
+      { "name": "k", "type": "int" }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "When is a substring fixable?",
+    "body": "Take any substring. If you want every letter in it to be the same, which letter should you keep, and how many positions do you then have to overwrite? Once you can answer \"is this substring fixable with `k` changes?\" from a few counts, think about how to avoid checking all **O(n²)** substrings."
+  },
+  {
+    "title": "Count the letters you'd overwrite",
+    "body": "Watch the window grow until it needs more than `k` changes.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Keep the most common letter and overwrite the rest: a window needs length − maxFreq changes. When that exceeds k, drop letters from the left until it's fixable again."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Slide a window `[left, right]` with a count for each letter and `maxFreq`, the largest count seen.\n\n- Add `s[right]`, update its count and `maxFreq`.\n- While `(right - left + 1) - maxFreq > k`, decrement the count of `s[left]` and move `left` forward.\n- Update `best` with the window length.\n\n`maxFreq` never has to decrease: a stale value only keeps a window of the current best length, and `best` grows only when some letter really beats the old `maxFreq`. Target: **O(n)** time, **O(1)** space (26 counters)."
+  }
+]

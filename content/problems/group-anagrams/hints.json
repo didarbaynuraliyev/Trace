@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Give every group a name",
+    "body": "Checking every pair of strings for being anagrams costs **O(n²)** comparisons. Instead, could you compute something from a single word that is *identical for all of its anagrams* and different for everything else?"
+  },
+  {
+    "title": "One label per group",
+    "body": "Watch what happens to the letters of the first two words.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Anagrams sort to the same string, so the sorted letters work as a map key that collects the whole group."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a map from key to the list of words with that key.\n\n- For each word, sort its letters to get the key (`\"spot\"` → `\"opst\"`).\n- Append the word to the list stored under that key, creating the list the first time.\n- Return the map's values.\n\nTarget: **O(n · k log k)** time for `n` words of length up to `k`, **O(n · k)** space. Counting letters instead of sorting gives an O(n · k) key."
+  }
+]

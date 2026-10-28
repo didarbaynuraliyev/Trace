@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Why a separator isn't enough",
+    "body": "Joining with `,` or `#` breaks as soon as a string contains that character, and escaping gets fiddly fast. What could you write **in front of** each string so the decoder knows where it ends *without ever looking inside it*?"
+  },
+  {
+    "title": "Announce the size first",
+    "body": "Watch the decoder cut the second string out of the encoded text.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The number before the '#' says exactly how many characters follow, so a '#' or a digit inside a string is just data."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- **encode:** for each string append `length + \"#\" + string`, so `[\"cat\", \"a#b\"]` becomes `\"3#cat3#a#b\"`.\n- **decode:** keep an index `i`. Find the first `#` at or after `i`; the digits between them are the length. Take that many characters after the `#`, then jump `i` past them. Repeat until the end.\n\nTarget: **O(L)** time and space for both methods, where `L` is the total number of characters."
+  }
+]

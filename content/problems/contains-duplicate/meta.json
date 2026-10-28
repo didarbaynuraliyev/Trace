@@ -1,0 +1,13 @@
+{
+  "pattern": "Hash set: have I seen this before?",
+  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "signature": {
+    "method": "containsDuplicate",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

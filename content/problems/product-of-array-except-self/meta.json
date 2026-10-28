@@ -1,0 +1,13 @@
+{
+  "pattern": "Prefix and suffix products",
+  "complexity": { "time": "O(n)", "space": "O(1) extra" },
+  "signature": {
+    "method": "productExceptSelf",
+    "params": [
+      { "name": "nums", "type": "int[]" }
+    ],
+    "returns": "int[]"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}

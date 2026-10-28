@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Start from brute force",
+    "body": "Checking every pair `(i, j)` is correct but costs **O(n²)**. While you scan left to right, what would you need to know about the numbers you've *already passed* to answer \"does my partner exist?\" instantly?"
+  },
+  {
+    "title": "Remember what you've seen",
+    "body": "Watch the first steps: every number you pass is stored together with its index.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A hash map from value to index lets any later number look up its partner in O(1)."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "For each `i`, compute `need = target - nums[i]`.\n\n- If `need` is already a key in the map, return `[map.get(need), i]`.\n- Otherwise store `nums[i] → i` and move on.\n\nLook up **before** inserting so a number never pairs with itself. Target: **O(n)** time, **O(n)** space."
+  }
+]

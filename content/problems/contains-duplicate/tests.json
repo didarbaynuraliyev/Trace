@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"nums": [3, 8, 1, 6, 9, 8, 5]},
+      "expected": true,
+      "explanation": "8 appears at index 1 and again at index 5."
+    },
+    {
+      "input": {"nums": [6, 2, 9, 4, 7, 1]},
+      "expected": false,
+      "explanation": "All six values are different."
+    },
+    {
+      "input": {"nums": [-2, 5, 0, 11, 3, -2]},
+      "expected": true,
+      "explanation": "-2 is both the first and the last element."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"nums": [7]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [4, 4]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [0, 0, 0, 0]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 10]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [-1000000000, 1000000000]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [1000000000, -1000000000, 1000000000]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [-3, -1, -2, -1]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [0, 1, -1, 2, -2, 3, -3]},
+      "expected": false
+    },
+    {
+      "input": {"nums": [5, 1, 5]},
+      "expected": true
+    },
+    {
+      "input": {"nums": [12, 40, 7, 33, 19, 2, 28, 7]},
+      "expected": true
+    }
+  ]
+}

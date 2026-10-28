@@ -1,0 +1,14 @@
+{
+  "pattern": "Sliding window: grow until valid, shrink while valid",
+  "complexity": { "time": "O(n + m)", "space": "O(k)" },
+  "signature": {
+    "method": "minWindow",
+    "params": [
+      { "name": "s", "type": "String" },
+      { "name": "t", "type": "String" }
+    ],
+    "returns": "String"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000
+}
