@@ -34,11 +34,17 @@ export function DescriptionTab({ problem, progress }: { problem: ProblemDetail; 
         {problem.examples.map((example, index) => (
           <div key={index} className="rounded-xl border border-line bg-panel p-3.5">
             <h3 className="mb-2 text-[13px] font-semibold">Example {index + 1}</h3>
-            <InputView input={example.input} />
-            <p className="mt-2 font-mono text-[12.5px]">
-              <span className="text-fg-3">Output: </span>
-              <span className="text-fg">{formatJson(example.expected, 2000)}</span>
-            </p>
+            {problem.kind === 'design' ? (
+              <InputView input={example.input} outputs={example.expected} />
+            ) : (
+              <>
+                <InputView input={example.input} />
+                <p className="mt-2 font-mono text-[12.5px]">
+                  <span className="text-fg-3">Output: </span>
+                  <span className="text-fg">{formatJson(example.expected, 2000)}</span>
+                </p>
+              </>
+            )}
             {example.explanation && <p className="mt-1.5 text-[13px] text-fg-2">{example.explanation}</p>}
           </div>
         ))}

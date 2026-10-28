@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Trust the recursion",
+    "body": "Suppose a function could already invert any *smaller* tree. How would you invert the whole tree with two calls to it and one swap?"
+  },
+  {
+    "title": "Children first, then swap",
+    "body": "Watch the first swap happen deep in the tree.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each subtree is mirrored before its parent swaps the two halves, so mirrors combine into a mirror."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "`invert(null) = null`. Otherwise invert `root.left` and `root.right`, then assign them to the opposite sides and return `root`.\n\n**O(n)** time, **O(h)** stack space, where `h` is the tree's height."
+  }
+]

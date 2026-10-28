@@ -1,5 +1,6 @@
 package dev.trace.runner;
 
+import java.lang.reflect.Method;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
@@ -21,6 +22,7 @@ final class Judge {
     private final boolean full;
     private Loaded ref;
     private Loaded user;
+    private Method checker;
     private boolean halt;
 
     record Outcome(Map<String, Object> result, boolean halt) {
@@ -65,10 +67,11 @@ final class Judge {
 
     private Loaded load(Workspace.Compiled build) throws Exception {
         URLClassLoader loader = new URLClassLoader(new URL[]{build.out().toUri().toURL()}, Judge.class.getClassLoader());
+        String className = Invoker.className(spec);
         try {
-            return new Loaded(Class.forName("Solution", false, loader), loader);
+            return new Loaded(Class.forName(className, false, loader), loader);
         } catch (ClassNotFoundException e) {
-            throw new SignatureException("Your code must define a class named Solution");
+            throw new SignatureException("Your code must define a class named " + className);
         }
     }
 
@@ -136,14 +139,26 @@ final class Judge {
         return Math.max(STRESS_FLOOR_MS, (long) (referenceMillis * 10) + 500);
     }
 
-    private TestReport grade(Map<String, Object> test, Map<String, Object> input, Object expected, Execution.Outcome out) {
+    private TestReport grade(Map<String, Object> test, Map<String, Object> input, Object expected, Execution.Outcome out)
+            throws ReflectiveOperationException {
         if (out.timedOut()) {
             halt = true;
             return TestReport.graded("time_limit", test, input, expected, null, out, full);
         }
+        if (out.error() instanceof WrongAnswerException) return TestReport.graded("wrong_answer", test, input, expected, null, out, full);
         if (out.error() != null) return TestReport.graded("runtime_error", test, input, expected, null, out, full);
         Object actual = Types.toJson(out.value());
-        String status = Compare.matches(expected, actual, compare) ? "passed" : "wrong_answer";
-        return TestReport.graded(status, test, input, expected, actual, out, full);
+        String problem = verdict(input, expected, actual);
+        TestReport report = TestReport.graded(problem == null ? "passed" : "wrong_answer", test, input, expected, actual, out, full);
+        return problem == null || problem.isEmpty() ? report : report.note(problem);
+    }
+
+    private String verdict(Map<String, Object> input, Object expected, Object actual) throws ReflectiveOperationException {
+        if (!"custom".equals(compare)) return Compare.matches(expected, actual, compare) ? null : "";
+        if (checker == null) {
+            checker = Class.forName("Checker", true, ref.loader()).getDeclaredMethod("check", Map.class, Object.class, Object.class);
+            checker.setAccessible(true);
+        }
+        return (String) checker.invoke(null, input, expected, actual);
     }
 }

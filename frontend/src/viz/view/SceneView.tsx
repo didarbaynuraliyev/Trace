@@ -2,7 +2,10 @@ import type { ReactNode } from 'react';
 import type { Frame, Item } from '../types';
 import { ArrayView } from './ArrayView';
 import { CallsView, MapView, SeqView, SetView, VarsView } from './CollectionViews';
+import { GraphView } from './GraphView';
 import { GridView } from './GridView';
+import { LinkedView } from './LinkedView';
+import { TreeView } from './TreeView';
 
 function render(item: Item): ReactNode {
   switch (item.kind) {
@@ -21,10 +24,17 @@ function render(item: Item): ReactNode {
       return <SeqView item={item} />;
     case 'calls':
       return <CallsView item={item} />;
+    case 'linked':
+      return <LinkedView item={item} />;
+    case 'tree':
+      return <TreeView item={item} />;
+    case 'graph':
+      return <GraphView item={item} />;
   }
 }
 
-const isWide = (item: Item) => item.kind === 'array' || item.kind === 'grid';
+const WIDE = new Set<Item['kind']>(['array', 'grid', 'linked', 'tree', 'graph']);
+const isWide = (item: Item) => WIDE.has(item.kind);
 
 export function SceneView({ frame }: { frame: Frame }) {
   const groups: Item[][] = [];

@@ -1,0 +1,11 @@
+{
+  "pattern": "Recursion: solve both subtrees, then swap",
+  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "signature": {
+    "method": "invertTree",
+    "params": [{ "name": "root", "type": "TreeNode" }],
+    "returns": "TreeNode"
+  },
+  "supportClasses": ["TreeNode"],
+  "timeLimitMs": 2000
+}

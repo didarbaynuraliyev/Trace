@@ -2,6 +2,7 @@ package dev.trace.content;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.List;
+import tools.jackson.databind.JsonNode;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ProblemMeta(
@@ -12,7 +13,17 @@ public record ProblemMeta(
         Roundtrip roundtrip,
         String compare,
         List<String> supportClasses,
-        Long timeLimitMs) {
+        Long timeLimitMs,
+        String className,
+        Design design,
+        String inPlace,
+        JsonNode cycle,
+        JsonNode nodeRefs,
+        String output,
+        String distinctFrom,
+        List<Param> extraInputs) {
+
+    public static final String DESIGN = "design";
 
     public record Complexity(String time, String space) {
     }
@@ -24,5 +35,16 @@ public record ProblemMeta(
     }
 
     public record Roundtrip(Signature signature) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Design(String className, Ctor constructor, List<Signature> methods) {
+    }
+
+    public record Ctor(List<Param> params) {
+    }
+
+    public boolean isDesign() {
+        return DESIGN.equals(kind);
     }
 }

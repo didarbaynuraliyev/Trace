@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class StarterCodeGenerator {
+    private static final String BODY = " {\n        \n    }\n";
     private static final Map<String, String> SUPPORT_DOCS = Map.of(
             "ListNode", """
                     /*
@@ -27,6 +28,24 @@ public class StarterCodeGenerator {
                      *     TreeNode(int val) { this.val = val; }
                      * }
                      */
+                    """,
+            "RandomNode", """
+                    /*
+                     * class Node {
+                     *     int val;
+                     *     Node next, random;
+                     *     Node(int val) { this.val = val; }
+                     * }
+                     */
+                    """,
+            "GraphNode", """
+                    /*
+                     * class Node {
+                     *     int val;
+                     *     List<Node> neighbors;
+                     *     Node(int val) { this.val = val; this.neighbors = new ArrayList<>(); }
+                     * }
+                     */
                     """);
 
     public String generate(ProblemMeta meta) {
@@ -34,17 +53,26 @@ public class StarterCodeGenerator {
         for (String support : Objects.requireNonNullElse(meta.supportClasses(), List.<String>of())) {
             code.append(SUPPORT_DOCS.getOrDefault(support, ""));
         }
-        code.append("class Solution {\n").append(method(meta.signature()));
+        if (meta.isDesign()) return code.append(designClass(meta.design())).toString();
+        code.append("class ").append(Objects.requireNonNullElse(meta.className(), "Solution")).append(" {\n");
+        code.append(method(meta.signature()));
         if (meta.roundtrip() != null) code.append('\n').append(method(meta.roundtrip().signature()));
         return code.append("}\n").toString();
     }
 
+    private static String designClass(ProblemMeta.Design design) {
+        StringBuilder code = new StringBuilder("class ").append(design.className()).append(" {\n\n");
+        code.append("    public ").append(design.className()).append('(').append(params(design.constructor().params())).append(')').append(BODY);
+        for (ProblemMeta.Signature method : design.methods()) code.append('\n').append(method(method));
+        return code.append("}\n").toString();
+    }
+
     private static String method(ProblemMeta.Signature signature) {
-        String params = signature.params().stream()
-                .map(p -> p.type() + " " + p.name())
-                .collect(Collectors.joining(", "));
-        return "    public " + signature.returns() + " " + signature.method() + "(" + params + ") {\n"
-                + "        \n"
-                + "    }\n";
+        String returns = Objects.requireNonNullElse(signature.returns(), "void");
+        return "    public " + returns + " " + signature.method() + "(" + params(signature.params()) + ")" + BODY;
+    }
+
+    private static String params(List<ProblemMeta.Param> params) {
+        return params.stream().map(p -> p.type() + " " + p.name()).collect(Collectors.joining(", "));
     }
 }

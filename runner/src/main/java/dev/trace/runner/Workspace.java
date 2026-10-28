@@ -57,7 +57,7 @@ final class Workspace {
         try (InputStream in = Workspace.class.getResourceAsStream("/support/" + name + ".java")) {
             if (in == null) throw new SignatureException("Unknown support class " + name);
             Path target = src.resolve(name + ".java");
-            Files.write(target, in.readAllBytes());
+            Files.writeString(target, IMPORTS + new String(in.readAllBytes(), StandardCharsets.UTF_8));
             return target;
         }
     }

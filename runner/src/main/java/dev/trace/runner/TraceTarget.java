@@ -16,7 +16,7 @@ public final class TraceTarget {
         Snap.init();
         Map<String, Object> out = new LinkedHashMap<>();
         try {
-            Class<?> cls = Class.forName("Solution", false, TraceTarget.class.getClassLoader());
+            Class<?> cls = Class.forName(Invoker.className(spec), false, TraceTarget.class.getClassLoader());
             Callable<Object> call = Invoker.prepare(cls, spec, Jobs.map(spec.get("input")), cls.getClassLoader());
             out.put("result", Types.toJson(call.call()));
         } catch (Throwable t) {

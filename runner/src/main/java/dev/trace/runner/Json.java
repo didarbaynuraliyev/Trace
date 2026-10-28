@@ -210,7 +210,8 @@ public final class Json {
     }
 
     private static void writeList(List<Object> items, StringBuilder sb, int indent, int depth) {
-        boolean flat = indent < 0 || items.stream().allMatch(Json::isScalar);
+        boolean flat = indent < 0 || items.stream().allMatch(Json::isScalar)
+                || items.stream().allMatch(Json::isFlat) && write(items).length() <= 120;
         sb.append('[');
         for (int k = 0; k < items.size(); k++) {
             if (k > 0) sb.append(flat && indent >= 0 ? ", " : ",");

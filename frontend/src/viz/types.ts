@@ -64,7 +64,70 @@ export interface CallsItem {
   frames: { method: string; line: number; active: boolean }[];
 }
 
-export type Item = ArrayItem | MapItem | SetItem | VarsItem | SeqItem | GridItem | CallsItem;
+export interface LinkedNode {
+  id: string;
+  value: Scalar;
+  row: number;
+  col: number;
+}
+
+export interface LinkedItem extends Marked<string> {
+  kind: 'linked';
+  id: string;
+  label: string;
+  nodes: LinkedNode[];
+  next: Record<string, string | null>;
+  prev: Record<string, string | null>;
+  random: Record<string, string | null>;
+  pointers: Record<string, string>;
+}
+
+export interface TreeNodeData {
+  value: Scalar;
+  children: (string | null)[];
+  edge?: string;
+}
+
+export interface TreeItem extends Marked<string> {
+  kind: 'tree';
+  id: string;
+  label: string;
+  mode: 'binary' | 'nary';
+  root: string | null;
+  nodes: Record<string, TreeNodeData>;
+  pointers: Record<string, string>;
+}
+
+export interface GraphEdge {
+  from: string;
+  to: string;
+  weight?: Scalar;
+}
+
+export interface GraphItem extends Marked<string> {
+  kind: 'graph';
+  id: string;
+  label: string;
+  directed: boolean;
+  nodes: { id: string; label: string; x?: number; y?: number }[];
+  edges: GraphEdge[];
+  edgeMarks: Partial<Record<string, Mark>>;
+  edgeSticky: Partial<Record<string, Mark>>;
+  badges: Record<string, string>;
+  pointers: Record<string, string>;
+}
+
+export type Item =
+  | ArrayItem
+  | MapItem
+  | SetItem
+  | VarsItem
+  | SeqItem
+  | GridItem
+  | CallsItem
+  | LinkedItem
+  | TreeItem
+  | GraphItem;
 
 export interface Frame {
   line: number | null;

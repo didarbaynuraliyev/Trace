@@ -31,7 +31,10 @@ public class JobWorkspace {
             Files.createDirectories(job.resolve("ref"));
             Files.writeString(job.resolve("user/Solution.java"), code);
             Files.copy(problem.referenceFile(), job.resolve("ref/Solution.java"));
-            if (Files.exists(problem.generatorFile())) Files.copy(problem.generatorFile(), job.resolve("ref/Generator.java"));
+            for (String helper : List.of("Generator.java", "Checker.java")) {
+                Path source = problem.directory().resolve(helper);
+                if (Files.exists(source)) Files.copy(source, job.resolve("ref").resolve(helper));
+            }
             Files.writeString(job.resolve("job.json"), mapper.writeValueAsString(spec));
             return job;
         } catch (IOException e) {

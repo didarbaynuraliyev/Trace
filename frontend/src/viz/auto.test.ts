@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TraceStep } from '../api/types';
 import { autoFrames } from './auto';
-import type { ArrayItem, MapItem, VarsItem } from './types';
+import type { ArrayItem, LinkedItem, MapItem, TreeItem, VarsItem } from './types';
 
 const heap = (seen: [number, number][]) => ({
   '1': { k: 'array' as const, type: 'int[]', len: 4, v: [4, 9, 1, 6] },
@@ -41,20 +41,43 @@ describe('autoFrames', () => {
     expect(frames[2].note).toBe('Line 5: i = 1');
   });
 
-  it('follows linked lists and places node pointers', () => {
-    const [frame] = autoFrames([
+  it('draws linked lists with node pointers and keeps node positions while links change', () => {
+    const node = (val: number, next: string | null) => ({ k: 'obj' as const, type: 'ListNode', f: { val, next: next ? { r: next } : null } });
+    const frames = autoFrames([
       {
-        line: 3,
-        event: 'line',
+        line: 3, event: 'line', heap: { a: node(1, 'b'), b: node(2, null) },
         stack: [{ method: 'reverseList', line: 3, locals: { head: { r: 'a' }, curr: { r: 'b' } } }],
-        heap: {
-          a: { k: 'obj', type: 'ListNode', f: { val: 1, next: { r: 'b' } } },
-          b: { k: 'obj', type: 'ListNode', f: { val: 2, next: null } },
-        },
+      },
+      {
+        line: 5, event: 'line', heap: { a: node(1, null), b: node(2, 'a') },
+        stack: [{ method: 'reverseList', line: 5, locals: { head: { r: 'a' }, prev: { r: 'b' } } }],
       },
     ]);
-    const list = frame.items[0] as ArrayItem;
-    expect(list.values).toEqual([1, 2]);
-    expect(list.pointers).toEqual({ curr: 1 });
+    const before = frames[0].items[0] as LinkedItem;
+    expect(before.nodes.map((n) => [n.value, n.col])).toEqual([[1, 0], [2, 1]]);
+    expect(before.pointers).toEqual({ head: 'a', curr: 'b' });
+    const after = frames[1].items[0] as LinkedItem;
+    expect(after.nodes.find((n) => n.id === 'b')?.col).toBe(1);
+    expect(after.next).toEqual({ b: 'a', a: null });
+  });
+
+  it('shows the whole tree during recursion and points at the current subtree', () => {
+    const tree = {
+      r: { k: 'obj' as const, type: 'TreeNode', f: { val: 2, left: { r: 'x' }, right: null } },
+      x: { k: 'obj' as const, type: 'TreeNode', f: { val: 1, left: null, right: null } },
+    };
+    const [frame] = autoFrames([
+      {
+        line: 4, event: 'line', heap: tree,
+        stack: [
+          { method: 'depth', line: 4, locals: { root: { r: 'x' } } },
+          { method: 'depth', line: 5, locals: { root: { r: 'r' } } },
+        ],
+      },
+    ]);
+    const item = frame.items[0] as TreeItem;
+    expect(item.root).toBe('r');
+    expect(item.nodes.r.children).toEqual(['x', null]);
+    expect(item.pointers).toEqual({ root: 'x' });
   });
 });

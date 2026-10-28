@@ -18,8 +18,4 @@ public record ProblemContent(
     public Path referenceFile() {
         return directory.resolve("Solution.java");
     }
-
-    public Path generatorFile() {
-        return directory.resolve("Generator.java");
-    }
 }

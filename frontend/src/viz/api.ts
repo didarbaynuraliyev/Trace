@@ -69,6 +69,60 @@ export interface GridHandle {
   pointer(name: string, r: number | null, c?: number): GridHandle;
 }
 
+export interface LinkedHandle {
+  readonly ids: readonly string[];
+  add(value: Scalar, at?: { row?: number; col?: number }): string;
+  chain(values: readonly Scalar[], row?: number): string[];
+  value(id: string): Scalar;
+  setValue(id: string, value: Scalar): LinkedHandle;
+  next(id: string): string | null;
+  setNext(id: string, next: string | null): LinkedHandle;
+  prev(id: string): string | null;
+  setPrev(id: string, prev: string | null): LinkedHandle;
+  random(id: string): string | null;
+  setRandom(id: string, target: string | null): LinkedHandle;
+  move(id: string, at: { row?: number; col?: number }): LinkedHandle;
+  remove(id: string): LinkedHandle;
+  pointer(name: string, id: string | null): LinkedHandle;
+  mark(id: string | string[], mark: Mark): LinkedHandle;
+  keep(id: string | string[], mark: Mark | null): LinkedHandle;
+}
+
+export interface TreeHandle {
+  readonly root: string | null;
+  readonly ids: readonly string[];
+  add(value: Scalar): string;
+  setRoot(id: string | null): TreeHandle;
+  value(id: string): Scalar;
+  setValue(id: string, value: Scalar): TreeHandle;
+  left(id: string): string | null;
+  right(id: string): string | null;
+  setLeft(id: string, child: string | null): TreeHandle;
+  setRight(id: string, child: string | null): TreeHandle;
+  children(id: string): readonly (string | null)[];
+  addChild(parent: string, value: Scalar, edge?: string): string;
+  child(parent: string, edge: string): string | null;
+  setLevelOrder(values: readonly (Scalar | null)[]): string[];
+  remove(id: string): TreeHandle;
+  pointer(name: string, id: string | null): TreeHandle;
+  mark(id: string | string[], mark: Mark): TreeHandle;
+  keep(id: string | string[], mark: Mark | null): TreeHandle;
+}
+
+export interface GraphHandle {
+  readonly nodes: readonly string[];
+  node(id: string | number, label?: Scalar, at?: { x: number; y: number }): GraphHandle;
+  edge(from: string | number, to: string | number, weight?: Scalar): GraphHandle;
+  removeEdge(from: string | number, to: string | number): GraphHandle;
+  hasEdge(from: string | number, to: string | number): boolean;
+  badge(id: string | number, text: Scalar | null): GraphHandle;
+  pointer(name: string, id: string | number | null): GraphHandle;
+  mark(id: string | number | (string | number)[], mark: Mark): GraphHandle;
+  keep(id: string | number | (string | number)[], mark: Mark | null): GraphHandle;
+  markEdge(from: string | number, to: string | number, mark: Mark): GraphHandle;
+  keepEdge(from: string | number, to: string | number, mark: Mark | null): GraphHandle;
+}
+
 export interface Viz {
   array(label: string, values: readonly Scalar[], options?: { style?: 'cells' | 'bars' | 'chars' }): ArrayHandle;
   map(label: string): MapHandle;
@@ -81,6 +135,9 @@ export interface Viz {
     cells: readonly (readonly Scalar[])[],
     options?: { rowLabels?: string[]; colLabels?: string[] },
   ): GridHandle;
+  linked(label: string): LinkedHandle;
+  tree(label: string, levelOrder?: readonly (Scalar | null)[], options?: { mode?: 'binary' | 'nary' }): TreeHandle;
+  graph(label: string, options?: { directed?: boolean }): GraphHandle;
   frame(line: number | null, note: string, label?: string): Frame;
 }
 

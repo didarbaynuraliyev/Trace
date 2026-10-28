@@ -1,0 +1,13 @@
+{
+  "pattern": "Topological sort (Kahn's algorithm)",
+  "complexity": { "time": "O(V + E)", "space": "O(V + E)" },
+  "signature": {
+    "method": "canFinish",
+    "params": [
+      { "name": "numCourses", "type": "int" },
+      { "name": "prerequisites", "type": "int[][]" }
+    ],
+    "returns": "boolean"
+  },
+  "timeLimitMs": 2000
+}

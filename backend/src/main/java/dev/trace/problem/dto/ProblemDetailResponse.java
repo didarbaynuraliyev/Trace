@@ -20,7 +20,8 @@ public record ProblemDetailResponse(
         List<HintView> hints,
         Solution solution,
         Neighbor previous,
-        Neighbor next) {
+        Neighbor next,
+        String kind) {
 
     public record Example(JsonNode input, JsonNode expected, String explanation) {
     }

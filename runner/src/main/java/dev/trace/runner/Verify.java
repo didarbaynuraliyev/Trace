@@ -28,8 +28,9 @@ final class Verify {
         Path job = Files.createTempDirectory("trace-verify-");
         copy(problem.resolve("Solution.java"), job.resolve("user/Solution.java"));
         copy(problem.resolve("Solution.java"), job.resolve("ref/Solution.java"));
-        Path generator = problem.resolve("Generator.java");
-        if (Files.exists(generator)) copy(generator, job.resolve("ref/Generator.java"));
+        for (String helper : List.of("Generator.java", "Checker.java")) {
+            if (Files.exists(problem.resolve(helper))) copy(problem.resolve(helper), job.resolve("ref/" + helper));
+        }
         Jobs.write(job.resolve("job.json"), spec);
         return job;
     }

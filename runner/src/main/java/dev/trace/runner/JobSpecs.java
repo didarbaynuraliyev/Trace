@@ -6,7 +6,8 @@ import java.util.List;
 import java.util.Map;
 
 final class JobSpecs {
-    private static final List<String> COPIED = List.of("signature", "kind", "roundtrip", "compare", "supportClasses", "timeLimitMs");
+    private static final List<String> COPIED = List.of("signature", "kind", "roundtrip", "compare", "supportClasses",
+            "timeLimitMs", "className", "design", "inPlace", "cycle", "nodeRefs", "output", "distinctFrom");
 
     private JobSpecs() {
     }

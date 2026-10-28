@@ -1,0 +1,11 @@
+{
+  "pattern": "Pointer rewiring with prev / curr / next",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "signature": {
+    "method": "reverseList",
+    "params": [{ "name": "head", "type": "ListNode" }],
+    "returns": "ListNode"
+  },
+  "supportClasses": ["ListNode"],
+  "timeLimitMs": 2000
+}

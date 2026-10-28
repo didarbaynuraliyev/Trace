@@ -19,6 +19,7 @@ public final class Types {
         if (t.startsWith("List<")) return toList(json, genericArgument(t), loader);
         if (t.equals("ListNode")) return Structures.buildList(json, loader);
         if (t.equals("TreeNode")) return Structures.buildTree(json, loader);
+        if (t.equals("Node")) return NodeStructures.build(json, loader);
         return scalar(json, t);
     }
 

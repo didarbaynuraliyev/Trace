@@ -1,14 +1,18 @@
 import type { ArrayHandle, GridHandle, MapHandle, SeqHandle, SetHandle, VarsHandle, Viz } from './api';
+import { graphHandle, linkedHandle, treeHandle } from './structures';
 import type {
   ArrayItem,
   Frame,
+  GraphItem,
   GridItem,
   Item,
+  LinkedItem,
   MapItem,
   Mark,
   Scalar,
   SeqItem,
   SetItem,
+  TreeItem,
   Value,
   VarsItem,
 } from './types';
@@ -48,6 +52,20 @@ export function createViz(): Viz {
         kind: 'grid', id: id(), label, cells: cells.map((row) => [...row]), pointers: {},
         rowLabels: options?.rowLabels, colLabels: options?.colLabels, ...structuredClone(marked),
       })),
+    linked: (label) =>
+      linkedHandle(add<LinkedItem>({
+        kind: 'linked', id: id(), label, nodes: [], next: {}, prev: {}, random: {}, pointers: {}, ...structuredClone(marked),
+      })),
+    tree: (label, levelOrder = [], options) =>
+      treeHandle(add<TreeItem>({
+        kind: 'tree', id: id(), label, mode: options?.mode ?? 'binary', root: null, nodes: {}, pointers: {},
+        ...structuredClone(marked),
+      }), levelOrder),
+    graph: (label, options) =>
+      graphHandle(add<GraphItem>({
+        kind: 'graph', id: id(), label, directed: options?.directed ?? false, nodes: [], edges: [], edgeMarks: {},
+        edgeSticky: {}, badges: {}, pointers: {}, ...structuredClone(marked),
+      })),
     frame: (line, note, label) => snapshot(items, line, note, label),
   };
 }
@@ -57,6 +75,7 @@ function snapshot(items: Item[], line: number | null, note: string, label?: stri
   if (label) frame.label = label;
   for (const item of items) {
     if ('marks' in item) item.marks = {};
+    if (item.kind === 'graph') item.edgeMarks = {};
   }
   return frame;
 }

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What do you lose when you flip one arrow?",
+    "body": "If you set `curr.next` to the previous node, you can no longer reach the rest of the list. What must you save *before* changing the arrow?"
+  },
+  {
+    "title": "Three pointers walk the list",
+    "body": "Watch the first arrow flip.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Save next, point curr back at prev, then step prev and curr forward. The nodes never move, only the arrows do."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Start with `prev = null`, `curr = head`. While `curr != null`:\n\n1. `next = curr.next`\n2. `curr.next = prev`\n3. `prev = curr`\n4. `curr = next`\n\nReturn `prev`. **O(n)** time, **O(1)** space."
+  }
+]

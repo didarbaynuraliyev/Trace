@@ -69,6 +69,17 @@ public class JobSpecFactory {
         spec.put("compare", Objects.requireNonNullElse(meta.compare(), "exact"));
         spec.put("supportClasses", Objects.requireNonNullElse(meta.supportClasses(), List.of()));
         spec.put("timeLimitMs", Objects.requireNonNullElse(meta.timeLimitMs(), DEFAULT_TIME_LIMIT_MS));
+        putIfPresent(spec, "className", meta.className());
+        putIfPresent(spec, "design", meta.design());
+        putIfPresent(spec, "inPlace", meta.inPlace());
+        putIfPresent(spec, "cycle", meta.cycle());
+        putIfPresent(spec, "nodeRefs", meta.nodeRefs());
+        putIfPresent(spec, "output", meta.output());
+        putIfPresent(spec, "distinctFrom", meta.distinctFrom());
         return spec;
+    }
+
+    private static void putIfPresent(Map<String, Object> spec, String key, Object value) {
+        if (value != null) spec.put(key, value);
     }
 }

@@ -34,11 +34,18 @@ final class TestReport {
         if (!status.equals("time_limit") && !status.equals("runtime_error")) r.data.put("actual", r.shown(actual));
         r.data.put("timeMs", Results.round(out.millis()));
         if (!out.stdout().isEmpty()) r.data.put("stdout", out.stdout());
-        if (out.error() != null) {
+        if (out.error() instanceof RunnerException known) {
+            r.data.put("error", known.getMessage());
+        } else if (out.error() != null) {
             r.data.put("error", Results.describe(out.error()));
             r.data.put("errorLine", Results.userLine(out.error()));
         }
         return r;
+    }
+
+    TestReport note(String message) {
+        data.put("error", message);
+        return this;
     }
 
     String status() {

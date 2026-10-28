@@ -1,0 +1,16 @@
+{
+  "pattern": "Stack of (value, minimum so far) pairs",
+  "complexity": { "time": "O(1) per operation", "space": "O(n)" },
+  "kind": "design",
+  "design": {
+    "className": "MinStack",
+    "constructor": { "params": [] },
+    "methods": [
+      { "method": "push", "params": [{ "name": "val", "type": "int" }], "returns": "void" },
+      { "method": "pop", "params": [], "returns": "void" },
+      { "method": "top", "params": [], "returns": "int" },
+      { "method": "getMin", "params": [], "returns": "int" }
+    ]
+  },
+  "timeLimitMs": 2000
+}

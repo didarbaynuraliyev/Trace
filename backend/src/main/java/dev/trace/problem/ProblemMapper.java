@@ -14,6 +14,11 @@ import java.util.List;
 import java.util.Objects;
 
 public final class ProblemMapper {
+    private static final ProblemDetailResponse.Signature DESIGN_SIGNATURE = new ProblemDetailResponse.Signature(
+            "operations",
+            List.of(new ProblemDetailResponse.Param("ops", "String[]"), new ProblemDetailResponse.Param("args", "List<List<Object>>")),
+            "List<Object>");
+
     private ProblemMapper() {
     }
 
@@ -33,9 +38,10 @@ public final class ProblemMapper {
         return new ProblemDetailResponse(
                 p.number(), p.entry().slug(), p.entry().title(), p.entry().difficulty(),
                 p.category().id(), p.category().title(), leetcodeUrl, p.statement(),
-                examples(p.tests()), meta.pattern(), complexity(meta.complexity()), signature(meta.signature()),
+                examples(p.tests()), meta.pattern(), complexity(meta.complexity()), signature(meta),
                 starterCode, p.hints().stream().map(ProblemMapper::hint).toList(),
-                new ProblemDetailResponse.Solution(p.solution(), p.referenceCode()), previous, next);
+                new ProblemDetailResponse.Solution(p.solution(), p.referenceCode()), previous, next,
+                Objects.requireNonNullElse(meta.kind(), "function"));
     }
 
     public static Neighbor toNeighbor(RoadmapFile.Entry entry) {
@@ -52,8 +58,11 @@ public final class ProblemMapper {
         return c == null ? null : new ProblemDetailResponse.Complexity(c.time(), c.space());
     }
 
-    private static ProblemDetailResponse.Signature signature(ProblemMeta.Signature s) {
-        List<ProblemDetailResponse.Param> params = s.params().stream()
+    private static ProblemDetailResponse.Signature signature(ProblemMeta meta) {
+        if (meta.isDesign()) return DESIGN_SIGNATURE;
+        ProblemMeta.Signature s = meta.signature();
+        List<ProblemDetailResponse.Param> params = java.util.stream.Stream
+                .concat(s.params().stream(), Objects.requireNonNullElse(meta.extraInputs(), List.<ProblemMeta.Param>of()).stream())
                 .map(p -> new ProblemDetailResponse.Param(p.name(), p.type()))
                 .toList();
         return new ProblemDetailResponse.Signature(s.method(), params, s.returns());

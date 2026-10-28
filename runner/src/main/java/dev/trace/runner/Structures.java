@@ -1,7 +1,5 @@
 package dev.trace.runner;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -11,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 final class Structures {
-    private static final int MAX_NODES = 200_000;
+    static final int MAX_NODES = 200_000;
 
     private Structures() {
     }
@@ -22,9 +20,9 @@ final class Structures {
         Object head = null;
         Object tail = null;
         for (Object item : Types.list(json, "ListNode")) {
-            Object node = newNode(cls, item);
+            Object node = Reflect.newNode(cls, item);
             if (head == null) head = node;
-            else set(tail, "next", node);
+            else Reflect.set(tail, "next", node);
             tail = node;
         }
         return head;
@@ -34,7 +32,7 @@ final class Structures {
         List<?> items = json == null ? List.of() : Types.list(json, "TreeNode");
         if (items.isEmpty() || items.get(0) == null) return null;
         Class<?> cls = Types.loadUserClass("TreeNode", loader);
-        Object root = newNode(cls, items.get(0));
+        Object root = Reflect.newNode(cls, items.get(0));
         Deque<Object> queue = new ArrayDeque<>(List.of(root));
         int k = 1;
         while (!queue.isEmpty() && k < items.size()) {
@@ -49,13 +47,36 @@ final class Structures {
         String name = v.getClass().getSimpleName();
         if (name.equals("ListNode")) return listToJson(v);
         if (name.equals("TreeNode")) return treeToJson(v);
+        if (name.equals("Node")) return NodeStructures.toJson(v);
         return v.toString();
+    }
+
+    static void linkCycle(Object head, int pos) {
+        if (head == null || pos < 0) return;
+        List<Object> nodes = new ArrayList<>();
+        for (Object n = head; n != null; n = Reflect.get(n, "next")) nodes.add(n);
+        if (pos >= nodes.size()) throw new InvalidInputException("pos " + pos + " is outside the list");
+        Reflect.set(nodes.get(nodes.size() - 1), "next", nodes.get(pos));
+    }
+
+    static Object findInTree(Object root, long value) {
+        Deque<Object> stack = new ArrayDeque<>();
+        if (root != null) stack.push(root);
+        while (!stack.isEmpty()) {
+            Object node = stack.pop();
+            if (Reflect.intValue(node) == value) return node;
+            for (String side : List.of("left", "right")) {
+                Object child = Reflect.get(node, side);
+                if (child != null) stack.push(child);
+            }
+        }
+        throw new InvalidInputException("No node with value " + value + " in the tree");
     }
 
     private static int attach(Object parent, String side, List<?> items, int k, Class<?> cls, Deque<Object> queue) {
         if (k < items.size() && items.get(k) != null) {
-            Object child = newNode(cls, items.get(k));
-            set(parent, side, child);
+            Object child = Reflect.newNode(cls, items.get(k));
+            Reflect.set(parent, side, child);
             queue.add(child);
         }
         return k + 1;
@@ -64,8 +85,8 @@ final class Structures {
     private static List<Object> listToJson(Object head) {
         List<Object> out = new ArrayList<>();
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
-        for (Object n = head; n != null && seen.add(n) && out.size() < MAX_NODES; n = get(n, "next")) {
-            out.add(Types.toJson(get(n, "val")));
+        for (Object n = head; n != null && seen.add(n) && out.size() < MAX_NODES; n = Reflect.get(n, "next")) {
+            out.add(Types.toJson(Reflect.get(n, "val")));
         }
         return out;
     }
@@ -76,49 +97,12 @@ final class Structures {
         nodes.add(root);
         for (int k = 0; k < nodes.size() && k < MAX_NODES; k++) {
             Object n = nodes.get(k);
-            out.add(n == null ? null : Types.toJson(get(n, "val")));
+            out.add(n == null ? null : Types.toJson(Reflect.get(n, "val")));
             if (n == null) continue;
-            nodes.add(get(n, "left"));
-            nodes.add(get(n, "right"));
+            nodes.add(Reflect.get(n, "left"));
+            nodes.add(Reflect.get(n, "right"));
         }
         while (!out.isEmpty() && out.get(out.size() - 1) == null) out.remove(out.size() - 1);
         return out;
-    }
-
-    private static Object newNode(Class<?> cls, Object value) {
-        if (!(value instanceof Long l)) throw new InvalidInputException("Node values must be integers, got " + Json.write(value));
-        try {
-            Constructor<?> c = cls.getDeclaredConstructor(int.class);
-            c.setAccessible(true);
-            return c.newInstance((int) (long) l);
-        } catch (ReflectiveOperationException e) {
-            throw new SignatureException(cls.getSimpleName() + " needs a constructor taking an int");
-        }
-    }
-
-    private static Object get(Object target, String field) {
-        try {
-            return field(target, field).get(target);
-        } catch (IllegalAccessException e) {
-            throw new RunnerException("Cannot read " + field, e);
-        }
-    }
-
-    private static void set(Object target, String field, Object value) {
-        try {
-            field(target, field).set(target, value);
-        } catch (IllegalAccessException e) {
-            throw new RunnerException("Cannot write " + field, e);
-        }
-    }
-
-    private static Field field(Object target, String name) {
-        try {
-            Field f = target.getClass().getDeclaredField(name);
-            f.setAccessible(true);
-            return f;
-        } catch (NoSuchFieldException e) {
-            throw new SignatureException(target.getClass().getSimpleName() + " has no field " + name);
-        }
     }
 }

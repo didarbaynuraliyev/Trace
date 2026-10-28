@@ -20,7 +20,8 @@ class JobSpecFactoryTest {
 
     private ProblemContent problem() {
         ProblemMeta.Signature signature = new ProblemMeta.Signature("twoSum", List.of(), "int[]");
-        ProblemMeta meta = new ProblemMeta(null, null, signature, null, null, "unordered", null, null);
+        ProblemMeta meta = new ProblemMeta(null, null, signature, null, null, "unordered", null, null, null, null,
+                "nums", null, null, null, null, null);
         TestsFile tests = new TestsFile(
                 List.of(new TestsFile.TestCase(json("{\"nums\":[1,2]}"), json("[0,1]"), "why")),
                 List.of(new TestsFile.TestCase(json("{\"nums\":[3]}"), null, null)));
@@ -40,6 +41,13 @@ class JobSpecFactoryTest {
             assertThat(spec).containsEntry("kind", "function").containsEntry("compare", "unordered")
                     .containsEntry("timeLimitMs", 2000L).containsEntry("mode", "run");
             assertThat(spec.get("supportClasses")).isEqualTo(List.of());
+        }
+
+        @Test
+        void passesOptionalJudgeSettingsOnlyWhenPresent() {
+            Map<String, Object> spec = factory.judge(problem(), "run", List.of());
+
+            assertThat(spec).containsEntry("inPlace", "nums").doesNotContainKeys("design", "cycle", "nodeRefs", "output");
         }
     }
 

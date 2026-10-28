@@ -73,6 +73,7 @@ export interface ProblemDetail {
   solution: { explanation: string; code: string };
   previous: Neighbor | null;
   next: Neighbor | null;
+  kind: 'function' | 'roundtrip' | 'design';
 }
 
 export interface Progress {

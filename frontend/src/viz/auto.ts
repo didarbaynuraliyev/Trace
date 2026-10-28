@@ -1,4 +1,5 @@
 import type { HeapNode, Rep, TraceStep } from '../api/types';
+import { newLayout, StructureScanner, type StructureLayout } from './autoStructures';
 import type { ArrayItem, CallsItem, Frame, GridItem, Item, MapItem, Scalar, SeqItem, SetItem, Value, VarsItem } from './types';
 
 type Heap = Record<string, HeapNode>;
@@ -10,7 +11,6 @@ const POINTER_NAMES = new Set([
 ]);
 const POINTER_SUFFIX = /(Idx|Index|Ptr|Pos)$/;
 const PRIMITIVE_ARRAY = /^(int|long|short|byte|char|boolean|double|float)\[\]$/;
-const MAX_CHAIN = 40;
 const MAX_GRID = 30;
 
 const isRef = (rep: Rep): rep is { r: string } => typeof rep === 'object' && rep !== null && 'r' in rep;
@@ -18,8 +18,9 @@ const isChar = (rep: Rep): rep is { ch: string } => typeof rep === 'object' && r
 
 export function autoFrames(steps: TraceStep[]): Frame[] {
   let previous: Snapshot = new Map();
+  const layout = newLayout();
   return steps.map((step) => {
-    const builder = new FrameBuilder(step, previous);
+    const builder = new FrameBuilder(step, previous, layout);
     const frame = builder.build();
     previous = builder.snapshot;
     return frame;
@@ -31,23 +32,48 @@ class FrameBuilder {
   private readonly wide: Item[] = [];
   private readonly small: Item[] = [];
   private readonly vars: VarsItem = { kind: 'vars', id: 'auto-vars', label: 'variables', vars: [], marks: {}, sticky: {} };
-  private readonly chains: { item: ArrayItem; ids: string[] }[] = [];
+  private readonly structures: StructureScanner;
   private changed: string[] = [];
 
   constructor(
     private readonly step: TraceStep,
     private readonly previous: Snapshot,
-  ) {}
+    layout: StructureLayout,
+  ) {
+    this.structures = new StructureScanner(step.heap, layout, (rep) => scalarOf(rep, step.heap));
+  }
 
   build(): Frame {
+    for (const frame of [...this.step.stack].reverse()) {
+      for (const rep of Object.values(frame.locals ?? {})) this.structures.scan(rep);
+    }
     const locals = this.locals();
+    for (const [, rep] of locals) this.structures.scan(rep);
     for (const [name, rep] of locals) this.add(name, rep);
     this.attachPointers(locals);
-    const items: Item[] = [...this.wide];
+    const structures = this.structures.items();
+    structures.forEach((item) => this.markStructure(item));
+    const items: Item[] = [...structures, ...this.wide];
     if (this.vars.vars.length) items.push(this.vars);
     items.push(...this.small);
     if (this.step.stack.length > 1) items.push(this.calls());
     return { line: this.step.line, note: this.note(), items };
+  }
+
+  private markStructure(item: Item) {
+    const values: [string, unknown][] =
+      item.kind === 'linked' ? item.nodes.map((n) => [n.id, n.value])
+        : item.kind === 'tree' ? Object.entries(item.nodes).map(([id, n]) => [id, n.value])
+          : item.kind === 'graph' ? item.nodes.map((n) => [n.id, n.label]) : [];
+    if (!('marks' in item)) return;
+    for (const [id, value] of values) {
+      const key = `node:${id}`;
+      const before = this.previous.get(key);
+      const text = JSON.stringify(value);
+      this.snapshot.set(key, text);
+      if (before === undefined && this.previous.size > 0) (item.marks as Record<string, string>)[id] = 'found';
+      else if (before !== undefined && before !== text) (item.marks as Record<string, string>)[id] = 'active';
+    }
   }
 
   private locals(): [string, Rep][] {
@@ -61,6 +87,7 @@ class FrameBuilder {
   }
 
   private add(name: string, rep: Rep) {
+    if (this.structures.owns(rep)) return this.structures.point(name, rep);
     if (typeof rep === 'string' && rep.length > 1) return this.addArray(name, rep.split(''), 'chars');
     if (!isRef(rep)) return this.addVar(name, scalarOf(rep, this.step.heap));
     const node = this.step.heap[rep.r];
@@ -89,7 +116,7 @@ class FrameBuilder {
       case 'stack':
         return this.addSeq(name, node.k === 'stack' ? 'stack' : 'queue', items.map((x) => valueOf(x, heap)));
       case 'obj':
-        return node.f && 'next' in node.f ? this.addChain(name, id) : this.addVar(name, describe({ r: id }, heap));
+        return this.addVar(name, describe({ r: id }, heap));
       default:
         return this.addVar(name, String(node.v ?? node.type));
     }
@@ -164,35 +191,9 @@ class FrameBuilder {
     this.small.push({ kind, id: `auto-${name}`, label: name, values, marks: {}, sticky: {} });
   }
 
-  private addChain(name: string, start: string) {
-    const ids: string[] = [];
-    const values: Scalar[] = [];
-    for (let id: string | null = start; id && ids.length < MAX_CHAIN && !ids.includes(id); ) {
-      const node: HeapNode | undefined = this.step.heap[id];
-      if (!node?.f) break;
-      ids.push(id);
-      values.push(scalarOf(node.f.val ?? null, this.step.heap));
-      const next: Rep | undefined = node.f.next;
-      id = next && isRef(next) ? next.r : null;
-    }
-    const existing = this.chains.find((c) => c.ids.includes(start));
-    if (existing) return;
-    const item: ArrayItem = {
-      kind: 'array', id: `auto-${name}`, label: `${name} → next → …`, style: 'cells', values, pointers: {}, range: null, fills: {}, marks: {}, sticky: {},
-    };
-    this.track(name, values);
-    this.chains.push({ item, ids });
-    this.wide.push(item);
-  }
-
   private attachPointers(locals: [string, Rep][]) {
     const primary = this.wide.find((item): item is ArrayItem => item.kind === 'array');
     for (const [name, rep] of locals) {
-      if (isRef(rep)) {
-        const chain = this.chains.find((c) => c.ids.includes(rep.r));
-        if (chain && !chain.item.label.startsWith(`${name} `)) chain.item.pointers[name] = chain.ids.indexOf(rep.r);
-        continue;
-      }
       if (!primary || typeof rep !== 'number' || !Number.isInteger(rep)) continue;
       if (!POINTER_NAMES.has(name) && !POINTER_SUFFIX.test(name)) continue;
       if (rep >= 0 && rep <= primary.values.length) primary.pointers[name] = rep;

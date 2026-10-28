@@ -37,7 +37,33 @@ Never copy LeetCode or NeetCode text, examples or code. Write statements, exampl
 - **Types** the judge can convert: `int long double boolean char String`, their boxed forms, any array of those (`int[]`, `char[][]`, `String[]`), `List<...>` of any of those (`List<List<Integer>>`), `ListNode`, `TreeNode`. JSON shapes: arrays are JSON arrays, `char` is a one-letter string, `ListNode`/`TreeNode` use LeetCode's level-order arrays (`[1,null,2]`).
 - **compare**: `exact` (default), `unordered` (top-level order doesn't matter, e.g. Top K), `unordered-deep` (order doesn't matter at any level, e.g. Group Anagrams, 3Sum). Floating point numbers always compare with a 1e-5 tolerance.
 - **kind**: omit for normal problems. For encode/decode problems use `"kind": "roundtrip"` plus `"roundtrip": { "signature": { ...decode method... } }`. The judge calls `decode(encode(input))` on two separate instances and expects the original first argument back.
-- **supportClasses**: `["ListNode"]` or `["TreeNode"]` when the signature uses them.
+- **supportClasses**: `["ListNode"]`, `["TreeNode"]`, `["RandomNode"]` (a `Node` with `val`, `next`, `random`) or `["GraphNode"]` (a `Node` with `val`, `List<Node> neighbors`) when the signature uses them. JSON shapes: ListNode `[1,2,3]`, TreeNode level order `[1,null,2]`, RandomNode `[[7,null],[13,0]]` (value, index of the random target), GraphNode adjacency list `[[2,4],[1,3],[2,4],[1,3]]` (node values are 1..n). A `null` ListNode/TreeNode/Node answer is reported as `[]`.
+
+### Special problem shapes
+
+| Setting | Use it for | Example |
+|---|---|---|
+| `"kind": "design"` + `"design": { "className", "constructor": { "params" }, "methods": [signatures] }` | Classes driven by a sequence of calls (Min Stack, LRU Cache, Trie, Twitter…). Omit `signature`. | `content/problems/min-stack` |
+| `"className": "Codec"` | A class name other than `Solution`, e.g. serialize/deserialize. | |
+| `"inPlace": "<param>"` | `void` methods that modify an argument; the judge compares that argument after the call. | rotate-image, reorder-list |
+| `"cycle": { "list": "head", "pos": "pos" }` + `"extraInputs": [{ "name": "pos", "type": "int" }]` | Linked list cycles: the input has an extra `pos` (index the tail links to, `-1` for none). | linked-list-cycle |
+| `"nodeRefs": { "p": "root", "q": "root" }` + `"output": "nodeValue"` | Parameters that are nodes *inside* another tree, given by value; the returned node is compared by its value. | LCA |
+| `"distinctFrom": "<param>"` | Deep copies: the answer may not reuse any node of that argument. | clone-graph, copy-list-with-random-pointer |
+| `"compare": "custom"` + `Checker.java` | Several valid answers that no compare mode can equate. | course-schedule-ii, alien-dictionary |
+
+**Design problems.** Each test input is `{ "ops": ["MinStack", "push", "getMin"], "args": [[], [3], []] }` and the expected output has one entry per op: `null` for the constructor and `void` methods, otherwise the return value. Starter code, the operations table in the statement, and the trace input all use this shape; the trace returns the outputs list. Generators return `Map.of("ops", List<String>, "args", List<List<Object>>)`.
+
+**Custom checker.** `Checker.java` sits next to `Solution.java`:
+
+```java
+class Checker {
+    static String check(Map<String, Object> input, Object expected, Object actual) {
+        return ok ? null : "Explain what is wrong";
+    }
+}
+```
+
+Values arrive as JSON: `Long`, `Double`, `String`, `Boolean`, `List`, `Map`. `expected` is the reference solution's answer. Return `null` to accept. The trace must reproduce the reference solution's exact answer because the content test compares them exactly.
 - `timeLimitMs` applies to examples and hidden tests. Stress tests get their own limit: 10× the reference time plus 0.5 s, at least 1 s.
 
 The starter code shown in the editor is generated from the signature, so make the parameter names readable.
@@ -146,6 +172,9 @@ Rules:
 | `v.vars(label?)` | Named scalar variables (`i`, `need`, `best`…). |
 | `v.stack(label)` / `v.queue(label)` | A vertical stack (top at the top) / a horizontal queue (front on the left). |
 | `v.grid(label, cells, { rowLabels, colLabels })` | A 2-D table: matrices, boards, DP tables. |
+| `v.linked(label)` | Linked-list nodes with `next` (solid), `prev` (dashed) and `random` (purple) arrows. Nodes stay where they are while arrows change, so rewiring is visible. |
+| `v.tree(label, levelOrder?, { mode })` | A tree. `'binary'` (default) builds from a LeetCode level-order array and lays nodes out by in-order position; `'nary'` is for tries, with edge labels. Heaps: `v.tree('heap', heapArray)` and `setLevelOrder` after each change. |
+| `v.graph(label, { directed })` | Nodes and edges in a circle, or at `{x, y}` coordinates when every node has them. Weighted edges show their weight; `badge` shows a value above a node (distance, in-degree). |
 | `v.frame(line, note, label?)` | Takes the snapshot. Yield its result. |
 
 Handles return themselves, so calls chain: `arr.pointer('l', l).pointer('r', r).range(l, r)`.
@@ -158,6 +187,20 @@ A `null` array cell renders as an empty slot, which is useful for result arrays 
 - **vars**: `get(name)`, `set(name, value)`, `mark(name, mark)`.
 - **stack/queue**: `push` (stack: on top, queue: at the back), `pop` (stack top), `shift` (queue front), `peek` (stack top / queue front), `peekEnd`, `popBack`, `unshift` (deque use), `mark(index, mark)`; `values`, `length`.
 - **grid**: `get(r, c)`, `set(r, c, v)`, `mark(r, c, mark)`, `keep(r, c, mark | null)`, `pointer(name, r | null, c)`.
+- **linked**: `chain(values, row?)` creates linked nodes and returns their ids; `add(value, { row, col })` creates a single node; `value`, `setValue`, `next`, `setNext(id, id | null)`, `prev`, `setPrev`, `random`, `setRandom`, `move(id, { row, col })`, `remove`, `pointer(name, id | null)`, `mark`, `keep`. Use separate rows for separate lists (merging two lists, a dummy head).
+- **tree**: `root`, `ids`, `add(value)` (a detached node, shown below the tree until attached), `setRoot`, `value`, `setValue`, `left`, `right`, `setLeft`, `setRight`, `children`, `addChild(parent, value, edgeLabel)` (n-ary), `child(parent, edgeLabel)`, `setLevelOrder(values)` (rebuilds and returns ids in level order), `remove(id)` (detaches a subtree), `pointer`, `mark`, `keep`.
+- **graph**: `node(id, label?, { x, y }?)`, `edge(from, to, weight?)`, `removeEdge`, `hasEdge`, `badge(id, text | null)`, `pointer(name, id | null)`, `mark`, `keep`, `markEdge(from, to, mark)`, `keepEdge(from, to, mark | null)`, `nodes`. Ids may be numbers or strings.
+
+### Patterns
+
+- **Recursion:** write the recursive part as a helper generator and call it with `yield*`, returning its result; show a `v.stack('call stack')` with one entry per active call. See `invert-binary-tree/trace.ts` for the typing (`Generator<Frame, R, void>`, `import type { Frame, TreeHandle, Viz } from '@viz'`).
+- **Backtracking:** show the current path as an array or stack, the results found so far as a map or array, and mark pruned branches `bad`.
+- **DP:** a 1-D table is a `v.array`; a 2-D table is a `v.grid` with `rowLabels`/`colLabels` (characters of the strings, indices or amounts). Mark the cell being filled `active` and the cells it reads from `compare`.
+- **Grids (islands, BFS):** `v.grid` with `keep(r, c, 'done')` for visited cells and a `v.queue` for the BFS frontier.
+- **32-bit integers:** Java `int` overflows and `>>>`/`>>` semantics differ from JS numbers. Use `| 0`, `>>> 0`, `Math.imul` and `Math.trunc` so the trace returns exactly what Java returns, and avoid producing `-0`.
+- **Floats:** results are compared with a 1e-5 tolerance.
+
+Reference examples for each primitive: `min-stack` (design), `reverse-linked-list` (linked), `invert-binary-tree` (tree, recursion), `course-schedule` (graph), `trapping-rain-water` (bars), `valid-sudoku` (grid).
 
 Marks have fixed meanings so every problem reads the same way:
 

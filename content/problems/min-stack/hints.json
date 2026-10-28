@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What breaks a single variable?",
+    "body": "Keeping one `min` variable works until you pop the minimum. Then what is the new minimum? Scanning the stack to find out makes `getMin` O(n)."
+  },
+  {
+    "title": "Each level remembers its own minimum",
+    "body": "Watch what gets stored with every push.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Storing the minimum of everything at or below an entry means a pop can never lose information."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Push pairs `(val, min)` where `min = min(val, top's min)` (or `val` when the stack is empty).\n\n- `pop` removes the pair.\n- `top` returns the pair's value.\n- `getMin` returns the pair's minimum.\n\nAll operations are **O(1)**, with **O(n)** extra space."
+  }
+]

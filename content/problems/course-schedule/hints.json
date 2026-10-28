@@ -1,0 +1,19 @@
+[
+  {
+    "title": "When is it impossible?",
+    "body": "Draw each pair as an arrow `b → a`. What shape in that graph makes a set of courses impossible to ever start?"
+  },
+  {
+    "title": "Take whatever is unlocked",
+    "body": "Count how many unfinished prerequisites each course has, and watch what happens when a course is taken.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Taking a course lowers the count of everything it unlocks. A course whose count hits 0 is ready. Courses on a cycle never reach 0."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Build the graph and an `indegree` array. Put every course with indegree 0 in a queue. Repeatedly take a course, count it, and decrement the indegree of the courses it unlocks, queueing any that reach 0.\n\nAll courses can be finished exactly when the count equals `numCourses`. **O(V + E)** time and space."
+  }
+]
