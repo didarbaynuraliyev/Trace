@@ -10,7 +10,7 @@ const TARGET_MINUTES = { easy: 15, medium: 25, hard: 40 };
 
 export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDetail; progress: Progress | null; timer: TimerState }) {
   return (
-    <header className="flex h-12 shrink-0 items-center gap-3 border-b border-line bg-panel px-3">
+    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel px-3 sm:gap-3">
       <Logo compact />
       <Link to="/" className="hidden text-[13px] text-fg-3 hover:text-fg sm:inline">
         Roadmap
@@ -58,10 +58,10 @@ function Timer({ timer, target, total }: { timer: TimerState; target: number; to
   const over = timer.elapsed > target;
   return (
     <div
-      className="flex items-center gap-1 rounded-lg border border-line bg-panel-2 py-0.5 pr-1 pl-2.5"
+      className="flex shrink-0 items-center gap-1 rounded-lg border border-line bg-panel-2 py-0.5 pr-1 pl-1.5 sm:pl-2.5"
       title={`Target ${target / 60} min · total practice on this problem ${formatHours(total)}`}
     >
-      <Icon name="clock" size={14} className={over ? 'text-medium' : 'text-fg-3'} />
+      <Icon name="clock" size={14} className={`max-sm:hidden ${over ? 'text-medium' : 'text-fg-3'}`} />
       <span className={`w-12 text-center font-mono text-[13px] tabular-nums ${over ? 'text-medium' : 'text-fg'}`}>
         {formatDuration(timer.elapsed)}
       </span>
@@ -77,7 +77,7 @@ function Timer({ timer, target, total }: { timer: TimerState; target: number; to
         type="button"
         onClick={timer.reset}
         aria-label="Reset timer"
-        className="inline-flex size-6 items-center justify-center rounded text-fg-2 hover:bg-raised hover:text-fg"
+        className="inline-flex size-6 items-center justify-center rounded text-fg-2 hover:bg-raised hover:text-fg max-sm:hidden"
       >
         <Icon name="reset" size={12} />
       </button>

@@ -1,5 +1,5 @@
 import type { GraphItem, Mark } from '../types';
-import { markOf, Panel, pointerColor } from './shared';
+import { FitToWidth, markOf, Panel, pointerColor } from './shared';
 
 const W = 460;
 const H = 320;
@@ -50,106 +50,104 @@ export function GraphView({ item }: { item: GraphItem }) {
 
   return (
     <Panel label={item.label} meta={<span>{item.nodes.length} nodes · {item.edges.length} edges</span>} wide>
-      <div className="overflow-x-auto pb-1">
-        <div className="relative" style={{ width: W, height: H }}>
-          <svg className="absolute inset-0" width={W} height={H} aria-hidden="true">
-            <defs>
-              <marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" />
-              </marker>
-            </defs>
-            {item.edges.map((e) => {
-              const a = pos.get(e.from);
-              const b = pos.get(e.to);
-              if (!a || !b) return null;
-              if (e.from === e.to) {
-                const mark = edgeMark(item, e.from, e.to);
-                return (
-                  <g key={`${e.from}-${e.to}`}>
-                    <path
-                      d={`M ${a.x + 12} ${a.y - 14} C ${a.x + 44} ${a.y - 54} ${a.x + 58} ${a.y + 4} ${a.x + 18} ${a.y + 4}`}
-                      fill="none"
-                      stroke={mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)'}
-                      strokeWidth={1.5}
-                      markerEnd={item.directed ? `url(#${marker})` : undefined}
-                    />
-                    {e.weight !== undefined && (
-                      <text x={a.x + 46} y={a.y - 26} fontSize="11" fontFamily="var(--font-mono)" fill="var(--c-fg-2)"
-                        stroke="var(--c-panel)" strokeWidth={3} paintOrder="stroke">
-                        {String(e.weight)}
-                      </text>
-                    )}
-                  </g>
-                );
-              }
-              const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-              const [ux, uy] = [(b.x - a.x) / len, (b.y - a.y) / len];
-              const twoWay = item.directed && item.edges.some((o) => o.from === e.to && o.to === e.from);
-              const [ox, oy] = twoWay ? [-uy * 6, ux * 6] : [0, 0];
+      <FitToWidth width={W} height={H}>
+        <svg className="absolute inset-0" width={W} height={H} aria-hidden="true">
+          <defs>
+            <marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" />
+            </marker>
+          </defs>
+          {item.edges.map((e) => {
+            const a = pos.get(e.from);
+            const b = pos.get(e.to);
+            if (!a || !b) return null;
+            if (e.from === e.to) {
               const mark = edgeMark(item, e.from, e.to);
-              const stroke = mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)';
               return (
-                <g key={`${e.from}-${e.to}`} style={{ transition: 'opacity 200ms' }} opacity={mark === 'muted' ? 0.35 : 1}>
-                  <line
-                    x1={a.x + ux * R + ox}
-                    y1={a.y + uy * R + oy}
-                    x2={b.x - ux * (R + 2) + ox}
-                    y2={b.y - uy * (R + 2) + oy}
-                    stroke={stroke}
-                    strokeWidth={mark && mark !== 'done' ? 2.6 : 1.5}
+                <g key={`${e.from}-${e.to}`}>
+                  <path
+                    d={`M ${a.x + 12} ${a.y - 14} C ${a.x + 44} ${a.y - 54} ${a.x + 58} ${a.y + 4} ${a.x + 18} ${a.y + 4}`}
+                    fill="none"
+                    stroke={mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)'}
+                    strokeWidth={1.5}
                     markerEnd={item.directed ? `url(#${marker})` : undefined}
                   />
                   {e.weight !== undefined && (
-                    <text
-                      x={(a.x + b.x) / 2 + ox * 2.2}
-                      y={(a.y + b.y) / 2 - 4 + oy * 2.2}
-                      textAnchor="middle"
-                      fontSize="11"
-                      fontFamily="var(--font-mono)"
-                      fill="var(--c-fg-2)"
-                      stroke="var(--c-panel)"
-                      strokeWidth={3}
-                      paintOrder="stroke"
-                    >
+                    <text x={a.x + 46} y={a.y - 26} fontSize="11" fontFamily="var(--font-mono)" fill="var(--c-fg-2)"
+                      stroke="var(--c-panel)" strokeWidth={3} paintOrder="stroke">
                       {String(e.weight)}
                     </text>
                   )}
                 </g>
               );
-            })}
-          </svg>
-          {item.nodes.map((n) => {
-            const p = pos.get(n.id)!;
-            const mark = markOf(item, n.id);
-            const names = pointerAt.get(n.id) ?? [];
+            }
+            const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+            const [ux, uy] = [(b.x - a.x) / len, (b.y - a.y) / len];
+            const twoWay = item.directed && item.edges.some((o) => o.from === e.to && o.to === e.from);
+            const [ox, oy] = twoWay ? [-uy * 6, ux * 6] : [0, 0];
+            const mark = edgeMark(item, e.from, e.to);
+            const stroke = mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)';
             return (
-              <div
-                key={n.id}
-                className="slide absolute top-0 left-0 flex flex-col items-center"
-                style={{ transform: `translate(${p.x - R}px, ${p.y - R}px)`, width: R * 2 }}
-              >
-                {item.badges[n.id] && (
-                  <span className="absolute -top-4 rounded bg-panel px-1 font-mono text-[10px] whitespace-nowrap text-fg-2">
-                    {item.badges[n.id]}
-                  </span>
+              <g key={`${e.from}-${e.to}`} style={{ transition: 'opacity 200ms' }} opacity={mark === 'muted' ? 0.35 : 1}>
+                <line
+                  x1={a.x + ux * R + ox}
+                  y1={a.y + uy * R + oy}
+                  x2={b.x - ux * (R + 2) + ox}
+                  y2={b.y - uy * (R + 2) + oy}
+                  stroke={stroke}
+                  strokeWidth={mark && mark !== 'done' ? 2.6 : 1.5}
+                  markerEnd={item.directed ? `url(#${marker})` : undefined}
+                />
+                {e.weight !== undefined && (
+                  <text
+                    x={(a.x + b.x) / 2 + ox * 2.2}
+                    y={(a.y + b.y) / 2 - 4 + oy * 2.2}
+                    textAnchor="middle"
+                    fontSize="11"
+                    fontFamily="var(--font-mono)"
+                    fill="var(--c-fg-2)"
+                    stroke="var(--c-panel)"
+                    strokeWidth={3}
+                    paintOrder="stroke"
+                  >
+                    {String(e.weight)}
+                  </text>
                 )}
-                <div
-                  data-mark={mark}
-                  className={`cell mark-${mark ?? 'none'} flex items-center justify-center rounded-full border border-line-strong bg-raised font-mono text-[12px] text-fg`}
-                  style={{ width: R * 2, height: R * 2 }}
-                >
-                  {n.label}
-                </div>
-                {names.length > 0 && (
-                  <span className="mt-0.5 font-mono text-[10.5px] leading-none font-semibold" style={{ color: pointerColor(names[0]) }}>
-                    {names.join(',')}
-                  </span>
-                )}
-              </div>
+              </g>
             );
           })}
-        </div>
-      </div>
+        </svg>
+        {item.nodes.map((n) => {
+          const p = pos.get(n.id)!;
+          const mark = markOf(item, n.id);
+          const names = pointerAt.get(n.id) ?? [];
+          return (
+            <div
+              key={n.id}
+              className="slide absolute top-0 left-0 flex flex-col items-center"
+              style={{ transform: `translate(${p.x - R}px, ${p.y - R}px)`, width: R * 2 }}
+            >
+              {item.badges[n.id] && (
+                <span className="absolute -top-4 rounded bg-panel px-1 font-mono text-[10px] whitespace-nowrap text-fg-2">
+                  {item.badges[n.id]}
+                </span>
+              )}
+              <div
+                data-mark={mark}
+                className={`cell mark-${mark ?? 'none'} flex items-center justify-center rounded-full border border-line-strong bg-raised font-mono text-[12px] text-fg`}
+                style={{ width: R * 2, height: R * 2 }}
+              >
+                {n.label}
+              </div>
+              {names.length > 0 && (
+                <span className="mt-0.5 font-mono text-[10.5px] leading-none font-semibold" style={{ color: pointerColor(names[0]) }}>
+                  {names.join(',')}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </FitToWidth>
     </Panel>
   );
 }

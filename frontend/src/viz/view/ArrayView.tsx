@@ -1,19 +1,20 @@
 import type { ArrayItem } from '../types';
-import { markOf, Panel, pointerColor, scalarWidth, show } from './shared';
+import { markOf, Panel, pointerColor, scalarWidth, show, useElementWidth } from './shared';
 
 const GAP = 6;
 const BAR_AREA = 150;
 
 export function ArrayView({ item }: { item: ArrayItem }) {
-  const width = item.style === 'chars' ? scalarWidth(item.values, 30, 44) : scalarWidth(item.values, 38, 84);
+  const [fitRef, available] = useElementWidth<HTMLDivElement>();
+  const span = Math.max(item.values.length, maxPointer(item.pointers) + 1);
+  const width = cellWidth(item, span, available);
   const step = width + GAP;
   const pointerRows = pointerLayout(item.pointers);
-  const span = Math.max(item.values.length, maxPointer(item.pointers) + 1);
   const totalWidth = span * step;
 
   return (
     <Panel label={item.label} meta={<span>length {item.values.length}</span>} wide>
-      <div className="overflow-x-auto pb-1">
+      <div ref={fitRef} className="overflow-x-auto pb-1">
         <div className="relative" style={{ width: totalWidth, minHeight: 48 }}>
           {item.range && <RangeBand from={item.range[0]} to={item.range[1]} step={step} width={width} bars={item.style === 'bars'} />}
           {item.style === 'bars' ? <Bars item={item} width={width} step={step} /> : <Cells item={item} width={width} step={step} />}
@@ -37,6 +38,15 @@ export function ArrayView({ item }: { item: ArrayItem }) {
       </div>
     </Panel>
   );
+}
+
+function cellWidth(item: ArrayItem, span: number, available: number): number {
+  const shown = item.values.map((v) => (v === null ? '' : v));
+  const natural = item.style === 'chars' ? scalarWidth(shown, 30, 44) : scalarWidth(shown, 38, 84);
+  if (available <= 0 || span === 0) return natural;
+  const longest = shown.reduce<number>((m, v) => Math.max(m, show(v).length), 1);
+  const smallest = Math.min(natural, Math.max(item.style === 'bars' ? 18 : 24, Math.ceil(8 + longest * 7.8)));
+  return Math.max(smallest, Math.min(natural, Math.floor(available / span) - GAP));
 }
 
 function Cells({ item, width, step }: { item: ArrayItem; width: number; step: number }) {

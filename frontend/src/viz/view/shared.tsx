@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, type RefObject, useLayoutEffect, useRef, useState } from 'react';
 import type { Mark, Scalar, Value } from '../types';
 
 const FIXED: Record<string, number> = {
@@ -6,6 +6,36 @@ const FIXED: Record<string, number> = {
   j: 3, r: 3, right: 3, hi: 3, end: 3, high: 3,
   mid: 4, fast: 4, k: 5, m: 5, p: 6, q: 5,
 };
+
+const MIN_SCALE = 0.6;
+
+export function useElementWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
+  const ref = useRef<T>(null);
+  const [width, setWidth] = useState(0);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    setWidth(element.clientWidth);
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, width];
+}
+
+export function FitToWidth({ width, height, children }: { width: number; height: number; children: ReactNode }) {
+  const [ref, available] = useElementWidth<HTMLDivElement>();
+  const scale = available > 0 ? Math.max(MIN_SCALE, Math.min(1, available / width)) : 1;
+  return (
+    <div ref={ref} className="overflow-x-auto pb-1">
+      <div style={{ width: width * scale, height: height * scale }}>
+        <div className="relative origin-top-left" style={{ width, height, transform: scale < 1 ? `scale(${scale})` : undefined }}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function pointerColor(name: string): string {
   let slot = FIXED[name];

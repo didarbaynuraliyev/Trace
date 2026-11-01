@@ -1,5 +1,8 @@
 import type { GridItem } from '../types';
-import { markOf, Panel, pointerColor, show } from './shared';
+import { markOf, Panel, pointerColor, show, useElementWidth } from './shared';
+
+const CELL = 36;
+const MIN_CELL = 24;
 
 export function GridView({ item }: { item: GridItem }) {
   const pointersAt = new Map<string, string[]>();
@@ -8,10 +11,29 @@ export function GridView({ item }: { item: GridItem }) {
     pointersAt.set(key, [...(pointersAt.get(key) ?? []), name]);
   }
   const cols = item.cells[0]?.length ?? 0;
+  const [fitRef, available] = useElementWidth<HTMLDivElement>();
+  const labelWidth = item.rowLabels ? 20 : 0;
+  const fitted = available > 0 && cols > 0 ? Math.floor((available - labelWidth) / cols) - 4 : CELL;
+  const size = Math.max(MIN_CELL, Math.min(CELL, fitted));
+  const meta = (
+    <>
+      <span>
+        {item.cells.length} × {cols}
+      </span>
+      {Object.entries(item.pointers).map(([name, [r, c]]) => (
+        <span key={name}>
+          <span className="font-semibold" style={{ color: pointerColor(name) }}>
+            {name}
+          </span>{' '}
+          ({r}, {c})
+        </span>
+      ))}
+    </>
+  );
 
   return (
-    <Panel label={item.label} meta={<span>{item.cells.length} × {cols}</span>} wide>
-      <div className="overflow-x-auto pb-1">
+    <Panel label={item.label} meta={meta} wide>
+      <div ref={fitRef} className="overflow-x-auto pb-1">
         <table className="border-separate border-spacing-1 font-mono text-[12.5px]">
           {item.colLabels && (
             <thead>
@@ -40,18 +62,10 @@ export function GridView({ item }: { item: GridItem }) {
                     <td key={c} className="p-0">
                       <div
                         data-mark={mark}
-                        className={`cell mark-${mark ?? 'none'} relative flex size-9 items-center justify-center rounded-md border border-line-strong bg-raised text-fg`}
-                        style={names ? { boxShadow: `0 0 0 2px ${pointerColor(names[0])}` } : undefined}
+                        className={`cell mark-${mark ?? 'none'} flex items-center justify-center rounded-md border border-line-strong bg-raised text-fg`}
+                        style={{ width: size, height: size, boxShadow: names ? `0 0 0 2px ${pointerColor(names[0])}` : undefined }}
                       >
                         {value === null ? <span className="sr-only">empty</span> : show(value)}
-                        {names && (
-                          <span
-                            className="absolute -top-2 -right-1 rounded px-0.5 text-[9px] font-semibold"
-                            style={{ color: pointerColor(names[0]), background: 'var(--c-panel)' }}
-                          >
-                            {names.join(',')}
-                          </span>
-                        )}
                       </div>
                     </td>
                   );

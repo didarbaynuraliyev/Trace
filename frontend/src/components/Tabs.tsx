@@ -50,12 +50,13 @@ export function Tabs<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => onKey(e, index)}
+            title={tab.label}
             className={`relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] transition ${
               selected ? 'text-fg' : 'text-fg-3 hover:text-fg-2'
             }`}
           >
             {tab.icon && <Icon name={tab.icon} size={14} />}
-            {tab.label}
+            <span className={tab.icon && !selected ? 'max-sm:sr-only' : undefined}>{tab.label}</span>
             {tab.badge}
             {selected && <span className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent" />}
           </button>

@@ -21,7 +21,8 @@ export const CodeView = memo(function CodeView({
     const box = container.current.getBoundingClientRect();
     const r = row.getBoundingClientRect();
     if (r.top < box.top + 24 || r.bottom > box.bottom - 24) {
-      container.current.scrollTop += r.top - box.top - box.height / 3;
+      const linesAbove = Math.round(box.height / 3 / row.offsetHeight);
+      container.current.scrollTop = row.offsetTop - linesAbove * row.offsetHeight;
     }
   }, [activeLine]);
 
@@ -29,7 +30,7 @@ export const CodeView = memo(function CodeView({
     <div
       ref={container}
       aria-label={label}
-      className="relative h-full overflow-auto rounded-lg border border-line bg-panel-2 py-2 font-mono text-[12.5px] leading-[1.7]"
+      className="relative h-full overflow-auto rounded-lg border border-line bg-panel-2 py-2 font-mono text-[12.5px] leading-[21px]"
     >
       <pre className="min-w-max">
         {lines.map((tokens, index) => {

@@ -1,5 +1,5 @@
 import type { LinkedItem, LinkedNode } from '../types';
-import { markOf, Panel, pointerColor, show } from './shared';
+import { FitToWidth, markOf, Panel, pointerColor, show } from './shared';
 
 const W = 46;
 const H = 36;
@@ -61,50 +61,48 @@ export function LinkedView({ item }: { item: LinkedItem }) {
 
   return (
     <Panel label={item.label} meta={<span>{item.nodes.length} nodes</span>} wide>
-      <div className="overflow-x-auto pb-1">
-        <div className="relative" style={{ width, height }}>
-          <svg className="absolute inset-0" width={width} height={height} aria-hidden="true">
-            <defs>
-              {(['next', 'prev', 'random'] as const).map((kind) => (
-                <marker key={kind} id={`${marker}-${kind}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill={kind === 'random' ? 'var(--c-p5)' : 'var(--c-fg-3)'} />
-                </marker>
-              ))}
-            </defs>
-            {edges(item.next, 'next')}
-            {edges(item.prev, 'prev')}
-            {edges(item.random, 'random')}
-          </svg>
-          {item.nodes.map((n) => {
-            const p = at(n);
-            const mark = markOf(item, n.id);
-            const names = pointerRows.get(n.id) ?? [];
-            return (
-              <div key={n.id} className="slide absolute top-0 left-0" style={{ transform: `translate(${p.x}px, ${p.y}px)`, width: W }}>
-                <div
-                  data-mark={mark}
-                  className={`cell mark-${mark ?? 'none'} flex items-center justify-center rounded-md border border-line-strong bg-raised font-mono text-[13px] text-fg`}
-                  style={{ height: H }}
-                >
-                  {show(n.value)}
-                </div>
-                {item.next[n.id] === null && (
-                  <span aria-label="next is null" className="absolute top-2 -right-5 font-mono text-[11px] text-fg-3">
-                    ∅
-                  </span>
-                )}
-                <div className="mt-1 flex flex-col items-center font-mono text-[11px] leading-tight font-semibold">
-                  {names.map((name) => (
-                    <span key={name} style={{ color: pointerColor(name) }}>
-                      ▲{name}
-                    </span>
-                  ))}
-                </div>
+      <FitToWidth width={width} height={height}>
+        <svg className="absolute inset-0" width={width} height={height} aria-hidden="true">
+          <defs>
+            {(['next', 'prev', 'random'] as const).map((kind) => (
+              <marker key={kind} id={`${marker}-${kind}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill={kind === 'random' ? 'var(--c-p5)' : 'var(--c-fg-3)'} />
+              </marker>
+            ))}
+          </defs>
+          {edges(item.next, 'next')}
+          {edges(item.prev, 'prev')}
+          {edges(item.random, 'random')}
+        </svg>
+        {item.nodes.map((n) => {
+          const p = at(n);
+          const mark = markOf(item, n.id);
+          const names = pointerRows.get(n.id) ?? [];
+          return (
+            <div key={n.id} className="slide absolute top-0 left-0" style={{ transform: `translate(${p.x}px, ${p.y}px)`, width: W }}>
+              <div
+                data-mark={mark}
+                className={`cell mark-${mark ?? 'none'} flex items-center justify-center rounded-md border border-line-strong bg-raised font-mono text-[13px] text-fg`}
+                style={{ height: H }}
+              >
+                {show(n.value)}
               </div>
-            );
-          })}
-        </div>
-      </div>
+              {item.next[n.id] === null && (
+                <span aria-label="next is null" className="absolute top-2 -right-5 font-mono text-[11px] text-fg-3">
+                  ∅
+                </span>
+              )}
+              <div className="mt-1 flex flex-col items-center font-mono text-[11px] leading-tight font-semibold">
+                {names.map((name) => (
+                  <span key={name} style={{ color: pointerColor(name) }}>
+                    ▲{name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </FitToWidth>
     </Panel>
   );
 }

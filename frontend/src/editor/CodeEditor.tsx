@@ -91,6 +91,8 @@ export function CodeEditor({
         wordBasedSuggestions: 'off',
         parameterHints: { enabled: false },
         renderLineHighlight: 'line',
+        hideCursorInOverviewRuler: true,
+        overviewRulerBorder: false,
         smoothScrolling: true,
         cursorSmoothCaretAnimation: 'on',
         bracketPairColorization: { enabled: true },
