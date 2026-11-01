@@ -91,7 +91,7 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
       {categories.length === 0 ? (
         <p className="rounded-xl border border-line bg-panel p-8 text-center text-sm text-fg-3">No problems match your search.</p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="gap-4 lg:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
           {categories.map((category, index) => (
             <CategoryCard key={category.id} category={category} index={index} full={roadmap.categories.find((c) => c.id === category.id)!} />
           ))}

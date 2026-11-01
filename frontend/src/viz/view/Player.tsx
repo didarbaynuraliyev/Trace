@@ -89,49 +89,51 @@ export function Player({
         )}
       </div>
 
-      <p aria-live="polite" className="min-h-10 rounded-lg border border-line bg-panel-2 px-3 py-2 text-[13.5px] leading-snug text-fg">
-        <span className="mr-2 font-mono text-[11px] text-fg-3">
-          {index + 1}/{frames.length}
-        </span>
-        {frame.note}
-      </p>
+      <div className="sticky bottom-0 z-10 flex flex-col gap-1.5 rounded-xl border border-line-strong bg-panel-2 px-2 pt-2 pb-1.5 shadow-dock">
+        <p aria-live="polite" className="min-h-9 px-1.5 text-[13.5px] leading-snug text-fg">
+          <span className="mr-2 font-mono text-[11px] text-fg-3">
+            {index + 1}/{frames.length}
+          </span>
+          {frame.note}
+        </p>
 
-      <div className="flex flex-wrap items-center gap-1">
-        <IconButton icon="first" label="First step" onClick={() => go(0)} disabled={index === 0} />
-        <IconButton icon="prev" label="Previous step" onClick={() => stepBy(-1)} disabled={index === 0} />
-        <button
-          type="button"
-          onClick={() => (index >= last ? (setIndex(0), setPlaying(true)) : setPlaying((p) => !p))}
-          aria-label={playing ? 'Pause' : 'Play'}
-          className="inline-flex size-9 items-center justify-center rounded-full bg-accent text-accent-ink transition hover:brightness-110"
-        >
-          <Icon name={playing ? 'pause' : 'play'} size={15} />
-        </button>
-        <IconButton icon="next" label="Next step" onClick={() => stepBy(1)} disabled={index >= last} />
-        <IconButton icon="last" label="Last step" onClick={() => go(last)} disabled={index >= last} />
-        <input
-          type="range"
-          min={0}
-          max={last}
-          value={index}
-          onChange={(e) => go(Number(e.target.value))}
-          aria-label="Step"
-          className="mx-2 h-1 min-w-24 flex-1 cursor-pointer accent-[var(--c-accent)]"
-        />
-        <label className="flex items-center gap-1.5 text-xs text-fg-3">
-          Speed
-          <select
-            value={speed}
-            onChange={(e) => setSpeed(Number(e.target.value))}
-            className="h-7 rounded-md border border-line bg-raised px-1.5 text-xs text-fg"
+        <div className="flex flex-wrap items-center gap-1">
+          <IconButton icon="first" label="First step" onClick={() => go(0)} disabled={index === 0} />
+          <IconButton icon="prev" label="Previous step" onClick={() => stepBy(-1)} disabled={index === 0} />
+          <button
+            type="button"
+            onClick={() => (index >= last ? (setIndex(0), setPlaying(true)) : setPlaying((p) => !p))}
+            aria-label={playing ? 'Pause' : 'Play'}
+            className="inline-flex size-9 items-center justify-center rounded-full bg-accent text-accent-ink transition hover:brightness-110"
           >
-            {SPEEDS.map((s) => (
-              <option key={s} value={s}>
-                {s}×
-              </option>
-            ))}
-          </select>
-        </label>
+            <Icon name={playing ? 'pause' : 'play'} size={15} />
+          </button>
+          <IconButton icon="next" label="Next step" onClick={() => stepBy(1)} disabled={index >= last} />
+          <IconButton icon="last" label="Last step" onClick={() => go(last)} disabled={index >= last} />
+          <input
+            type="range"
+            min={0}
+            max={last}
+            value={index}
+            onChange={(e) => go(Number(e.target.value))}
+            aria-label="Step"
+            className="mx-2 h-1 min-w-24 flex-1 cursor-pointer accent-[var(--c-accent)]"
+          />
+          <label className="flex items-center gap-1.5 text-xs text-fg-3">
+            Speed
+            <select
+              value={speed}
+              onChange={(e) => setSpeed(Number(e.target.value))}
+              className="h-7 rounded-md border border-line bg-raised px-1.5 text-xs text-fg"
+            >
+              {SPEEDS.map((s) => (
+                <option key={s} value={s}>
+                  {s}×
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
       {footer && <p className="text-xs text-fg-3">{footer}</p>}
     </div>

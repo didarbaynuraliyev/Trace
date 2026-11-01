@@ -251,7 +251,7 @@ function LeftPane({
           ]}
         />
       </div>
-      <div className="min-h-0 flex-1 overflow-auto p-5">
+      <div className="min-h-0 flex-1 overflow-auto p-5 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.25rem),transparent)]">
         <TabPanel id="description" idPrefix="left" active={tab === 'description'}>
           <DescriptionTab problem={problem} progress={progress} />
         </TabPanel>

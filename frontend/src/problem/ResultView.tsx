@@ -122,19 +122,18 @@ function TestDetail({ test, onRevealLine }: { test: TestResult; onRevealLine: (l
           {test.timeMs !== null && <span className="ml-2 font-mono text-xs text-fg-3">{test.timeMs.toFixed(1)} ms</span>}
         </p>
       )}
-      <Field label="Input">
-        <InputView input={test.input} />
-      </Field>
-      {test.actual !== undefined && test.actual !== null || test.status === 'wrong_answer' ? (
-        <Field label="Your output">
-          <Mono tone={test.status === 'wrong_answer' ? 'bad' : 'normal'}>{formatJson(test.actual, 3000)}</Mono>
-        </Field>
-      ) : null}
-      {test.expected !== undefined && (
-        <Field label="Expected">
-          <Mono>{formatJson(test.expected, 3000)}</Mono>
-        </Field>
-      )}
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {test.actual !== undefined && test.actual !== null || test.status === 'wrong_answer' ? (
+          <Field label="Your output">
+            <Mono tone={test.status === 'wrong_answer' ? 'bad' : 'normal'}>{formatJson(test.actual, 3000)}</Mono>
+          </Field>
+        ) : null}
+        {test.expected !== undefined && (
+          <Field label="Expected">
+            <Mono>{formatJson(test.expected, 3000)}</Mono>
+          </Field>
+        )}
+      </div>
       {test.error && (
         <Field label="Error">
           <Mono tone="bad">{test.error}</Mono>
@@ -145,6 +144,9 @@ function TestDetail({ test, onRevealLine }: { test: TestResult; onRevealLine: (l
           )}
         </Field>
       )}
+      <Field label="Input">
+        <InputView input={test.input} />
+      </Field>
       {test.stdout && (
         <Field label="Stdout">
           <pre className="max-h-40 overflow-auto rounded-md bg-panel-2 px-2.5 py-1.5 font-mono text-[12px] text-fg-2">{test.stdout}</pre>
