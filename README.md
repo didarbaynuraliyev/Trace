@@ -57,6 +57,7 @@ The server only listens on 127.0.0.1. Without the Docker image, submitted code r
 - **Solution** has an animated walkthrough synced to the code (on the examples or any input you type), plus the write-up and complexity.
 - **Visualize my code** steps through your own solution line by line, so you can see where it goes wrong.
 - The timer starts when you start typing. Notes and code autosave per problem.
+- The sun/moon button picks a color theme: **Paper** (warm light, for bright rooms), **Dusk** (soft slate dark, for evenings), **Ember** (warm dark with less blue, for late nights) or **Auto**, which follows the macOS appearance. None of them uses pure black or pure white. Body text stays between 10:1 and 13.5:1 contrast and every secondary color is at least 4.5:1 (WCAG AA), so nothing glares and nothing is too faint to read.
 
 ## Content
 

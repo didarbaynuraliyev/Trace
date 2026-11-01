@@ -1,16 +1,22 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dusk">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Practice the NeetCode 150 with a Java judge and step-by-step visualizations." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1218'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='%235eead4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2321262e'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='%237bcbbd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <title>Trace</title>
     <script>
-      try {
-        const saved = localStorage.getItem('trace.theme');
-        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-      } catch {}
+      (() => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem('trace.theme');
+        } catch {}
+        const choice = { dark: 'dusk', light: 'paper' }[saved] || saved;
+        const fixed = ['paper', 'dusk', 'ember'].includes(choice);
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = fixed ? choice : dark ? 'dusk' : 'paper';
+      })();
     </script>
   </head>
   <body>

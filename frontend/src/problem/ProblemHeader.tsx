@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { ProblemDetail, Progress } from '../api/types';
-import { Logo, ThemeToggle } from '../components/Brand';
+import { Logo, ThemeMenu } from '../components/Brand';
 import { Icon } from '../components/Icon';
 import { DifficultyBadge } from '../components/ui';
 import { formatDuration, formatHours } from '../lib/format';
@@ -29,7 +29,7 @@ export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDe
       <div className="flex-1" />
       <Neighbor to={problem.previous} icon="prev" label="Previous problem" />
       <Neighbor to={problem.next} icon="next" label="Next problem" />
-      <ThemeToggle />
+      <ThemeMenu />
     </header>
   );
 }

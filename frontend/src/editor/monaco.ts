@@ -1,6 +1,6 @@
 import { loader } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor';
-import { cssVar } from '../lib/theme';
+import { cssVar, isDarkTheme, type Theme } from '../lib/theme';
 import EditorWorker from './editor.worker.ts?worker';
 
 self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
@@ -16,9 +16,9 @@ export function hex6(value: string): string {
 const color = (name: string) => hex6(cssVar(name));
 const token = (name: string) => color(name).replace('#', '');
 
-export function applyEditorTheme(theme: 'dark' | 'light'): string {
+export function applyEditorTheme(theme: Theme): string {
   const name = `trace-${theme}`;
-  const base = theme === 'dark' ? 'vs-dark' : 'vs';
+  const base = isDarkTheme(theme) ? 'vs-dark' : 'vs';
   try {
     monaco.editor.defineTheme(name, {
       base,
@@ -42,6 +42,11 @@ export function applyEditorTheme(theme: 'dark' | 'light'): string {
         'editorIndentGuide.background1': color('--c-line'),
         'editorWidget.background': color('--c-raised'),
         'editorWidget.border': color('--c-line-strong'),
+        'editorBracketHighlight.foreground1': color('--c-medium'),
+        'editorBracketHighlight.foreground2': color('--c-kw'),
+        'editorBracketHighlight.foreground3': color('--c-type'),
+        'editorBracketHighlight.unexpectedBracket.foreground': color('--c-bad'),
+        'editorOverviewRuler.border': color('--c-panel'),
       },
     });
     return name;

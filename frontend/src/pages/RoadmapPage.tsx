@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Category, ProblemSummary, Roadmap, Stats } from '../api/types';
-import { Logo, ThemeToggle } from '../components/Brand';
+import { Logo, ThemeMenu } from '../components/Brand';
 import { Icon } from '../components/Icon';
 import { DifficultyBadge, ErrorBox, Spinner, StatusIcon } from '../components/ui';
 import { formatHours } from '../lib/format';
@@ -24,7 +24,7 @@ export function RoadmapPage() {
                 runner: {system.data.runner}
               </span>
             )}
-            <ThemeToggle />
+            <ThemeMenu />
           </div>
         </div>
       </header>
@@ -91,7 +91,7 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
       {categories.length === 0 ? (
         <p className="rounded-xl border border-line bg-panel p-8 text-center text-sm text-fg-3">No problems match your search.</p>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {categories.map((category, index) => (
             <CategoryCard key={category.id} category={category} index={index} full={roadmap.categories.find((c) => c.id === category.id)!} />
           ))}
