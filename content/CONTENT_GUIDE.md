@@ -118,6 +118,8 @@ Return 1–3 inputs (parameter name → Java value). Size them so the reference 
 
 ## approaches/ (optional): several solutions, ranked
 
+Adding approaches to more problems? Start with `content/APPROACHES_HANDOFF.md`: the workflow, the rules for picking the best approach, lessons learned, and suggested approaches for every remaining problem.
+
 The top-level `Solution.java`, `trace.ts` and `solution.md` are always the **best** approach. Slower or weaker alternatives live in `approaches/<id>/`, each with three files:
 
 - `Solution.java`: a complete, correct solution with the same signature.
