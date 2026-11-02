@@ -2,10 +2,6 @@
 
 Every triplet has a smallest value. If we fix it as `nums[i]`, the other two must add up to `-nums[i]`, which is the sorted pair search from Two Sum II. Sorting gives us two things at once: the pair search can use converging pointers, and equal values sit side by side, so duplicates can be skipped by comparing with a neighbour instead of storing triplets in a set.
 
-## Brute force: O(n³)
-
-Check every triple `i < j < k`, sort each hit and put it in a set to drop repeats. With `n = 3000` that's about 4.5·10⁹ triples, which takes many seconds.
-
 ## Sort, then two pointers for each fixed value: O(n²)
 
 Sort `nums`, then for each `i`:

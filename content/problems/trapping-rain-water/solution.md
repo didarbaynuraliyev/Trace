@@ -2,10 +2,6 @@
 
 The water above bar `i` rises until it would spill over the lower of two walls: the tallest bar on its left and the tallest bar on its right (counting bar `i` itself). So bar `i` holds `min(maxLeft, maxRight) - height[i]`. We only need the *smaller* of the two maxima, and two pointers can tell us which one is smaller without ever computing the other.
 
-## Brute force: O(n²)
-
-For every bar, scan left for the tallest bar and right for the tallest bar, then add `min(maxLeft, maxRight) - height[i]`. With `n = 2·10⁵` that's 4·10¹⁰ steps. Precomputing both maxima in two arrays fixes the time (O(n)) but costs O(n) memory.
-
 ## Two pointers with running maxima: O(n)
 
 Keep `l` and `r` at the two ends, with `leftMax` the tallest bar seen from the left and `rightMax` the tallest seen from the right.

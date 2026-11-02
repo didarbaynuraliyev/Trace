@@ -1,13 +1,49 @@
 {
   "pattern": "Two pointers with running maxima",
-  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "trap",
     "params": [
-      { "name": "height", "type": "int[]" }
+      {
+        "name": "height",
+        "type": "int[]"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Two pointers with running maxima",
+    "why": "Settling whichever end currently has the shorter wall needs only two running maxima—one O(n) pass in O(1) space. Scanning left and right per bar times out in O(n²), while both prefix/suffix arrays and a monotonic stack use O(n) extra memory."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: scan left and right per bar",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Every bar re-scans the whole landscape for its left and right maxima—n·(n + 1) ≈ 4·10¹⁰ reads at n = 2·10⁵."
+    },
+    {
+      "id": "prefix-suffix-max",
+      "title": "Prefix and suffix max arrays",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted in O(n) time, but it makes three passes and allocates two length-n arrays (4·10⁵ ints at n = 2·10⁵) when two scalar maxima suffice."
+    },
+    {
+      "id": "monotonic-stack",
+      "title": "Monotonic decreasing stack",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted in one left-to-right pass, but it stores up to n indices on a decreasing slope (2·10⁵ at the limit) to fill horizontal layers instead of O(1) space."
+    }
+  ]
 }

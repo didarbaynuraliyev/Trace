@@ -1,13 +1,41 @@
 {
   "pattern": "Sort, fix one value, two pointers for the rest",
-  "complexity": { "time": "O(n²)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "threeSum",
     "params": [
-      { "name": "nums", "type": "int[]" }
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
     ],
     "returns": "List<List<Integer>>"
   },
   "compare": "unordered-deep",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sort + converging two pointers",
+    "why": "Sorting once lets each fixed starter sweep the suffix with two pointers in O(1) extra space and skip duplicates by neighbour comparison. Brute force checks O(n³) triples and times out; a per-row hash set still takes O(n²) time while allocating O(n) boxed integers and hashing on every inner step."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: check every triple",
+      "time": "O(n³)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It tests all n·(n − 1)·(n − 2)/6 triples—about 4.5·10⁹ checks at n = 3000—and needs a set to discard duplicate zero-sum hits."
+    },
+    {
+      "id": "hash-set",
+      "title": "Sort + hash set per fixed element",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted in O(n²) time, but it allocates a fresh HashSet of up to n boxed integers for each i (~4.5·10⁶ insertions at n = 3000) instead of sweeping the already-sorted suffix in place."
+    }
+  ]
 }

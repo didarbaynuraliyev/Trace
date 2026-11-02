@@ -2,10 +2,6 @@
 
 Start with the widest container, the two outer walls. Say the left wall is the shorter one. Every other container that uses it is narrower and still capped at its height, so none of them can beat what we just measured. That wall has nothing more to offer, and we can throw it away. Repeating this argument removes one wall per step until the pointers meet.
 
-## Brute force: O(n²)
-
-Compute `min(height[i], height[j]) × (j - i)` for every pair `i < j` and keep the maximum. With `n = 2·10⁵` that's 2·10¹⁰ pairs, far too slow.
-
 ## Two pointers, dropping the shorter wall: O(n)
 
 1. Put `l` on the first wall and `r` on the last.

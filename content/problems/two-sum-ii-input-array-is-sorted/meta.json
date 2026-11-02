@@ -1,14 +1,53 @@
 {
   "pattern": "Two pointers: shrink a sorted window",
-  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "twoSum",
     "params": [
-      { "name": "numbers", "type": "int[]" },
-      { "name": "target", "type": "int" }
+      {
+        "name": "numbers",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
     ],
     "returns": "int[]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Converging two pointers",
+    "why": "Every sum check against the two outer ends rules out one boundary forever, giving O(n) time in O(1) extra space. Brute force times out in O(n²), binary searching each complement adds a log n factor by forgetting earlier bounds, and a hash map wastes O(n) memory by ignoring the sorted order."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: check every pair",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It tests up to n·(n − 1)/2 pairs—about 4.5·10¹⁰ checks at n = 3·10⁵—and keeps scanning larger partners even after overshooting target."
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary search for each complement",
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted and O(1) space, but every index i restarts its search at the end of the array, doing up to n·log₂ n ≈ 5.5·10⁶ probes at n = 3·10⁵ instead of n − 1."
+    },
+    {
+      "id": "hash-map",
+      "title": "One-pass hash map",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted by the judge in O(n) time, but it stores up to 3·10⁵ boxed entries—breaking the problem's O(1) extra-space requirement because it ignores the sorted order."
+    }
+  ]
 }
