@@ -2,10 +2,6 @@
 
 A stack only ever changes at the top. So the minimum "at" any entry, meaning the minimum of that entry and everything beneath it, never changes while the entry is in the stack. Store it right next to the value and `getMin` becomes a lookup.
 
-## Brute force: O(n) getMin
-
-Keep a plain stack and scan it on every `getMin`. With 1.5·10⁵ pushes followed by 1.5·10⁵ `getMin` calls, that's about 2·10¹⁰ steps.
-
 ## Stack of pairs
 
 Every push stores `(val, min(val, current minimum))`:
@@ -19,7 +15,7 @@ Every push stores `(val, min(val, current minimum))`:
 ## Complexity
 
 - **Time:** O(1) for every operation.
-- **Space:** O(n): one extra number per element.
+- **Space:** O(n): one `(val, min)` pair per element.
 
 ## Pitfalls
 

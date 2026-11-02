@@ -4,10 +4,6 @@ The best rectangle is as tall as some bar `b`, the shortest bar it covers. Given
 
 A stack whose heights increase from bottom to top gives both walls at once. When a lower bar arrives at index `i`, it is the right wall for every taller bar on top of the stack. Below each of those bars on the stack sits the nearest lower bar to its left, which is the left wall.
 
-## Brute force: O(n²)
-
-For each bar, walk left and right while the neighbours are at least as tall, then compute `height × width`. Alternatively, try every pair of edges while keeping a running minimum. Either way it's about n² steps when the bars are all equal or keep rising, which is too slow for `2·10⁵` bars.
-
 ## Monotonic stack
 
 Keep indices on a stack with strictly increasing heights. Go through `i = 0 … n`, where index `n` is an imaginary bar of height `0`:

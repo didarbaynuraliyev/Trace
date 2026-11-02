@@ -7,10 +7,6 @@ Build the string one character at a time and only ever add a character that keep
 
 A prefix that obeys both rules can always be completed, and a full-length string that obeys them is balanced. So every branch of the search ends in a valid answer and nothing is generated twice.
 
-## Brute force: O(2²ⁿ · n)
-
-Generate all `2²ⁿ` strings of length `2n` and check each one with a counter. For `n = 8` that is 65 536 strings, only 1 430 of which are balanced. It works for these limits, but almost all of the effort goes into strings that were broken from the very first `)`.
-
 ## Backtracking on counts
 
 A recursive `build(current, open, close)` explores the choices:

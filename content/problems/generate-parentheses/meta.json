@@ -1,13 +1,33 @@
 {
   "pattern": "Backtracking on open and close counts",
-  "complexity": { "time": "O(4ⁿ / √n)", "space": "O(n) besides the output" },
+  "complexity": {
+    "time": "O(4ⁿ / √n)",
+    "space": "O(n) besides the output"
+  },
   "signature": {
     "method": "generateParenthesis",
     "params": [
-      { "name": "n", "type": "int" }
+      {
+        "name": "n",
+        "type": "int"
+      }
     ],
     "returns": "List<String>"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Backtracking on open and close counts",
+    "why": "Every branch obeys open < n and close < open, so it never builds an unfixable prefix and visits only prefixes of the Cₙ valid strings (1,430 at n = 8). Generating all 2²ⁿ strings is accepted only because n ≤ 8; even there, 64,106 of the 65,536 candidates are thrown away."
+  },
+  "approaches": [
+    {
+      "id": "generate-all-and-check",
+      "title": "Brute force: generate all 2²ⁿ strings",
+      "time": "O(2²ⁿ · n)",
+      "space": "O(n) besides the output",
+      "tle": false,
+      "verdict": "Accepted only because n ≤ 8 caps 2²ⁿ at 65,536 strings. Even at n = 8 it discards 64,106 invalid strings (97.8%), including all 32,768 that start with ')' and were broken from character 0."
+    }
+  ]
 }

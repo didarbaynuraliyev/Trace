@@ -2,10 +2,6 @@
 
 In postfix notation an operator always applies to the two most recent values that haven't been used yet. Those can be plain numbers or results of earlier operators. "Most recent first" is a stack: numbers go on top, and an operator replaces the top two values with its result.
 
-## Brute force: O(n²)
-
-Find the first operator, combine the two values just before it, replace those three tokens by the result, and start over. Each rewrite shifts the rest of the list and the next search starts from scratch, so the work adds up to O(n²) for `n` tokens.
-
 ## Stack of operands
 
 Scan the tokens once:

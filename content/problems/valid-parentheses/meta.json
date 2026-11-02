@@ -1,13 +1,33 @@
 {
   "pattern": "Stack: the newest opener closes first",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "isValid",
     "params": [
-      { "name": "s", "type": "String" }
+      {
+        "name": "s",
+        "type": "String"
+      }
     ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Stack of open brackets",
+    "why": "Open brackets wait on the stack and close in LIFO order, deciding balance in one O(n) pass instead of repeatedly scanning and rebuilding the string to peel off innermost pairs in O(n²)."
+  },
+  "approaches": [
+    {
+      "id": "delete-pairs",
+      "title": "Repeatedly delete (), [] and {} pairs",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "On nested input like ((((…)))), each pass deletes only the innermost pair—n/2 passes totaling ~5·10⁹ character copies at n = 2·10⁵."
+    }
+  ]
 }

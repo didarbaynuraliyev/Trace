@@ -1,16 +1,64 @@
 {
   "pattern": "Stack of (value, minimum so far) pairs",
-  "complexity": { "time": "O(1) per operation", "space": "O(n)" },
+  "complexity": {
+    "time": "O(1) per operation",
+    "space": "O(n)"
+  },
   "kind": "design",
   "design": {
     "className": "MinStack",
-    "constructor": { "params": [] },
+    "constructor": {
+      "params": []
+    },
     "methods": [
-      { "method": "push", "params": [{ "name": "val", "type": "int" }], "returns": "void" },
-      { "method": "pop", "params": [], "returns": "void" },
-      { "method": "top", "params": [], "returns": "int" },
-      { "method": "getMin", "params": [], "returns": "int" }
+      {
+        "method": "push",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "method": "pop",
+        "params": [],
+        "returns": "void"
+      },
+      {
+        "method": "top",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "method": "getMin",
+        "params": [],
+        "returns": "int"
+      }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Single stack of (value, min) pairs",
+    "why": "Bundling each value with the minimum at or below it gives O(1) for every call with a single data structure that cannot go out of sync. Scanning on getMin() times out in O(n) per query; keeping a second min-only stack ties O(1) time and O(n) worst-case space (using less memory when minima are rare) at the cost of duplicate-tie and Integer-unboxing coordination."
+  },
+  "approaches": [
+    {
+      "id": "scan-on-getmin",
+      "title": "Plain stack, scan on every getMin()",
+      "time": "O(n) getMin",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every getMin() walks the entire stack—up to 2.25·10¹⁰ steps across 3·10⁵ calls."
+    },
+    {
+      "id": "two-stacks",
+      "title": "Main stack + min-only stack",
+      "time": "O(1) per operation",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted with the same O(1) time and O(n) worst-case space (fewer pushes when values rise), but requires careful <= tie handling and int unboxing to keep the two stacks in sync."
+    }
+  ]
 }

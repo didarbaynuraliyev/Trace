@@ -26,7 +26,6 @@ const trace: TraceFn<{ target: number; position: number[]; speed: number[] }> = 
   const road = target <= 40 ? v.array('road  (speed of the car at each mile)', roadCells()) : null;
   const bars = v.array('arrival time on an empty road (hours)', position.map((_, i) => round(arrivalOf(i))), { style: 'bars' });
   const vars = v.vars();
-  const stack = v.stack('fleets  (arrival time of each fleet leader)');
 
   bars.keep(Array.from({ length: n }, (_, k) => k), 'muted');
   vars.set('target', target);
@@ -37,9 +36,14 @@ const trace: TraceFn<{ target: number; position: number[]; speed: number[] }> = 
 
   const order = position.map((_, i) => i).sort((a, b) => position[b] - position[a]);
   bars.setAll(order.map((i) => round(arrivalOf(i))));
-  yield v.frame(8, 'Sort the cars by position, nearest the target first. A car can only be held up by cars ahead of it, so those are settled first.');
+  vars.set('fleets', 0).set('slowest', 0);
+  yield v.frame(
+    8,
+    'Sort the cars by position, nearest the target first. Because fleet arrival times can only grow as we move backwards, one variable slowest tracks the fleet ahead.',
+  );
 
-  const fleets: number[] = [];
+  let fleets = 0;
+  let slowest = 0;
   const leaders: number[] = [];
   let labelled = false;
 
@@ -52,50 +56,50 @@ const trace: TraceFn<{ target: number; position: number[]; speed: number[] }> = 
     bars.keep(k, null).mark(k, 'active').pointer('car', k);
     road?.pointer('car', p).mark(p, 'active');
     vars.set('position', p).set('speed', s).set('arrival', formula).mark('arrival', 'active');
-    yield v.frame(11, `On an empty road, the car at mile ${p} would need ${formula} h.`);
+    yield v.frame(12, `On an empty road, the car at mile ${p} would need ${formula} h.`);
 
-    const top = fleets[fleets.length - 1];
-    if (fleets.length === 0 || arrival > top) {
-      fleets.push(arrival);
+    if (arrival > slowest) {
+      const prev = slowest;
+      fleets++;
+      slowest = arrival;
       leaders.push(p);
-      if (fleets.length > 1) stack.mark(fleets.length - 2, 'compare');
-      stack.push(`${fmt(arrival)} h  (car at ${p})`).mark(fleets.length - 1, 'found');
       bars.keep(k, 'found').mark(k, 'found');
       road?.keep(p, 'found').mark(p, 'found');
+      vars.set('fleets', fleets).set('slowest', `${fmt(slowest)} h`).mark('fleets', 'found').mark('slowest', 'found');
       yield v.frame(
-        13,
-        fleets.length === 1
-          ? 'No fleet is ahead of it, so it leads the first fleet. Push its arrival time.'
-          : `${fmt(arrival, top)} > ${fmt(top, arrival)}: it would arrive after the fleet ahead, so it can never catch it. It leads a new fleet.`,
+        15,
+        fleets === 1
+          ? `${fmt(arrival)} > 0: no fleet is ahead of it, so it leads fleet #1 and sets slowest = ${fmt(slowest)} h.`
+          : `${fmt(arrival, prev)} > ${fmt(prev, arrival)}: it would arrive after the fleet ahead, so it never catches up. Fleet #${fleets} starts with slowest = ${fmt(slowest)} h.`,
       );
       continue;
     }
 
-    stack.mark(fleets.length - 1, 'compare');
     bars.keep(k, 'done').mark(k, 'active');
     road?.keep(p, 'done').mark(p, 'active');
-    const insight = !labelled;
+    vars.mark('slowest', 'compare');
+    const insight: boolean = !labelled;
     labelled = true;
     yield v.frame(
-      12,
-      arrival === top
-        ? `${fmt(arrival)} = ${fmt(top)}: it reaches the fleet ahead exactly at the target. Meeting at the finish still counts, so it joins that fleet.`
-        : `${fmt(arrival, top)} < ${fmt(top, arrival)}: arriving first would mean passing the fleet ahead, which is not allowed. It catches up, slows down and arrives with that fleet at ${fmt(top)} h.`,
+      13,
+      arrival === slowest
+        ? `${fmt(arrival)} = ${fmt(slowest)}: it reaches the fleet ahead exactly at the target. Meeting at the finish still counts, so slowest stays ${fmt(slowest)} h.`
+        : `${fmt(arrival, slowest)} < ${fmt(slowest, arrival)}: arriving first would mean passing the fleet ahead, which is not allowed. It catches up and arrives with that fleet at ${fmt(slowest)} h.`,
       insight ? 'insight' : undefined,
     );
   }
 
   bars.pointer('car', null);
   road?.pointer('car', null);
-  fleets.forEach((_, k) => stack.mark(k, 'found'));
+  vars.mark('fleets', 'found');
   yield v.frame(
-    16,
-    fleets.length === 1
+    18,
+    fleets === 1
       ? `1 fleet arrives, led by the car at mile ${leaders[0]}.${n > 1 ? ' Every other car merged into it.' : ''}`
-      : `${fleets.length} fleets arrive, led by the cars at miles ${list(leaders)}.${fleets.length < n ? ' Every other car merged into the fleet in front of it.' : ' No car ever caught another.'}`,
+      : `${fleets} fleets arrive, led by the cars at miles ${list(leaders)}.${fleets < n ? ' Every other car merged into the fleet in front of it.' : ' No car ever caught another.'}`,
     'aha',
   );
-  return fleets.length;
+  return fleets;
 };
 
 export default trace;

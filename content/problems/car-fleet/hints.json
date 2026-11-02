@@ -14,6 +14,6 @@
   },
   {
     "title": "The approach",
-    "body": "- Sort the cars by position, **nearest the target first**.\n- For each car compute `arrival = (target - position) / speed` as a `double`.\n- Keep a stack of fleet arrival times. If the stack is empty or `arrival > top`, push it: a new fleet. Otherwise the car joins the fleet on top.\n- The answer is the size of the stack.\n\nTarget: **O(n log n)** time for the sort, **O(n)** space."
+    "body": "- Sort the cars by position, **nearest the target first**.\n- Track `fleets = 0` and `slowest = 0`, the arrival time of the fleet just ahead.\n- For each car compute `arrival = (target - position) / speed` as a `double`.\n- If `arrival > slowest`, it never catches the fleet ahead: increment `fleets` and set `slowest = arrival`. Otherwise it merges into that fleet.\n\nTarget: **O(n log n)** time for the sort, **O(n)** space (**O(1)** extra after sorting)."
   }
 ]

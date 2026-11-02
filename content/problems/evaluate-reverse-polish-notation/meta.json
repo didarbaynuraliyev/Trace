@@ -1,13 +1,41 @@
 {
   "pattern": "Stack of operands: operators consume the two newest values",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "evalRPN",
     "params": [
-      { "name": "tokens", "type": "String[]" }
+      {
+        "name": "tokens",
+        "type": "String[]"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Iterative operand stack",
+    "why": "Scanning left to right with an explicit stack evaluates tokens in one O(n) streaming pass without list shifts or deep recursion. Rewriting triples in a list rescans and shifts elements in O(n²); recursing from the end ties O(n) time and space but requires random access from the end and O(n) JVM call frames."
+  },
+  "approaches": [
+    {
+      "id": "reduce-in-place",
+      "title": "Repeatedly collapse triples in a list",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted only because there is no large stress generator (n ≤ 10⁴): each operator restarts the scan at index 0 and shifts trailing ArrayList elements, up to ~2.5·10⁷ steps."
+    },
+    {
+      "id": "recursion-from-end",
+      "title": "Recursion from the last token",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted in the same O(n) time and space by walking the implicit expression tree backwards, but it cannot process a forward token stream and uses up to n/2 JVM call frames."
+    }
+  ]
 }

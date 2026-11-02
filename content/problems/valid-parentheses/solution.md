@@ -2,10 +2,6 @@
 
 Read `{[]()}` from left to right. When `]` arrives, the only bracket it may close is `[`, the **most recently opened** one that is still open. The `{` opened earlier has to wait until everything opened after it is closed. "Most recent first" is exactly what a stack gives you: push openers, and every closer checks the top.
 
-## Brute force: O(n²)
-
-Delete every adjacent pair `()`, `[]` or `{}` and repeat until nothing changes. The string is balanced if it ends up empty. It's correct, but on deeply nested input like `((((…))))` each pass only removes the innermost pair, so it needs about n/2 passes over a string of length up to n.
-
 ## Stack of open brackets
 
 Scan the string once:

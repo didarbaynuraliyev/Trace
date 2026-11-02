@@ -1,15 +1,49 @@
 {
-  "pattern": "Sort by position, then a stack of fleet arrival times",
-  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "pattern": "Sort by position, then track the slowest arrival time",
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "carFleet",
     "params": [
-      { "name": "target", "type": "int" },
-      { "name": "position", "type": "int[]" },
-      { "name": "speed", "type": "int[]" }
+      {
+        "name": "target",
+        "type": "int"
+      },
+      {
+        "name": "position",
+        "type": "int[]"
+      },
+      {
+        "name": "speed",
+        "type": "int[]"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sort + slowest arrival variable",
+    "why": "Once cars are sorted from the target backwards, fleet arrival times only increase, so one running slowest double and a counter replace an entire stack—O(1) extra space after sorting with zero boxed Doubles. Brute force scans every car for every car and times out; keeping a stack does the same O(n log n) sort cleanly, just with an unnecessary O(n) deque of boxed arrival times."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: check all cars ahead",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Without sorting, every car scans all n cars to see whether any car ahead arrives no earlier—up to 9·10¹⁰ checks at n = 3·10⁵ when nobody catches up."
+    },
+    {
+      "id": "sort-and-stack",
+      "title": "Sort + stack of fleet times",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, and natural in a stack unit, but nothing is ever popped and only peek() and size() are read. It allocates up to 3·10⁵ boxed Doubles on a deque that two scalar variables can replace."
+    }
+  ]
 }

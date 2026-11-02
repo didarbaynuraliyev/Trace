@@ -1,13 +1,41 @@
 {
   "pattern": "Monotonic stack: each bar learns its left and right walls",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "largestRectangleArea",
     "params": [
-      { "name": "heights", "type": "int[]" }
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Monotonic stack of increasing bars",
+    "why": "Each bar is pushed once and popped once, finding both of its lower walls in O(n) worst-case time regardless of the bar order. Brute force checks every pair of edges and times out; divide and conquer averages O(n log n) on random inputs, but degrades to O(n²) on sorted or flat histograms and times out too."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: check every bar span",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Checks all n·(n + 1)/2 spans—about 2·10¹⁰ pairs at n = 2·10⁵—recomputing running minimums from every starting bar."
+    },
+    {
+      "id": "divide-and-conquer",
+      "title": "Divide and conquer on the minimum bar",
+      "time": "O(n²) worst / O(n log n) avg",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Splits at the shortest bar in [lo, hi], which is O(n log n) when splits are balanced, but on a sorted or flat histogram minIndex = lo every time—rescanning n, n − 1, … bars for ~2·10¹⁰ comparisons at n = 2·10⁵."
+    }
+  ]
 }
