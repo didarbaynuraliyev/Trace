@@ -1,13 +1,41 @@
 {
   "pattern": "Hash set: only count from run starts",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "longestConsecutive",
     "params": [
-      { "name": "nums", "type": "int[]" }
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Hash set, count from run starts",
+    "why": "It is the only approach here that meets the O(n) target: each value is checked once by the outer loop and stepped over by at most one counting walk, the one from its run's start. Counting from every value repeats those walks and times out on one long run; sorting is accepted but adds a log n factor."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Hash set, count from every value",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every member of a run walks to the same end, so one run of n values costs n + (n − 1) + … + 1 ≈ n²/2 lookups, about 2·10¹⁰ at n = 2·10⁵."
+    },
+    {
+      "id": "sort-and-scan",
+      "title": "Sort, then scan for runs",
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted, but the sort adds a log n factor (about 18 at n = 2·10⁵) where the problem asks for O(n). It also reorders the input; sorting a copy costs O(n) extra space instead."
+    }
+  ]
 }

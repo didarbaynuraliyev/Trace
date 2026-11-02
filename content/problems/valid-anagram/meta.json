@@ -1,14 +1,45 @@
 {
   "pattern": "Counting: compare letter frequencies",
-  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "isAnagram",
     "params": [
-      { "name": "s", "type": "String" },
-      { "name": "t", "type": "String" }
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "t",
+        "type": "String"
+      }
     ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Count letters in an int[26]",
+    "why": "Two linear passes over 26 fixed counters: no sorting, no hashing, no boxing, and O(1) extra space. Sorting adds a log n factor and two char arrays; a HashMap is also O(n) but hashes and boxes every letter, so it only pays off for a large alphabet such as Unicode."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-compare",
+      "title": "Sort both strings and compare",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, but sorting costs about 16 comparisons per letter at n = 5·10⁴ instead of one counter update, and it copies both strings into char arrays."
+    },
+    {
+      "id": "hash-map-counts",
+      "title": "Count letters in a HashMap",
+      "time": "O(n)",
+      "space": "O(k)",
+      "tle": false,
+      "verdict": "Accepted and also O(n), but each of the up to 10⁵ letters is hashed and boxed into an Integer instead of bumping an array slot, so it is slower in practice. It's the right choice for the Unicode follow-up."
+    }
+  ]
 }

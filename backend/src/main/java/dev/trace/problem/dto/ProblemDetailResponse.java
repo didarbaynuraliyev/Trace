@@ -41,7 +41,11 @@ public record ProblemDetailResponse(
     public record VisualHint(int example, String until, String caption) {
     }
 
-    public record Solution(String explanation, String code) {
+    public record Solution(String explanation, String code, String bestTitle, String bestWhy, List<Approach> approaches) {
+    }
+
+    public record Approach(String id, String title, String time, String space, boolean tle, String verdict,
+                           String explanation, String code) {
     }
 
     public record Neighbor(String slug, String title) {

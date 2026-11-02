@@ -1,13 +1,33 @@
 {
-  "pattern": "Hash map: group by a canonical key",
-  "complexity": { "time": "O(n · k log k)", "space": "O(n · k)" },
+  "pattern": "Hash map: group by a letter-count key",
+  "complexity": {
+    "time": "O(n · k)",
+    "space": "O(n · k)"
+  },
   "signature": {
     "method": "groupAnagrams",
     "params": [
-      { "name": "strs", "type": "String[]" }
+      {
+        "name": "strs",
+        "type": "String[]"
+      }
     ],
     "returns": "List<List<String>>"
   },
   "compare": "unordered-deep",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Hash map keyed by letter counts",
+    "why": "Building the key is one O(k) counting pass instead of an O(k log k) sort, so it is the asymptotically fastest key. With words of at most 100 letters both keys are fast in practice, so the sorted key is also a perfectly good interview answer."
+  },
+  "approaches": [
+    {
+      "id": "sorted-key",
+      "title": "Hash map keyed by sorted letters",
+      "time": "O(n · k log k)",
+      "space": "O(n · k)",
+      "tle": false,
+      "verdict": "Accepted and the shortest code, but each key costs a sort: about 660 comparisons for a 100-letter word, against 100 counter updates plus a 26-slot scan. At these sizes the difference is small."
+    }
+  ]
 }

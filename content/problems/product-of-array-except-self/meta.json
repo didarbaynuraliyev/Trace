@@ -9,5 +9,27 @@
     "returns": "int[]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Prefix and suffix in one output array",
+    "why": "One sweep from the left stores each prefix product in answer, and one sweep from the right multiplies in a running suffix product, so it's O(n) with only two extra variables. Brute force recomputes every product and times out; separate prefix and suffix arrays are just as fast but cost O(n) extra memory."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: multiply the others for each index",
+      "time": "O(n²)",
+      "space": "O(1) extra",
+      "tle": true,
+      "verdict": "Each answer takes n − 1 multiplications, about 4·10¹⁰ in total at n = 2·10⁵, because every index starts over from 1."
+    },
+    {
+      "id": "prefix-suffix-arrays",
+      "title": "Separate prefix and suffix arrays",
+      "time": "O(n)",
+      "space": "O(n) extra",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it keeps two extra arrays, 4·10⁵ ints at n = 2·10⁵. The best approach reuses the output array for the prefixes and a single running variable for the suffix."
+    }
+  ]
 }

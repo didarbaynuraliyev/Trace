@@ -15,7 +15,7 @@ class StarterCodeGeneratorTest {
     private static ProblemMeta meta(Signature signature, String kind, ProblemMeta.Roundtrip roundtrip, List<String> support,
                                     String className, ProblemMeta.Design design) {
         return new ProblemMeta(null, null, signature, kind, roundtrip, null, support, null, className, design,
-                null, null, null, null, null, null);
+                null, null, null, null, null, null, null, null);
     }
 
     @Nested

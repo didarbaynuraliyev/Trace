@@ -2,10 +2,6 @@
 
 Two strings are anagrams when they contain the same letters the same number of times; the order is irrelevant. So instead of rearranging anything, describe each string by its letter counts. With only 26 possible letters, those counts fit in a fixed `int[26]`.
 
-## Brute force: O(n log n)
-
-Sort the characters of both strings and compare the results. It's short and correct, but sorting costs O(n log n) and allocates two character arrays. An even more naive version, finding and removing each letter of `s` from `t` one by one, is O(n²).
-
 ## Count up, then spend: O(n)
 
 1. If `s.length() != t.length()`, return `false`.

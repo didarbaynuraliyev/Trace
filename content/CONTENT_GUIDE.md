@@ -116,6 +116,28 @@ class Generator {
 
 Return 1–3 inputs (parameter name → Java value). Size them so the reference finishes in well under 100 ms while the next-worse complexity takes several seconds. A modern laptop does roughly 10⁹ simple loop steps per second, so for O(n²) vs O(n) use n ≥ 2·10⁵. Make sure the slow solution can't exit early by luck (for example, put the answer at the end). The answer must still be unique.
 
+## approaches/ (optional): several solutions, ranked
+
+The top-level `Solution.java`, `trace.ts` and `solution.md` are always the **best** approach. Slower or weaker alternatives live in `approaches/<id>/`, each with three files:
+
+- `Solution.java`: a complete, correct solution with the same signature.
+- `trace.ts`: its animation, following the same rules as the main trace and synced to *this* `Solution.java`.
+- `explanation.md`: `## How it works` (steps), `## Complexity` (time and space bullets), `## Compared with the best approach` (one short paragraph: what it costs, and when it would still be a fine choice).
+
+List them in `meta.json`, from simplest to strongest, and describe the best one:
+
+```json
+"best": { "title": "One-pass hash map", "why": "One or two sentences on why it beats every alternative." },
+"approaches": [
+  { "id": "brute-force", "title": "Brute force: check every pair", "time": "O(n²)", "space": "O(1)", "tle": true,
+    "verdict": "Why it loses, with a concrete number when you can." },
+  { "id": "sort-two-pointers", "title": "Sort indices + two pointers", "time": "O(n log n)", "space": "O(n)", "tle": false,
+    "verdict": "Accepted, but …" }
+]
+```
+
+`tle` is a claim the runner proves. `verify` judges every approach against the full test set: with `"tle": true` it must pass every test it finishes and then hit the time limit on a hidden or stress test; with `"tle": false` it must be accepted. The content test runs each approach's trace on every example. See `two-sum` for a complete example.
+
 ## problem.md
 
 The statement only, in Markdown: what is given, what to return, the rules. Then a `### Constraints` list and optionally a `### Follow-up`. Use `code` for identifiers and `·10⁵` style numbers. Don't include examples. They're rendered from `tests.json`.
@@ -133,6 +155,8 @@ Exactly three hints, from gentle to complete:
 ## solution.md
 
 Sections, in order: `## Intuition`, `## Brute force` (with its complexity), `## <name of the optimal approach>`, `## Complexity` (time and space, one bullet each), `## Pitfalls` (two to four bullets). Short paragraphs, concrete examples.
+
+When the problem has an `approaches/` folder (below), leave out the `## Brute force` section: every slower approach gets its own write-up instead.
 
 ## trace.ts
 

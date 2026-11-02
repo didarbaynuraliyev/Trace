@@ -19,5 +19,19 @@
     }
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Length prefix",
+    "why": "Writing each string's length in front lets decode copy exactly that many characters and jump straight to the next string, without ever inspecting the data. Escaping is linear too, but it rewrites every # and needs a look-ahead at each one while decoding."
+  },
+  "approaches": [
+    {
+      "id": "escape-delimiter",
+      "title": "Escape # and end each string with #|",
+      "time": "O(L)",
+      "space": "O(L)",
+      "tle": false,
+      "verdict": "Accepted, but both sides scan every character, a string of 200 #s grows to 400, and decode needs a look-ahead at every #. The length prefix adds a few digits per string and copies each one in a single jump."
+    }
+  ]
 }

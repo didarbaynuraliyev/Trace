@@ -1,13 +1,33 @@
 {
   "pattern": "Two pointers: walk inward from both ends",
-  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "isPalindrome",
     "params": [
-      { "name": "s", "type": "String" }
+      {
+        "name": "s",
+        "type": "String"
+      }
     ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Two pointers from both ends",
+    "why": "It has the same O(n) time as cleaning and reversing a copy, but only O(1) extra space: it steps over spaces and punctuation in place and compares mirrored characters directly. It also stops at the first mismatched pair instead of cleaning the whole string first."
+  },
+  "approaches": [
+    {
+      "id": "clean-and-reverse",
+      "title": "Clean, reverse and compare",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted with the same O(n) time, but it builds a cleaned copy and a reversed copy of up to n characters each (2·10⁵ at the limit). Two pointers skip non-alphanumerics in place with O(1) extra space."
+    }
+  ]
 }

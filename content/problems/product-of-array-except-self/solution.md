@@ -2,10 +2,6 @@
 
 "Everything except `nums[i]`" is exactly *everything to the left of `i`* times *everything to the right of `i`*. Both are running products: the left product for `i + 1` is the left product for `i` times `nums[i]`. So one sweep in each direction is enough, and no division is needed.
 
-## Brute force: O(n²)
-
-For every `i`, multiply all `nums[j]` with `j ≠ i`. With `n = 2·10⁵` that is 4·10¹⁰ multiplications. The tempting shortcut, dividing the total product by `nums[i]`, is forbidden here and also fails when the array contains a zero.
-
 ## Prefix and suffix sweeps: O(n)
 
 1. **Left sweep.** Keep `prefix = 1`. For `i = 0 … n−1`: set `answer[i] = prefix`, then `prefix *= nums[i]`. Afterwards `answer[i]` is the product of `nums[0..i−1]`.

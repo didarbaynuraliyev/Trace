@@ -1,13 +1,41 @@
 {
   "pattern": "Hash sets per row, column and box",
-  "complexity": { "time": "O(n²)", "space": "O(n²)" },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n²)"
+  },
   "signature": {
     "method": "isValidSudoku",
     "params": [
-      { "name": "board", "type": "char[][]" }
+      {
+        "name": "board",
+        "type": "char[][]"
+      }
     ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One pass with 27 sets",
+    "why": "The board is always 9 × 9, so strictly speaking every approach here is O(1). This one still does the least work: it reads each of the 81 cells once and makes three O(1) set checks, in a single loop with one copy of the check. It also scales best: O(n²) on an n × n board, where rescanning grows to O(n³)."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: rescan row, column and box",
+      "time": "O(n³)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted only because the board is fixed at 9 × 9: a full board costs 81 × 24 = 1,944 checks. Every digit rescans 24 cells where the sets need 3 lookups, and on an n × n board that grows to O(n³)."
+    },
+    {
+      "id": "three-passes",
+      "title": "Three passes: rows, then columns, then boxes",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, with the same O(n²) as the best. But it reads every cell three times (243 reads instead of 81) and repeats the same duplicate check in three loops, where one pass with 27 sets reads each cell once."
+    }
+  ]
 }

@@ -17,5 +17,5 @@
     "baseUrl": ".",
     "paths": { "@viz": ["./src/viz/index.ts"] }
   },
-  "include": ["src", "../content/problems/*/trace.ts", "vite.config.ts"]
+  "include": ["src", "../content/problems/*/trace.ts", "../content/problems/*/approaches/*/trace.ts", "vite.config.ts"]
 }

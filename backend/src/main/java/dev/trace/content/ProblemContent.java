@@ -13,6 +13,7 @@ public record ProblemContent(
         String solution,
         List<Hint> hints,
         String referenceCode,
+        List<ApproachContent> approaches,
         Path directory) {
 
     public Path referenceFile() {

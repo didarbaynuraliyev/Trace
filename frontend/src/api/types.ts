@@ -55,6 +55,17 @@ export interface Neighbor {
   title: string;
 }
 
+export interface Approach {
+  id: string;
+  title: string;
+  time: string;
+  space: string;
+  tle: boolean;
+  verdict: string;
+  explanation: string;
+  code: string;
+}
+
 export interface ProblemDetail {
   number: number;
   slug: string;
@@ -70,7 +81,13 @@ export interface ProblemDetail {
   signature: { method: string; params: Param[]; returns: string };
   starterCode: string;
   hints: HintView[];
-  solution: { explanation: string; code: string };
+  solution: {
+    explanation: string;
+    code: string;
+    bestTitle: string | null;
+    bestWhy: string | null;
+    approaches: Approach[];
+  };
   previous: Neighbor | null;
   next: Neighbor | null;
   kind: 'function' | 'roundtrip' | 'design';

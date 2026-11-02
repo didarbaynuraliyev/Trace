@@ -2,10 +2,6 @@
 
 The three rules all say the same thing: *inside a group, no digit twice*. There are 27 groups (9 rows, 9 columns, 9 boxes), and each filled cell belongs to exactly one group of each kind. Give every group a hash set of the digits seen so far, and each cell becomes three O(1) lookups.
 
-## Brute force: O(n³)
-
-For each filled cell, scan its whole row, its whole column and its whole box looking for the same digit. That is about 3·9 reads per cell, which works for 9 × 9 but repeats the same reads over and over. On an `n × n` board it grows to O(n³).
-
 ## One pass with 27 sets: O(n²)
 
 1. Create `rows[9]`, `cols[9]` and `boxes[9]`, each an empty set of characters.

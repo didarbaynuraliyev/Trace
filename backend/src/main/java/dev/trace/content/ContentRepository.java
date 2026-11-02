@@ -44,17 +44,30 @@ public class ContentRepository {
 
     private ProblemContent load(int number, RoadmapFile.Entry entry, RoadmapFile.Category category) {
         Path dir = problemDir(entry.slug());
+        ProblemMeta meta = read(dir.resolve("meta.json"), ProblemMeta.class);
         return new ProblemContent(
                 number,
                 entry,
                 category,
-                read(dir.resolve("meta.json"), ProblemMeta.class),
+                meta,
                 read(dir.resolve("tests.json"), TestsFile.class),
                 text(dir.resolve("problem.md")),
                 text(dir.resolve("solution.md")),
                 Files.exists(dir.resolve("hints.json")) ? hints(dir.resolve("hints.json")) : List.of(),
                 text(dir.resolve("Solution.java")),
+                approaches(dir, meta),
                 dir);
+    }
+
+    private List<ApproachContent> approaches(Path dir, ProblemMeta meta) {
+        if (meta.approaches() == null) return List.of();
+        return meta.approaches().stream().map(approach -> {
+            if (approach.id() == null || !approach.id().matches("[a-z0-9-]+")) {
+                throw new ContentException("Invalid approach id in " + dir.resolve("meta.json"), null);
+            }
+            Path folder = dir.resolve("approaches").resolve(approach.id());
+            return new ApproachContent(approach, text(folder.resolve("Solution.java")), text(folder.resolve("explanation.md")));
+        }).toList();
     }
 
     private Path problemDir(String slug) {

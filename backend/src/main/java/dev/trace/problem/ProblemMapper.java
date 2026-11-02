@@ -1,5 +1,6 @@
 package dev.trace.problem;
 
+import dev.trace.content.ApproachContent;
 import dev.trace.content.Hint;
 import dev.trace.content.ProblemContent;
 import dev.trace.content.ProblemMeta;
@@ -40,8 +41,21 @@ public final class ProblemMapper {
                 p.category().id(), p.category().title(), leetcodeUrl, p.statement(),
                 examples(p.tests()), meta.pattern(), complexity(meta.complexity()), signature(meta),
                 starterCode, p.hints().stream().map(ProblemMapper::hint).toList(),
-                new ProblemDetailResponse.Solution(p.solution(), p.referenceCode()), previous, next,
+                solution(p), previous, next,
                 Objects.requireNonNullElse(meta.kind(), "function"));
+    }
+
+    private static ProblemDetailResponse.Solution solution(ProblemContent p) {
+        ProblemMeta.Best best = p.meta().best();
+        List<ProblemDetailResponse.Approach> approaches = p.approaches().stream().map(ProblemMapper::approach).toList();
+        return new ProblemDetailResponse.Solution(p.solution(), p.referenceCode(),
+                best == null ? null : best.title(), best == null ? null : best.why(), approaches);
+    }
+
+    private static ProblemDetailResponse.Approach approach(ApproachContent a) {
+        ProblemMeta.Approach m = a.meta();
+        return new ProblemDetailResponse.Approach(m.id(), m.title(), m.time(), m.space(), Boolean.TRUE.equals(m.tle()),
+                m.verdict(), a.explanation(), a.code());
     }
 
     public static Neighbor toNeighbor(RoadmapFile.Entry entry) {

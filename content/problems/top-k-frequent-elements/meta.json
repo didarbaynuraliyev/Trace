@@ -10,5 +10,27 @@
     "returns": "int[]"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bucket sort by frequency",
+    "why": "Counts are whole numbers from 1 to n, so each value goes straight into the bucket for its count, and reading the buckets from the top yields the answer in O(n) without a single comparison. Sorting and the heap both compare counts and pay a log factor for it."
+  },
+  "approaches": [
+    {
+      "id": "sort-by-frequency",
+      "title": "Sort distinct values by count",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, but the sort adds a log factor: ranking 10⁵ distinct values takes around 1.7·10⁶ comparisons, while bucket sort places each value with none."
+    },
+    {
+      "id": "min-heap",
+      "title": "Min-heap of size k",
+      "time": "O(n log k)",
+      "space": "O(n + k)",
+      "tle": false,
+      "verdict": "Accepted, and with a small k the log k factor is tiny, but each of up to 10⁵ distinct values still costs a heap push and poll. Bucket sort gets O(n) with plain list appends."
+    }
+  ]
 }

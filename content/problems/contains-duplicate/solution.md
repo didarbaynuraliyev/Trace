@@ -2,10 +2,6 @@
 
 A value is a duplicate exactly when it was already seen earlier in the array. So if we remember every value we pass, each new number needs only one question: *"is this in my memory?"*. A hash set answers that in O(1) on average.
 
-## Brute force: O(n²)
-
-Compare every pair `i < j` and return `true` on the first match. With `n = 3·10⁵` that is about 4.5·10¹⁰ comparisons, far too slow. Sorting first and comparing neighbours brings it down to O(n log n), but it reorders the input and is still slower than necessary.
-
 ## One pass with a hash set: O(n)
 
 Keep a set `seen` of the values passed so far:

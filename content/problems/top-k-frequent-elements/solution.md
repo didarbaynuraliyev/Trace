@@ -2,10 +2,6 @@
 
 First count how often each value appears. Then the task is "pick the `k` values with the largest counts". A general sort is overkill here: every count is an integer between `1` and `n`. Values with a small, known range can be placed directly by their value (bucket sort), so we use the **count itself as an index**.
 
-## Brute force: O(n log n)
-
-Count with a hash map, then sort the distinct values by count in descending order and take the first `k`. A min-heap of size `k` improves this to O(n log k). Both are fine in practice, but neither is linear.
-
 ## Bucket sort by frequency: O(n)
 
 1. Build `count`: value → number of occurrences.

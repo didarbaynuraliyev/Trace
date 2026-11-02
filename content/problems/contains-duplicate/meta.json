@@ -1,13 +1,41 @@
 {
   "pattern": "Hash set: have I seen this before?",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "containsDuplicate",
     "params": [
-      { "name": "nums", "type": "int[]" }
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
     ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One-pass hash set",
+    "why": "Each value costs one O(1) average lookup, and the scan stops at the first repeat. Brute force compares up to 4.5·10¹⁰ pairs and times out; sorting is accepted but always pays for a full O(n log n) sort and reorders the input."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: compare every pair",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "With no repeat it compares all n·(n − 1)/2 pairs, about 4.5·10¹⁰ at n = 3·10⁵, because every value re-scans everything after it."
+    },
+    {
+      "id": "sort-adjacent",
+      "title": "Sort, then compare neighbours",
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted and needs no extra memory, but the sort costs about 18 comparisons per element at n = 3·10⁵ instead of one lookup, and it reorders the caller's array."
+    }
+  ]
 }

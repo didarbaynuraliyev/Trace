@@ -21,11 +21,11 @@ class JobSpecFactoryTest {
     private ProblemContent problem() {
         ProblemMeta.Signature signature = new ProblemMeta.Signature("twoSum", List.of(), "int[]");
         ProblemMeta meta = new ProblemMeta(null, null, signature, null, null, "unordered", null, null, null, null,
-                "nums", null, null, null, null, null);
+                "nums", null, null, null, null, null, null, null);
         TestsFile tests = new TestsFile(
                 List.of(new TestsFile.TestCase(json("{\"nums\":[1,2]}"), json("[0,1]"), "why")),
                 List.of(new TestsFile.TestCase(json("{\"nums\":[3]}"), null, null)));
-        return new ProblemContent(1, null, null, meta, tests, "", "", List.of(), "", Path.of("."));
+        return new ProblemContent(1, null, null, meta, tests, "", "", List.of(), "", List.of(), Path.of("."));
     }
 
     private JsonNode json(String text) {

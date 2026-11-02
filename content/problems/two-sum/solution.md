@@ -2,10 +2,6 @@
 
 For a fixed `nums[i]`, its partner is fully determined: it must be `target - nums[i]`. So the real question at every step is *"have I already seen that value, and where?"*, which is exactly what a hash map answers in O(1).
 
-## Brute force: O(n²)
-
-Try every pair `i < j` and return the first one whose sum is `target`. It's correct, but with `n = 3·10⁵` that's about 4.5·10¹⁰ checks, far too slow.
-
 ## One pass with a hash map: O(n)
 
 Walk the array once, keeping a map `seen` from value to index:

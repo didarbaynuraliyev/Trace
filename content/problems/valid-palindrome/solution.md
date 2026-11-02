@@ -2,10 +2,6 @@
 
 A palindrome is a mirror: the first meaningful character must equal the last one, the second must equal the second to last, and so on. Spaces and punctuation don't take part, so instead of deleting them we can simply step over them while comparing mirrored positions.
 
-## Brute force: O(n) time, O(n) space
-
-Build a new string from the letters and digits of `s`, lowercased, then compare it with its reverse. For `"Was it a rat I saw?"` the cleaned string is `wasitaratisaw`, which equals its reverse. This is linear, but it allocates two extra strings of up to `n` characters.
-
 ## Two pointers from both ends
 
 Put `l` on the first character and `r` on the last, and walk them toward each other:

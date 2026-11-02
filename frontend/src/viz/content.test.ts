@@ -12,8 +12,18 @@ interface TestsFile {
   examples: TestCase[];
   hidden?: TestCase[];
 }
+interface ApproachMeta {
+  id: string;
+  title?: string;
+  time?: string;
+  space?: string;
+  tle?: boolean;
+  verdict?: string;
+}
 interface Meta {
   compare?: string;
+  approaches?: ApproachMeta[];
+  best?: { title?: string; why?: string };
 }
 interface Hint {
   title: string;
@@ -28,6 +38,14 @@ const metas = import.meta.glob<Meta>('../../../content/problems/*/meta.json', { 
 const hints = import.meta.glob<Hint[]>('../../../content/problems/*/hints.json', { eager: true, import: 'default' });
 const texts = import.meta.glob<string>(
   ['../../../content/problems/*/Solution.java', '../../../content/problems/*/problem.md', '../../../content/problems/*/solution.md'],
+  { eager: true, query: '?raw', import: 'default' },
+);
+
+const approachTraces = import.meta.glob<{ default: TraceFn<unknown> }>('../../../content/problems/*/approaches/*/trace.ts', {
+  eager: true,
+});
+const approachTexts = import.meta.glob<string>(
+  ['../../../content/problems/*/approaches/*/Solution.java', '../../../content/problems/*/approaches/*/explanation.md'],
   { eager: true, query: '?raw', import: 'default' },
 );
 
@@ -83,5 +101,58 @@ for (const slug of slugs.filter((s) => !only || s === only)) {
         expect(runTrace(trace, example.input).frames.length).toBeLessThanOrEqual(400);
       }
     });
+
+    describeApproaches(slug, dir, metas[dir + 'meta.json'] ?? {}, file);
   });
+}
+
+describe('approach folders', () => {
+  it('belong to an approach listed in meta.json', () => {
+    for (const path of [...Object.keys(approachTraces), ...Object.keys(approachTexts)]) {
+      const [slug, , id] = path.slice(root.length).split('/');
+      const listed = metas[`${root}${slug}/meta.json`]?.approaches?.some((a) => a.id === id);
+      expect(listed, `${slug}/approaches/${id} is not listed in meta.json`).toBe(true);
+    }
+  });
+});
+
+function describeApproaches(slug: string, dir: string, meta: Meta, file: TestsFile) {
+  const approaches = meta.approaches ?? [];
+  if (approaches.length === 0) return;
+
+  it('says which approach is best and why', () => {
+    expect(meta.best?.title, `${slug}: best.title is missing`).toBeTruthy();
+    expect(meta.best?.why, `${slug}: best.why is missing`).toBeTruthy();
+  });
+
+  for (const approach of approaches) {
+    const base = `${dir}approaches/${approach.id}/`;
+    it(`approach ${approach.id} has its files and verdict`, () => {
+      for (const field of ['title', 'time', 'space', 'verdict'] as const) {
+        expect(approach[field], `${slug}/${approach.id}: ${field} is missing`).toBeTruthy();
+      }
+      expect(base + 'trace.ts' in approachTraces, `${slug}/${approach.id}/trace.ts is missing`).toBe(true);
+      for (const name of ['Solution.java', 'explanation.md']) {
+        expect(base + name in approachTexts, `${slug}/${approach.id}/${name} is missing`).toBe(true);
+      }
+    });
+
+    const trace = approachTraces[base + 'trace.ts']?.default;
+    if (!trace) continue;
+    const lines = (approachTexts[base + 'Solution.java'] ?? '').split('\n').length;
+    file.examples.forEach((example, index) => {
+      it(`approach ${approach.id} answers example ${index + 1} like the reference`, () => {
+        const run = runTrace(trace, example.input);
+        expect(run.error).toBeNull();
+        expect(run.truncated).toBe(false);
+        expect(run.frames.length).toBeGreaterThan(1);
+        expect(run.frames.length).toBeLessThanOrEqual(400);
+        expect(normalize(run.result, meta.compare)).toEqual(normalize(example.expected, meta.compare));
+        for (const frame of run.frames) {
+          if (frame.line !== null) expect(frame.line, frame.note).toBeGreaterThanOrEqual(1);
+          if (frame.line !== null) expect(frame.line, frame.note).toBeLessThanOrEqual(lines);
+        }
+      });
+    });
+  }
 }

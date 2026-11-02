@@ -2,10 +2,6 @@
 
 The decoder has to know where each string ends. A separator character can't do that safely, because any character may appear inside the data. Instead, write each string's **length** in front of it. A length is made only of digits, so we end it with one marker character, `#`. The decoder reads the number, then copies exactly that many characters **without inspecting them**, so whatever they contain can't confuse it.
 
-## Brute force: join with a separator, O(L) but wrong
-
-`String.join(",", strs)` plus `split(",")` is linear, but it breaks on `["a,b"]`, and `split` also drops trailing empty strings. Escaping the separator (for example `,` → `\,` and `\` → `\\`) fixes correctness but makes decoding a careful character-by-character state machine. The length prefix is just as fast and much simpler.
-
 ## Length prefix: O(L)
 
 **encode:** for every string `w`, append `w.length()`, then `#`, then `w`.

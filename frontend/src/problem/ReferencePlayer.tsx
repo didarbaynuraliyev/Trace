@@ -8,6 +8,7 @@ import { Player } from '../viz/view/Player';
 
 export function ReferencePlayer({
   slug,
+  approach,
   input,
   code,
   until,
@@ -15,6 +16,7 @@ export function ReferencePlayer({
   title,
 }: {
   slug: string;
+  approach?: string;
   input: Record<string, Json>;
   code?: string;
   until?: string | null;
@@ -26,13 +28,13 @@ export function ReferencePlayer({
   useEffect(() => {
     let cancelled = false;
     setTrace(undefined);
-    loadTrace(slug)
+    loadTrace(slug, approach)
       .then((fn) => !cancelled && setTrace(() => fn))
       .catch(() => !cancelled && setTrace(null));
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, approach]);
 
   const inputKey = JSON.stringify(input);
   const run = useMemo(() => (trace ? runTrace(trace, JSON.parse(inputKey) as unknown) : null), [trace, inputKey]);

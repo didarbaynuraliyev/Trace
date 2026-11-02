@@ -5,15 +5,15 @@
   },
   {
     "title": "One label per group",
-    "body": "Watch what happens to the letters of the first two words.",
+    "body": "Watch the letters of the first two words being counted.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "Anagrams sort to the same string, so the sorted letters work as a map key that collects the whole group."
+      "caption": "Anagrams produce the same letter counts, so a key written from those counts collects the whole group under one map entry."
     }
   },
   {
     "title": "The approach",
-    "body": "Keep a map from key to the list of words with that key.\n\n- For each word, sort its letters to get the key (`\"spot\"` → `\"opst\"`).\n- Append the word to the list stored under that key, creating the list the first time.\n- Return the map's values.\n\nTarget: **O(n · k log k)** time for `n` words of length up to `k`, **O(n · k)** space. Counting letters instead of sorting gives an O(n · k) key."
+    "body": "Keep a map from key to the list of words with that key.\n\n- For each word, count its letters in an `int[26]`.\n- Turn the counts into a string key, writing each nonzero count after its letter (`\"spot\"` → `\"o1p1s1t1\"`).\n- Append the word to the list stored under that key, creating the list the first time.\n- Return the map's values.\n\nTarget: **O(n · k)** time for `n` words of length up to `k`, **O(n · k)** space. Sorting each word's letters also gives a valid key, at O(n · k log k)."
   }
 ]

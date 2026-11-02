@@ -2,10 +2,6 @@
 
 Every run of consecutive integers has exactly one **start**: the value whose left neighbour (`num − 1`) is missing. If we only ever count from starts, each run is walked once, from left to right. A hash set makes both questions, "is my left neighbour here?" and "is the next value here?", O(1).
 
-## Brute force: O(n log n) or O(n²)
-
-Sorting the array and scanning for consecutive steps (skipping duplicates) works in O(n log n). The tempting set-based shortcut, counting upward from *every* value, is worse: on one long run of `n` values it performs `n + (n−1) + … + 1 ≈ n²/2` lookups, about 2·10¹⁰ for `n = 2·10⁵`.
-
 ## Count only from run starts: O(n)
 
 1. Insert every value into a set `values`.
