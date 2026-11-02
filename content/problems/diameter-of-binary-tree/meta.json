@@ -7,5 +7,19 @@
     "returns": "int"
   },
   "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One DFS: return heights, record the best path",
+    "why": "A single post-order walk returns each subtree's height and, at the same node, records left + right as a candidate path, so every node is visited once: O(n). Recomputing the heights at every node gives the same answer but costs O(n²) on a skewed tree."
+  },
+  "approaches": [
+    {
+      "id": "height-at-every-node",
+      "title": "Recompute both heights at every node",
+      "time": "O(n²)",
+      "space": "O(h)",
+      "tle": true,
+      "verdict": "Each height() call re-walks its whole subtree, so a node is measured once for every ancestor: about 5·10⁹ visits on a chain of 10⁵ nodes. On a balanced tree it would be O(n log n)."
+    }
+  ]
 }

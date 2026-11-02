@@ -23,10 +23,11 @@ public final class ProblemMapper {
     private ProblemMapper() {
     }
 
-    public static ProblemSummaryResponse toSummary(int number, RoadmapFile.Entry entry, boolean available, ProgressRecord progress) {
+    public static ProblemSummaryResponse toSummary(int number, RoadmapFile.Entry entry, int approaches, ProgressRecord progress) {
         String status = progress == null ? ProgressRecord.NEW : progress.status();
         boolean clean = progress != null && progress.solvedClean();
-        return new ProblemSummaryResponse(number, entry.slug(), entry.title(), entry.difficulty(), available, status, clean);
+        return new ProblemSummaryResponse(number, entry.slug(), entry.title(), entry.difficulty(), approaches > 0, approaches,
+                status, clean);
     }
 
     public static CategoryResponse toCategory(RoadmapFile.Category category, List<ProblemSummaryResponse> problems) {
@@ -55,7 +56,7 @@ public final class ProblemMapper {
     private static ProblemDetailResponse.Approach approach(ApproachContent a) {
         ProblemMeta.Approach m = a.meta();
         return new ProblemDetailResponse.Approach(m.id(), m.title(), m.time(), m.space(), Boolean.TRUE.equals(m.tle()),
-                m.verdict(), a.explanation(), a.code());
+                Boolean.TRUE.equals(m.oom()), m.verdict(), a.explanation(), a.code());
     }
 
     public static Neighbor toNeighbor(RoadmapFile.Entry entry) {

@@ -1,11 +1,45 @@
 {
   "pattern": "Fast exponentiation by squaring",
-  "complexity": { "time": "O(log n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "myPow",
-    "params": [{ "name": "x", "type": "double" }, { "name": "n", "type": "int" }],
+    "params": [
+      {
+        "name": "x",
+        "type": "double"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
     "returns": "double"
   },
   "compare": "exact",
-  "timeLimitMs": 1000
+  "timeLimitMs": 1000,
+  "best": {
+    "title": "Iterative squaring over the bits of n",
+    "why": "It reads the exponent one bit at a time, squaring a running base, so it needs at most about 64 multiplications for any int exponent and only two extra variables. Multiplying |n| times times out, and the recursive version does the same squaring but keeps O(log n) calls on the stack."
+  },
+  "approaches": [
+    {
+      "id": "multiply-n-times",
+      "title": "Multiply x by itself |n| times",
+      "time": "O(|n|)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It takes one multiplication per unit of the exponent, over 2·10⁹ for n = 2³¹ − 1, where squaring needs about 64."
+    },
+    {
+      "id": "recursive-halving",
+      "title": "Recursive halving: xⁿ = (x^(n/2))²",
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, about 33 calls for any int exponent. Each call waits on the stack for the next one, so it uses O(log n) space where the loop needs O(1)."
+    }
+  ]
 }

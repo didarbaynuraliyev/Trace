@@ -4,13 +4,16 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 final class Verify {
     private static final Logger log = LoggerFactory.getLogger(Verify.class);
+    private static final List<String> APP_JVM = List.of("-Xmx1g", "-XX:+UseG1GC", "-XX:ActiveProcessorCount=2");
 
     private Verify() {
     }
@@ -40,7 +43,24 @@ final class Verify {
         Map<String, Object> testsJson = Json.parseObject(Files.readString(problem.resolve("tests.json")));
         Path job = stage(problem, JobSpecs.of(meta, JobSpecs.labelled(testsJson), "submit", false));
         Files.copy(solution, job.resolve("user/Solution.java"), StandardCopyOption.REPLACE_EXISTING);
-        return Judge.run(job).result();
+        return judgeLikeTheApp(job);
+    }
+
+    private static Map<String, Object> judgeLikeTheApp(Path job) throws Exception {
+        Path java = Path.of(System.getProperty("java.home"), "bin", "java");
+        Path classpath = Path.of(Verify.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        List<String> command = new ArrayList<>(List.of(java.toString()));
+        command.addAll(APP_JVM);
+        command.addAll(List.of("-cp", classpath.toString(), Main.class.getName(), "judge", job.toString()));
+        Process process = new ProcessBuilder(command).redirectErrorStream(true)
+                .redirectOutput(job.resolve("runner.log").toFile()).start();
+        if (!process.waitFor(10, TimeUnit.MINUTES)) {
+            process.destroyForcibly();
+            throw new RunnerException("The judge did not finish in " + job);
+        }
+        Path result = job.resolve("result.json");
+        if (!Files.exists(result)) throw new RunnerException("The judge wrote no result in " + job + ", see runner.log");
+        return Json.parseObject(Files.readString(result));
     }
 
     private static boolean approaches(Path problem, Map<String, Object> meta) throws Exception {
@@ -59,25 +79,59 @@ final class Verify {
             log.error("{}: approaches/{}/Solution.java is missing", problem.getFileName(), id);
             return false;
         }
-        Map<String, Object> result = judgeAgainst(problem, solution);
-        boolean slow = Boolean.TRUE.equals(approach.get("tle"));
-        boolean ok = slow ? timesOutAfterCorrectAnswers(result) : "accepted".equals(result.get("status"));
-        if (ok) {
-            log.info("{}: {}, as its verdict says", name, slow ? "correct but times out on large input" : "accepted");
-        } else {
-            log.error("{}: expected {}, got {} {}", name, slow ? "a time-out after correct answers" : "accepted",
-                    result.get("status"), result.getOrDefault("message", ""));
+        Claim claim = Claim.of(approach);
+        if (claim == null) {
+            log.error("{}: \"tle\" and \"oom\" can't both be true", name);
+            return false;
         }
+        Map<String, Object> result = judgeAgainst(problem, solution);
+        boolean ok = claim.holds(result);
+        if (ok) log.info("{}: {}, as its verdict says", name, claim.outcome);
+        else log.error("{}: expected {}, got {} {}", name, claim.expected, result.get("status"), lastError(result));
         return ok;
     }
 
-    private static boolean timesOutAfterCorrectAnswers(Map<String, Object> result) {
+    private static String lastError(Map<String, Object> result) {
         List<Map<String, Object>> tests = Jobs.maps(result.get("tests"));
-        if (!"time_limit".equals(result.get("status")) || tests.isEmpty()) return false;
-        Map<String, Object> last = tests.getLast();
-        boolean earlierPassed = tests.subList(0, tests.size() - 1).stream().allMatch(t -> "passed".equals(t.get("status")));
-        return earlierPassed && "time_limit".equals(last.get("status"))
-                && !Jobs.text(last.get("label"), "").startsWith("Example");
+        Object error = tests.isEmpty() ? result.get("message") : tests.getLast().get("error");
+        return Jobs.text(error, "");
+    }
+
+    private enum Claim {
+        ACCEPTED("accepted", "accepted", null, null),
+        TIME_LIMIT("correct but times out on large input", "a time-out after correct answers", "time_limit", null),
+        OUT_OF_MEMORY("correct but runs out of memory on large input", "an out-of-memory error after correct answers",
+                "runtime_error", "OutOfMemoryError");
+
+        private final String outcome;
+        private final String expected;
+        private final String failure;
+        private final String errorText;
+
+        Claim(String outcome, String expected, String failure, String errorText) {
+            this.outcome = outcome;
+            this.expected = expected;
+            this.failure = failure;
+            this.errorText = errorText;
+        }
+
+        static Claim of(Map<String, Object> approach) {
+            boolean tle = Boolean.TRUE.equals(approach.get("tle"));
+            boolean oom = Boolean.TRUE.equals(approach.get("oom"));
+            if (tle && oom) return null;
+            return tle ? TIME_LIMIT : oom ? OUT_OF_MEMORY : ACCEPTED;
+        }
+
+        boolean holds(Map<String, Object> result) {
+            if (failure == null) return "accepted".equals(result.get("status"));
+            List<Map<String, Object>> tests = Jobs.maps(result.get("tests"));
+            if (!failure.equals(result.get("status")) || tests.isEmpty()) return false;
+            Map<String, Object> last = tests.getLast();
+            boolean earlierPassed = tests.subList(0, tests.size() - 1).stream().allMatch(t -> "passed".equals(t.get("status")));
+            return earlierPassed && failure.equals(last.get("status"))
+                    && !Jobs.text(last.get("label"), "").startsWith("Example")
+                    && (errorText == null || Jobs.text(last.get("error"), "").contains(errorText));
+        }
     }
 
     private static Path stage(Path problem, Map<String, Object> spec) throws IOException {

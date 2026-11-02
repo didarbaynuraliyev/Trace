@@ -9,5 +9,19 @@
   "supportClasses": ["ListNode"],
   "cycle": { "list": "head", "pos": "pos" },
   "extraInputs": [{ "name": "pos", "type": "int" }],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Floyd's fast and slow pointers",
+    "why": "It is O(n) time like the hash set, but it stores nothing: two pointers are the only extra memory. That O(1) space is what the follow-up asks for, and no approach can do better on time, because every node may have to be visited."
+  },
+  "approaches": [
+    {
+      "id": "hash-set",
+      "title": "Remember every node in a hash set",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it stores every node it passes: 3·10⁵ set entries for the longest list, where two pointers need two variables."
+    }
+  ]
 }

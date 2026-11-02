@@ -9,5 +9,27 @@
     "returns": "List<List<String>>"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Row-by-row backtracking with sets",
+    "why": "It tests a square with three O(1) set lookups and abandons a branch the moment a queen is attacked, so at n = 9 it tries only 72,378 squares. Building full permutations first finishes 362,880 boards before looking at a diagonal, and scanning the board makes every check O(n)."
+  },
+  "approaches": [
+    {
+      "id": "permutations-then-validate",
+      "title": "Every permutation, then check the diagonals",
+      "time": "O(n! · n²)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, because n ≤ 9 keeps n! at 362,880. But it never prunes: every board is finished before a diagonal is checked, about 2.4·10⁶ pair checks at n = 9, where checking each queen as it is placed tries 72,378 squares."
+    },
+    {
+      "id": "board-scan-check",
+      "title": "Backtracking that scans the board for attacks",
+      "time": "O(n! · n)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "Accepted and, at n ≤ 9, about as fast in practice, since a scan reads only about 6 cells. But each check is O(n) instead of O(1): at n = 9 its 72,378 checks read 419,612 cells, where the sets make at most three lookups per check."
+    }
+  ]
 }

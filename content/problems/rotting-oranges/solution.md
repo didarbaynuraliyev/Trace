@@ -2,10 +2,6 @@
 
 The rot is a breadth-first search that starts from every rotten orange at the same time. Minute `k` spoils exactly the oranges at distance `k` from the nearest rotten one, so the answer is the number of BFS levels needed to reach the last fresh orange. If some fresh orange is never reached, the answer is `-1`.
 
-## Brute force: simulate the crate
-
-Every minute, scan the whole grid, find every fresh orange that touches an orange that was already rotten when the minute began, and spoil it. Stop when nothing changes. Each minute costs O(m·n), and on a long winding row of oranges the rot needs about m·n / 2 minutes. That makes it **O((m·n)²)**, around 4·10⁹ steps for a 300 × 300 snake.
-
 ## Multi-source BFS by levels
 
 1. Scan once. Queue every rotten orange and count the fresh ones in `fresh`.

@@ -4,10 +4,6 @@ No two queens may share a row, so every valid board has exactly one queen per ro
 
 Checking "is this square attacked?" must be fast. Columns are easy. For diagonals, notice that along a ↘ diagonal both `row` and `col` grow by one, so `row − col` stays constant; along a ↙ diagonal `row + col` stays constant. Three sets of integers, for used columns, `row − col` values and `row + col` values, answer the question in O(1).
 
-## Brute force
-
-Try every way to put `n` queens on `n²` squares and test each board. For `n = 8` that is C(64, 8) ≈ 4.4 billion boards. Even "one queen per row" without pruning is `nⁿ` = 16.7 million boards for `n = 8`. Checking safety as each queen is placed cuts almost all of them.
-
 ## Row-by-row backtracking
 
 1. `place(row)` puts a queen somewhere in `row`.

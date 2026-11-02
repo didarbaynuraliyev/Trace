@@ -6,10 +6,6 @@ The key property is that the test is **monotonic**. If speed `k` finishes in tim
 
 The search can stop at `max(piles)`: at that speed every pile takes exactly one hour, and `h ≥ piles.length` guarantees that is enough.
 
-## Brute force: O(n · max)
-
-Try `k = 1, 2, 3, …` and return the first speed that fits in `h` hours. Each test costs O(n), and the answer can be as large as 10⁹, so with 10⁴ piles this is up to 10¹³ steps. Starting from the lower bound `⌈sum / h⌉` helps in some cases but not when one big pile dominates.
-
 ## Binary search on the speed
 
 Keep `[lo, hi]` = `[1, max(piles)]`, a range that always contains the answer:

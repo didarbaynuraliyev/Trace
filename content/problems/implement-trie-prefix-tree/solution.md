@@ -4,12 +4,6 @@ Words with the same beginning should not store that beginning twice. Picture a t
 
 One flag per node finishes the picture. After inserting "note" and "nose", the node for "no" exists, so "no" is a valid prefix. It is not a word until someone inserts "no" and that node is flagged as a word end.
 
-## Brute force
-
-Store the words in a list. `insert` appends, `search` compares the argument with every stored word, and `startsWith` checks whether any stored word begins with it. Each query costs O(n · L) for n stored words. With 5·10⁴ words followed by 5·10⁴ queries, that is about 2.5·10⁹ comparisons.
-
-A hash set fixes `search` but not `startsWith`. Storing every prefix of every word in a second set does fix it, but each insert then copies O(L²) characters.
-
 ## Trie with child arrays
 
 Each node holds `next[26]` (the child for each letter, or `null`) and a boolean `end`.

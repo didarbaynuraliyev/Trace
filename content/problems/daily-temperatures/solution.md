@@ -2,10 +2,6 @@
 
 Instead of asking "when does day `i` get a warmer day?", ask "which waiting days does today answer?". Keep the days that are still waiting. A new day settles every waiting day that is colder than it. Those waiting days are always ordered: their temperatures never increase from the oldest to the newest, because a warmer newcomer would already have settled the colder days before it. So the colder ones are always on top, and a stack is enough.
 
-## Brute force: O(n²)
-
-For each day, scan forward until a warmer day appears. If the temperatures keep dropping (for example 99, 98, 98, 97, …, then a 100 at the very end), every scan runs to the end of the array, which is about n²/2 steps. For `n = 3·10⁵` that's 4.5·10¹⁰ comparisons.
-
 ## Monotonic stack of indices
 
 Walk through the days once with a stack of indices of days that are still waiting:

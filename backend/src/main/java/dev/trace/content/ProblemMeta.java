@@ -46,7 +46,7 @@ public record ProblemMeta(
     public record Ctor(List<Param> params) {
     }
 
-    public record Approach(String id, String title, String time, String space, Boolean tle, String verdict) {
+    public record Approach(String id, String title, String time, String space, Boolean tle, Boolean oom, String verdict) {
     }
 
     public record Best(String title, String why) {

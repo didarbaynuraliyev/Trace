@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Kadane's algorithm",
+    "why": "One pass with one addition and one comparison per element, and only two variables: O(n) time, O(1) space. Brute force re-adds overlapping sums and times out; divide and conquer is accepted but walks every element again on each of its log n levels and needs a recursion stack."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: every start, running sum",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It sums all n·(n + 1)/2 subarrays, about 2·10¹⁰ additions at n = 2·10⁵, because every start re-adds what the previous start already summed."
+    },
+    {
+      "id": "divide-and-conquer",
+      "title": "Divide and conquer: left, right or crossing",
+      "time": "O(n log n)",
+      "space": "O(log n)",
+      "tle": false,
+      "verdict": "Accepted, but the crossing walks touch every element once per level: about 3.6·10⁶ additions at n = 2·10⁵, against 2·10⁵ for Kadane, plus a recursion stack."
+    }
+  ]
 }

@@ -4,16 +4,16 @@
     "body": "A string of length 1000 has 2¹⁰⁰⁰ subsequences, so listing them is hopeless. Look only at the **last** letter of each string. If they are equal, what can you safely do with them? If they differ, can both of them be part of the answer?"
   },
   {
-    "title": "A table of prefix pairs",
-    "body": "Watch the table fill row by row until a match extends a subsequence that was already found.",
+    "title": "A table of prefix pairs, one row at a time",
+    "body": "Picture a table with one answer for every pair of prefixes. Each cell needs only the row above it and the cell to its left, so a single row can be overwritten from left to right. Watch it until a match extends a subsequence that was already found.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "Equal letters step diagonally: the answer for the two shorter prefixes plus 1. Different letters take the larger of the cell above and the cell to the left."
+      "caption": "Before dp[j] is overwritten it still holds the row above. Equal letters take the saved diagonal (the old dp[j − 1]) plus 1. Different letters take the larger of the old dp[j] (above) and the new dp[j − 1] (left)."
     }
   },
   {
     "title": "The approach",
-    "body": "- Let `dp[i][j]` be the LCS length of the first `i` letters of `text1` and the first `j` letters of `text2`. Row 0 and column 0 are 0.\n- If `text1[i-1] == text2[j-1]`: `dp[i][j] = dp[i-1][j-1] + 1`.\n- Otherwise: `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`.\n- Fill row by row and return `dp[m][n]`.\n\nTarget: **O(m·n)** time, **O(m·n)** space, which can shrink to **O(min(m, n))** with two rows."
+    "body": "- Let `dp[i][j]` be the LCS length of the first `i` letters of `text1` and the first `j` letters of `text2`. Row 0 and column 0 are 0.\n- If `text1[i-1] == text2[j-1]`: `dp[i][j] = dp[i-1][j-1] + 1`. Otherwise: `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`.\n- Row `i` reads only row `i - 1`, so keep one array over the shorter string and overwrite it left to right. Save the old `dp[j]` before overwriting it: it is the diagonal for the next cell.\n- Return the last cell.\n\nTarget: **O(m·n)** time, **O(min(m, n))** space."
   }
 ]

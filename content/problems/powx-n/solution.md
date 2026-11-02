@@ -6,10 +6,6 @@ Squaring doubles an exponent: `x⁴ · x⁴ = x⁸`. So `x`, `x²`, `x⁴`, `x�
 13 = 1101₂ = 8 + 4 + 1   →   x¹³ = x⁸ · x⁴ · x¹
 ```
 
-## Brute force: multiply |n| times
-
-`result = 1`, then multiply by `x` (or by `1/x` for negative `n`) `|n|` times. That is O(n): for `n = 2³¹ − 1` it's over two billion dependent multiplications, several seconds of work.
-
 ## Fast exponentiation by squaring
 
 1. Put `n` in a `long exponent`. If it is negative, replace `x` by `1 / x` and negate the exponent, since `x⁻ⁿ = (1/x)ⁿ`.

@@ -10,19 +10,11 @@ missing = 4 ^ (0^4) ^ (1^2) ^ (2^0) ^ (3^1)
         = (4^4) ^ (0^0) ^ (1^1) ^ (2^2) ^ 3 = 3
 ```
 
-## Brute force
-
-For each candidate `c` from `0` to `n`, scan the array for it and return the first one not found. That is **O(n²)**: about 4.5·10¹⁰ steps for `n = 3·10⁵`.
-
-Sorting and looking for the first `i` with `nums[i] != i` is **O(n log n)**. A boolean array of size `n + 1` is **O(n)** time but **O(n)** extra memory.
-
 ## XOR indices against values
 
 1. `missing = n`.
 2. For each `i`: `missing ^= i ^ nums[i]`.
 3. Return `missing`.
-
-**Alternative, Gauss sum.** `0 + 1 + … + n = n(n+1)/2`, so the answer is that total minus the sum of `nums`. Compute it in `long`, or keep a running `int` difference `total += (i + 1) − nums[i]`, which never leaves the `int` range.
 
 ## Complexity
 

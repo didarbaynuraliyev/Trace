@@ -6,6 +6,7 @@ public record ProblemSummaryResponse(
         String title,
         String difficulty,
         boolean available,
+        int approaches,
         String status,
         boolean solvedClean) {
 }

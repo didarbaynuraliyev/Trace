@@ -9,5 +9,27 @@
     "returns": "int[]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Monotonic stack of waiting days",
+    "why": "Every day is pushed once and popped at most once, so it's O(n) no matter how wide the temperature range is. Brute force rescans long cold spells and times out; the table is accepted but checks up to 70 slots per day and only works because temperatures stay within 30…100."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: scan forward from every day",
+      "time": "O(n²)",
+      "space": "O(1) extra",
+      "tle": true,
+      "verdict": "In a long cold spell every day scans to the end of the array, about n²/2 = 4.5·10¹⁰ comparisons at n = 3·10⁵."
+    },
+    {
+      "id": "next-occurrence-table",
+      "title": "Next occurrence of every temperature",
+      "time": "O(n · W)",
+      "space": "O(W)",
+      "tle": false,
+      "verdict": "Accepted, about 2·10⁷ slot checks at n = 3·10⁵ with a 101-int table. But it's linear only because W = 71: every day checks all warmer temperatures, and with values up to 10⁹ the table couldn't exist, while the stack doesn't care about the range."
+    }
+  ]
 }

@@ -4,10 +4,6 @@ Look at any path from above: it climbs to a single highest node, then goes down 
 
 The diameter is the largest `L + R` over all nodes. Notice that `L` and `R` are exactly what a height computation already produces.
 
-## Brute force
-
-For every node, call a separate `height` function on its two children and take `L + R`. Each height call walks the whole subtree below it, so a node at depth `d` is visited again by every one of its `d` ancestors. On a chain of 10⁵ nodes that adds up to about 5·10⁹ visits: O(n²).
-
 ## Height recursion that records the best path
 
 Compute heights bottom-up once and collect the answer along the way:

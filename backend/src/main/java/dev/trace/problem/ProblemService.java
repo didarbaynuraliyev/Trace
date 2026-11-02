@@ -33,7 +33,7 @@ public class ProblemService {
             List<ProblemSummaryResponse> problems = new ArrayList<>();
             for (RoadmapFile.Entry entry : category.problems()) {
                 number++;
-                problems.add(ProblemMapper.toSummary(number, entry, content.isAvailable(entry.slug()), progress.get(entry.slug())));
+                problems.add(ProblemMapper.toSummary(number, entry, content.approachCount(entry.slug()), progress.get(entry.slug())));
             }
             categories.add(ProblemMapper.toCategory(category, problems));
         }

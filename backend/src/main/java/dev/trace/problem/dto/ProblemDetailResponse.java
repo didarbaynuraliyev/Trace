@@ -44,7 +44,7 @@ public record ProblemDetailResponse(
     public record Solution(String explanation, String code, String bestTitle, String bestWhy, List<Approach> approaches) {
     }
 
-    public record Approach(String id, String title, String time, String space, boolean tle, String verdict,
+    public record Approach(String id, String title, String time, String space, boolean tle, boolean oom, String verdict,
                            String explanation, String code) {
     }
 

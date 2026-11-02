@@ -4,10 +4,6 @@ Every subarray ends somewhere. If, for each index `i`, you know the best sum of 
 
 The best subarray ending at `i` either is just `nums[i]` on its own, or it is `nums[i]` glued onto the best subarray ending at `i - 1`. Gluing helps exactly when that previous best is not negative. So the whole decision is: *is the run I'm carrying worth keeping?*
 
-## Brute force
-
-Try every start `l`, extend the end `r` to the right while keeping a running sum, and remember the largest sum seen. That is correct but performs about n²/2 additions: around 2·10¹⁰ for `n = 2·10⁵`. **O(n²)** time, O(1) space.
-
 ## Kadane's algorithm
 
 Keep `current`, the best sum of a subarray ending at the index being processed, and `best`, the largest value `current` has ever had.

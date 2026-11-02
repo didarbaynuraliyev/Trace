@@ -1,18 +1,58 @@
 {
   "pattern": "Min-heap of size k: the root is the answer",
-  "complexity": { "time": "O(log k) per add", "space": "O(k)" },
+  "complexity": {
+    "time": "O(log k) per add",
+    "space": "O(k)"
+  },
   "kind": "design",
   "design": {
     "className": "KthLargest",
     "constructor": {
       "params": [
-        { "name": "k", "type": "int" },
-        { "name": "nums", "type": "int[]" }
+        {
+          "name": "k",
+          "type": "int"
+        },
+        {
+          "name": "nums",
+          "type": "int[]"
+        }
       ]
     },
     "methods": [
-      { "method": "add", "params": [{ "name": "val", "type": "int" }], "returns": "int" }
+      {
+        "method": "add",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "int"
+      }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Min-heap of size k",
+    "why": "Only the k largest values can ever be the answer, so a min-heap of k values answers each add in O(log k) with O(k) memory. Re-sorting times out, and a sorted list is accepted but shifts O(n) values per add and keeps every value it has seen."
+  },
+  "approaches": [
+    {
+      "id": "sort-on-every-add",
+      "title": "Sort the whole list on every add",
+      "time": "O(n log n) per add",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every add sorts all values seen so far. With 5·10⁴ starting values and 10⁵ adds that is about 10¹⁰ comparisons, even though Java's sort spots that the list is almost sorted."
+    },
+    {
+      "id": "sorted-insert",
+      "title": "Sorted list + binary-search insert",
+      "time": "O(n) per add",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted: binary search finds the spot in about 17 steps, and the O(n) shift is a fast block copy, about 0.4 s on the stress test against 0.02 s for the heap. It still moves about 5·10⁹ values in total and keeps all of them instead of k."
+    }
+  ]
 }

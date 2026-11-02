@@ -4,10 +4,6 @@ Keep a window `[left, right]` that never contains a repeat, and push `right` for
 
 To make that jump instant, remember for each character the last index where you saw it.
 
-## Brute force: O(n²) or worse
-
-For each start, extend to the right with a set until a character repeats, and keep the longest run. When the answer is long, every start walks almost the whole window again: O(n · answer), which is O(n²) on long inputs with a large alphabet.
-
 ## Sliding window with last-seen indices
 
 Walk `right` from left to right, keeping a map `lastSeen` from character to its latest index:

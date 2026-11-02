@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sliding window with last-seen indices",
+    "why": "Each character costs one map lookup, and on a repeat the left edge jumps straight past the old copy instead of crawling there. Brute force re-walks overlapping runs and times out; the set window is also linear but moves the left edge one character at a time, up to 2n steps in total."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: grow from every start",
+      "time": "O(n · min(n, m))",
+      "space": "O(min(n, m))",
+      "tle": true,
+      "verdict": "Every start re-walks the run its neighbour just walked. With repeat-free runs of 10⁴ characters in a string of 3·10⁵ that's about 3·10⁹ set operations, and O(n²) when the alphabet is large."
+    },
+    {
+      "id": "window-with-set",
+      "title": "Sliding window with a set",
+      "time": "O(n)",
+      "space": "O(min(n, m))",
+      "tle": false,
+      "verdict": "Accepted and linear, at most 6·10⁵ set steps at n = 3·10⁵. But the set can't say where the old copy is, so the left edge crawls one character at a time where the best approach jumps straight past the repeat."
+    }
+  ]
 }

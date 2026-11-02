@@ -1,14 +1,49 @@
 {
   "pattern": "Dijkstra: settle the earliest arrival first",
-  "complexity": { "time": "O(V + E log E)", "space": "O(V + E)" },
+  "complexity": {
+    "time": "O(V + E log E)",
+    "space": "O(V + E)"
+  },
   "signature": {
     "method": "networkDelayTime",
     "params": [
-      { "name": "times", "type": "int[][]" },
-      { "name": "n", "type": "int" },
-      { "name": "k", "type": "int" }
+      {
+        "name": "times",
+        "type": "int[][]"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
     ],
     "returns": "int"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Dijkstra with a min-heap",
+    "why": "Handling the earliest pending arrival first settles every node the first time it is popped, so each link is used once and each heap step costs O(log E): a few million steps at the limits. Bellman-Ford re-checks every link once per round and times out; Floyd-Warshall computes all n² pairs and runs out of memory first."
+  },
+  "approaches": [
+    {
+      "id": "floyd-warshall",
+      "title": "Floyd-Warshall: all pairs, then read row k",
+      "time": "O(V³)",
+      "space": "O(V²)",
+      "tle": false,
+      "oom": true,
+      "verdict": "It builds a table of the time between every pair of nodes when only the times from k matter: 4·10⁸ ints (about 1.6 GB) at V = 2·10⁴, more than the 1 GB the judge gives a solution, and 8·10¹² checks if the memory were there."
+    },
+    {
+      "id": "bellman-ford",
+      "title": "Bellman-Ford: relax every link, n − 1 rounds",
+      "time": "O(V · E)",
+      "space": "O(V)",
+      "tle": true,
+      "verdict": "Every round re-checks all E links, but when the links are listed against the direction of travel the signal moves only one link per round. With 2·10⁴ nodes and 2·10⁵ links that's about 4·10⁹ relaxations."
+    }
+  ]
 }

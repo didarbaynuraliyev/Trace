@@ -8,6 +8,7 @@ export interface ProblemSummary {
   title: string;
   difficulty: Difficulty;
   available: boolean;
+  approaches: number;
   status: ProgressStatus;
   solvedClean: boolean;
 }
@@ -61,6 +62,7 @@ export interface Approach {
   time: string;
   space: string;
   tle: boolean;
+  oom: boolean;
   verdict: string;
   explanation: string;
   code: string;

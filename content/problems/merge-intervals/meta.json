@@ -1,11 +1,33 @@
 {
   "pattern": "Sort by start, then extend or close the last group",
-  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "merge",
-    "params": [{ "name": "intervals", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "intervals",
+        "type": "int[][]"
+      }
+    ],
     "returns": "int[][]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sort by start, then extend or close the last group",
+    "why": "After sorting, each interval only has to be compared with the last group, so the merging pass is O(n) and the sort's O(n log n) is the whole cost. Merging pairs until nothing overlaps compares every interval with every other one and times out."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: merge any overlapping pair until none is left",
+      "time": "O(n³)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every scan compares all pairs and every merge restarts it. Even when nothing overlaps, the one scan that proves it checks about 2·10¹⁰ pairs at n = 2·10⁵."
+    }
+  ]
 }

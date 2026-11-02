@@ -18,6 +18,7 @@ interface ApproachMeta {
   time?: string;
   space?: string;
   tle?: boolean;
+  oom?: boolean;
   verdict?: string;
 }
 interface Meta {
@@ -131,6 +132,7 @@ function describeApproaches(slug: string, dir: string, meta: Meta, file: TestsFi
       for (const field of ['title', 'time', 'space', 'verdict'] as const) {
         expect(approach[field], `${slug}/${approach.id}: ${field} is missing`).toBeTruthy();
       }
+      expect(approach.tle && approach.oom, `${slug}/${approach.id}: tle and oom can't both be true`).toBeFalsy();
       expect(base + 'trace.ts' in approachTraces, `${slug}/${approach.id}/trace.ts is missing`).toBe(true);
       for (const name of ['Solution.java', 'explanation.md']) {
         expect(base + name in approachTexts, `${slug}/${approach.id}/${name} is missing`).toBe(true);

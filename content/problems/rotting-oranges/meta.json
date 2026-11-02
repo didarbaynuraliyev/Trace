@@ -7,5 +7,19 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Multi-source BFS by levels",
+    "why": "Each orange enters the queue once, at the moment it spoils, so the whole crate costs O(m·n) however many minutes the rot takes. Rescanning the grid every minute repeats that O(m·n) work once per minute and times out on long, winding crates."
+  },
+  "approaches": [
+    {
+      "id": "simulate-each-minute",
+      "title": "Simulate: rescan the whole crate every minute",
+      "time": "O((m·n)²)",
+      "space": "O(1) extra",
+      "tle": true,
+      "verdict": "Every minute rescans all m·n cells, even the ones far from the rot. The 300 × 300 snake-shaped stress test needs about 45,000 minutes, so that's about 4·10⁹ cell checks, where the BFS handles each of its 45,000 oranges once."
+    }
+  ]
 }

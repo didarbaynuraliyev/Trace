@@ -2,15 +2,6 @@
 
 If the list has an end, walking it reaches `null`. If it loops, the walk goes on forever, so you need a way to notice that you are going in circles. Picture two runners on a track: if the track is a loop, the faster runner eventually laps the slower one. If the track is a straight road, the faster runner simply reaches the end first.
 
-## Brute force: remember every node
-
-Walk the list and store every node you visit. If you meet a node that is already stored, there is a cycle; if you reach `null`, there isn't.
-
-- With a `HashSet<ListNode>` this is O(n) time and **O(n) space**.
-- With a plain list searched linearly it becomes **O(n²)** time, which is far too slow for 3·10⁵ nodes.
-
-Comparing values instead of nodes is wrong: `[3, 3, 3, 3]` repeats a value without having a cycle.
-
 ## Floyd's fast and slow pointers
 
 Start `slow` and `fast` at the head. Each step, `slow` moves one node and `fast` moves two.

@@ -2,10 +2,6 @@
 
 The `k`-th largest value is the *smallest* member of the club "the `k` largest values so far". A newcomer either joins the club, pushing out its weakest member, or is too small to get in at all. Values that are kicked out or never get in can never matter again, because the club only gets stronger. So we only need to store the club itself, and quickly find its weakest member: that is a min-heap of size `k`.
 
-## Brute force: O(n log n) per add
-
-Keep every value in a list and sort it after each `add`, then read index `size - k`. With 5·10⁴ starting values and 10⁵ calls that is about 10⁵ sorts of 10⁵ values, far too slow. Inserting into an already sorted list with binary search still shifts O(n) elements per call.
-
 ## Min-heap of size k
 
 - The heap holds at most `k` values. Its root is the smallest of them.

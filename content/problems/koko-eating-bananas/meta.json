@@ -1,14 +1,37 @@
 {
   "pattern": "Binary search on the answer",
-  "complexity": { "time": "O(n · log m)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n · log m)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "minEatingSpeed",
     "params": [
-      { "name": "piles", "type": "int[]" },
-      { "name": "h", "type": "int" }
+      {
+        "name": "piles",
+        "type": "int[]"
+      },
+      {
+        "name": "h",
+        "type": "int"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Binary search on the speed",
+    "why": "Speeds that work form a contiguous block from the answer upward, so each test of a middle speed throws away half of the remaining range: about 30 passes over the piles instead of up to 10⁹. It needs no extra memory, so nothing beats it."
+  },
+  "approaches": [
+    {
+      "id": "try-every-speed",
+      "title": "Try every speed from 1 upward",
+      "time": "O(n · m)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It runs one full pass over the piles for every speed below the answer. With 10⁴ piles and an answer near 10⁹ that is about 10¹³ divisions, where binary search needs about 3·10⁵."
+    }
+  ]
 }

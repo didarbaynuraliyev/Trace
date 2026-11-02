@@ -136,7 +136,7 @@ List them in `meta.json`, from simplest to strongest, and describe the best one:
 ]
 ```
 
-`tle` is a claim the runner proves. `verify` judges every approach against the full test set: with `"tle": true` it must pass every test it finishes and then hit the time limit on a hidden or stress test; with `"tle": false` it must be accepted. The content test runs each approach's trace on every example. See `two-sum` for a complete example.
+`tle` and `oom` are claims the runner proves. `verify` judges every approach against the full test set, in a separate JVM with the app's own limits (`-Xmx1g -XX:+UseG1GC -XX:ActiveProcessorCount=2`), so what it proves is what a user sees. With `"tle": true` the approach must pass every test it finishes and then hit the time limit on a hidden or stress test; with `"oom": true` it must do the same but fail with an `OutOfMemoryError`; with neither, it must be accepted. At most one of them can be true. The content test runs each approach's trace on every example. See `two-sum` for a complete example.
 
 ## problem.md
 

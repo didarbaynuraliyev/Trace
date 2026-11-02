@@ -11,5 +11,27 @@
       { "method": "startsWith", "params": [{ "name": "prefix", "type": "String" }], "returns": "boolean" }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Trie with child arrays",
+    "why": "Every call costs O(L) for its own argument no matter how many words are stored, and a shared beginning is stored once, so memory stays within the letters inserted. Scanning a word set makes startsWith O(N · L) and times out; a set of all prefixes answers just as fast but builds O(L²) letters per insert."
+  },
+  "approaches": [
+    {
+      "id": "word-set-scan",
+      "title": "Hash set of words, scan them for startsWith",
+      "time": "O(N · L) per startsWith",
+      "space": "O(total letters)",
+      "tle": true,
+      "verdict": "A startsWith that finds nothing checks every stored word: with 5·10⁴ words and 5·10⁴ such calls, that is 2.5·10⁹ comparisons."
+    },
+    {
+      "id": "prefix-set",
+      "title": "Hash set of every prefix",
+      "time": "O(L²) per insert",
+      "space": "O(L²) per word",
+      "tle": false,
+      "verdict": "Accepted here, because the large test uses short words and both queries are one lookup. But each insert builds all L prefixes of its word, about L²/2 letters: at the limits (500 words of 2000 letters) that is 10⁹ letters, where a trie needs at most 10⁶ nodes."
+    }
+  ]
 }

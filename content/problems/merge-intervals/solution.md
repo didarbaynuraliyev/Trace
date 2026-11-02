@@ -4,10 +4,6 @@ Picture the intervals as bars on a number line. A merged interval is a stretch o
 
 Walking from left to right means handling the intervals **in order of their start**. In that order, only one group is ever "open": the last one you built. Every new interval either reaches it or starts after its end.
 
-## Brute force: O(n²) or worse
-
-Compare every pair of intervals. Whenever two overlap, replace them with their union and start over, until a full pass finds nothing. Even without the restarts, checking all pairs costs about n²/2 comparisons, which is 2·10¹⁰ for `2·10⁵` intervals.
-
 ## Sort, then extend or close the last group
 
 1. Sort the intervals by start.

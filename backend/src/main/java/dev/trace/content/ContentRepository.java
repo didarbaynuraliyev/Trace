@@ -30,6 +30,12 @@ public class ContentRepository {
         return Files.isRegularFile(dir.resolve("meta.json")) && Files.isRegularFile(dir.resolve("Solution.java"));
     }
 
+    public int approachCount(String slug) {
+        if (!isAvailable(slug)) return 0;
+        ProblemMeta meta = read(problemDir(slug).resolve("meta.json"), ProblemMeta.class);
+        return meta.approaches() == null ? 1 : meta.approaches().size() + 1;
+    }
+
     public ProblemContent load(String slug) {
         RoadmapFile roadmap = roadmap();
         int number = 0;

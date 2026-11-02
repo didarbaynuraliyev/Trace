@@ -1,6 +1,6 @@
 {
-  "pattern": "2-D DP over two prefixes: match goes diagonal, mismatch takes the better neighbour",
-  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "pattern": "DP over two prefixes in one rolling row: match goes diagonal, mismatch takes the better neighbour",
+  "complexity": { "time": "O(m·n)", "space": "O(min(m, n))" },
   "signature": {
     "method": "longestCommonSubsequence",
     "params": [
@@ -10,5 +10,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up DP with one rolling row",
+    "why": "It fills the same m·n cells as the 2-D table in the same O(m·n) time, but each row reads only the row above it, so one row of min(m, n) + 1 numbers is enough instead of all (m + 1)·(n + 1). Plain recursion times out; the memo and the full table are accepted but keep about 10⁶ cells at the limits."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion on the last letters",
+      "time": "O(2^(m+n))",
+      "space": "O(m + n)",
+      "tle": true,
+      "verdict": "Every mismatch branches into two calls that overlap almost completely. Two 1000-letter strings with no letter in common, like the first stress test, need about 4·10⁵⁹⁹ calls."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(m·n)",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "Accepted, because each (i, j) pair is solved once. But it keeps a 1001 × 1001 memo, makes a function call for every cell, and goes up to m + n = 2000 calls deep."
+    },
+    {
+      "id": "dp-table",
+      "title": "Bottom-up 2-D table",
+      "time": "O(m·n)",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "Accepted with the same time and the clearest picture, but it keeps all (m + 1)·(n + 1), about 10⁶, cells when each row only ever reads the row right above it."
+    }
+  ]
 }

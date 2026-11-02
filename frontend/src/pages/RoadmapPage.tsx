@@ -206,6 +206,14 @@ function ProblemRow({ problem }: { problem: ProblemSummary }) {
       <StatusIcon status={problem.status} clean={problem.solvedClean} />
       <span className="w-7 font-mono text-[11px] text-fg-3">{problem.number}</span>
       <span className="min-w-0 flex-1 truncate">{problem.title}</span>
+      {problem.approaches > 1 && (
+        <span
+          title={`${problem.approaches} approaches, ranked`}
+          className="shrink-0 rounded-full border border-accent/40 px-1.5 py-0.5 text-[10px] font-medium text-accent"
+        >
+          {problem.approaches} approaches
+        </span>
+      )}
       {problem.available ? (
         <DifficultyBadge difficulty={problem.difficulty} />
       ) : (

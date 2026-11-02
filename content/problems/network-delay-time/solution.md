@@ -4,10 +4,6 @@ Every node hears the signal along its fastest route from `k`, so the answer is t
 
 Picture the signal as a wave: nodes hear it in order of their arrival time. If you always handle the earliest pending arrival next, the first time you handle a node, its time is final. Any other route would have to leave from an arrival that is no earlier, and adding a non-negative link can't make it earlier.
 
-## Brute force: Bellman-Ford
-
-Relax every link over and over: whenever `dist[u] + w < dist[v]`, lower `dist[v]`. After `V - 1` rounds every shortest path has been found. That costs **O(V · E)**: with 2·10⁴ nodes and 2·10⁵ links, up to 4·10⁹ relaxations. A long chain whose links are listed backwards forces nearly all of those rounds, because each round only moves the signal one link further.
-
 ## Dijkstra with a min-heap
 
 1. Group the links by their starting node. Set `dist[k] = 0` and every other entry to ∞.

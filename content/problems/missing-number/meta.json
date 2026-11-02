@@ -9,5 +9,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "XOR indices against values",
+    "why": "It ties with the Gauss sum at O(n) time and O(1) space, and beats sorting (an extra log n factor) and the hash set (O(n) memory). It's preferred over the Gauss sum because it can't overflow, so there's no long or wrap-around argument to get right."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-scan",
+      "title": "Sort, then find the first gap",
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted, but the sort does about 18 comparisons per element at n = 3·10⁵ to find a gap that one pass can find, and it reorders the caller's array."
+    },
+    {
+      "id": "hash-set",
+      "title": "Hash set of values",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and linear, but it stores all 3·10⁵ values as boxed Integers to answer a question one running int can answer. The follow-up asks for O(1) extra space."
+    },
+    {
+      "id": "gauss-sum",
+      "title": "Gauss sum: expected total minus actual",
+      "time": "O(n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "A tie with XOR on time and space. The catch is overflow: n·(n + 1) reaches 9·10¹⁰ at n = 3·10⁵, so the total must be a long, while XOR never leaves the int range."
+    }
+  ]
 }
