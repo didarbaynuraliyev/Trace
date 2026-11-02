@@ -4,12 +4,6 @@ A rotated sorted array has at most one place where the values drop. Cut the rang
 
 For the sorted half we know the exact range of values it covers, from its first element to its last. If `target` lies in that range, it can only be there. If not, it can only be in the other half. Either way, half of the range is ruled out.
 
-## Brute force: O(n)
-
-Scan every index and compare with `target`. Correct, but it ignores the ordering and the problem requires O(log n).
-
-Another option is to first find the rotation point with a binary search (as in *Find Minimum in Rotated Sorted Array*), then run an ordinary binary search on the correct side. That is also O(log n), but it takes two passes instead of one.
-
 ## One-pass binary search
 
 While `lo ≤ hi`:

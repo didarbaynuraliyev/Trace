@@ -9,12 +9,6 @@ Both arrays are sorted, so a split is correct exactly when the values on either 
 
 If the first check fails, too many values came from `nums1`, so `i` must shrink. If the second fails, too few came from `nums1`, so `i` must grow. That one-directional answer makes `i` binary-searchable.
 
-## Brute force: O(m + n)
-
-Merge the two arrays like in merge sort, stopping at the middle, and read off the median. This is simple and runs in linear time with O(1) extra space if you only track the last two values.
-
-**Why there is no stress test here.** The judge can't tell this apart from the optimal solution. Just reading the input is already O(m + n), and even for a million values the merge takes about a millisecond. The binary search is what the problem and interviewers ask for, but the time limit won't enforce it.
-
 ## Binary search on the partition
 
 1. Make `nums1` the shorter array (swap if needed). Searching the shorter one is faster, and it keeps `j = half − i` within `[0, n]` for every `i` in `[0, m]`.

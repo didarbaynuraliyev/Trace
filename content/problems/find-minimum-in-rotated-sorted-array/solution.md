@@ -4,10 +4,6 @@ A rotated sorted array is two increasing runs glued together: every value in the
 
 Compare the middle value with the last value of the current range. If `nums[mid] > nums[hi]`, the values must fall somewhere between `mid` and `hi`, so the drop, and the minimum, is to the right of `mid`. If `nums[mid] < nums[hi]`, the stretch from `mid` to `hi` only climbs, so nothing to the right of `mid` is smaller than `nums[mid]`. The minimum is `mid` itself or somewhere to its left.
 
-## Brute force: O(n)
-
-Scan all values and keep the smallest. It is correct for any array but ignores the structure, and the problem asks for O(log n).
-
 ## Binary search against the right end
 
 Keep a range `[lo, hi]` that always contains the minimum:

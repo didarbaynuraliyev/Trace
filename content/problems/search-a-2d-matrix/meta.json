@@ -1,14 +1,53 @@
 {
   "pattern": "Binary search over a flattened index",
-  "complexity": { "time": "O(log(m·n))", "space": "O(1)" },
+  "complexity": {
+    "time": "O(log(m·n))",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "searchMatrix",
     "params": [
-      { "name": "matrix", "type": "int[][]" },
-      { "name": "target", "type": "int" }
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
     ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Binary search on flattened index",
+    "why": "Treating cell k as (k / n, k % n) turns the whole matrix into one sorted list, needing one loop and at most 14 probes on a 100 × 100 grid. Scanning cells (O(m·n)) and walking from the top-right corner (O(m + n)) fail the logarithmic bound; searching row then column ties O(log(m·n)) but duplicates the binary-search loop and boundary checks."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: scan every cell",
+      "time": "O(m·n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted only because m, n ≤ 100 caps the grid at 10,000 cells; it ignores both sorting rules and violates the O(log(m·n)) requirement."
+    },
+    {
+      "id": "staircase-search",
+      "title": "Staircase walk from top-right",
+      "time": "O(m + n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted, eliminating one row or column per step (up to 199 probes at 100 × 100 vs 14 for binary search). Optimal when rows can overlap (Search a 2D Matrix II), but misses the stronger cross-row order here."
+    },
+    {
+      "id": "two-binary-searches",
+      "title": "Binary search row, then column",
+      "time": "O(log(m·n))",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Ties the optimal O(log m + log n) = O(log(m·n)) time and O(1) space without mid / cols arithmetic, at the cost of writing and debugging two separate binary-search loops instead of one."
+    }
+  ]
 }

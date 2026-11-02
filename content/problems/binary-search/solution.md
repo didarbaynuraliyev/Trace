@@ -2,10 +2,6 @@
 
 In a sorted array, one comparison says a lot. If `nums[mid]` is smaller than the target, then so is every value to its left, and none of them can be the answer. If it is bigger, the same goes for every value to its right. Either way, half of the remaining candidates disappear after a single look.
 
-## Brute force: O(n)
-
-Scan from left to right and return the first index holding `target`. It is simple and correct, but it reads up to all `n` values and makes no use of the ordering.
-
 ## Binary search
 
 Keep a window `[lo, hi]` of indices where `target` could still be, starting with the whole array:

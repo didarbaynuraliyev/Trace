@@ -1,14 +1,45 @@
 {
   "pattern": "Binary search: one half is always sorted",
-  "complexity": { "time": "O(log n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "search",
     "params": [
-      { "name": "nums", "type": "int[]" },
-      { "name": "target", "type": "int" }
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One-pass binary search",
+    "why": "Every split at mid leaves at least one half sorted, so one O(log n) pass (~17 probes at n = 10⁵) finds target in O(1) space without locating the rotation point first. Linear scan violates O(log n); finding the pivot and then searching ties O(log n) and O(1) space, but takes two binary-search passes (~34 probes) and extra range-selection branches."
+  },
+  "approaches": [
+    {
+      "id": "linear-scan",
+      "title": "Linear scan from left to right",
+      "time": "O(n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted because reading the input array already takes O(n), so one pass finishes quickly—but it violates the O(log n) requirement and checks up to 10⁵ elements instead of ~17."
+    },
+    {
+      "id": "find-pivot-then-search",
+      "title": "Find pivot, then binary search",
+      "time": "O(log n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Ties O(log n) time and O(1) space by reusing Find Minimum + standard binary search, at the cost of two passes (~34 probes at n = 10⁵ vs ~17 in one pass) and extra edge cases when pivot = 0."
+    }
+  ]
 }

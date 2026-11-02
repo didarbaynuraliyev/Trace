@@ -2,12 +2,6 @@
 
 Each row is sorted, and each row starts above where the previous one ended. So reading the matrix row by row produces one long sorted list. Binary search works on that list directly. We never build it, because position `k` of the list is simply cell `(k / n, k % n)` when the matrix has `n` columns.
 
-## Brute force: O(m·n)
-
-Check every cell. With a 100 × 100 matrix that's up to 10⁴ reads, and it ignores both ordering rules.
-
-Two binary searches also work: first find the row whose range could contain `target`, then search inside that row. That is O(log m + log n), which equals O(log(m·n)), but it means two loops and two sets of boundary conditions to get right instead of one.
-
 ## Binary search on the flattened index
 
 Search the index range `0 … m·n − 1`:

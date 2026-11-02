@@ -1,14 +1,45 @@
 {
   "pattern": "Binary search: halve the window each step",
-  "complexity": { "time": "O(log n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "search",
     "params": [
-      { "name": "nums", "type": "int[]" },
-      { "name": "target", "type": "int" }
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Iterative binary search",
+    "why": "Halving [lo, hi] in a loop inspects at most 17 elements at n = 10⁵ with three int variables and O(1) space. Linear scan ignores the ordering and checks up to 10⁵ elements; recursive binary search does the same 17 probes but pays O(log n) call-stack frames."
+  },
+  "approaches": [
+    {
+      "id": "linear-scan",
+      "title": "Linear scan from left to right",
+      "time": "O(n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted because reading the input already takes O(n), so one pass finishes quickly—but it violates the O(log n) requirement and checks up to 10⁵ elements instead of at most 17."
+    },
+    {
+      "id": "recursive",
+      "title": "Recursive binary search",
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "tle": false,
+      "verdict": "Accepted and makes the same O(log n) comparisons, but Java does not optimize tail calls, so up to 17 stack frames are pushed where a while loop uses O(1) space."
+    }
+  ]
 }

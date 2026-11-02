@@ -1,14 +1,45 @@
 {
   "pattern": "Binary search on a partition of the shorter array",
-  "complexity": { "time": "O(log min(m, n))", "space": "O(1)" },
+  "complexity": {
+    "time": "O(log min(m, n))",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "findMedianSortedArrays",
     "params": [
-      { "name": "nums1", "type": "int[]" },
-      { "name": "nums2", "type": "int[]" }
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      }
     ],
     "returns": "double"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Binary search on shorter-array cut",
+    "why": "Binary-searching how many elements of the shorter array enter the left half meets the O(log(m + n)) requirement in at most 11 probes at m, n ≤ 1,000 with O(1) space. Merging both arrays takes O(m + n) time and O(m + n) space; walking two pointers to the middle uses O(1) space, but still takes (m + n)/2 linear steps."
+  },
+  "approaches": [
+    {
+      "id": "merge-arrays",
+      "title": "Merge both arrays into one",
+      "time": "O(m + n)",
+      "space": "O(m + n)",
+      "tle": false,
+      "verdict": "Accepted because reading the input already takes O(m + n), so merging ≤ 2,000 ints is instant—but it violates O(log(m + n)), allocates an extra m + n array, and copies the unused right half."
+    },
+    {
+      "id": "two-pointer-walk",
+      "title": "Two-pointer walk to the middle",
+      "time": "O(m + n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted and trims memory to O(1) by tracking only prev and curr, yet still walks (m + n)/2 + 1 ≈ 1,001 steps instead of binary search's ≤ 11 cut probes."
+    }
+  ]
 }

@@ -1,13 +1,33 @@
 {
   "pattern": "Binary search: compare mid with the right end",
-  "complexity": { "time": "O(log n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(log n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "findMin",
     "params": [
-      { "name": "nums", "type": "int[]" }
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Binary search against nums[hi]",
+    "why": "Comparing nums[mid] with nums[hi] tells whether the rotation drop lies right of mid or at/left of mid, halving the range to 1 element in at most 17 comparisons at n = 10⁵ with O(1) space. Linear scan ignores the two-sorted-runs structure and reads up to all 10⁵ elements."
+  },
+  "approaches": [
+    {
+      "id": "linear-scan",
+      "title": "Linear scan for the minimum",
+      "time": "O(n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted because reading the input array already takes O(n), so one pass is fast—but it violates the O(log n) requirement and checks up to 10⁵ elements instead of at most 17."
+    }
+  ]
 }

@@ -1,29 +1,71 @@
 {
   "pattern": "Per-key history + binary search for the last timestamp ≤ t",
-  "complexity": { "time": "O(1) set, O(log n) get", "space": "O(n)" },
+  "complexity": {
+    "time": "O(1) set, O(log n) get",
+    "space": "O(n)"
+  },
   "kind": "design",
   "design": {
     "className": "TimeMap",
-    "constructor": { "params": [] },
+    "constructor": {
+      "params": []
+    },
     "methods": [
       {
         "method": "set",
         "params": [
-          { "name": "key", "type": "String" },
-          { "name": "value", "type": "String" },
-          { "name": "timestamp", "type": "int" }
+          {
+            "name": "key",
+            "type": "String"
+          },
+          {
+            "name": "value",
+            "type": "String"
+          },
+          {
+            "name": "timestamp",
+            "type": "int"
+          }
         ],
         "returns": "void"
       },
       {
         "method": "get",
         "params": [
-          { "name": "key", "type": "String" },
-          { "name": "timestamp", "type": "int" }
+          {
+            "name": "key",
+            "type": "String"
+          },
+          {
+            "name": "timestamp",
+            "type": "int"
+          }
         ],
         "returns": "String"
       }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Per-key ArrayList + binary search",
+    "why": "Strictly increasing set timestamps keep each key's ArrayList sorted in O(1) amortized time, and binary search answers get in O(log n) over cache-friendly contiguous memory. Scanning the list on get is O(n) and times out; a per-key TreeMap is accepted with O(log n) get, but pays an unnecessary O(log n) tree insertion and boxed Integer node on every set."
+  },
+  "approaches": [
+    {
+      "id": "linear-scan",
+      "title": "Per-key list + linear scan on get",
+      "time": "O(1) set, O(n) get",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Scanning backwards from the newest version still averages n/2 ≈ 5·10⁴ checks per query on middle-of-history reads—about 5·10⁹ steps across 2·10⁵ calls."
+    },
+    {
+      "id": "treemap-floor",
+      "title": "Per-key TreeMap + floorEntry",
+      "time": "O(log n) set, O(log n) get",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and concise (great if timestamps can arrive out of order), but ignores that set timestamps strictly increase—paying O(log n) red-black tree balancing and node allocations on every set instead of O(1) append."
+    }
+  ]
 }
