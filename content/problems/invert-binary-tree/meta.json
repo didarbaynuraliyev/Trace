@@ -7,5 +7,19 @@
     "returns": "TreeNode"
   },
   "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Post-order recursion",
+    "why": "Mirroring is a recursive definition, so post-order DFS expresses it directly in four lines using O(h) stack space—just O(log n) on a balanced tree, whereas level-order BFS buffers up to n / 2 nodes in an explicit queue."
+  },
+  "approaches": [
+    {
+      "id": "bfs-queue",
+      "title": "Iterative BFS with a queue",
+      "time": "O(n)",
+      "space": "O(w)",
+      "tle": false,
+      "verdict": "Accepted and avoids call-stack depth on skewed chains, but allocates an ArrayDeque that holds up to ⌈n / 2⌉ nodes on a balanced tree instead of O(log n) stack frames."
+    }
+  ]
 }

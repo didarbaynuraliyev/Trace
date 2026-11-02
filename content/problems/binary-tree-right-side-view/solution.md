@@ -4,12 +4,6 @@ Looking from the right, every depth contributes exactly one node: the one furthe
 
 So the task is "for each level, report its last node", which is what a level-by-level walk gives you directly.
 
-## Brute force
-
-Walk only down the `right` pointers from the root. It's fast but wrong: in `[8, 3, 10, 1, 6, null, 14, null, null, 4, 7]` it stops at 14 and misses 7, which hangs under the left subtree on a level the right side never reaches.
-
-A correct but clumsy alternative collects every level into its own list and takes the last element of each. That is O(n) too, but stores all levels at once.
-
 ## Breadth-first search by level
 
 1. Put the root in a queue.
@@ -17,8 +11,6 @@ A correct but clumsy alternative collects every level into its own list and take
 3. Poll `size` nodes. For each one, queue its left child and then its right child. The node polled when `i == size - 1` is the last of the level, so append its value to the answer.
 
 Children are added left before right, so the order inside each level matches the picture and the last node polled is the rightmost one.
-
-A depth-first alternative visits `right` before `left` and records a node whenever its depth equals the current answer length, which means it is the first node seen at that depth.
 
 ## Complexity
 
@@ -28,5 +20,5 @@ A depth-first alternative visits `right` before `left` and records a node whenev
 ## Pitfalls
 
 - **Read `size` before the inner loop.** The queue grows while you poll, so `queue.size()` inside the loop condition would mix two levels.
-- **Don't assume the right edge is the answer.** Deep levels that exist only on the left still show up in the view.
+- **Don't assume the right edge is the answer.** Walking only `right` pointers is wrong: in `[8, 3, 10, 1, 6, null, 14, null, null, 4, 7]` it stops at 14 and misses 7, which hangs under the left subtree on a level the right side never reaches.
 - **Empty tree:** return an empty list instead of putting `null` in the queue.

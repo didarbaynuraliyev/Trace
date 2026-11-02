@@ -13,5 +13,27 @@
   "supportClasses": ["TreeNode"],
   "nodeRefs": { "p": "root", "q": "root" },
   "output": "nodeValue",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Iterative BST split walk",
+    "why": "Using BST ordering lets a single pointer walk straight down to the split point in O(h) time and O(1) space. Generic post-order LCA ignores BST order and searches up to all n = 10⁵ nodes, while recursive BST descent wastes O(h) call-stack frames on tail calls."
+  },
+  "approaches": [
+    {
+      "id": "generic-tree-lca",
+      "title": "Generic binary-tree post-order LCA",
+      "time": "O(n)",
+      "space": "O(h)",
+      "tle": false,
+      "verdict": "Accepted without stress tests, but ignoring BST order searches both subtrees—up to 10⁵ nodes where BST descent takes O(log n) steps on a balanced tree."
+    },
+    {
+      "id": "recursive-bst",
+      "title": "Recursive BST split walk",
+      "time": "O(h)",
+      "space": "O(h)",
+      "tle": false,
+      "verdict": "Matches O(h) time, but allocates up to 10⁵ tail-call stack frames on a skewed BST where a while loop needs O(1) space."
+    }
+  ]
 }

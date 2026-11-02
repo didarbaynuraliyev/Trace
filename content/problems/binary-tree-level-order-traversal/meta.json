@@ -7,5 +7,27 @@
     "returns": "List<List<Integer>>"
   },
   "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Level-by-level BFS queue",
+    "why": "Draining queue.size() nodes per iteration builds each level sequentially from top to bottom in O(n) time with no recursion stack, so skewed chains of 10⁴ nodes use O(1) queue memory. Running a separate DFS per depth re-walks upper levels in O(n · h) time, while preorder DFS jumps across depths and stacks up to 10⁴ recursive frames on chains."
+  },
+  "approaches": [
+    {
+      "id": "dfs-per-depth",
+      "title": "Fresh DFS from root for every depth",
+      "time": "O(n · h)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted without stress tests, but re-traversing upper levels for each depth d costs up to 5·10⁷ visits on a 10⁴-node chain."
+    },
+    {
+      "id": "preorder-by-depth",
+      "title": "Preorder DFS indexed by depth",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Ties on O(n) total time and space (with O(log n) auxiliary stack on balanced trees), but scatters appends across depths and uses O(n) call stack on skewed chains."
+    }
+  ]
 }

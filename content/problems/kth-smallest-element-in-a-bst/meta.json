@@ -1,11 +1,47 @@
 {
   "pattern": "Iterative in-order traversal with a stack",
-  "complexity": { "time": "O(h + k)", "space": "O(h)" },
+  "complexity": {
+    "time": "O(h + k)",
+    "space": "O(h)"
+  },
   "signature": {
     "method": "kthSmallest",
-    "params": [{ "name": "root", "type": "TreeNode" }, { "name": "k", "type": "int" }],
+    "params": [
+      {
+        "name": "root",
+        "type": "TreeNode"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
     "returns": "int"
   },
-  "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "supportClasses": [
+    "TreeNode"
+  ],
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Iterative in-order stopping at k",
+    "why": "Walking in order with an explicit stack visits values in sorted order and returns immediately on the k-th pop in O(h + k) time and O(h) space. Collecting and sorting ignores the BST order in O(n log n), while building the full in-order list wastes O(n) space and visits all n − k larger nodes."
+  },
+  "approaches": [
+    {
+      "id": "collect-and-sort",
+      "title": "Collect all values, then sort",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted at n ≤ 10⁴ without stress tests, but ignores BST ordering and pays ~1.3·10⁵ comparisons plus an O(n) list even when k = 1."
+    },
+    {
+      "id": "full-inorder-list",
+      "title": "Full recursive in-order into a list",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Drops the sort to O(n), yet still allocates up to 10⁴ entries and walks every node larger than the k-th instead of stopping early."
+    }
+  ]
 }

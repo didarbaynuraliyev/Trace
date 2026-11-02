@@ -1,11 +1,43 @@
 {
   "pattern": "DFS with a shrinking (low, high) window",
-  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)"
+  },
   "signature": {
     "method": "isValidBST",
-    "params": [{ "name": "root", "type": "TreeNode" }],
+    "params": [
+      {
+        "name": "root",
+        "type": "TreeNode"
+      }
+    ],
     "returns": "boolean"
   },
-  "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "supportClasses": [
+    "TreeNode"
+  ],
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "DFS with (low, high) bounds",
+    "why": "Carrying open (low, high) bounds down the recursion checks every node in O(1) time with O(h) stack space and stops at the first violation. Rescanning subtrees for min/max degrades to O(n²) and times out, while materializing the full in-order list spends O(n) extra memory and cannot exit early."
+  },
+  "approaches": [
+    {
+      "id": "subtree-min-max",
+      "title": "Scan subtree min and max per node",
+      "time": "O(n²)",
+      "space": "O(h)",
+      "tle": true,
+      "verdict": "Re-walks left and right subtrees at every ancestor, reaching ~5·10⁹ node visits on a valid chain of n = 10⁵ nodes (O(n log n) only when balanced)."
+    },
+    {
+      "id": "inorder-list",
+      "title": "In-order traversal into a list",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted in linear time and avoids sentinel bounds, but allocates a 10⁵-element list and traverses the entire tree even when the first branch fails."
+    }
+  ]
 }

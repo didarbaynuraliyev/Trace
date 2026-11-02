@@ -2,10 +2,6 @@
 
 Two trees are identical when their roots agree and their left subtrees are identical and their right subtrees are identical. That definition is recursive, so the code can follow it directly. Walk both trees with two pointers that always move the same way. At each step, compare the two nodes that occupy the same position.
 
-## Brute force
-
-Serialize both trees, for example in level order with an explicit marker for every missing child, and compare the two strings. That's also O(n), but it builds two extra strings of size O(n) and always reads both trees to the end, even when the roots already differ. The `null` markers matter: without them `[1,2]` and `[1,null,2]` would serialize the same way.
-
 ## Lockstep recursion
 
 1. If both nodes are `null`, this position is empty in both trees: return `true`.

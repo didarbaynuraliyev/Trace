@@ -1,30 +1,32 @@
 ## Intuition
 
-A copy of `subRoot` inside `root` must start at some node of `root`. So split the problem in two: walk over every node of `root` as a candidate start, and from each candidate run the Same Tree check, comparing both trees in lockstep. The first candidate that passes is the answer.
+Testing `sameTree(node, subRoot)` at every node of `root` takes O(n · m) time when values repeat across the tree, for the same reason naive substring search takes O(n · m) on `"aaaa…ab"`.
 
-## Brute force
+You can turn tree matching into **sequence matching** if the flattened sequence uniquely encodes every subtree's shape and leaves. Plain preorder values aren't enough—`[3, 1, 4]` and `[3, 1, 4, null, null, 2]` start the same way—but recording an explicit sentinel (`#` / `NULL_MARK`) for **every missing child** fixes both problems:
 
-Serialize the subtree under every node of `root` from scratch and compare each string with the serialization of `subRoot`. Building the string for every subtree separately costs O(n²) on a chain, on top of the comparisons. The recursion below never builds anything. A failed lockstep comparison usually stops at the first node.
+- Left vs right children can never be confused.
+- Every leaf writes two sentinels (`#, #`), so a candidate in `root` with an extra descendant writes a number instead of `#` and fails to match.
 
-## Try every start with a lockstep check
+Once `root` (`2n + 1` tokens) and `subRoot` (`2m + 1` tokens) are serialized into `List<Integer>` token lists, `subRoot` is a subtree of `root` if and only if `pattern` appears as a contiguous slice of `text`, which **Knuth–Morris–Pratt (KMP)** checks in guaranteed O(n + m) time.
 
-1. If `root` is `null`, there is nothing to search: return `false`.
-2. If `sameTree(root, subRoot)`, the copy starts here: return `true`.
-3. Otherwise search `root.left`, and only if that fails, `root.right`.
+## Preorder tokens + KMP
 
-`sameTree(a, b)` returns `true` when both are `null`, `false` when exactly one is `null` or the values differ, and otherwise `sameTree(a.left, b.left) && sameTree(a.right, b.right)`.
+1. **Serialize both trees.** `serialize(node, out)` appends `NULL_MARK` (`Integer.MIN_VALUE`, outside `-10⁴..10⁴`) when `node == null`; otherwise it appends `node.val`, then recurses on `node.left` and `node.right`.
+2. **Build `lps` on `pattern`.** `lps[q]` stores the length of the longest proper prefix of `pattern[0..q]` that is also a suffix, computed in at most `2 · pattern.size()` steps.
+3. **Scan `text` with KMP.** Advance `i` and `j` on token matches; on a mismatch with `j > 0`, fall back to `j = lps[j - 1]` without ever moving `i` backward. Return `true` as soon as `j == pattern.size()`.
 
-In `[5,3,8,1,4,null,9,null,null,2]` with `subRoot = [3,1,4]`, the candidate 3 matches 3, 1 and 4, but then finds an extra child 2 under 4. The comparison fails because a subtree must include all descendants, not just the top part.
-
-**Faster follow-up:** serialize both trees in preorder with markers for missing children and a separator around every value (for example `,3,1,#,#,4,#,#`). Then `subRoot` is a subtree exactly when its string occurs inside the string of `root`. With KMP or the Z-algorithm that check takes O(n + m).
+For `root = [5, 3, 8, 1, 4, null, 9]` and `subRoot = [3, 1, 4]`:
+- `text` is `[5, 3, 1, #, #, 4, #, #, 8, #, 9, #, #]`
+- `pattern` is `[3, 1, #, #, 4, #, #]`, which matches `text[1..7]`.
+If `4` had an extra left child `2`, `text` would contain `4, 2, #, #, #` where `pattern` expects `4, #, #`, rejecting it immediately.
 
 ## Complexity
 
-- **Time:** O(n·m) in the worst case, for example when both trees are made of the same repeated value and almost every comparison runs deep. Typical inputs fail fast.
-- **Space:** O(h) for the two nested recursions, where `h` is the height of `root`.
+- **Time:** O(n + m). Serialization produces `2n + 1` and `2m + 1` tokens, `lps` takes O(m), and the KMP scan takes O(n + m) even on all-equal trees.
+- **Space:** O(n + m) for `text`, `pattern`, `lps`, and recursion stack.
 
 ## Pitfalls
 
-- **Top part only.** Matching the first few levels isn't enough. The copy's leaves must also be leaves in `root`, which the both-`null` check enforces.
-- **Don't stop after one failed start.** Equal values can appear in many places, as in `[2,2,2,null,null,2]`, and only one of them may be a full copy.
-- **Separators in the serialization approach.** Without them, the values `2` and `12` can produce false matches.
+- **Include `null` markers.** Without them, `[1, 2]` and `[1, null, 2]` produce the same preorder values, and internal prefixes match even when extra children hang below.
+- **Serialize into tokens (or prefix every string value with a delimiter).** Using integer tokens avoids string-boundary bugs completely; if you serialize to a `String` instead, write `,2` rather than `2,` so `"2,#,#"` cannot match the tail of `"12,#,#"`.
+- **Don't rely on `String.contains` for O(n + m).** Java's `String.indexOf` uses a naive scan with O(n · m) worst-case time on repetitive strings; KMP guarantees linear time.

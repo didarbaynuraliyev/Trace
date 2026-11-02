@@ -8,10 +8,6 @@ where a negative branch is better left out (counted as 0). One post-order pass c
 
 The catch is that a node must give its parent a *different* number from the one it scores. The parent can only continue the path down **one** side, so a node reports `node.val + max(left, right)`, never both sides.
 
-## Brute force
-
-For each node as a peak, run a fresh DFS into each of its subtrees to find the best downward path. That is O(n) per node and O(n²) overall, about 5·10⁹ steps for a chain of 10⁵ nodes.
-
 ## Post-order DFS with a global best
 
 ```

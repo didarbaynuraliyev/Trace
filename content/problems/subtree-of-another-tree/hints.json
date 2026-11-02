@@ -1,19 +1,19 @@
 [
   {
-    "title": "Where could the copy start?",
-    "body": "If `subRoot` appears inside `root`, its top node lines up with some node of `root`. You don't know which one. And once you pick a candidate, how do you decide whether the copy really starts there?"
+    "title": "Why repeated tree walks can repeat work",
+    "body": "Running a Same Tree check from every node of `root` works, but when values repeat (`[2, 2, 2, …]`) it can re-compare the same nodes in O(n · m) time. Is there a way to flatten both trees into linear sequences so an exact subtree becomes a contiguous match?"
   },
   {
-    "title": "Try a start, then move on",
-    "body": "Watch the first candidate being checked.",
+    "title": "Preorder with null markers pins down every subtree",
+    "body": "Watch both trees get flattened into preorder token lists with `#` for missing children.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "From each candidate, both trees are compared in lockstep, just like Same Tree. When the comparison fails, the search moves down to the candidate's children."
+      "caption": "Because every leaf records its two missing children (#, #), a node and all of its descendants form one contiguous block—and an extra child below a leaf breaks the # markers. Subtree matching is now linear pattern matching."
     }
   },
   {
     "title": "The approach",
-    "body": "- `isSubtree(null, subRoot)` is `false`.\n- If `sameTree(root, subRoot)`, return `true`.\n- Otherwise return `isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot)`.\n\n`sameTree` is the lockstep check: both `null` → `true`; one `null` or different values → `false`; else recurse on left/left and right/right.\n\n**O(n·m)** time in the worst case and **O(h)** stack space. Most failed comparisons stop after a node or two."
+    "body": "1. Serialize `root` into `text` and `subRoot` into `pattern` using preorder traversal, recording a sentinel (`NULL_MARK`) for every `null` child (`2n + 1` and `2m + 1` tokens).\n2. Build the KMP longest-proper-prefix-suffix table `lps` on `pattern` in O(m) time.\n3. Scan `text` once with KMP in O(n + m) time and return `true` as soon as `j == pattern.size()`.\n\nTarget: **O(n + m)** worst-case time, **O(n + m)** space."
   }
 ]

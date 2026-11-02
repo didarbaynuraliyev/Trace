@@ -7,5 +7,27 @@
     "returns": "int"
   },
   "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Post-order recursion",
+    "why": "Each node returns 1 + max(left, right) in O(n) time and O(h) stack space without auxiliary collections. Level-order BFS buffers up to n / 2 nodes on balanced trees, and iterative DFS matches O(h) space only by maintaining explicit node and depth stacks."
+  },
+  "approaches": [
+    {
+      "id": "bfs-levels",
+      "title": "Level-order BFS counting layers",
+      "time": "O(n)",
+      "space": "O(w)",
+      "tle": false,
+      "verdict": "Accepted, but the queue holds up to ⌈n / 2⌉ ≈ 5000 nodes on a balanced tree where post-order recursion uses O(log n) stack frames."
+    },
+    {
+      "id": "iterative-dfs",
+      "title": "Iterative DFS with explicit stacks",
+      "time": "O(n)",
+      "space": "O(h)",
+      "tle": false,
+      "verdict": "Ties on O(n) time and O(h) space without using the call stack, at the cost of manually syncing parallel node and depth deques."
+    }
+  ]
 }

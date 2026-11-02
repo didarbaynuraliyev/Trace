@@ -10,5 +10,27 @@
     "returns": "boolean"
   },
   "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Lockstep recursion",
+    "why": "Walking both trees in lockstep exits on the first mismatch in O(min(n, m)) time with zero heap allocations and O(h) stack space. Serializing both trees reads every node and builds two O(n) strings even when the roots differ, while iterative BFS allocates pair wrappers across an O(w) queue."
+  },
+  "approaches": [
+    {
+      "id": "serialize-and-compare",
+      "title": "Serialize both trees with null markers",
+      "time": "O(n + m)",
+      "space": "O(n + m)",
+      "tle": false,
+      "verdict": "Accepted at n ≤ 100, but it always traverses both trees completely and builds two O(n) strings even when p and q differ at the root."
+    },
+    {
+      "id": "iterative-bfs",
+      "title": "Lockstep BFS with a queue",
+      "time": "O(min(n, m))",
+      "space": "O(w)",
+      "tle": false,
+      "verdict": "Stops early without recursion, but allocates TreeNode[2] pair objects and buffers up to n + 1 frontier pairs on a balanced tree instead of O(log n) stack frames."
+    }
+  ]
 }

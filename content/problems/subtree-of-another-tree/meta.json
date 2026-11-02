@@ -1,6 +1,6 @@
 {
-  "pattern": "Recursion: try every start, compare in lockstep",
-  "complexity": { "time": "O(n·m)", "space": "O(h)" },
+  "pattern": "Preorder serialization with null markers + KMP",
+  "complexity": { "time": "O(n + m)", "space": "O(n + m)" },
   "signature": {
     "method": "isSubtree",
     "params": [
@@ -10,5 +10,27 @@
     "returns": "boolean"
   },
   "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Preorder tokens + KMP",
+    "why": "Flattening both trees once in preorder with null sentinels reduces subtree matching to contiguous token search, which KMP solves in guaranteed O(n + m) worst-case time—directly answering the follow-up. Re-serializing every subtree costs O(n²), and running lockstep DFS from every node degrades to O(n · m) when values repeat."
+  },
+  "approaches": [
+    {
+      "id": "serialize-every-subtree",
+      "title": "Re-serialize every subtree from scratch",
+      "time": "O(n² + m)",
+      "space": "O(n + m)",
+      "tle": false,
+      "verdict": "Accepted at n ≤ 2000 without stress tests, but rebuilding the serialized string under every node takes ~2·10⁶ token writes on a skewed chain."
+    },
+    {
+      "id": "lockstep-every-node",
+      "title": "Try every node with lockstep DFS",
+      "time": "O(n · m)",
+      "space": "O(h)",
+      "tle": false,
+      "verdict": "Uses only O(h) stack space and fails fast on distinct values, but repeats overlapping comparisons up to n · m = 2·10⁶ steps on trees with repeated values."
+    }
+  ]
 }

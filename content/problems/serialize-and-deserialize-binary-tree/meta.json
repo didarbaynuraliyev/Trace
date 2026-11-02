@@ -1,21 +1,58 @@
 {
   "pattern": "Preorder with null markers",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "serialize",
-    "params": [{ "name": "root", "type": "TreeNode" }],
+    "params": [
+      {
+        "name": "root",
+        "type": "TreeNode"
+      }
+    ],
     "returns": "String"
   },
   "kind": "roundtrip",
   "roundtrip": {
     "signature": {
       "method": "deserialize",
-      "params": [{ "name": "data", "type": "String" }],
+      "params": [
+        {
+          "name": "data",
+          "type": "String"
+        }
+      ],
       "returns": "TreeNode"
     }
   },
   "className": "Codec",
-  "supportClasses": ["TreeNode"],
+  "supportClasses": [
+    "TreeNode"
+  ],
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Preorder DFS + StringBuilder",
+    "why": "Writing values and # null sentinels into a StringBuilder in preorder—and reading them back with the exact same recursion—runs in O(n) time with symmetric, minimal code and no empty-tree special cases. Building the string with += turns linear serialization into O(n²), while level-order BFS needs a nullable queue and paired index bookkeeping."
+  },
+  "approaches": [
+    {
+      "id": "string-concat",
+      "title": "Preorder DFS with String +=",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Appending 2n + 1 tokens via immutable String += re-copies the prefix every time—roughly 10¹¹ character copies at n = 10⁵."
+    },
+    {
+      "id": "level-order-bfs",
+      "title": "Iterative level-order BFS",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Same O(n) time and space without O(h) call-stack depth, but requires LinkedList for null placeholders, empty-string branches, and manual two-child index stepping."
+    }
+  ]
 }

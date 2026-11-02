@@ -4,10 +4,6 @@ To decide whether a node is balanced you need the heights of its two subtrees. T
 
 To signal failure, return a value that can't be a height, such as `-1`. Once any subtree reports `-1`, the answer is already `false`, so every ancestor can pass `-1` straight up without doing more work.
 
-## Brute force
-
-At every node, call a separate `height()` on both children, compare them, then recurse into the children. A node at depth `d` is measured again by each of its `d` ancestors. With `&&` short-circuiting, a lopsided tree usually fails near the top, so the worst case is a deep "comb": a long spine of balanced nodes, each with a thin chain hanging off the other side. That shape forces about n·√n steps, or O(n²) if the checks don't short-circuit. On the million-node stress tests this takes over a second, while the single walk below takes milliseconds.
-
 ## Bottom-up heights with early failure
 
 1. `height(null) = 0`.

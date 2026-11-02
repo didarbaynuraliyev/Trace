@@ -1,11 +1,35 @@
 {
   "pattern": "Post-order DFS: return one branch, score both",
-  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)"
+  },
   "signature": {
     "method": "maxPathSum",
-    "params": [{ "name": "root", "type": "TreeNode" }],
+    "params": [
+      {
+        "name": "root",
+        "type": "TreeNode"
+      }
+    ],
     "returns": "int"
   },
-  "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "supportClasses": [
+    "TreeNode"
+  ],
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Single post-order DFS",
+    "why": "One bottom-up pass computes each node's best downward gain and simultaneously updates the global best peak sum, visiting every node once in O(n) time and O(h) space. Recomputing downward gains from scratch at every candidate peak repeats subtree walks and times out in O(n²)."
+  },
+  "approaches": [
+    {
+      "id": "recompute-downward-paths",
+      "title": "Recompute downward gains at each peak",
+      "time": "O(n²)",
+      "space": "O(h)",
+      "tle": true,
+      "verdict": "Calls maxDown() fresh from every ancestor, costing ~5·10⁹ node visits on a chain of n = 10⁵ nodes (O(n log n) only on balanced trees)."
+    }
+  ]
 }

@@ -7,5 +7,19 @@
     "returns": "boolean"
   },
   "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up heights with -1 sentinel",
+    "why": "One post-order walk returns each subtree's height to its parent and propagates -1 as soon as any node fails, visiting each of the 10⁶ nodes at most once in O(n) time. Calling a separate height() top-down re-measures subtrees at every ancestor and times out."
+  },
+  "approaches": [
+    {
+      "id": "top-down-heights",
+      "title": "Top-down: recompute heights at every node",
+      "time": "O(n · h)",
+      "space": "O(h)",
+      "tle": true,
+      "verdict": "Every ancestor re-walks its subtrees inside height(), taking ~10⁹ visits on a 10⁶-node comb tree and timing out."
+    }
+  ]
 }

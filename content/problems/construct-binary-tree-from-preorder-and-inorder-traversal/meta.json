@@ -1,11 +1,47 @@
 {
   "pattern": "Divide and conquer: preorder picks the root, inorder splits",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "buildTree",
-    "params": [{ "name": "preorder", "type": "int[]" }, { "name": "inorder", "type": "int[]" }],
+    "params": [
+      {
+        "name": "preorder",
+        "type": "int[]"
+      },
+      {
+        "name": "inorder",
+        "type": "int[]"
+      }
+    ],
     "returns": "TreeNode"
   },
-  "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "supportClasses": [
+    "TreeNode"
+  ],
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Index map + (lo, hi) bounds",
+    "why": "Precomputing value → inorder index in a HashMap and recursing on (lo, hi) bounds splits every subtree in O(1) time without copying arrays, finishing in O(n) time and O(n) space. Slicing sub-arrays runs out of memory on deep trees, and linearly scanning inorder times out in O(n²)."
+  },
+  "approaches": [
+    {
+      "id": "array-slicing",
+      "title": "Recursive array slicing (copyOfRange)",
+      "time": "O(n²)",
+      "space": "O(n²)",
+      "oom": true,
+      "verdict": "Keeps two fresh sub-arrays per active stack frame: on a left-skewed chain of n = 10⁵ nodes, ~10¹⁰ ints stay live simultaneously and exhaust the 1 GB heap."
+    },
+    {
+      "id": "linear-inorder-scan",
+      "title": "Index bounds + linear scan in inorder",
+      "time": "O(n²)",
+      "space": "O(h)",
+      "tle": true,
+      "verdict": "Avoids OOM by passing (lo, hi) indices in O(h) space, but scanning inorder for each root still takes ~5·10⁹ comparisons on a chain of 10⁵ nodes."
+    }
+  ]
 }

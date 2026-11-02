@@ -4,12 +4,6 @@ An in-order traversal (left subtree, node, right subtree) of a binary search tre
 
 Doing the traversal with an explicit stack makes "stop after k values" trivial: you just return from the loop.
 
-## Brute force
-
-Collect all values with any traversal, sort them and return the element at index `k - 1`. That is O(n log n) time and O(n) space, and it reads the whole tree even when `k = 1`.
-
-A recursive in-order traversal into a list drops the sort (O(n)), but still visits every node unless you add an early exit.
-
 ## Iterative in-order traversal
 
 1. Start with `node = root` and an empty stack.

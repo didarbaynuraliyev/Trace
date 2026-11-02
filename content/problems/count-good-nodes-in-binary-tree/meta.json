@@ -1,11 +1,43 @@
 {
   "pattern": "DFS: carry the path maximum down",
-  "complexity": { "time": "O(n)", "space": "O(h)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)"
+  },
   "signature": {
     "method": "goodNodes",
-    "params": [{ "name": "root", "type": "TreeNode" }],
+    "params": [
+      {
+        "name": "root",
+        "type": "TreeNode"
+      }
+    ],
     "returns": "int"
   },
-  "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "supportClasses": [
+    "TreeNode"
+  ],
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "DFS carrying path maximum",
+    "why": "Summarizing the entire root-to-node path in one int maxOnPath lets each node decide in O(1) time and O(h) stack space. Climbing a parent map or scanning an explicit path list re-checks ancestors on every node and times out in O(n²) on deep chains."
+  },
+  "approaches": [
+    {
+      "id": "parent-map-walk",
+      "title": "Parent map + walk up per node",
+      "time": "O(n · h)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Stores an O(n) parent map and climbs to the root from every node, costing ~5·10⁹ ancestor lookups on a non-decreasing chain of n = 10⁵ nodes."
+    },
+    {
+      "id": "path-list-scan",
+      "title": "DFS with ancestor path list",
+      "time": "O(n · h)",
+      "space": "O(h)",
+      "tle": true,
+      "verdict": "Uses O(h) space via backtracking, but scanning the active path list at every node still does ~5·10⁹ comparisons on a chain of 10⁵ nodes."
+    }
+  ]
 }

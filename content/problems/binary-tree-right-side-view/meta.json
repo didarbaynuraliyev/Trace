@@ -1,11 +1,43 @@
 {
   "pattern": "BFS: the last node of every level",
-  "complexity": { "time": "O(n)", "space": "O(w)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(w)"
+  },
   "signature": {
     "method": "rightSideView",
-    "params": [{ "name": "root", "type": "TreeNode" }],
+    "params": [
+      {
+        "name": "root",
+        "type": "TreeNode"
+      }
+    ],
     "returns": "List<Integer>"
   },
-  "supportClasses": ["TreeNode"],
-  "timeLimitMs": 2000
+  "supportClasses": [
+    "TreeNode"
+  ],
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "BFS: record each level's last node",
+    "why": "One level-by-level pass appends only the node at i == size − 1, keeping at most one level in the queue without allocating per-level lists or risking deep recursion on skewed chains. Collecting all levels stores every hidden node first, and right-first DFS trades O(w) queue space for an O(h) call stack that grows to n on a chain."
+  },
+  "approaches": [
+    {
+      "id": "collect-all-levels",
+      "title": "Collect all levels, then take last",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, especially at n ≤ 100, but builds a List<Integer> for every depth and stores all n values before discarding everything except each level's tail."
+    },
+    {
+      "id": "dfs-right-first",
+      "title": "Right-first DFS tracking depth",
+      "time": "O(n)",
+      "space": "O(h)",
+      "tle": false,
+      "verdict": "Same O(n) time and O(log n) space on a balanced tree, but uses O(n) call-stack frames on a skewed chain of 100 nodes where the BFS queue holds only 1."
+    }
+  ]
 }

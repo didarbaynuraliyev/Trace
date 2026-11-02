@@ -4,10 +4,6 @@ A queue gives nodes back in the order they were added. If you start with the roo
 
 The only extra work is knowing where one row ends. At the moment a row begins, the queue contains exactly that row, because the previous row's children are all in and none of this row's children are in yet. So read the queue's size first and take exactly that many nodes.
 
-## Brute force
-
-Compute the height `h`, then for every depth `d` run a fresh depth-first search that collects the nodes at depth `d` from left to right. Each search walks the top of the tree again, which costs O(n·h) in total: O(n²) for a chain-shaped tree.
-
 ## Breadth-first search, one level per pass
 
 1. Return `[]` for an empty tree. Otherwise enqueue the root.
@@ -18,12 +14,10 @@ Compute the height `h`, then for every depth `d` run a fresh depth-first search 
 
 In `[6,4,9,1,5,null,12,null,3]` the queue goes `[6]`, then `[4, 9]`, then `[1, 5, 12]`, then `[3]`, and each snapshot is one entry of the answer.
 
-A depth-first alternative also works: pass `depth` down the recursion and append each value to `levels.get(depth)`, creating that list when the depth is first reached. A preorder walk that visits the left child first keeps every row in left-to-right order.
-
 ## Complexity
 
-- **Time:** O(n). Every node enters and leaves the queue exactly once.
-- **Space:** O(n). The queue holds at most one level, which can be about n/2 nodes in a complete tree. The output itself is O(n).
+- **Time:** O(n). Every node enters and leaves the queue once.
+- **Space:** O(n). The queue holds at most one level (up to about n/2 nodes in a complete tree), and the output itself is O(n).
 
 ## Pitfalls
 

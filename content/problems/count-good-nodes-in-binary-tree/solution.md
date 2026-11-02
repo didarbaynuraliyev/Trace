@@ -1,10 +1,6 @@
 ## Intuition
 
-A node is good when it is at least as large as everything on its path from the root. "Everything on the path" sounds like a list, but the test only ever asks one question of that list: *what is its largest value?* So instead of the path, pass down a single number, the maximum seen so far.
-
-## Brute force
-
-Do a DFS that keeps the current root-to-node path in a list, and for each node scan that list for a larger value. It is correct, but each node rescans its whole path: O(n · h) time, which is O(n²) on a chain of 10⁵ nodes.
+A node is good when it is at least as large as everything on its path from the root. "Everything on the path" sounds like a list, but the test only ever asks one question of that list: *what is its largest value?* So instead of keeping or rescanning the path, pass down a single number, the maximum seen so far.
 
 ## DFS with a running maximum
 
