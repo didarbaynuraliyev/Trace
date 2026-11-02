@@ -2,10 +2,6 @@
 
 Reversing a list doesn't move nodes; it flips every `next` arrow. The danger is that flipping `curr.next` cuts you off from the rest of the list, so remember the next node before you flip.
 
-## Brute force: O(n) extra space
-
-Copy the values into an array (or push the nodes on a stack) and rebuild the links backwards. It works, but uses O(n) memory for something that can be done in place.
-
 ## Iterative pointer rewiring
 
 Walk the list with three pointers:
@@ -19,7 +15,7 @@ Each step saves `next`, points `curr.next` at `prev`, then moves both `prev` and
 ## Complexity
 
 - **Time:** O(n). Every node is visited once.
-- **Space:** O(1) for the iterative version; the recursive version uses O(n) call stack.
+- **Space:** O(1). Three pointer variables rewire the existing nodes in place.
 
 ## Pitfalls
 

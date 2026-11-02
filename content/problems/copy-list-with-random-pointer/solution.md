@@ -1,43 +1,25 @@
 ## Intuition
 
-Copying the values and the `next` chain is a normal list walk. The hard part is `random`: when you create the copy of node A, the node that `A.random` points to might be further down the list and not copied yet. Even if it is copied, you need a way to get from "the original target" to "the copy of that target". Values can repeat, so the value alone doesn't identify a node.
+Copying the values and the `next` chain is a normal list walk. The hard part is `random`: when you create the copy of node `A`, the node that `A.random` points to might lie further ahead, and values can repeat so a value lookup cannot identify which node it is.
 
-So split the work: first make all the copies and record which copy belongs to which original, then wire the arrows.
+What you need is an O(1) way to jump from any original node `X` straight to its copy `X′`. Instead of storing `X → X′` in a hash map, you can park `X′` directly behind `X` in the list itself so `X′` is always `X.next`.
 
-## Brute force: O(n²)
+## Interleaving in three passes
 
-Turn every `random` into a position: for each node, walk from the head until you reach its random target and count the steps. Build the copies in an array and connect `copies[i].random = copies[position]`. Finding each position costs O(n), so the whole thing is **O(n²)**, which is far too slow for 2·10⁵ nodes.
+1. **Weave (`A → A′ → B → B′ → …`).** Walk the originals (`curr = curr.next.next` after inserting) and splice a brand-new `copy = new Node(curr.val)` immediately after each `curr`. Now every original node's copy sits one `.next` hop away.
+2. **Wire `random` pointers.** Walk the originals again. Whenever `curr.random != null`, its copy is `curr.random.next`, so set `curr.next.random = curr.random.next`. Because `next` pointers have not been separated yet, forward and backward targets work identically.
+3. **Unweave.** Save `copyHead = head.next`, then walk one pair at a time: restore `curr.next = copy.next` on the original list and link `copy.next = curr.next == null ? null : curr.next.next` on the copy list. Return `copyHead`.
 
-## Hash map from original to copy
-
-1. **Pass 1.** Walk the list and, for every node, store `node → new Node(node.val)` in a `HashMap`. The map is keyed by node identity, so equal values don't collide.
-2. **Pass 2.** Walk again. For each `node`, take `copy = copies.get(node)` and set
-   - `copy.next = copies.get(node.next)`
-   - `copy.random = copies.get(node.random)`
-
-   Because every node got its copy in pass 1, each lookup succeeds, even when the random target lies ahead. `copies.get(null)` returns `null`, so the last node's `next` and missing randoms need no special case.
-3. Return `copies.get(head)`.
-
-For `[[4, 2], [9, 0], [2, null], [7, 1]]`, pass 1 creates 4′, 9′, 2′ and 7′. In pass 2, 4.random is the node 2 further ahead, and the map already knows its copy, 2′.
-
-## Interleaving: O(1) extra space
-
-The map's only job is to answer "where is the copy of X?". You can store that answer in the list itself:
-
-1. **Weave.** Insert each copy directly after its original: `A → A′ → B → B′ → …`. Now the copy of any node `X` is simply `X.next`.
-2. **Randoms.** For each original `A`, set `A.next.random = A.random == null ? null : A.random.next`. `A.random.next` is the copy of `A`'s target.
-3. **Unweave.** Walk the woven list and restore `A.next = A′.next`, while linking `A′.next = A′.next.next`. This separates the two lists and leaves the original exactly as it was.
-
-This is still O(n) time but needs only O(1) space besides the new nodes. The price is that the input is temporarily modified, which is fine as long as step 3 restores it.
+For `[[4, 2], [9, 0], [2, null], [7, 1]]`, pass 1 builds `4 → 4′ → 9 → 9′ → 2 → 2′ → 7 → 7′`. In pass 2, `4.random` is `2`, so `4′.random` becomes `2.next = 2′`. Pass 3 unzips the two chains and leaves the input list untouched.
 
 ## Complexity
 
-- **Time:** O(n) for both approaches: a constant number of passes over the list.
-- **Space:** O(n) for the map version; O(1) extra for interleaving (the n new nodes are the answer, so they don't count).
+- **Time:** O(n). Three linear passes over the list, doing O(1) pointer work per node.
+- **Space:** O(1) extra. Only a few pointer variables besides the `n` new nodes required for the answer.
 
 ## Pitfalls
 
-- **Don't set `random` during the first pass.** The target's copy may not exist yet.
-- **Don't look nodes up by value.** In `[[5, 2], [5, 0], [5, null]]` all values are 5; only node identity tells the targets apart.
-- **Never point into the original.** `copy.random = node.random` compiles and looks right, but it links the copy to an old node. The judge rejects any answer that shares nodes with the input.
-- **Interleaving: restore the original.** Forgetting to unweave leaves both lists tangled together.
+- **Wire all `random` pointers before unweaving.** Unweaving in the same loop breaks `curr.random.next` for backward `random` links whose originals were already restored.
+- **Restore the original list.** Leaving `curr.next` pointing into the copy list tangles the two lists together and corrupts the caller's input.
+- **Don't look nodes up by value.** In `[[5, 2], [5, 0], [5, null]]` all values are 5; only pointer identity distinguishes the three nodes.
+- **Guard `head == null` and `curr.random == null`.** Accessing `.next` on `null` throws a `NullPointerException`.

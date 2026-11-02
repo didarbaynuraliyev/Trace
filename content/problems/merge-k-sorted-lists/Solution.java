@@ -1,21 +1,30 @@
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-        PriorityQueue<ListNode> heap = new PriorityQueue<>((a, b) -> Integer.compare(a.val, b.val));
-        for (ListNode list : lists) {
-            if (list != null) {
-                heap.offer(list);
+        if (lists.length == 0) {
+            return null;
+        }
+        for (int step = 1; step < lists.length; step *= 2) {
+            for (int i = 0; i + step < lists.length; i += step * 2) {
+                lists[i] = mergeTwo(lists[i], lists[i + step]);
             }
         }
+        return lists[0];
+    }
+
+    private ListNode mergeTwo(ListNode a, ListNode b) {
         ListNode dummy = new ListNode();
         ListNode tail = dummy;
-        while (!heap.isEmpty()) {
-            ListNode node = heap.poll();
-            tail.next = node;
-            tail = node;
-            if (node.next != null) {
-                heap.offer(node.next);
+        while (a != null && b != null) {
+            if (a.val <= b.val) {
+                tail.next = a;
+                a = a.next;
+            } else {
+                tail.next = b;
+                b = b.next;
             }
+            tail = tail.next;
         }
+        tail.next = a != null ? a : b;
         return dummy.next;
     }
 }

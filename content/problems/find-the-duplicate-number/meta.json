@@ -6,5 +6,43 @@
     "params": [{ "name": "nums", "type": "int[]" }],
     "returns": "int"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Floyd's cycle detection on i → nums[i]",
+    "why": "It is the only approach here that obeys both rules—never modifying nums and using O(1) extra memory—while still finishing in O(n) time. Brute force times out in O(n²), sorting mutates nums, a hash set uses O(n) memory, and pigeonhole binary search re-scans nums log₂ n times."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: compare every pair",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Respects both rules, but checks up to (n + 1)·n / 2 ≈ 4.5·10¹⁰ pairs at n = 3·10⁵."
+    },
+    {
+      "id": "sort",
+      "title": "Sort in place and check neighbours",
+      "time": "O(n log n)",
+      "space": "O(log n)",
+      "tle": false,
+      "verdict": "Accepted by the judge, but Arrays.sort overwrites nums in place, violating the rule against modifying the input array."
+    },
+    {
+      "id": "hash-set",
+      "title": "Remember seen numbers in a hash set",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted by the judge, but it stores up to 3·10⁵ integers in a HashSet, violating the O(1) extra memory rule."
+    },
+    {
+      "id": "binary-search-count",
+      "title": "Binary search the value range by counting",
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted and genuinely obeys both rules, but it scans all n + 1 elements ⌈log₂ n⌉ ≈ 19 times (~5.7·10⁶ checks at n = 3·10⁵) instead of O(n)."
+    }
+  ]
 }

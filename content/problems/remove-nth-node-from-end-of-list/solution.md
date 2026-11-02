@@ -2,10 +2,6 @@
 
 To unlink a node you need the node **before** it. Being `n` nodes from the end is a distance from `null`, so put a second pointer at that distance: if `right` is exactly `n + 1` steps ahead of `left`, then when `right` reaches `null`, `left` is the node just before the target.
 
-## Brute force: two passes
-
-Walk the list once to count its length `L`. The target is then node number `L - n` from the front (0-based), so walk again to node `L - n - 1` and unlink the next one, treating `L == n` (removing the head) as a special case. This is already O(L) time and O(1) space; it just reads the list twice.
-
 ## Gap of n with a placeholder head
 
 1. Create `dummy` pointing at `head`. Start `left = dummy` and `right = head`, so `right` begins one step ahead.
@@ -20,7 +16,7 @@ The placeholder matters when `n` equals the length. Then `right` is already `nul
 
 ## Complexity
 
-- **Time:** O(L). `right` walks the list exactly once and `left` trails behind it.
+- **Time:** O(L). `right` walks the list once and `left` trails behind it in the same pass.
 - **Space:** O(1). Two pointers and one placeholder node.
 
 ## Pitfalls

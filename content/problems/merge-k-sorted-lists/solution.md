@@ -1,31 +1,29 @@
 ## Intuition
 
-Every list is sorted, so the smallest value not merged yet always sits at the **front** of one of the lists. At any moment there are at most `k` candidates, one per list. A min-heap keeps those candidates and hands back the smallest in O(log k). After a node is taken, only its own list has a new front, so exactly one node goes back into the heap.
+You already know how to merge **two** sorted linked lists in linear time and O(1) extra space. If you fold all `k` lists into a single accumulator one at a time (`(((L₀ + L₁) + L₂) + …)`), the accumulator grows every round and early nodes get walked `k − 1` times.
 
-## Brute force: merge one list at a time, O(k·N)
+Instead, arrange the merges like a tournament bracket: merge `(L₀, L₁)`, `(L₂, L₃)`, `(L₄, L₅)`, … in parallel rounds. Every round touches each of the `N` nodes at most once and cuts the number of remaining lists in half, so after `⌈log₂ k⌉` rounds only one sorted list remains—and you never allocate a heap or recursion stack.
 
-Merge the first two lists, then merge the result with the third, and so on, using the two-list merge from "Merge Two Sorted Lists". It is correct, but the merged list grows with every round and gets walked again each time. With 2·10⁴ lists of 10 nodes, that is about 2·10⁹ steps.
+## Bottom-up pairwise divide and conquer
 
-(Collecting all values, sorting them and building a new list runs in O(N log N), but it creates new nodes instead of reusing them.)
+Reuse the `lists` array itself to hold the survivors of each round, indexed by stride `step = 1, 2, 4, …`:
 
-## Min-heap of list fronts
+1. If `lists.length == 0`, return `null`.
+2. Outer loop: `for (int step = 1; step < lists.length; step *= 2)`.
+3. Inner loop: `for (int i = 0; i + step < lists.length; i += step * 2)`, merge `lists[i]` with `lists[i + step]` using the dummy-head two-list merge and store the result back in `lists[i]`. Any odd list left without a partner simply waits in place for a later round.
+4. Once `step >= lists.length`, every list has been folded into `lists[0]`; return `lists[0]`.
 
-1. Offer the head of every non-empty list to a min-heap ordered by `val`.
-2. Keep a dummy node and a `tail` pointer.
-3. While the heap is not empty: poll the smallest node, link it after `tail`, move `tail` onto it, and offer `node.next` if there is one.
-4. Return `dummy.next`.
-
-For `[[2, 5, 9], [1, 6], [3, 4, 8]]` the heap starts as `{2, 1, 3}`. Poll 1 (list B) and offer 6; the heap is `{2, 3, 6}`. Poll 2 (list A) and offer 5, and so on until all eight nodes are linked.
-
-Pairwise merging (merge lists 1+2, 3+4, … and repeat on the halves) reaches the same O(N log k) without a heap.
+For `[[2, 5, 9], [1, 6], [3, 4, 8]]`:
+- `step = 1`: `lists[0]` merges `[2, 5, 9]` and `[1, 6]` into `1 → 2 → 5 → 6 → 9`; `lists[2]` (`3 → 4 → 8`) waits.
+- `step = 2`: `lists[0]` merges `1 → 2 → 5 → 6 → 9` and `3 → 4 → 8` into `1 → 2 → 3 → 4 → 5 → 6 → 8 → 9`.
 
 ## Complexity
 
-- **Time:** O(N log k). Each of the `N` nodes is offered and polled once, and the heap never holds more than `k` nodes.
-- **Space:** O(k) for the heap. The answer reuses the input nodes.
+- **Time:** O(N log k). There are `⌈log₂ k⌉` rounds (`≤ 15` at `k = 2·10⁴`), and each round visits the `N` nodes at most once.
+- **Space:** O(1) extra. Each `mergeTwo` uses one temporary dummy node and two pointers, reusing the input nodes in place.
 
 ## Pitfalls
 
-- **Skip empty lists.** Offering `null` to a `PriorityQueue` throws a `NullPointerException`.
-- **Compare with `Integer.compare(a.val, b.val)`.** `a.val - b.val` is fine for these values, but it overflows in general and is a bad habit.
-- **Empty input.** `lists` can have length 0 or contain only empty lists; the dummy node makes both return `null` without special cases.
+- **Loop condition `i + step < lists.length`.** Checking `i < lists.length` reads `lists[i + step]` out of bounds when the number of active lists in a round is odd.
+- **Increment `i` by `step * 2`, not `step`.** Advancing by `step` would merge a list twice in the same round.
+- **Guard `lists.length == 0`.** When `k == 0`, `lists[0]` does not exist; when `k > 0` and all lists are empty, `lists[0]` safely holds `null`.

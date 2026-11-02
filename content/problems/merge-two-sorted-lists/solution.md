@@ -2,10 +2,6 @@
 
 Both lists are sorted, so the smallest node that hasn't been placed yet is always at the front of one of them. Compare the two fronts, move the smaller one to the end of the answer, and repeat. It is the same step as the merge in merge sort, only with arrows instead of array slots.
 
-## Brute force: O((m + n) log(m + n))
-
-Copy every value into an array, sort it, and build a fresh list from the sorted values. It works, but it ignores that the inputs are already sorted, allocates m + n new nodes, and pays for a sort the problem doesn't need.
-
 ## Dummy head and tail pointer
 
 Keep a `tail` pointer to the last node of the merged list. To avoid a special case for the very first node, start with a placeholder `dummy` node and set `tail = dummy`.
@@ -21,7 +17,7 @@ With `list1 = [1, 4, 8, 9]` and `list2 = [2, 3, 6]`, the loop places 1, 2, 3, 4 
 ## Complexity
 
 - **Time:** O(m + n). Every iteration places one node, and the leftover chain is attached in O(1).
-- **Space:** O(1). Only the placeholder node and a few pointers; the answer reuses the input nodes. The recursive version uses O(m + n) stack.
+- **Space:** O(1). Only the placeholder node and a few pointers; the answer reuses the input nodes.
 
 ## Pitfalls
 

@@ -1,140 +1,126 @@
-import type { TraceFn } from '@viz';
-
-type Entry = { id: string; val: number; list: number };
+import type { Frame, LinkedHandle, TraceFn } from '@viz';
 
 const letter = (i: number) => (i < 26 ? String.fromCharCode(65 + i) : `L${i}`);
+const LIMIT = 1500;
 
-function offer(heap: Entry[], e: Entry) {
-  let k = heap.length;
-  heap.push(e);
-  while (k > 0) {
-    const parent = (k - 1) >>> 1;
-    if (e.val >= heap[parent].val) break;
-    heap[k] = heap[parent];
-    k = parent;
-  }
-  heap[k] = e;
-}
-
-function poll(heap: Entry[]): Entry {
-  const top = heap[0];
-  const x = heap.pop() as Entry;
-  const n = heap.length;
-  if (n === 0) return top;
-  let k = 0;
-  const half = n >>> 1;
-  while (k < half) {
-    let child = 2 * k + 1;
-    let c = heap[child];
-    const right = child + 1;
-    if (right < n && c.val > heap[right].val) c = heap[(child = right)];
-    if (x.val <= c.val) break;
-    heap[k] = c;
-    k = child;
-  }
-  heap[k] = x;
-  return top;
+function chainFrom(list: LinkedHandle, from: string | null): string[] {
+  const out: string[] = [];
+  for (let id = from; id !== null; id = list.next(id)) out.push(id);
+  return out;
 }
 
 const trace: TraceFn<{ lists: number[][] }> = function* ({ lists }, v) {
-  const names = lists.map((_, i) => letter(i));
-  const filled = lists.map((l, i) => (l.length ? i : -1)).filter((i) => i >= 0);
-  const list = v.linked(
-    lists.length ? `lists ${names.join(', ')} (one row each) → merged list (bottom row)` : 'merged list',
+  const k = lists.length;
+  const list = v.linked(k ? 'lists[0..k−1] (each active slot on its own row)' : 'lists');
+  const slots = v.array(
+    'lists[] heads',
+    lists.map((arr, i) => `${letter(i)}:${arr[0] ?? 'null'}`),
   );
-  const ids: string[][] = lists.map(() => []);
-  filled.forEach((i, row) => {
-    ids[i] = list.chain(lists[i], row);
-    list.pointer(names[i], ids[i][0]);
-  });
-  const owner = new Map<string, number>();
-  ids.forEach((row, i) => row.forEach((id) => owner.set(id, i)));
-  const tree = v.tree('min-heap  (front node of each list)');
   const vars = v.vars();
-  const heap: Entry[] = [];
-  const label = (e: Entry) => `${e.val}·${names[e.list]}`;
-  const draw = () => tree.setLevelOrder(heap.map(label));
 
-  yield v.frame(3, lists.length ? 'The heap will hold the front node of every list, so its top is always the smallest value not merged yet' : 'There are no lists at all');
-
-  for (let i = 0; i < lists.length; i++) {
-    if (lists[i].length === 0) {
-      yield v.frame(5, `List ${names[i]} is empty, so it has nothing to offer`);
-      continue;
+  let frames = 0;
+  const emit = function* (line: number, note: string, label?: string): Generator<Frame, void, void> {
+    if (frames < LIMIT) {
+      frames++;
+      yield v.frame(line, note, label);
     }
-    const e = { id: ids[i][0], val: lists[i][0], list: i };
-    offer(heap, e);
-    const drawn = draw();
-    tree.mark(drawn[heap.indexOf(e)], 'active');
-    list.mark(e.id, 'active');
-    yield v.frame(6, `List ${names[i]} starts with ${e.val}: put its head in the heap`);
+  };
+
+  if (k === 0) {
+    yield* emit(3, 'lists.length == 0: nothing to merge');
+    yield* emit(4, 'Return null');
+    return [];
   }
 
-  const mergedRow = filled.length;
-  const dummy = list.add('dummy', { row: mergedRow, col: 0 });
-  let tail = dummy;
-  list.pointer('tail', tail);
-  yield v.frame(10, 'A dummy node anchors the merged list, and tail marks its end');
+  const heads: (string | null)[] = lists.map((vals, r) => {
+    const ids = vals.map((val, c) => list.add(val, { row: r, col: c }));
+    ids.forEach((id, c) => list.setNext(id, ids[c + 1] ?? null));
+    if (ids[0]) list.pointer(letter(r), ids[0]);
+    return ids[0] ?? null;
+  });
 
-  let count = 0;
+  const show = (id: string | null) => (id === null ? 'null' : String(list.value(id)));
+  const refreshSlot = (idx: number) => {
+    slots.set(idx, `${letter(idx)}:${show(heads[idx])}`);
+  };
+
+  vars.set('step', 1).set('round', 0);
+  yield* emit(
+    6,
+    `Pairwise divide and conquer: merge lists in rounds (step = 1, 2, 4, …) so every node participates in at most ⌈log₂ ${k}⌉ merges with O(1) extra space`,
+  );
+
+  let round = 0;
   let labelled = false;
-  let warned = false;
-  const out: number[] = [];
-  while (heap.length > 0) {
-    const top = heap[0];
-    tree.mark(tree.root as string, 'found');
-    list.mark(top.id, 'found');
-    yield v.frame(
-      12,
-      heap.length === 1
-        ? `Only list ${names[top.list]} is left in the heap: take ${top.val}`
-        : count === 0
-          ? `The top of the heap, ${top.val} from list ${names[top.list]}, is the smallest front, so it is the smallest value left anywhere`
-          : `The smallest front is now ${top.val} from list ${names[top.list]}`,
-    );
+  for (let step = 1; step < k; step *= 2) {
+    round++;
+    vars.set('round', round).set('step', step).mark('step', 'active');
+    yield* emit(6, `Round ${round} (step = ${step}): pair slots (0, ${step}), (${step * 2}, ${step * 3}), …`);
 
-    const node = poll(heap);
-    draw();
-    count++;
-    list.setNext(tail, node.id).move(node.id, { row: mergedRow, col: count });
-    tail = node.id;
-    out.push(node.val);
-    list.pointer('tail', tail).keep(node.id, 'done').mark(node.id, 'active');
-    vars.set('merged', count);
-    const next = list.next(node.id);
-    list.pointer(names[node.list], next);
-    const stale: boolean = next !== null && !warned;
-    warned ||= stale;
-    yield v.frame(
-      14,
-      stale
-        ? `Link ${node.val} after tail and move tail onto it. Its old next arrow still points into list ${names[node.list]}; the next link overwrites it.`
-        : `Link ${node.val} after tail and move tail onto it`,
-    );
+    for (let i = 0; i + step < k; i += step * 2) {
+      const j = i + step;
+      slots.pointer('i', i).pointer('i+step', j).mark(i, 'active').mark(j, 'compare');
+      yield* emit(
+        8,
+        `Merge lists[${i}] (${letter(i)}) and lists[${j}] (${letter(j)}) in place`,
+      );
 
-    if (next !== null) {
-      const e = { id: next, val: list.value(next) as number, list: owner.get(next) as number };
-      offer(heap, e);
-      const drawn = draw();
-      tree.mark(drawn[heap.indexOf(e)], 'active');
-      list.mark(next, 'active');
-      const insight = !labelled;
+      let a = heads[i];
+      let b = heads[j];
+      const mergedIds: string[] = [];
+
+      while (a !== null && b !== null) {
+        const va = list.value(a) as number;
+        const vb = list.value(b) as number;
+        list.mark(a, 'active').mark(b, 'compare');
+        if (va <= vb) {
+          const nextA = list.next(a);
+          if (mergedIds.length > 0) list.setNext(mergedIds[mergedIds.length - 1], a);
+          mergedIds.push(a);
+          yield* emit(19, `${va} ≤ ${vb}: append ${va} from ${letter(i)}`);
+          a = nextA;
+        } else {
+          const nextB = list.next(b);
+          if (mergedIds.length > 0) list.setNext(mergedIds[mergedIds.length - 1], b);
+          mergedIds.push(b);
+          yield* emit(22, `${va} > ${vb}: append ${vb} from ${letter(j)}`);
+          b = nextB;
+        }
+      }
+
+      const rest = a ?? b;
+      if (mergedIds.length > 0) list.setNext(mergedIds[mergedIds.length - 1], rest);
+      for (let cur = rest; cur !== null; cur = list.next(cur)) mergedIds.push(cur);
+
+      heads[i] = mergedIds[0] ?? null;
+      heads[j] = null;
+      list.pointer(letter(j), null).pointer(letter(i), heads[i]);
+      mergedIds.forEach((id, c) => list.move(id, { row: i, col: c }).mark(id, 'active'));
+      refreshSlot(i);
+      slots.set(j, `${letter(j)}:merged`).keep(j, 'muted').mark(i, 'found');
+
+      const insight: boolean = !labelled;
       labelled = true;
-      yield v.frame(
-        16,
-        insight
-          ? `${e.val}, the next node of list ${names[e.list]}, takes its place in the heap. The heap never holds more than one node per list.`
-          : `${e.val}, the next node of list ${names[e.list]}, takes its place in the heap`,
+      yield* emit(
+        28,
+        mergedIds.length
+          ? `lists[${i}] now holds ${mergedIds.map(show).join(' → ')}; active list count shrinks without any heap`
+          : `Both lists[${i}] and lists[${j}] were empty`,
         insight ? 'insight' : undefined,
       );
-    } else {
-      yield v.frame(15, `List ${names[node.list]} is used up, so the heap just shrinks`);
     }
   }
 
-  list.pointer('tail', null).mark(dummy, 'muted');
-  for (const id of list.ids) if (id !== dummy) list.keep(id, 'found');
-  yield v.frame(19, out.length ? `The heap is empty. Return dummy.next: ${out.join(' → ')}` : 'The heap is empty, so dummy.next is null: return an empty list');
+  slots.pointer('i', 0).pointer('i+step', null);
+  const finalIds = chainFrom(list, heads[0]);
+  finalIds.forEach((id, c) => list.move(id, { row: 0, col: c }).keep(id, 'found'));
+  const out = finalIds.map((id) => list.value(id) as number);
+  yield v.frame(
+    11,
+    out.length
+      ? `Return lists[0]: ${out.join(' → ')} in ${round} round${round === 1 ? '' : 's'} and O(1) extra space`
+      : 'All lists were empty: return null',
+  );
   return out;
 };
 

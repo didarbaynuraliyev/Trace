@@ -10,5 +10,19 @@
     "returns": "ListNode"
   },
   "supportClasses": ["ListNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Iterative column addition with carry",
+    "why": "A dummy head and tail pointer add one column per iteration in O(max(m, n)) time and O(1) auxiliary space. Recursion does the same arithmetic cleanly but holds O(max(m, n)) call-stack frames until the most significant digit finishes."
+  },
+  "approaches": [
+    {
+      "id": "recursive",
+      "title": "Recursive column addition with carry",
+      "time": "O(max(m, n))",
+      "space": "O(max(m, n)) extra",
+      "tle": false,
+      "verdict": "Accepted and concise at m, n ≤ 100, but every digit pushes a call-stack frame (up to 102 frames) where an iterative tail pointer uses O(1) extra space."
+    }
+  ]
 }

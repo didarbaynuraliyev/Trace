@@ -1,6 +1,6 @@
 {
-  "pattern": "Hash map from original node to its copy, two passes",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "pattern": "Interleave copies into the list, wire randoms, then unweave",
+  "complexity": { "time": "O(n)", "space": "O(1) extra" },
   "signature": {
     "method": "copyRandomList",
     "params": [{ "name": "head", "type": "Node" }],
@@ -8,5 +8,27 @@
   },
   "supportClasses": ["RandomNode"],
   "distinctFrom": "head",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Three-pass node interleaving",
+    "why": "Splicing each copy right after its original turns X.next into an O(1) lookup table with zero extra memory, answering the follow-up in O(n) time and O(1) auxiliary space. Brute force scans from head for every random target and times out; a HashMap is also O(n) time but allocates 2·10⁵ map entries."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: scan from head for each random",
+      "time": "O(n²)",
+      "space": "O(1) extra",
+      "tle": true,
+      "verdict": "Finding each random target's copy by walking from head takes up to n steps per node—up to 4·10¹⁰ steps at n = 2·10⁵."
+    },
+    {
+      "id": "hash-map",
+      "title": "Hash map from original to copy",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and leaves the input list untouched during execution, but it allocates up to 2·10⁵ HashMap entries where interleaving needs O(1) extra memory."
+    }
+  ]
 }

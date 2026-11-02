@@ -7,5 +7,27 @@
     "returns": "ListNode"
   },
   "supportClasses": ["ListNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Iterative pointer rewiring",
+    "why": "It flips every link in a single pass using three pointer variables and O(1) extra space. Storing nodes in an ArrayList allocates O(n) references, and recursion holds O(n) call-stack frames before flipping the first arrow."
+  },
+  "approaches": [
+    {
+      "id": "node-list",
+      "title": "Collect nodes in a list and relink",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, but it takes two passes and stores up to 5000 node references in an ArrayList when three pointers can flip links on the fly."
+    },
+    {
+      "id": "recursive",
+      "title": "Recursive suffix reversal",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and answers the follow-up, but recursion stacks up to 5000 activation frames to reach the tail before doing work that an iterative loop does in O(1) space."
+    }
+  ]
 }

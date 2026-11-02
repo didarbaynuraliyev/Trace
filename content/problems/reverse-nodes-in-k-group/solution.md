@@ -4,10 +4,6 @@ Each group of `k` nodes is a small list sitting between two fixed neighbours: `g
 
 Two details make this clean. A dummy node before `head` gives the first group a `groupPrev` too. And starting the reversal with `prev = groupNext` instead of `null` connects the back border for free.
 
-## Brute force: O(n) extra space
-
-Copy the nodes into an array, reverse every full block of `k` entries in the array, and relink the nodes in array order. It is simple and runs in O(n) time, but it uses O(n) extra memory. A stack of `k` nodes per group works too, with O(k) memory.
-
 ## Reverse group by group in place
 
 Start with `groupPrev = dummy` and repeat:

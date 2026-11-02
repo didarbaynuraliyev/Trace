@@ -10,5 +10,27 @@
     "returns": "ListNode"
   },
   "supportClasses": ["ListNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One-pass gap pointers + dummy head",
+    "why": "Keeping right n + 1 steps ahead of left locates the predecessor in a single O(L) pass with O(1) extra space, directly answering the follow-up. Collecting nodes in an ArrayList costs O(L) memory, and measuring length first walks the prefix of the list twice."
+  },
+  "approaches": [
+    {
+      "id": "node-list",
+      "title": "Store nodes in a list and index from the end",
+      "time": "O(L)",
+      "space": "O(L)",
+      "tle": false,
+      "verdict": "Accepted, but it allocates an ArrayList of up to 100 node references when two pointers need O(1) space."
+    },
+    {
+      "id": "two-pass-length",
+      "title": "Two passes: count length, then unlink",
+      "time": "O(L)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Ties on asymptotic time and space, but it traverses the first L − n nodes a second time instead of keeping a trailing pointer in one pass."
+    }
+  ]
 }

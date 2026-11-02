@@ -10,5 +10,27 @@
     "returns": "ListNode"
   },
   "supportClasses": ["ListNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Iterative group reversal in place",
+    "why": "Reversing each full group between groupPrev and groupNext finishes in O(n) time and O(1) extra space, directly answering the follow-up. Pushing each group onto a stack uses O(k) memory (up to O(n) when k = n), and recursion uses O(n / k) stack frames (up to O(n) when k = 1)."
+  },
+  "approaches": [
+    {
+      "id": "stack-of-k",
+      "title": "Push each group of k onto a stack",
+      "time": "O(n)",
+      "space": "O(k)",
+      "tle": false,
+      "verdict": "Accepted and avoids tricky border rewiring, but the stack holds up to k = 5000 node references when k = n instead of O(1) space."
+    },
+    {
+      "id": "recursive",
+      "title": "Recurse on groups of k",
+      "time": "O(n)",
+      "space": "O(n / k)",
+      "tle": false,
+      "verdict": "Accepted and stitches groups cleanly on return, but pushes up to n / k ≤ 5000 call-stack frames when k is small."
+    }
+  ]
 }

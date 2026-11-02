@@ -1,14 +1,24 @@
 class Solution {
     public Node copyRandomList(Node head) {
-        Map<Node, Node> copies = new HashMap<>();
-        for (Node curr = head; curr != null; curr = curr.next) {
-            copies.put(curr, new Node(curr.val));
+        if (head == null) {
+            return null;
         }
-        for (Node curr = head; curr != null; curr = curr.next) {
-            Node copy = copies.get(curr);
-            copy.next = copies.get(curr.next);
-            copy.random = copies.get(curr.random);
+        for (Node curr = head; curr != null; curr = curr.next.next) {
+            Node copy = new Node(curr.val);
+            copy.next = curr.next;
+            curr.next = copy;
         }
-        return copies.get(head);
+        for (Node curr = head; curr != null; curr = curr.next.next) {
+            if (curr.random != null) {
+                curr.next.random = curr.random.next;
+            }
+        }
+        Node copyHead = head.next;
+        for (Node curr = head; curr != null; curr = curr.next) {
+            Node copy = curr.next;
+            curr.next = copy.next;
+            copy.next = curr.next == null ? null : curr.next.next;
+        }
+        return copyHead;
     }
 }

@@ -8,5 +8,27 @@
   },
   "supportClasses": ["ListNode"],
   "inPlace": "head",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Middle + reverse second half + weave",
+    "why": "Reversing the second half in place gives back-to-front order with O(1) extra memory and O(n) total work. Repeatedly scanning for the tail costs O(n²) and times out, while indexing through an ArrayList costs O(n) extra space that the follow-up asks to eliminate."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: scan for the tail each round",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Each of the n / 2 rounds re-walks the remaining middle to find the tail, about n² / 4 ≈ 2.5·10⁹ pointer steps at n = 10⁵."
+    },
+    {
+      "id": "node-array",
+      "title": "Array of nodes + two pointers",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and easy to write, but it stores up to 10⁵ node references in an ArrayList when reversing the second half reorders the list in O(1) space."
+    }
+  ]
 }

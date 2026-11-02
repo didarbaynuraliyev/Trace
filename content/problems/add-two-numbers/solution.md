@@ -2,10 +2,6 @@
 
 The backwards order is a gift: the heads are the ones digits, which is exactly where column addition starts. Walk both lists side by side, add the two digits plus whatever was carried from the previous column, write down the last digit of that sum and carry the rest.
 
-## Brute force: convert, add, convert back
-
-Read each list into a number, add them, and turn the result back into a list. It is short, but a list can hold 100 digits and a `long` stops at 19. You would need `BigInteger`, which does the same column addition for you, with extra conversions on both sides.
-
 ## Column addition with a carry
 
 Keep a dummy head so the first digit is attached the same way as every other one, a `tail` pointer to the end of the answer, and `carry = 0`.
@@ -22,10 +18,11 @@ For `347 + 85` (lists `7 → 4 → 3` and `5 → 8`): 7 + 5 = 12 writes 2 and ca
 ## Complexity
 
 - **Time:** O(max(m, n)). Each column is handled once, plus at most one extra column for the final carry.
-- **Space:** O(1) besides the answer list itself.
+- **Space:** O(1) extra besides the answer list itself.
 
 ## Pitfalls
 
+- **Don't convert the lists to `long` or `int`.** A list can hold 100 digits while a 64-bit `long` overflows past 19 digits, and `BigInteger` merely repeats column addition behind two extra conversions.
 - **Keep looping while `carry` is not 0.** `99 + 1` needs a third node for the leftover carry; stopping when both lists are empty would return `0 → 0`.
 - **Lists of different lengths.** Treat a finished list as 0 instead of stopping when either list ends.
 - **The dummy head.** Without it, the first digit needs a special case; with it, return `dummy.next`, not `dummy`.

@@ -10,5 +10,27 @@
     "returns": "ListNode"
   },
   "supportClasses": ["ListNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Dummy head + tail pointer",
+    "why": "It walks both sorted lists once in O(m + n) time with O(1) extra space—just one placeholder node and a tail pointer. Collecting and sorting ignores the sorted inputs for an extra log(m + n) factor and O(m + n) memory, while recursion uses O(m + n) call-stack frames."
+  },
+  "approaches": [
+    {
+      "id": "collect-and-sort",
+      "title": "Collect nodes, sort, and relink",
+      "time": "O((m + n) log(m + n))",
+      "space": "O(m + n)",
+      "tle": false,
+      "verdict": "Accepted at m, n ≤ 50, but it discards the sorted order of both inputs to pay for a full sort and stores up to 100 node references in an ArrayList."
+    },
+    {
+      "id": "recursive",
+      "title": "Recursive front-picking",
+      "time": "O(m + n)",
+      "space": "O(m + n)",
+      "tle": false,
+      "verdict": "Accepted and answers the follow-up cleanly, but every spliced node pushes a call-stack frame—up to 101 frames here, and O(m + n) stack memory in general—where a tail pointer uses O(1)."
+    }
+  ]
 }

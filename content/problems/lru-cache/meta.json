@@ -17,5 +17,27 @@
       }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Hash map + doubly linked list",
+    "why": "Mapping keys directly to doubly-linked nodes gives true O(1) lookup, middle removal, and eviction while building the exact mechanism interviews ask for. Tracking recency in an ArrayList scans and shifts up to 10⁵ keys per call and times out, while Java's LinkedHashMap hides the entire data structure behind a library flag."
+  },
+  "approaches": [
+    {
+      "id": "list-scan",
+      "title": "Hash map + ArrayList recency scan",
+      "time": "O(capacity) per operation",
+      "space": "O(capacity)",
+      "tle": true,
+      "verdict": "Moving a used key to the back or evicting index 0 scans and shifts the ArrayList—up to 10⁵ elements per call across 2·10⁵ calls."
+    },
+    {
+      "id": "linked-hash-map",
+      "title": "Java LinkedHashMap in access order",
+      "time": "O(1) per operation",
+      "space": "O(capacity)",
+      "tle": false,
+      "verdict": "Ties on O(1) time and O(capacity) space because LinkedHashMap maintains the same hash table + doubly linked list internally, which interviewers normally ask you to implement yourself."
+    }
+  ]
 }

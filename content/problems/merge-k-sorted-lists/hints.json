@@ -1,19 +1,19 @@
 [
   {
-    "title": "Which nodes could come next?",
-    "body": "Because every list is sorted, the next node of the answer is always the front of *some* list. So you only ever need to compare `k` candidates. Comparing all `k` of them by hand for every node costs O(k) per node. How can you get the smallest of `k` changing values faster?"
+    "title": "Why merging one list at a time is slow",
+    "body": "You already know how to merge two sorted lists in O(m + n) time and O(1) space. If you fold `lists[1]`, `lists[2]`, … into one growing result one by one, early nodes get walked up to `k − 1` times. How can you pair up the merges so every node is only merged a logarithmic number of times?"
   },
   {
-    "title": "Keep the fronts in a heap",
-    "body": "Watch what happens to the heap after the first node is taken.",
+    "title": "Halve the number of lists every round",
+    "body": "Watch the first round pair adjacent lists together in place.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "The heap holds one node per list. Taking the smallest front removes it, and the next node of that same list takes its place."
+      "caption": "Instead of growing one list k − 1 times, merge pairs (0, 1), (2, 3), … in rounds. Each round touches every node at most once and halves the number of remaining lists, finishing in ⌈log₂ k⌉ rounds with O(1) extra space."
     }
   },
   {
     "title": "The approach",
-    "body": "1. Put the head of every non-empty list into a min-heap ordered by `val`.\n2. Keep a dummy head and a `tail`.\n3. While the heap is not empty: poll the smallest node, link it after `tail`, move `tail`, and offer `node.next` if it exists.\n4. Return `dummy.next`.\n\nWith `N` nodes in total, **O(N log k)** time and **O(k)** space for the heap."
+    "body": "1. Handle `lists.length == 0` by returning `null`.\n2. Run rounds with `step = 1, 2, 4, …` while `step < lists.length`.\n3. Inside each round, for `i = 0; i + step < lists.length; i += step * 2`, set `lists[i] = mergeTwo(lists[i], lists[i + step])` using the standard O(1)-space dummy-head merge.\n4. Return `lists[0]`.\n\nWith `N` total nodes across `k` lists: **O(N log k)** time and **O(1)** extra space."
   }
 ]

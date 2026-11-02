@@ -1,11 +1,41 @@
 {
-  "pattern": "Min-heap of the front node of every list",
-  "complexity": { "time": "O(N log k)", "space": "O(k)" },
+  "pattern": "Pairwise divide-and-conquer merge in rounds",
+  "complexity": { "time": "O(N log k)", "space": "O(1)" },
   "signature": {
     "method": "mergeKLists",
     "params": [{ "name": "lists", "type": "ListNode[]" }],
     "returns": "ListNode"
   },
   "supportClasses": ["ListNode"],
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Pairwise divide and conquer",
+    "why": "Merging lists in ⌈log₂ k⌉ tournament rounds achieves the optimal O(N log k) time with O(1) extra space by relinking nodes in place. Merging one by one re-walks early nodes in O(N · k) and times out; collecting and sorting buffers all N nodes in O(N) memory; and a min-heap matches O(N log k) time but needs O(k) heap space."
+  },
+  "approaches": [
+    {
+      "id": "merge-one-by-one",
+      "title": "Merge lists one at a time",
+      "time": "O(N · k)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Folding lists sequentially re-traverses the growing accumulator every round—about k · N / 2 ≈ 2·10⁹ steps at k = 2·10⁴ and N = 2·10⁵."
+    },
+    {
+      "id": "collect-and-sort",
+      "title": "Collect all nodes, sort, and relink",
+      "time": "O(N log N)",
+      "space": "O(N)",
+      "tle": false,
+      "verdict": "Accepted, but it buffers up to 2·10⁵ node references in an ArrayList and pays log N instead of log k."
+    },
+    {
+      "id": "min-heap",
+      "title": "Min-heap of list fronts",
+      "time": "O(N log k)",
+      "space": "O(k)",
+      "tle": false,
+      "verdict": "Matches O(N log k) time and excels on streaming inputs, but allocates a PriorityQueue of up to 2·10⁴ fronts where iterative pairwise merging needs O(1) extra memory."
+    }
+  ]
 }
