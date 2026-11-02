@@ -1,14 +1,45 @@
 {
   "pattern": "Sliding window: length − most frequent ≤ k",
-  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "characterReplacement",
     "params": [
-      { "name": "s", "type": "String" },
-      { "name": "k", "type": "int" }
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sliding window with monotonic maxFreq",
+    "why": "Because a shorter or equal window can never beat best, maxFreq never needs to decrease when shrinking—updating only the entering and leaving letter in O(1) instead of brute force's O(n²) substring scan or a 26-slot rescan on every pointer move."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: check every substring",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It recounts every substring s[i..j] from scratch—n·(n + 1)/2 ≈ 2·10¹⁰ substrings at n = 2·10⁵."
+    },
+    {
+      "id": "recompute-max-window",
+      "title": "Sliding window, rescanning 26 counts",
+      "time": "O(26 · n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted and easier to prove correct, but scanning all 26 counts on every grow and shrink does up to 52n ≈ 10⁷ slot reads at n = 2·10⁵ instead of O(1) per step."
+    }
+  ]
 }

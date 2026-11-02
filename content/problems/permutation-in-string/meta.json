@@ -1,14 +1,45 @@
 {
   "pattern": "Fixed-size sliding window with letter counts",
-  "complexity": { "time": "O(n + m)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "checkInclusion",
     "params": [
-      { "name": "s1", "type": "String" },
-      { "name": "s2", "type": "String" }
+      {
+        "name": "s1",
+        "type": "String"
+      },
+      {
+        "name": "s2",
+        "type": "String"
+      }
     ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Fixed window + missing counter",
+    "why": "Tracking a single missing-letter count updates window validity in two O(1) counter touches per character, avoiding both O(n · m log m) per-window sorting and a 26-slot array comparison on every slide."
+  },
+  "approaches": [
+    {
+      "id": "sort-each-window",
+      "title": "Sort every length-m window",
+      "time": "O(n · m log m)",
+      "space": "O(m)",
+      "tle": true,
+      "verdict": "It copies and sorts all m characters at every position—about 1.7·10¹¹ comparisons when m = 10⁵ and n = 2·10⁵."
+    },
+    {
+      "id": "compare-26-counts",
+      "title": "Fixed window, comparing all 26 counts",
+      "time": "O(26 · n + m)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted and clean, but Arrays.equals scans up to 26 slots on every window (~5.2·10⁶ checks at n = 2·10⁵) instead of maintaining one O(1) missing counter."
+    }
+  ]
 }

@@ -4,10 +4,6 @@ To make a substring a single repeated letter as cheaply as possible, keep its mo
 
 That test only needs letter counts, which a sliding window can maintain as it moves.
 
-## Brute force: O(n²)
-
-For every start, extend the end one letter at a time, updating 26 counts and the largest count, and stop once the substring needs more than `k` changes. That is O(n²) steps in the worst case, about 2·10¹⁰ for `n = 2·10⁵`.
-
 ## Sliding window with letter counts
 
 Move `right` across the string and keep the window `[left, right]` fixable:

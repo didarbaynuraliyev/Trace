@@ -7,13 +7,9 @@ Call a window *valid* when it contains every letter of `t` at least as often as 
 
 Each pointer only moves forward, so the whole scan is linear.
 
-## Brute force: O(n²)
-
-For every start, extend to the right with letter counts until the substring covers `t`, and keep the shortest. Starts that never find a valid window run to the end of `s`, so the total is O(n²). For `n = 3·10⁵` that's around 10¹⁰ steps.
-
 ## Sliding window with `have` and `need`
 
-Comparing two count maps on every step would cost O(alphabet). Instead, keep one number:
+Comparing two count tables on every step costs `O(|Σ|)` per move. Instead, keep one number:
 
 - `need` is the number of **distinct** letters in `t`;
 - `have` is how many of them the window currently covers with a high enough count.

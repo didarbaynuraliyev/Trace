@@ -2,10 +2,6 @@
 
 When a new value `x` enters the window, every older value `y ≤ x` becomes useless: `x` is at least as large and leaves the window later, so `y` can never be the maximum again. Throw such values away immediately. What's left, read from oldest to newest, is a strictly **decreasing** sequence. Its oldest element is the maximum of the window.
 
-## Brute force: O(n · k)
-
-For each of the `n - k + 1` windows, scan its `k` values for the maximum. With `n = 3·10⁵` and `k = 1.5·10⁵` that's over 10¹⁰ comparisons. A max-heap with lazy deletion gets this down to O(n log n), but there's a linear solution.
-
 ## Monotonic deque
 
 Store indices (not values) in a deque, so you can tell when the front has left the window:

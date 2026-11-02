@@ -2,10 +2,6 @@
 
 A rearrangement of `s1` has the same length as `s1` and the same count of every letter. So slide a window of exactly `s1.length` letters across `s2` and ask whether its letter counts match. Neighbouring windows differ by just two letters, one entering on the right and one leaving on the left, so the comparison can be updated instead of redone.
 
-## Brute force: O(n · m)
-
-For every start in `s2`, count the letters of the next `m = s1.length` characters and compare with the counts of `s1` (or sort both and compare). That's `m` work for each of about `n` windows: around 10¹⁰ steps when both strings are about 10⁵ long.
-
 ## Sliding window with a "missing" counter
 
 Keep one array `need`: how many more of each letter the window still needs. Start with the counts of `s1`, and keep `missing`, the number of letters of `s1` the window doesn't cover yet.

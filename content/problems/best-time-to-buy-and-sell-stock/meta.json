@@ -1,13 +1,33 @@
 {
   "pattern": "Sliding window: buy at the cheapest day so far",
-  "complexity": { "time": "O(n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "maxProfit",
     "params": [
-      { "name": "prices", "type": "int[]" }
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Cheapest buy day so far",
+    "why": "Every sell day only cares about the single lowest price before it, so tracking minPrice solves the problem in one O(n) pass and O(1) space instead of brute force's O(n²) pair scan."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: check every buy/sell pair",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It tests all n·(n − 1)/2 pairs of days—about 4.5·10¹⁰ subtractions at n = 3·10⁵—re-pairing each sell day with pricier earlier days."
+    }
+  ]
 }

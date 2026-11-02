@@ -2,10 +2,6 @@
 
 Look at the trade from the sell side. If you sell on day `i`, the best buy day is simply the cheapest day before `i`. So you don't need to remember every earlier price, only the minimum so far. Each day either lowers that minimum or is a chance to sell against it.
 
-## Brute force: O(n²)
-
-For every buy day `i`, try every later sell day `j` and keep the largest `prices[j] - prices[i]`. With `n = 3·10⁵` that's about 4.5·10¹⁰ pairs, far too slow.
-
 ## One pass: buy at the cheapest day so far
 
 Think of the trade as a window `[buy, sell]` whose right edge walks through the days:

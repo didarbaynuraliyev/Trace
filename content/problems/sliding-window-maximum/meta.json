@@ -1,14 +1,45 @@
 {
   "pattern": "Monotonic deque: drop values that can never win",
-  "complexity": { "time": "O(n)", "space": "O(k)" },
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(k)"
+  },
   "signature": {
     "method": "maxSlidingWindow",
     "params": [
-      { "name": "nums", "type": "int[]" },
-      { "name": "k", "type": "int" }
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
     ],
     "returns": "int[]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Monotonic decreasing deque",
+    "why": "Evicting older, smaller indices immediately from the back keeps at most k candidates in decreasing order—each element enters and leaves once for O(n) time and O(k) space, beating brute force's O(n · k) rescans and a max-heap's O(n log n) time and O(n) stale-entry buildup."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: scan all k items per window",
+      "time": "O(n · k)",
+      "space": "O(1) extra",
+      "tle": true,
+      "verdict": "It re-scans k elements in every window—up to 2.25·10¹⁰ comparisons when n = 3·10⁵ and k = 1.5·10⁵."
+    },
+    {
+      "id": "max-heap",
+      "title": "Max-heap with lazy deletion",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, but buried expired entries can grow the heap to all n = 3·10⁵ pairs on an increasing array, adding O(log n) sifts and O(n) allocations."
+    }
+  ]
 }

@@ -1,14 +1,45 @@
 {
   "pattern": "Sliding window: grow until valid, shrink while valid",
-  "complexity": { "time": "O(n + m)", "space": "O(k)" },
+  "complexity": {
+    "time": "O(n + m)",
+    "space": "O(k)"
+  },
   "signature": {
     "method": "minWindow",
     "params": [
-      { "name": "s", "type": "String" },
-      { "name": "t", "type": "String" }
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "t",
+        "type": "String"
+      }
     ],
     "returns": "String"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sliding window with have/need count",
+    "why": "Updating have only when a character's count crosses its target checks window validity in O(1) for any alphabet size, avoiding brute force's O(n²) restarts and full count-array scans on every pointer move."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: extend from every start",
+      "time": "O(n² + m)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Every start index i resets its counts and re-scans rightward—up to 4.5·10¹⁰ character reads at n = 3·10⁵."
+    },
+    {
+      "id": "compare-full-counts",
+      "title": "Sliding window, scanning count arrays",
+      "time": "O(|Σ| · n + m)",
+      "space": "O(|Σ|)",
+      "tle": false,
+      "verdict": "Accepted on ASCII letters, but covers() scans up to 58 count slots on every grow and shrink (~3.5·10⁷ checks at n = 3·10⁵) instead of O(1) per move."
+    }
+  ]
 }
