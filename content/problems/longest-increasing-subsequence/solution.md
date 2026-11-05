@@ -1,22 +1,8 @@
 ## Intuition
 
-Every increasing subsequence ends at some element. Let `len[i]` be the length of the longest one ending exactly at `nums[i]`. It is `nums[i]` alone, or `nums[i]` appended to the best subsequence ending at some earlier `j` with `nums[j] < nums[i]`. That recurrence gives an O(n²) DP.
+Every increasing subsequence ends at some element. Let `len[i]` be the length of the longest one ending exactly at `nums[i]`. It is `nums[i]` alone, or `nums[i]` appended to the best subsequence ending at some earlier `j` with `nums[j] < nums[i]`. That recurrence gives an O(n²) DP: for `[3, 8, 4, 9, 2, 5, 6]` it produces `len = [1, 2, 2, 3, 1, 3, 4]`, but at `n = 10⁵` it makes about 5·10⁹ comparisons.
 
 To go faster, flip the question. Instead of "for each element, which length?", ask "for each length, what is the **smallest possible last element**?" A subsequence that ends lower is always at least as easy to extend, so for every length only the smallest tail matters. Those smallest tails turn out to be sorted, so the right length for a new element is found by binary search.
-
-## Brute force: O(2ⁿ)
-
-Try every subset of indices, keep the ones that are strictly increasing, and take the longest. Equivalently, recurse with "take or skip `nums[i]`, given the last value taken". With `n = 10⁵` this is hopeless. Even `n = 40` is too slow.
-
-## Memoization and the O(n²) table
-
-The recursion above only depends on (current index, index of the last value taken). Caching those pairs gives O(n²) states. The cleaner bottom-up version is the `len` array:
-
-1. `len[i] = 1` for every `i`.
-2. For each `i`, for each `j < i` with `nums[j] < nums[i]`: `len[i] = max(len[i], len[j] + 1)`.
-3. The answer is the largest `len[i]`.
-
-For `[3, 8, 4, 9, 2, 5, 6]` this gives `len = [1, 2, 2, 3, 1, 3, 4]`. It is correct and simple, but n²/2 = 5·10⁹ comparisons for `n = 10⁵` is too slow.
 
 ## Patience sorting: smallest tails + binary search
 

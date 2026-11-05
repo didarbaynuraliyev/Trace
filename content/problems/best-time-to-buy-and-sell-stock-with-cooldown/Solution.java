@@ -1,16 +1,16 @@
 class Solution {
     public int maxProfit(int[] prices) {
-        int n = prices.length;
-        int[] hold = new int[n];
-        int[] sold = new int[n];
-        int[] rest = new int[n];
-        hold[0] = -prices[0];
-        sold[0] = Integer.MIN_VALUE;
-        for (int day = 1; day < n; day++) {
-            hold[day] = Math.max(hold[day - 1], rest[day - 1] - prices[day]);
-            sold[day] = hold[day - 1] + prices[day];
-            rest[day] = Math.max(rest[day - 1], sold[day - 1]);
+        int hold = -prices[0];
+        int sold = Integer.MIN_VALUE;
+        int rest = 0;
+        for (int day = 1; day < prices.length; day++) {
+            int newHold = Math.max(hold, rest - prices[day]);
+            int newSold = hold + prices[day];
+            int newRest = Math.max(rest, sold);
+            hold = newHold;
+            sold = newSold;
+            rest = newRest;
         }
-        return Math.max(sold[n - 1], rest[n - 1]);
+        return Math.max(sold, rest);
     }
 }

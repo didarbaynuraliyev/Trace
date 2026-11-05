@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Expand around every center",
+    "why": "Each of the 2n − 1 middles grows outward and counts one palindrome per matching step, so it runs in O(n²) time with O(1) extra memory and stops at the first mismatch on text with few palindromes. Brute force re-checks every substring from scratch and times out; the DP table is just as fast but stores n² booleans, 10⁸ at n = 10⁴. It isn't the asymptotic optimum: Manacher's algorithm counts in O(n) by reusing mirrored palindromes, but it's intricate and rarely expected in interviews."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: check every substring",
+      "time": "O(n³)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "About 5·10⁷ substrings at n = 10⁴, each checked from scratch. On one letter repeated, like the first stress test, every check runs to the middle: about 8·10¹⁰ comparisons."
+    },
+    {
+      "id": "dp-table",
+      "title": "DP table: pal[i][j] from pal[i + 1][j − 1]",
+      "time": "O(n²)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "Accepted in the same O(n²) time, one comparison and at most one lookup per cell. But it stores n² booleans, 10⁸ (about 100 MB) at n = 10⁴, and fills all n²/2 cells even when almost nothing is a palindrome."
+    }
+  ]
 }

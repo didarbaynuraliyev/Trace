@@ -6,17 +6,9 @@ Any way of paying `a` ends with some last coin `c`. Before that coin you paid `a
 
 The question "which coin should I take?" turns into "which coin, if it were the last one, leaves the cheapest remainder?". Greedy doesn't ask that: with `[1, 4, 5]` and 8 it takes the 5 and is stuck with three 1s, while the recurrence sees that `best(4) + 1 = 2` beats `best(3) + 1 = 4`.
 
-## Brute force: plain recursion, exponential
+## Bottom-up dp table
 
-Implement the recurrence directly: `solve(a)` loops over the coins and calls `solve(a - c)` for each one. The call tree branches `k` ways at every level and is up to `amount / min(coins)` levels deep. Even `amount = 100` with coins `[1, 2, 5]` is far too many calls, and an impossible case like even coins with an odd amount forces the recursion to explore every branch before answering `-1`.
-
-## Memoization: O(amount · k)
-
-`solve(a)` depends only on `a`, so there are just `amount + 1` distinct subproblems. Cache each result the first time it is computed (with a separate marker for "impossible"). Every amount then loops over the `k` coins once. The recursion can still go `amount` levels deep, which is a lot of stack for `amount = 10⁴`.
-
-## Bottom-up table
-
-Fill the table in increasing order of `a`, so every `dp[a - c]` is ready when `dp[a]` needs it:
+The recurrence only ever asks about smaller amounts, so fill the table in increasing order of `a`: every `dp[a - c]` is ready when `dp[a]` needs it, and there is no recursion at all.
 
 1. `dp[0] = 0`, and every other entry starts at `amount + 1`. No answer can use more than `amount` coins (the smallest coin is at least 1), so `amount + 1` works as "infinity" without any overflow risk.
 2. For each `a` from 1 to `amount`, for each coin `c ≤ a`: `dp[a] = min(dp[a], dp[a - c] + 1)`.

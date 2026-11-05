@@ -10,5 +10,35 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up dp table",
+    "why": "Each cut point tries at most L word lengths and looks the piece up in a hash set, O(n · L²) in all, in one left-to-right loop with no recursion and no queue. Plain recursion re-explores the same cut points and times out; the memo is accepted but checks all D words at every start, O(n · D · L). BFS over cut points ties on time and space but adds a queue and a seen array: every word moves the cut forward, so a plain left-to-right scan already reaches each cut point after all the ones that lead to it."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: try every word next",
+      "time": "O(2ⁿ · D · L)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "When the answer is false it tries every way of cutting the string: on \"aaa…ab\" (299 a's) with the words a, aa, …, a×10 that is about 8.8·10⁸⁹ calls, every one of them failing at the b."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(n · D · L)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, and it needs no hash set, but every start checks all D words: up to 300 · 1000 word checks at the limits, where the table tries at most 20 word lengths per position."
+    },
+    {
+      "id": "bfs-over-indices",
+      "title": "BFS over cut points",
+      "time": "O(n · L²)",
+      "space": "O(n + D)",
+      "tle": false,
+      "verdict": "A tie on time and space, but it keeps a queue and a seen array on top of the set. Every word moves the cut forward, so the table's left-to-right scan already reaches each cut point after all the ones that lead to it."
+    }
+  ]
 }

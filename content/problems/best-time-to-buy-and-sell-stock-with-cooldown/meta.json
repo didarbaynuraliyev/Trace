@@ -1,6 +1,6 @@
 {
-  "pattern": "State machine DP: hold, sold and rest for every day",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "pattern": "State machine DP: hold, sold and rest carried from day to day",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
   "signature": {
     "method": "maxProfit",
     "params": [
@@ -9,5 +9,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Three state variables, day by day",
+    "why": "It walks the days once and keeps only yesterday's hold, sold and rest, so it needs O(n) time and O(1) memory, as the follow-up asks. Plain recursion over (day, holding) re-solves the same days and times out; the memo and the three state arrays are just as fast but store 2n or 3n numbers when each day only reads the day before."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: wait or act each day",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every day branches into wait and act, and nothing is remembered, so the calls grow about 1.75× per extra day: 1.5·10¹⁰ for 40 days and about 10¹²²¹ for 5000."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo on (day, holding)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it stores a 2n-entry memo and goes up to n + 1 calls deep. The loop gets the same answers from three numbers."
+    },
+    {
+      "id": "state-arrays",
+      "title": "Three state arrays, one column per day",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted with the same single pass, but it keeps all 3n values, 15 000 at n = 5000, when each day only reads the day before."
+    }
+  ]
 }

@@ -1,19 +1,19 @@
 [
   {
-    "title": "Look at the last move",
-    "body": "Listing every route explodes quickly: a 17 × 17 board already has hundreds of millions of them. Instead, pick any cell and ask: where was the robot one move *before* it arrived here? If you already knew how many routes reach those earlier cells, could you get the count for this one?"
+    "title": "Look at the moves, not the cells",
+    "body": "Listing every route explodes quickly: a 17 × 18 board has over a billion of them. Write a route down as its list of moves instead. How many moves down and how many moves right does *every* route make, whichever way it goes? Then what is the only thing that differs between two routes?"
   },
   {
-    "title": "Counts flow in from above and from the left",
-    "body": "Watch the table fill until a cell first combines two bigger counts.",
+    "title": "A route is a word of R's and D's",
+    "body": "Watch two routes written out move by move, then see what decides a route.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "A route into (r, c) ends with a move down from (r−1, c) or a move right from (r, c−1). Those groups never overlap, so the count here is their sum."
+      "caption": "Both routes use 3 R's and 2 D's; only the order differs. Choosing which 2 of the 5 slots hold a D fixes the whole route, and every choice gives a different valid route."
     }
   },
   {
     "title": "The approach",
-    "body": "- Make an `m × n` table `paths`.\n- Every cell in row 0 or column 0 gets `1`: there is only one straight route there.\n- Every other cell gets `paths[r - 1][c] + paths[r][c - 1]`, filled row by row.\n- Return `paths[m - 1][n - 1]`.\n\nTarget: **O(m·n)** time. The table can shrink to one row, giving **O(n)** space."
+    "body": "- Every route has `m - 1` downs and `n - 1` rights: `m + n - 2` moves.\n- The answer is the number of ways to choose which slots hold the rarer move: `C(m + n - 2, k)` with `k = min(m, n) - 1`.\n- Build it in one loop: `paths = paths * (m + n - 2 - k + i) / i` for `i = 1..k`. After step `i`, `paths` is the whole number `C(m + n - 2 - k + i, i)`, so the division is always exact.\n- Keep `paths` in a `long`: the product before each division can pass the `int` range.\n\nTarget: **O(min(m, n))** time, **O(1)** space. (The DP that adds the counts from above and from the left also works, in O(m·n) time.)"
   }
 ]

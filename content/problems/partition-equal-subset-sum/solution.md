@@ -4,15 +4,7 @@ If the total is odd, there is nothing to do: two equal groups would need half a 
 
 There are 2ⁿ subsets but very few distinct sums: with numbers up to 100 and at most 200 of them, `target ≤ 10⁴`. So instead of listing subsets, track which sums are reachable.
 
-## Brute force: O(2ⁿ)
-
-Recurse over the numbers: for each one, either put it in the group or leave it out, and succeed if the group's sum ever equals `target`. Pruning sums above `target` helps a little, but when the answer is `false` the search still has to try everything. For example, if every number is even and `target` is odd, no subset can ever hit `target`, and with 200 numbers the recursion never finishes.
-
-## Memoization: O(n · target)
-
-The recursion's state is just (index of the next number, sum so far). There are at most `n · (target + 1)` such pairs, so caching the answer for each pair makes the search polynomial. That is 2·10⁶ states at the largest sizes.
-
-## Bottom-up table
+## Reachable-sum row, swept downward
 
 Process the numbers one at a time and keep `reachable[s]`, which is true if some subset of the numbers seen so far adds up to `s`.
 

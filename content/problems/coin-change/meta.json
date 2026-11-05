@@ -10,5 +10,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up dp table",
+    "why": "It answers every amount once with one pass over the k coins: O(amount · k) time, one array of amount + 1 counts and no recursion. Plain recursion re-solves the same leftovers and times out; the memo does the same work but nests up to amount calls deep. BFS over amounts ties on time and space and can stop early, but it needs a queue and a seen array, and only the table extends to counting the ways to pay (Coin Change II)."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: try every coin first",
+      "time": "O(k^amount)",
+      "space": "O(amount)",
+      "tle": true,
+      "verdict": "Every call tries all k coins and nothing is remembered, so the same leftovers are solved again and again: coins [1, 2, 5] and amount 100 already take about 2.2·10²³ calls, and the stress amounts are near 10⁴."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(amount · k)",
+      "space": "O(amount)",
+      "tle": false,
+      "verdict": "Accepted with the same work and the same size of memo as the table, but the calls nest up to amount deep, 10⁴ with a coin of 1. The table fills the amounts from 0 upward with no call stack."
+    },
+    {
+      "id": "bfs-over-amounts",
+      "title": "BFS over amounts, one coin per round",
+      "time": "O(amount · k)",
+      "space": "O(amount)",
+      "tle": false,
+      "verdict": "A tie on time and memory, and it can stop as soon as it reaches amount. But it needs a queue and a seen array where the table needs one array, and it can't be turned into counting the ways to pay, which the table does for Coin Change II."
+    }
+  ]
 }

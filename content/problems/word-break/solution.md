@@ -4,19 +4,9 @@ Think of the gaps between letters as possible cut points: position `i` sits just
 
 How you got to `j` doesn't matter, only that you can. That is what turns an exponential search into a table of `n + 1` yes/no values.
 
-## Brute force: plain recursion, exponential
+## Bottom-up dp table
 
-`canSplit(start)`: if `start == n` return true; otherwise, for every word that matches at `start`, return true if `canSplit(start + word.length)` does.
-
-When the answer is true this can get lucky, but when it is false it explores every way of cutting the string. For `s = "aaa…ab"` (299 `a`s and a `b`) with words `a`, `aa`, …, `a×10`, the number of ways to cut the `a`s is astronomically large, and every single one fails at the `b`.
-
-## Memoization
-
-`canSplit(start)` depends only on `start`, so there are only `n + 1` different questions. Cache each answer (true/false) the first time it is computed. Each position then tries at most one candidate per possible word length, and the exponential blowup disappears.
-
-## Bottom-up table
-
-Fill `dp` from left to right instead, so every `dp[j]` is final before any later `dp[i]` reads it:
+Whether a cut point is reachable depends only on the cut point, not on how you got there, so there are just `n + 1` yes/no questions. Answer them from left to right, so every `dp[j]` is final before any later `dp[i]` reads it:
 
 1. Put the words in a hash set and record `maxLen`, the length of the longest word.
 2. `dp[0] = true`.

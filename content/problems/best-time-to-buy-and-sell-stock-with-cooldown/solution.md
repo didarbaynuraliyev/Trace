@@ -13,59 +13,29 @@ rest ──buy──▶ hold ──sell──▶ sold ──cooldown──▶ re
 (rest can stay rest, hold can stay hold)
 ```
 
-There is no arrow from `sold` to `hold`, and that missing arrow *is* the cooldown. So the problem becomes: for every day and every state, what is the best profit that ends the day in that state?
+There is no arrow from `sold` to `hold`, and that missing arrow *is* the cooldown. So the problem becomes: for every day and every state, what is the best profit that ends the day in that state? And since today's answers only read yesterday's, three numbers are enough to carry them through all the days.
 
-## Brute force: plain recursion
+## Three state variables, day by day
 
-Walk through the days and try every allowed action:
+Start with day 0: `hold = -prices[0]` (buy now), `sold = −∞` (nothing to sell yet; `Integer.MIN_VALUE` stands in for it) and `rest = 0`. Then, for every later day with price `p`:
 
-```java
-int best(int[] p, int day, boolean holding) {
-    if (day >= p.length) return 0;
-    int wait = best(p, day + 1, holding);
-    if (holding) return Math.max(wait, p[day] + best(p, day + 2, false));
-    return Math.max(wait, -p[day] + best(p, day + 1, true));
-}
-```
+1. `newHold = max(hold, rest - p)`: keep holding, or buy today. Buying reads `rest`, never `sold`.
+2. `newSold = hold + p`: sell the share you held yesterday.
+3. `newRest = max(rest, sold)`: stay idle, or this is the cooldown day after yesterday's sale.
+4. Only then assign `hold = newHold`, `sold = newSold`, `rest = newRest`.
 
-Selling jumps two days ahead to skip the cooldown. Each call branches twice, so the time grows exponentially, roughly like the Fibonacci numbers: about **O(1.6ⁿ)**. Forty days is already slow, and 5000 days never finish.
+The answer is `max(sold, rest)` after the last day: finishing while holding a share only means you paid for something you never sold.
 
-## Memoization
-
-The answer of `best(day, holding)` doesn't depend on how you got there, and there are only `2n` distinct `(day, holding)` pairs. Cache them and every pair is computed once: **O(n)** time and space.
-
-## Bottom-up state machine
-
-Fill the three states day by day, each from yesterday's values:
-
-1. `hold[d] = max(hold[d - 1], rest[d - 1] - prices[d])`: keep holding, or buy today. Buying reads `rest`, never `sold`.
-2. `sold[d] = hold[d - 1] + prices[d]`: sell the share you held yesterday.
-3. `rest[d] = max(rest[d - 1], sold[d - 1])`: stay idle, or this is the cooldown day after a sale.
-
-Start with `hold[0] = -prices[0]`, `sold[0] = -∞` (nothing to sell yet) and `rest[0] = 0`. The answer is `max(sold[n - 1], rest[n - 1])`: finishing while holding a share only means you paid for something you never sold.
-
-For `prices = [1, 4, 2, 7]`, the sale on day 1 gives `sold = 3`, but `rest` reaches 3 only on day 2, so the cheapest buy that can use it is on day 3 at price 7, which is no good. The best is `hold = -1` from day 0, sold on day 3 for `-1 + 7 = 6`.
-
-## Space optimization: three variables
-
-Day `d` reads only day `d - 1`. Keep three numbers and update them together:
-
-```java
-int newHold = Math.max(hold, rest - price);
-int newSold = hold + price;
-int newRest = Math.max(rest, sold);
-```
-
-Compute all three from the *old* values before assigning, or `sold` will use today's `hold`. That gives **O(1)** space.
+For `prices = [1, 4, 2, 7]`, the sale on day 1 gives `sold = 3`, but `rest` reaches 3 only on day 2, so the cheapest buy that can use it is on day 3 at price 7, which is no good. The best is the `hold = -1` from day 0, sold on day 3 for `-1 + 7 = 6`.
 
 ## Complexity
 
 - **Time:** O(n). Three constant-time updates per day.
-- **Space:** O(n) for the three arrays, or O(1) with three variables.
+- **Space:** O(1). Three numbers, plus three temporaries.
 
 ## Pitfalls
 
-- **Buying out of `sold`:** `hold[d]` must use `rest[d - 1]`. Using `sold[d - 1]` silently drops the cooldown.
-- **Update order in the O(1) version:** compute every new value from yesterday's values before overwriting any of them.
-- **Starting `sold` at 0 instead of −∞:** it happens to give the right answer here, because a 0-profit sale on day 0 is the same as resting, but −∞ states the meaning honestly and avoids surprises in variants.
+- **Buying out of `sold`:** the new `hold` must use `rest`. Using `sold` silently drops the cooldown.
+- **Update order:** compute every new value from yesterday's values before overwriting any of them. Assigning `hold` first would make `sold` sell a share bought today.
+- **`sold` as −∞:** `Integer.MIN_VALUE` is safe here because it is only ever compared, never added to. Starting it at 0 happens to give the right answer too (a 0-profit sale on day 0 is the same as resting), but −∞ states the meaning honestly.
 - **Returning `hold`:** the last day's answer is `max(sold, rest)`.

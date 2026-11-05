@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Patience sorting + binary search",
+    "why": "It keeps only the smallest tail for every length, and those tails stay sorted, so each number costs one binary search: about 1.7·10⁶ steps at n = 10⁵. Plain recursion tries every increasing subsequence, and the O(n²) table makes about 5·10⁹ comparisons, so both time out."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: take or skip each number",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every number that may follow the last one taken splits the call in two, and nothing is remembered. An increasing array of n numbers needs 2ⁿ⁺¹ − 1 calls, so even 40 numbers take about 2·10¹² calls."
+    },
+    {
+      "id": "quadratic-dp",
+      "title": "O(n²) DP: longest run ending at each index",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Correct, but every number is compared with every earlier one: about 5·10⁹ comparisons at n = 10⁵. Patience sorting finds the same lengths with one binary search per number."
+    }
+  ]
 }

@@ -4,19 +4,9 @@ A palindrome is built in layers: `s[i..j]` is a palindrome exactly when `s[i] ==
 
 A middle is either a single character (odd length) or the gap between two neighbours (even length), which gives `2n − 1` middles in total.
 
-## Brute force: O(n³)
+## Expand around every center
 
-Check every pair `i ≤ j` with a two-pointer scan and keep the longest palindrome. There are about `n²/2` substrings and each check takes up to `n/2` comparisons. On a string like `"aaa…aba…aaa"` most checks run deep before failing, so with `n = 10⁴` this takes far too long.
-
-## Recursion, memoization and a table
-
-The layered rule above is a recurrence: `isPal(i, j) = s[i] == s[j] && isPal(i + 1, j − 1)`. Called directly for every pair it repeats the same inner checks again and again. Memoizing `isPal(i, j)` in an `n × n` table means each pair is decided once, in O(1) from its inner pair, for O(n²) time.
-
-The bottom-up version fills `pal[i][j]` by increasing length: length 1 is always true, length 2 is `s[i] == s[i + 1]`, and longer ones read `pal[i + 1][j − 1]`. It runs in O(n²) time but needs an `n × n` boolean table, 100 MB for `n = 10⁴`.
-
-## Expand around every center: O(1) space
-
-Look at which table cells the recurrence actually chains together: `(i, j)`, `(i + 1, j − 1)`, `(i + 2, j − 2)`… all share the same middle. Instead of storing the table, walk each of those chains directly:
+The rule links `(i, j)` to `(i + 1, j − 1)`, then to `(i + 2, j − 2)`…: every pair in one chain shares the same middle. A table of all pairs would store those chains. Instead, walk each chain directly from its middle:
 
 1. For every index `c`, call `expand(c, c)` (odd) and `expand(c, c + 1)` (even).
 2. `expand` moves `left` one step left and `right` one step right while both are inside the string and `s[left] == s[right]`. When it stops, the palindrome is `s[left + 1 .. right − 1]`, of length `right − left − 1`.
@@ -26,7 +16,7 @@ The first mismatch around a middle ends that chain for good: a longer palindrome
 
 ## Complexity
 
-- **Time:** O(n²). There are `2n − 1` middles and each expansion takes at most `n/2` steps. Random text is much faster in practice because most expansions stop immediately.
+- **Time:** O(n²). There are `2n − 1` middles and each expansion takes at most `n/2` steps. Random text is much faster in practice because most expansions stop immediately. Manacher's algorithm brings the worst case down to O(n) by reusing palindromes mirrored inside a longer one, at the cost of much trickier code.
 - **Space:** O(1) beyond the returned substring.
 
 ## Pitfalls

@@ -9,5 +9,35 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Reachable-sum row, swept downward",
+    "why": "It tracks which sums are reachable in one row of target + 1 booleans: O(n · S) time, O(S) memory and no recursion. Plain recursion tries every subset and times out; the memo on (i, left) is just as fast but stores n times as many cells. The bitset ties in big-O and runs faster in practice, since each word operation handles 32 sums; the row is kept as Best because it's the plain DP behind that trick, needs no big-number arithmetic, and becomes a subset counter by storing ints instead of booleans, which bits can't do."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: take it or leave it",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every number is taken or left out, so when no group works all 2ⁿ choices get tried: about 1.8·10⁶⁰ calls for 200 even numbers and an odd target."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Memo on (index, sum left)",
+      "time": "O(n · S)",
+      "space": "O(n · S)",
+      "tle": false,
+      "verdict": "Accepted with the same O(n · S) time, but it keeps one Boolean per (i, left) pair, 200 × 10⁴ = 2·10⁶ cells at the limits, plus the recursion. The best approach gets by with one row of 10⁴."
+    },
+    {
+      "id": "bitset",
+      "title": "Bitset: shift and OR",
+      "time": "O(n · S)",
+      "space": "O(S)",
+      "tle": false,
+      "verdict": "A tie in big-O, and faster in practice, because each shift and OR handles 32 sums per machine word. But it's the same DP packed into bits, it needs BigInteger here, and bits can't hold counts, so it doesn't extend to counting subsets the way the boolean row does."
+    }
+  ]
 }

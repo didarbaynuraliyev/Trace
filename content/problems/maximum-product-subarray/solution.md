@@ -4,23 +4,17 @@ Every block ends somewhere. If we knew, for each index `i`, the best product of 
 
 A block ending at `i` is either `[x]` alone (where `x = nums[i]`), or a block ending at `i - 1` with `x` appended, which multiplies its product by `x`. With sums you would just extend the best previous block. With products a negative `x` flips the order: the *most negative* product ending at `i - 1`, times a negative `x`, becomes the largest product ending at `i`. So we carry two numbers, the largest and the smallest product ending at each index, and each one can feed the other.
 
-## Brute force: O(n²)
-
-For every start `i`, walk `j` to the right while keeping a running product, and track the maximum. That is correct and uses O(1) memory, but with `n = 2·10⁵` it is about 2·10¹⁰ multiplications. A fully naive version that recomputes each product from scratch is O(n³).
-
-## Recursion with memoization: O(n)
-
-Define `hi(i)` and `lo(i)`, the largest and smallest product of a block ending at `i`:
+With `hi(i)` and `lo(i)` for the largest and smallest product of a block ending at `i`:
 
 - `hi(0) = lo(0) = nums[0]`
 - `hi(i) = max(x, hi(i-1)·x, lo(i-1)·x)`
 - `lo(i) = min(x, hi(i-1)·x, lo(i-1)·x)`
 
-Computed naively, `hi(i)` calls both `hi(i-1)` and `lo(i-1)`, and each of those calls both again, so the call tree doubles at every level: O(2ⁿ). Caching the two values per index brings it to O(n) time and O(n) space.
+The answer is the largest `hi(i)`.
 
-## Bottom-up, then O(1) space
+## Track the largest and smallest product
 
-Filled left to right, the two rows of the table only ever read the previous column. So keep just two variables:
+Written as plain recursion, `hi(i)` calls both `hi(i-1)` and `lo(i-1)`, and each of those calls both again, so the calls double with every index: O(2ⁿ). A memo of n pairs brings that down to O(n). But computed left to right, each pair `hi(i)`, `lo(i)` reads only the pair before it, so two variables are enough:
 
 1. `curMax = curMin = best = nums[0]`.
 2. For each later `x`: `a = curMax·x`, `b = curMin·x`, then `curMax = max(x, a, b)`, `curMin = min(x, a, b)`, `best = max(best, curMax)`.

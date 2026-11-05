@@ -1,6 +1,6 @@
 {
-  "pattern": "1-D DP: count the decodings of every prefix",
-  "complexity": { "time": "O(n)", "space": "O(n)" },
+  "pattern": "1-D DP: each prefix count reads the two before it",
+  "complexity": { "time": "O(n)", "space": "O(1)" },
   "signature": {
     "method": "numDecodings",
     "params": [
@@ -9,5 +9,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up with two variables",
+    "why": "It counts every prefix once in a single O(n) pass and keeps only the last two counts, so it needs O(1) memory, which is what the follow-up asks for. Plain recursion recounts the same suffixes and times out; the memo and the full dp table are just as fast but store n or n + 1 counts, and the memo also goes up to n + 1 calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: one digit or two",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Each call can branch into a one-digit and a two-digit letter and nothing is remembered, so the calls grow like the Fibonacci numbers: about 1.1·10¹¹ calls on a 100-digit stress string that starts with 44 ones and twos."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it stores n counts and goes up to n + 1 calls deep. Each count only needs the two next to it, so a loop gets by with two variables."
+    },
+    {
+      "id": "dp-table",
+      "title": "Bottom-up dp table",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted with the same single pass, but it keeps all n + 1 counts although dp[i] only reads dp[i − 1] and dp[i − 2]. Two rolling variables do the same job in O(1) memory."
+    }
+  ]
 }

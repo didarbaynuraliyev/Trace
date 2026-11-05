@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Track the largest and smallest product",
+    "why": "One left-to-right pass with O(1) memory, where curMax and curMin are the best and worst product of a block ending at each index. Brute force multiplies out every block and times out. The prefix-and-suffix scan ties it at O(n) time and O(1) space, but it reads the array from both ends and is only correct because every nonzero |x| ≥ 1; curMax/curMin works on a stream and stays correct for fractional values, where the best block can sit strictly in the middle."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: every start, running product",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It multiplies out all n·(n + 1)/2 blocks, about 2·10¹⁰ multiplications at n = 2·10⁵, because every start re-multiplies what the previous start already covered."
+    },
+    {
+      "id": "prefix-suffix",
+      "title": "Prefix and suffix products, reset at zeros",
+      "time": "O(n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "A tie: accepted with the same O(n) time and O(1) space. It stays second because it needs the whole array up front and leans on every nonzero |x| ≥ 1: with values like [0.5, 4, 0.5] the best block is strictly in the middle, and no prefix or suffix finds it."
+    }
+  ]
 }
