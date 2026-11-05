@@ -2,20 +2,23 @@ class Solution {
     public boolean isMatch(String s, String p) {
         int m = s.length();
         int n = p.length();
-        boolean[][] match = new boolean[m + 1][n + 1];
-        match[0][0] = true;
+        boolean[] match = new boolean[n + 1];
         for (int i = 0; i <= m; i++) {
+            boolean diagonal = match[0];
+            match[0] = i == 0;
             for (int j = 1; j <= n; j++) {
+                boolean above = match[j];
                 if (p.charAt(j - 1) == '*') {
-                    boolean zero = match[i][j - 2];
-                    boolean more = i > 0 && fits(s.charAt(i - 1), p.charAt(j - 2)) && match[i - 1][j];
-                    match[i][j] = zero || more;
+                    boolean zero = match[j - 2];
+                    boolean more = i > 0 && fits(s.charAt(i - 1), p.charAt(j - 2)) && above;
+                    match[j] = zero || more;
                 } else {
-                    match[i][j] = i > 0 && fits(s.charAt(i - 1), p.charAt(j - 1)) && match[i - 1][j - 1];
+                    match[j] = i > 0 && fits(s.charAt(i - 1), p.charAt(j - 1)) && diagonal;
                 }
+                diagonal = above;
             }
         }
-        return match[m][n];
+        return match[n];
     }
 
     private boolean fits(char c, char token) {

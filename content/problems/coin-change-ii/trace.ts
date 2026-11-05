@@ -2,80 +2,64 @@ import type { TraceFn } from '@viz';
 
 const FRAME_BUDGET = 1500;
 
-function rowLabel(coins: number[], i: number): string {
-  if (i === 0) return '{ }';
-  const full = `{${coins.slice(0, i).join(',')}}`;
-  return full.length <= 10 ? full : `{…,${coins[i - 1]}}`;
-}
-
 const trace: TraceFn<{ amount: number; coins: number[] }> = function* ({ amount, coins }, v) {
-  const n = coins.length;
-  const arr = v.array('coins', coins);
-  const ways: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(amount + 1).fill(0));
-  ways[0][0] = 1;
-  const cells = ways.map((row, i) => row.map((value): number | string => (i === 0 ? value : '')));
-  const grid = v.grid('ways  (rows: coins allowed so far, columns: amount)', cells, {
-    rowLabels: Array.from({ length: n + 1 }, (_, i) => rowLabel(coins, i)),
-    colLabels: Array.from({ length: amount + 1 }, (_, a) => String(a)),
-  });
-  grid.mark(0, 0, 'active');
-  yield v.frame(
-    5,
-    'Row { } allows no coins. The empty combination pays 0, so ways[0][0] = 1, and every other amount is impossible: 0.',
-  );
-
+  const coinRow = v.array('coins', coins);
+  const ways = new Array<number>(amount + 1).fill(0);
+  const row = v.array('ways[a]  (combinations that pay a with the coins allowed so far)', ways);
+  const vars = v.vars();
   let budget = FRAME_BUDGET;
+  const live = () => budget-- > 0;
+
+  yield v.frame(
+    3,
+    `One count per amount from 0 to ${amount}. This single row plays the part of every row of the 2-D table, one coin value after another.`,
+  );
+  ways[0] = 1;
+  row.set(0, 1).mark(0, 'active');
+  yield v.frame(4, 'With no coins allowed yet, only the empty combination exists. It pays 0, so ways[0] = 1 and every other amount has 0 ways.');
+
   let labelled = false;
-  for (let i = 1; i <= n; i++) {
-    const coin = coins[i - 1];
-    if (budget > 0) {
-      budget--;
-      arr.pointer('i', i - 1).mark(i - 1, 'active');
-      if (i > 1) arr.keep(i - 2, 'done');
+  let explained = false;
+  for (let k = 0; k < coins.length; k++) {
+    const coin = coins[k];
+    if (live()) {
+      coinRow.pointer('coin', k).mark(k, 'active');
+      if (k > 0) coinRow.keep(k - 1, 'done');
+      vars.set('coin', coin).set('a', '');
       yield v.frame(
-        7,
-        `Row ${i} also allows coin ${coin}. Coins are added one value at a time, so every combination is built in one fixed order and counted once.`,
+        5,
+        coin > amount
+          ? `Allow coin ${coin}. It is larger than ${amount}, so the inner loop never runs and the row stays as it is.`
+          : `Allow coin ${coin}. Right now ways[a] counts the combinations without it.${coin > 1 ? ` Amounts below ${coin} can't use it and keep their counts.` : ''} Sweep a upward from ${coin}.`,
       );
     }
-    for (let a = 0; a <= amount; a++) {
-      const skip = ways[i - 1][a];
-      ways[i][a] = skip;
-      if (a >= coin) {
-        const use = ways[i][a - coin];
-        ways[i][a] = (skip + use) | 0;
-        grid.set(i, a, ways[i][a]);
-        if (budget > 0) {
-          budget--;
-          grid.mark(i, a, 'active').mark(i - 1, a, 'compare').mark(i, a - coin, 'compare');
-          const insight: boolean = !labelled && i > 1 && skip > 0 && use > 0;
-          labelled ||= insight;
-          yield v.frame(
-            11,
-            `Pay ${a} with no ${coin} at all (above, ${skip}), or add one more ${coin} to a way of paying ${a - coin} that may already use ${coin}s (same row, ${coin} to the left, ${use}): ${skip} + ${use} = ${ways[i][a]}.`,
-            insight ? 'insight' : undefined,
-          );
-        }
-      } else {
-        grid.set(i, a, skip);
-        if (budget > 0) {
-          budget--;
-          grid.mark(i, a, 'active').mark(i - 1, a, 'compare');
-          yield v.frame(9, `Coin ${coin} is larger than ${a}, so it can't help: copy the count from the row above, ${skip}.`);
-        }
-      }
+    for (let a = coin; a <= amount; a++) {
+      const before = ways[a];
+      const use = ways[a - coin];
+      ways[a] = (before + use) | 0;
+      row.set(a, ways[a]);
+      if (!live()) continue;
+      row.pointer('a', a).mark(a, 'active').mark(a - coin, 'compare');
+      vars.set('a', a);
+      const insight: boolean = !labelled && k > 0 && before > 0 && use > 0;
+      labelled ||= insight;
+      const note =
+        explained && !insight
+          ? `ways[${a}] = ${before} (no ${coin}) + ways[${a - coin}] = ${use} (one more ${coin}) = ${ways[a]}.`
+          : `ways[${a}] still holds ${before}: the combinations of ${a} with no ${coin} at all. ways[${a - coin}] = ${use} already counts the ways to pay ${a - coin} with ${coin} allowed, and one more ${coin} on each of them pays ${a}. The two groups never overlap: ${before} + ${use} = ${ways[a]}.`;
+      explained = true;
+      yield v.frame(7, note, insight ? 'insight' : undefined);
     }
+    row.pointer('a', null);
   }
 
-  const answer = ways[n][amount];
-  arr.pointer('i', null);
-  grid.keep(n, amount, 'found');
+  const answer = ways[amount];
+  coinRow.pointer('coin', null);
+  if (coins.length > 0) coinRow.keep(coins.length - 1, 'done');
+  row.pointer('a', null).keep(amount, answer === 0 ? 'bad' : 'found');
   yield v.frame(
-    15,
-    answer === 0
-      ? `With every coin allowed, ${amount} still has 0 combinations.`
-      : answer === 1
-        ? `With every coin allowed, ${amount} can be paid in exactly 1 combination.`
-        : `With every coin allowed, ${amount} can be paid in ${answer} different combinations.`,
+    10,
+    `${budget < 0 ? 'The animation skipped the later updates. ' : ''}${answer === 0 ? `With every coin allowed, ${amount} still can't be paid: 0 combinations.` : answer === 1 ? `With every coin allowed, ${amount} can be paid in exactly 1 combination.` : `With every coin allowed, ${amount} can be paid in ${answer} different combinations.`} The row kept ${amount + 1} count${amount === 0 ? '' : 's'}; the full table would keep ${(coins.length + 1) * (amount + 1)}.`,
   );
   return answer;
 };

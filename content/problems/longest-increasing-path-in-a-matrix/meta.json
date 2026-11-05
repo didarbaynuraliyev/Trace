@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "DFS with a memo per cell",
+    "why": "Each cell's longest climb is worked out once and reused by every search that reaches it: O(m · n) time with one memo grid and a few lines of code. DFS without the memo redoes every increasing path and times out. Topological peeling ties at O(m · n) time and space and never recurses, which makes it the safer pick on a small call stack; the memo stays Best because it is shorter and states the recurrence directly, and the judge's 256 MB stack covers the 40,000-deep snake."
+  },
+  "approaches": [
+    {
+      "id": "dfs-without-memo",
+      "title": "DFS from every cell, no memo",
+      "time": "O(m·n · 3^(m·n))",
+      "space": "O(m · n)",
+      "tle": true,
+      "verdict": "Every call re-explores all climbs out of its cell, so the work equals the number of increasing paths: more than 10³⁰⁸ on the 200 × 200 snake stress test, where the memo solves each of the 40,000 cells once."
+    },
+    {
+      "id": "topological-peeling",
+      "title": "Topological peeling, one layer at a time",
+      "time": "O(m · n)",
+      "space": "O(m · n)",
+      "tle": false,
+      "verdict": "A tie: every cell enters the queue once, with a count grid and a queue in place of the memo. It never recurses, so it suits a small call stack (the snake nests the DFS 40,000 calls deep), but it is longer and hides the recurrence behind the counting."
+    }
+  ]
 }

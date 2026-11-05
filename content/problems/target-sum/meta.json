@@ -1,6 +1,6 @@
 {
-  "pattern": "2-D DP over running sums: merge sign patterns that reach the same sum",
-  "complexity": { "time": "O(n·total)", "space": "O(n·total)" },
+  "pattern": "Subset-sum count: the + numbers must add up to (total + target) / 2",
+  "complexity": { "time": "O(n·total)", "space": "O(total)" },
   "signature": {
     "method": "findTargetSumWays",
     "params": [
@@ -10,5 +10,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Subset-sum count in one row",
+    "why": "The + numbers must add up to goal = (total + target) / 2, so it counts the subsets with that sum in one array of goal + 1 ≤ total + 1 numbers, with at most n·goal additions. Plain recursion tries all 2ⁿ sign patterns and times out; the memo and the running-sum table are accepted in the same O(n·total) time, but they store n·(2·total + 1) counts, about 8·10⁴ here, for sums from −total to total."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: try both signs",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "It follows every one of the 2ⁿ sign patterns to the end, 2ⁿ⁺¹ − 1 calls: about 2.2·10¹² for the 40 numbers of a stress test, although the running sum only ever takes 2·total + 1 different values."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo on (i, sum)",
+      "time": "O(n·total)",
+      "space": "O(n·total)",
+      "tle": false,
+      "verdict": "Accepted, because each (index, running sum) pair is solved once. But the memo has a slot for every sum from −total to total at every index, up to 40 × 2001 ≈ 8·10⁴ ints, where the best approach keeps one row over the sums 0..goal."
+    },
+    {
+      "id": "dp-table",
+      "title": "Bottom-up table over running sums",
+      "time": "O(n·total)",
+      "space": "O(n·total)",
+      "tle": false,
+      "verdict": "Accepted with no recursion, but it keeps n + 1 rows of 2·total + 1 counts, about 8·10⁴, although each row only reads the row above, and half of its columns are negative sums that the subset view never needs."
+    }
+  ]
 }

@@ -4,10 +4,6 @@ From index `i` you may jump *any* distance up to `nums[i]`, not only the maximum
 
 That makes the question easy: walk forward, and as long as the index you are on lies inside the block, it can extend the block to `i + nums[i]`. If you ever step onto an index outside the block, there is a gap that nothing can cross.
 
-## Brute force
-
-Keep a boolean `reachable[]`. For every reachable `i`, mark `i + 1 … i + nums[i]` as reachable, and at the end check the last index. With long jumps that marks up to `nums[i]` cells per index, around 2·10¹⁰ steps for the largest inputs. **O(n · max jump)**, which is O(n²) in the worst case, and O(n) space.
-
 ## Greedy: farthest reach
 
 Keep a single integer `reach`, the right edge of the reachable block.

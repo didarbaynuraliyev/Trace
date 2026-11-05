@@ -1,6 +1,6 @@
 {
-  "pattern": "2-D DP over prefixes: a star matches zero copies or one more",
-  "complexity": { "time": "O(m · n)", "space": "O(m · n)" },
+  "pattern": "DP over prefixes in one rolling row: a star matches zero copies or one more",
+  "complexity": { "time": "O(m · n)", "space": "O(n)" },
   "signature": {
     "method": "isMatch",
     "params": [
@@ -10,5 +10,35 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up DP with one rolling row",
+    "why": "It fills the same (m + 1) · (n + 1) cells as the 2-D table in the same O(m · n) time, but each cell reads only the row above (straight up and diagonal) and its own row two columns back, so one row of n + 1 booleans plus a saved diagonal is enough. Plain backtracking times out; the memo and the full table are accepted but keep about 10⁶ cells, and the memo also nests up to about 2000 calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Backtracking: skip the star or use it again",
+      "time": "O(2^(m+n))",
+      "space": "O(m + n)",
+      "tle": true,
+      "verdict": "Every starred piece is a two-way choice and nothing is remembered, so the same (i, j) pairs are re-solved again and again. On the first stress test (1000 a's against \"a*\" thirty times and a final b) it tries every way to share the a's among the stars: about 1.2·10⁵⁸ calls."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Backtracking with a memo",
+      "time": "O(m · n)",
+      "space": "O(m · n)",
+      "tle": false,
+      "verdict": "Accepted, because each (i, j) pair is solved once. But it keeps a 1001 × 1001 memo of Boolean objects and nests up to m + n, about 2000, calls deep."
+    },
+    {
+      "id": "dp-table",
+      "title": "Bottom-up 2-D table",
+      "time": "O(m · n)",
+      "space": "O(m · n)",
+      "tle": false,
+      "verdict": "Accepted with the same time and the clearest picture, but it keeps all (m + 1) · (n + 1) cells, about 10⁶, when each row only ever reads the row right above it and itself."
+    }
+  ]
 }

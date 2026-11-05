@@ -9,5 +9,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up interval table",
+    "why": "It fills each of the n(n + 1)/2 ranges once by trying every last balloon: O(n³) time, about 4.5·10⁶ steps at n = 300, in plain loops. Trying every burst order takes about e·n! calls and the same recurrence without a memo takes 3ⁿ; both time out. The memoized recursion ties on time and space, but it needs a −1 sentinel because 0 is a real answer, and up to n nested calls, while the table just fills shorter ranges first."
+  },
+  "approaches": [
+    {
+      "id": "every-order",
+      "title": "Brute force: try every burst order",
+      "time": "O(n!)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "It tries every balloon first, then every balloon of what is left, and so on: about e·n! calls, already 9.9·10⁶ for the 10-balloon hidden test and more than 10³⁰⁸ for 300. Only 2ⁿ different sets of balloons can be left standing, and the table needs just n(n + 1)/2 ranges."
+    },
+    {
+      "id": "interval-recursion",
+      "title": "Last-balloon recursion without a memo",
+      "time": "O(3ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "The split is right, but each range is solved again every time a different split asks for it: exactly 3ⁿ calls, 59,049 at n = 10 and about 1.4·10¹⁴³ at n = 300, for only n(n + 1)/2 different ranges."
+    },
+    {
+      "id": "memoized-intervals",
+      "title": "Last-balloon recursion with a memo",
+      "time": "O(n³)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "A tie on time and memory: each range is solved once, about 9·10⁶ calls at n = 300. But it needs a −1 sentinel, since a range of zeros is really worth 0, and up to n nested calls, where the table fills shorter ranges first with plain loops."
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 import type { TraceFn } from '@viz';
 
-const LIMIT = 1500;
+const FRAME_BUDGET = 1500;
 
 const tf = (b: boolean) => (b ? 'T' : 'F');
 
@@ -9,87 +9,112 @@ const trace: TraceFn<{ s: string; p: string }> = function* ({ s, p }, v) {
   const n = p.length;
   const sArr = v.array('s', s.split(''), { style: 'chars' });
   const pArr = v.array('p', p.split(''), { style: 'chars' });
-  const match: boolean[][] = Array.from({ length: m + 1 }, () => new Array<boolean>(n + 1).fill(false));
-  const grid = v.grid(
-    'match[i][j]  (first i letters of s vs first j characters of p)',
-    Array.from({ length: m + 1 }, () => new Array<string>(n + 1).fill('')),
-    { rowLabels: ['∅', ...s.split('')], colLabels: ['∅', ...p.split('')] },
-  );
+  const match = new Array<boolean>(n + 1).fill(false);
+  const row = v.grid('match  (match[j]: do the s letters read so far match the first j characters of p?)', [match.map((): string => '')], {
+    rowLabels: ['match'],
+    colLabels: ['∅', ...p.split('')],
+  });
+  const vars = v.vars();
   const fits = (c: string, token: string) => token === '.' || token === c;
-  let frames = 0;
-  const frame = (line: number, note: string, label?: string) => {
-    frames++;
-    return v.frame(line, note, label);
-  };
+  let budget = FRAME_BUDGET;
+  const live = () => budget-- > 0;
 
-  yield frame(5, 'match[i][j] answers one question: do the first i letters of s match the first j characters of p? Fill it row by row.');
-  match[0][0] = true;
-  grid.set(0, 0, 'T').keep(0, 0, 'found').mark(0, 0, 'active');
-  for (let i = 1; i <= m; i++) grid.set(i, 0, 'F');
-  yield frame(6, 'An empty pattern matches only the empty string: match[0][0] = T, and the rest of column ∅ stays F.');
+  yield v.frame(
+    5,
+    `One row of ${n + 1} cells instead of a ${m + 1} × ${n + 1} table. Row i of the table asks whether the first i letters of s match the first j characters of p. Fill the rows one at a time, overwriting this row left to right.`,
+  );
 
   let labelled = false;
+  let explainedStar = false;
+  let explainedPlain = false;
   for (let i = 0; i <= m; i++) {
+    let diagonal = match[0];
+    match[0] = i === 0;
+    const letter = i > 0 ? s[i - 1] : '';
+    row.set(0, 0, tf(match[0])).keep(0, 0, match[0] ? 'found' : null);
+    vars.set('i', i).set('diagonal', tf(diagonal)).set('above', '—');
+    if (live()) {
+      sArr.pointer('i-1', i > 0 ? i - 1 : null);
+      pArr.pointer('j-1', null);
+      if (i > 0) sArr.mark(i - 1, 'active');
+      row.mark(0, 0, 'active');
+      yield v.frame(
+        8,
+        i === 0
+          ? 'Row 0 is the empty prefix of s. An empty pattern matches it: match[0] = T.'
+          : `Row ${i}: add '${letter}'. The row still holds row ${i - 1}. Save the old match[0] as diagonal (${tf(diagonal)}), then set match[0] = F: an empty pattern can't match ${i} letter${i === 1 ? '' : 's'}.`,
+      );
+    }
+
     for (let j = 1; j <= n; j++) {
-      const letter = i > 0 ? s[i - 1] : '';
-      const quiet = frames >= LIMIT;
-      if (!quiet) {
-        grid.mark(i, j, 'active');
-        pArr.pointer('j-1', j - 1);
-        sArr.pointer('i-1', i > 0 ? i - 1 : null);
-      }
+      const above = match[j];
+      vars.set('above', tf(above)).set('diagonal', tf(diagonal));
       if (p[j - 1] === '*') {
         const token = p[j - 2];
         const piece = `"${token}*"`;
-        const zero = match[i][j - 2];
+        const zero = match[j - 2];
         const fitsLetter = i > 0 && fits(letter, token);
-        const more = fitsLetter && match[i - 1][j];
-        match[i][j] = zero || more;
-        grid.set(i, j, tf(match[i][j]));
-        if (match[i][j]) grid.keep(i, j, 'found');
-        if (quiet) continue;
-        grid.mark(i, j - 2, 'compare');
-        if (fitsLetter) grid.mark(i - 1, j, 'compare');
-        pArr.mark(j - 2, 'active').mark(j - 1, 'active');
-        if (i > 0) sArr.mark(i - 1, fitsLetter ? 'found' : 'bad');
-        const zeroPart = `Zero copies: drop ${piece} and check match[${i}][${j - 2}] = ${tf(zero)}.`;
-        const morePart = i === 0
-          ? 'More copies: impossible, s has no letters here.'
-          : !fitsLetter
-            ? `More copies: '${letter}' doesn't fit '${token}', so ${piece} can't take it.`
-            : `More copies: '${letter}' fits '${token}', so let ${piece} take it and look up: match[${i - 1}][${j}] = ${tf(match[i - 1][j])}.`;
-        const insight: boolean = !labelled && more;
-        labelled ||= insight;
-        yield frame(12, `${piece} matches any number of '${token}'. ${zeroPart} ${morePart} So ${tf(match[i][j])}.`, insight ? 'insight' : undefined);
-        continue;
+        const more = fitsLetter && above;
+        match[j] = zero || more;
+        row.set(0, j, tf(match[j])).keep(0, j, match[j] ? 'found' : null);
+        if (live()) {
+          sArr.pointer('i-1', i > 0 ? i - 1 : null);
+          pArr.pointer('j-1', j - 1).mark(j - 2, 'active').mark(j - 1, 'active');
+          if (i > 0) sArr.mark(i - 1, fitsLetter ? 'found' : 'bad');
+          row.mark(0, j, 'active').mark(0, j - 2, 'compare');
+          if (fitsLetter) vars.mark('above', 'compare');
+          const zeroPart = `Zero copies: drop ${piece} and read match[${j - 2}], already the new row: ${tf(zero)}.`;
+          const morePart = i === 0
+            ? 'One more copy: impossible, s has no letters here.'
+            : !fitsLetter
+              ? `One more copy: '${letter}' doesn't fit '${token}'.`
+              : `One more copy: '${letter}' fits '${token}', so let ${piece} take it and stay put: above, the old match[${j}] from row ${i - 1}, is ${tf(above)}.`;
+          const insight: boolean = !labelled && more;
+          labelled ||= insight;
+          yield v.frame(
+            14,
+            explainedStar && !insight
+              ? `${piece}: zero copies ${tf(zero)}, one more copy ${tf(more)}. So ${tf(match[j])}.`
+              : `${piece} matches any number of '${token}'. ${zeroPart} ${morePart} So ${tf(match[j])}.`,
+            insight ? 'insight' : undefined,
+          );
+          explainedStar = true;
+        }
+      } else {
+        const token = p[j - 1];
+        const fitsLetter = i > 0 && fits(letter, token);
+        match[j] = fitsLetter && diagonal;
+        row.set(0, j, tf(match[j])).keep(0, j, match[j] ? 'found' : null);
+        if (live()) {
+          sArr.pointer('i-1', i > 0 ? i - 1 : null);
+          pArr.pointer('j-1', j - 1).mark(j - 1, 'active');
+          if (i > 0) sArr.mark(i - 1, fitsLetter ? 'found' : 'bad');
+          row.mark(0, j, 'active');
+          if (fitsLetter) vars.mark('diagonal', 'compare');
+          const note = i === 0
+            ? `'${token}' needs exactly one letter, but the empty prefix of s has none: F.`
+            : !fitsLetter
+              ? `'${letter}' doesn't fit '${token}', so these prefixes can't match: F.`
+              : explainedPlain
+                ? `'${letter}' fits '${token}': diagonal = ${tf(diagonal)}.`
+                : `'${letter}' fits '${token}'${token === '.' ? ' (a dot fits any letter)' : ''}, so the answer is whatever the shorter prefixes give: diagonal, the old match[${j - 1}] saved before it was overwritten, is ${tf(diagonal)}.`;
+          if (fitsLetter) explainedPlain = true;
+          yield v.frame(16, note);
+        }
       }
-      const token = p[j - 1];
-      const fitsLetter = i > 0 && fits(letter, token);
-      match[i][j] = fitsLetter && match[i - 1][j - 1];
-      grid.set(i, j, tf(match[i][j]));
-      if (match[i][j]) grid.keep(i, j, 'found');
-      if (quiet) continue;
-      pArr.mark(j - 1, 'active');
-      if (i > 0) sArr.mark(i - 1, fitsLetter ? 'found' : 'bad');
-      if (fitsLetter) grid.mark(i - 1, j - 1, 'compare');
-      const note = i === 0
-        ? `'${token}' needs exactly one letter, but the empty prefix of s has none: F.`
-        : !fitsLetter
-          ? `'${letter}' doesn't fit '${token}', so these prefixes can't match: F.`
-          : `'${letter}' fits '${token}'${token === '.' ? ' (a dot fits any letter)' : ''}, so the answer is whatever the shorter prefixes give: match[${i - 1}][${j - 1}] = ${tf(match[i - 1][j - 1])}.`;
-      yield frame(14, note);
+      diagonal = above;
     }
   }
 
   sArr.pointer('i-1', null);
   pArr.pointer('j-1', null);
-  grid.mark(m, n, match[m][n] ? 'found' : 'bad');
-  const skipped = frames >= LIMIT ? 'The animation skipped the later cells. ' : '';
+  row.mark(0, n, match[n] ? 'found' : 'bad');
+  const skipped = budget < 0 ? 'The animation skipped the later cells. ' : '';
   yield v.frame(
-    18,
-    `${skipped}match[${m}][${n}] = ${tf(match[m][n])}: the whole pattern ${match[m][n] ? 'matches' : 'does not match'} the whole string.`,
+    21,
+    `${skipped}match[${n}] = ${tf(match[n])} after the last row: the whole pattern ${match[n] ? 'matches' : 'does not match'} the whole string.${m > 0 ? ` The table would have had ${(m + 1) * (n + 1)} cells; the row kept ${n + 1}.` : ''}`,
   );
-  return match[m][n];
+  return match[n];
 };
 
 export default trace;

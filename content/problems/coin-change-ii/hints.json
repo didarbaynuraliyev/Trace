@@ -4,16 +4,16 @@
     "body": "If you count sequences of coins, `1 + 3` and `3 + 1` are both counted, but they are the same combination. How could you force every combination to be built in exactly one order? Think about deciding the coin values one at a time."
   },
   {
-    "title": "One coin value per row",
-    "body": "Watch the table until a cell first adds two non-zero counts in a row that allows more than one coin.",
+    "title": "One coin value at a time, in one row",
+    "body": "Watch the row of counts take in the coins one by one, until an amount first adds two non-zero counts after a second coin is allowed.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "A combination of amount a either uses no coin of this row's value (the cell above) or uses at least one, so remove one copy and look at a − coin in the same row. The two groups never overlap."
+      "caption": "Before ways[a] is overwritten it still counts the combinations of a without this coin. ways[a − coin] already counts the ways to pay a − coin with this coin allowed, and one more coin on each of them pays a. The two groups never overlap, so the counts add."
     }
   },
   {
     "title": "The approach",
-    "body": "- `ways[i][a]` = combinations of amount `a` using only the first `i` coin values. `ways[0][0] = 1`.\n- `ways[i][a] = ways[i-1][a] + (a ≥ coin ? ways[i][a - coin] : 0)`.\n- Return `ways[n][amount]`.\n\nIn one dimension: `dp[0] = 1`, then **for each coin** (outer loop), **for a from coin to amount** (inner loop): `dp[a] += dp[a - coin]`. Swapping the loops counts orderings instead of combinations.\n\nTarget: **O(n·amount)** time and **O(amount)** space."
+    "body": "- `ways[a]` = combinations that pay `a` with the coin values allowed so far. Start with `ways[0] = 1` and every other count 0.\n- **For each coin** (outer loop), **for `a` from `coin` up to `amount`** (inner loop): `ways[a] += ways[a - coin]`.\n- Going upward lets `ways[a - coin]` already include this coin, so it can be used any number of times. Swapping the two loops counts orderings instead of combinations.\n- Return `ways[amount]`. This is the 2-D table `ways[i][a] = ways[i-1][a] + ways[i][a - coin]` kept in a single row.\n\nTarget: **O(n·amount)** time and **O(amount)** space."
   }
 ]

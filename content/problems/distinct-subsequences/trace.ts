@@ -1,6 +1,6 @@
 import type { TraceFn } from '@viz';
 
-const LIMIT = 1500;
+const FRAME_BUDGET = 1500;
 
 function quote(text: string, length: number): string {
   const prefix = text.slice(0, length);
@@ -12,75 +12,84 @@ const trace: TraceFn<{ s: string; t: string }> = function* ({ s, t }, v) {
   const n = t.length;
   const sArr = v.array('s', s.split(''), { style: 'chars' });
   const tArr = v.array('t', t.split(''), { style: 'chars' });
-  const ways: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
-  const cells = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => (i === 0 && j > 0 ? 0 : '')));
-  const grid = v.grid('ways[i][j]  (first i letters of s → first j letters of t)', cells, {
-    rowLabels: ['∅', ...s.split('')],
+  const ways = new Array<number>(n + 1).fill(0);
+  const row = v.grid('ways[j]  (ways the letters of s read so far spell the first j letters of t)', [ways], {
+    rowLabels: ['ways'],
     colLabels: ['∅', ...t.split('')],
   });
-  let frames = 0;
-  const frame = (line: number, note: string, label?: string) => {
-    frames++;
-    return v.frame(line, note, label);
-  };
+  let budget = FRAME_BUDGET;
+  const live = () => budget-- > 0;
 
-  yield frame(5, 'ways[i][j] counts the ways to spell the first j letters of t with the first i letters of s. With no letters of s, a non-empty t is impossible, so row ∅ is 0.');
-  for (let i = 0; i <= m; i++) {
-    ways[i][0] = 1;
-    grid.set(i, 0, 1).mark(i, 0, 'active');
-  }
-  yield frame(7, 'The empty prefix of t is spelled exactly one way, by picking nothing, so column ∅ is all 1.');
+  ways[0] = 1;
+  row.set(0, 0, 1).mark(0, 0, 'active');
+  yield v.frame(
+    5,
+    `One count per prefix of t, from the empty one to all ${n} letters. Before any letter of s is read, only the empty prefix can be spelled, by picking nothing: ways[0] = 1, the rest 0.`,
+  );
 
   let labelled = false;
-  for (let i = 1; i <= m; i++) {
-    for (let j = 1; j <= n; j++) {
-      const a = s[i - 1];
-      const b = t[j - 1];
-      const above = ways[i - 1][j];
-      ways[i][j] = above;
-      const diagonal = ways[i - 1][j - 1];
-      if (frames >= LIMIT) {
-        if (a === b) ways[i][j] = (above + diagonal) | 0;
-        grid.set(i, j, ways[i][j]);
-        continue;
-      }
-      grid.set(i, j, above).mark(i, j, 'active').mark(i - 1, j, 'compare');
-      sArr.pointer('i-1', i - 1).mark(i - 1, a === b ? 'found' : 'active');
-      tArr.pointer('j-1', j - 1).mark(j - 1, a === b ? 'found' : 'compare');
-      if (a !== b) {
-        yield frame(
-          11,
-          `'${a}' ≠ '${b}', so this '${a}' can't end ${quote(t, j)}: every way skips it, and ways[${i}][${j}] = ways[${i - 1}][${j}] = ${above}.`,
-        );
-        continue;
-      }
-      yield frame(
-        11,
-        `'${a}' = '${b}', so there are two choices. Skip this '${a}': then ${quote(s, i - 1)} must spell ${quote(t, j)} on its own, ways[${i - 1}][${j}] = ${above}.`,
+  let explainedMatch = false;
+  let explainedMiss = false;
+  for (let i = 0; i < m; i++) {
+    const a = s[i];
+    if (live()) {
+      sArr.pointer('i', i).mark(i, 'active');
+      if (i > 0) sArr.keep(i - 1, 'done');
+      tArr.pointer('j-1', null);
+      yield v.frame(
+        6,
+        i === 0
+          ? `Read '${a}'. The row still holds the counts without it. Update it from right to left, so ways[j − 1] still has its old value when ways[j] reads it.`
+          : `Read '${a}'. The row holds the counts for ${quote(s, i)}; update it from right to left.`,
       );
-      ways[i][j] = (above + diagonal) | 0;
-      grid.set(i, j, ways[i][j]).mark(i, j, 'active').mark(i - 1, j - 1, 'compare').mark(i - 1, j, 'compare');
-      sArr.pointer('i-1', i - 1).mark(i - 1, 'found');
+    }
+    for (let j = n; j >= 1; j--) {
+      const b = t[j - 1];
+      if (a !== b) {
+        if (!live()) continue;
+        sArr.pointer('i', i).mark(i, 'active');
+        tArr.pointer('j-1', j - 1).mark(j - 1, 'compare');
+        row.mark(0, j, 'active');
+        yield v.frame(
+          8,
+          explainedMiss
+            ? `'${a}' ≠ '${b}': ways[${j}] stays ${ways[j]}.`
+            : `'${a}' ≠ '${b}', so this '${a}' can't be the last letter of ${quote(t, j)}. Every way skips it, and ways[${j}] keeps its count, ${ways[j]}.`,
+        );
+        explainedMiss = true;
+        continue;
+      }
+      const above = ways[j];
+      const diagonal = ways[j - 1];
+      ways[j] = (above + diagonal) | 0;
+      row.set(0, j, ways[j]);
+      if (!live()) continue;
+      sArr.pointer('i', i).mark(i, 'found');
       tArr.pointer('j-1', j - 1).mark(j - 1, 'found');
+      row.mark(0, j, 'active').mark(0, j - 1, 'compare');
       const insight: boolean = !labelled && above > 0 && diagonal > 0;
       labelled ||= insight;
-      yield frame(
-        13,
-        `Or use this '${a}' as the last letter of ${quote(t, j)}: then ${quote(s, i - 1)} must spell ${quote(t, j - 1)}, ways[${i - 1}][${j - 1}] = ${diagonal}. Both count: ${above} + ${diagonal} = ${ways[i][j]}.`,
+      yield v.frame(
+        9,
+        explainedMatch && !insight
+          ? `'${a}' = '${b}': ${above} (skip it) + ${diagonal} (use it) = ${ways[j]}.`
+          : `'${a}' = '${b}', so there are two choices. Skip this '${a}': the old ways[${j}] = ${above} still counts those. Or use it as the last letter of ${quote(t, j)}: then the earlier letters must spell ${j === 1 ? 'nothing more' : quote(t, j - 1)}, ways[${j - 1}] = ${diagonal}, not updated for '${a}' yet. ${above} + ${diagonal} = ${ways[j]}.`,
         insight ? 'insight' : undefined,
       );
+      explainedMatch = true;
     }
   }
 
-  sArr.pointer('i-1', null);
+  const answer = ways[n];
+  sArr.pointer('i', null);
+  if (m > 0) sArr.keep(m - 1, 'done');
   tArr.pointer('j-1', null);
-  grid.keep(m, n, 'found');
-  const skipped = frames >= LIMIT ? 'The animation skipped the later cells. ' : '';
+  row.keep(0, n, answer === 0 ? 'bad' : 'found');
   yield v.frame(
-    17,
-    `${skipped}ways[${m}][${n}] = ${ways[m][n]}: all of s spells all of t in ${ways[m][n]} ${ways[m][n] === 1 ? 'way' : 'ways'}.`,
+    13,
+    `${budget < 0 ? 'The animation skipped the later cells. ' : ''}After all of s, ways[${n}] = ${answer}: s spells t in ${answer} ${answer === 1 ? 'way' : 'ways'}. The row kept ${n + 1} counts; the full table would keep ${(m + 1) * (n + 1)}.`,
   );
-  return ways[m][n];
+  return answer;
 };
 
 export default trace;

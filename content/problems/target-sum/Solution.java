@@ -4,23 +4,17 @@ class Solution {
         for (int num : nums) {
             total += num;
         }
-        if (Math.abs(target) > total) {
+        if (Math.abs(target) > total || (total + target) % 2 != 0) {
             return 0;
         }
-        int n = nums.length;
-        int[][] ways = new int[n + 1][2 * total + 1];
-        ways[0][total] = 1;
-        for (int i = 1; i <= n; i++) {
-            int num = nums[i - 1];
-            for (int sum = -total; sum <= total; sum++) {
-                int count = ways[i - 1][sum + total];
-                if (count == 0) {
-                    continue;
-                }
-                ways[i][sum + num + total] += count;
-                ways[i][sum - num + total] += count;
+        int goal = (total + target) / 2;
+        int[] ways = new int[goal + 1];
+        ways[0] = 1;
+        for (int num : nums) {
+            for (int sum = goal; sum >= num; sum--) {
+                ways[sum] += ways[sum - num];
             }
         }
-        return ways[n][target + total];
+        return ways[goal];
     }
 }

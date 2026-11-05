@@ -4,16 +4,6 @@ Think of every cell as a node with an arrow to each side neighbour holding a lar
 
 The key fact: the longest climb that *starts* at `(r, c)` depends only on `(r, c)`, never on how a search arrived there. That one number per cell is the whole subproblem.
 
-## Brute force: plain DFS, exponential
-
-From every cell, run a DFS that tries every larger neighbour and returns `1 + ` the best result:
-
-```
-longestFrom(r, c) = 1 + max(longestFrom(nr, nc))   over larger neighbours
-```
-
-No `visited` set is needed because there are no cycles. But nothing is remembered. In a grid where every row is larger than the one above it (for example, a snake of values `0, 1, 2, …`), a cell can step right *or* down at almost every move. The number of increasing paths, and with it the running time, grows exponentially. A 200 × 200 snake never finishes.
-
 ## DFS with memoization: O(m · n)
 
 Store each answer the first time it is computed:
@@ -26,20 +16,14 @@ Store each answer the first time it is computed:
 
 In the first example, the search from the 2 in the corner solves 2, 3, 6, 7 and 8. When the search from the 1 later steps up to the 2, it reads `memo = 5` right away, and the answer `1 + 5 = 6` costs one lookup.
 
-## Bottom-up alternative
-
-The same table can be filled without recursion. A cell's answer depends only on *larger* neighbours, so process cells from the largest value to the smallest: sort the cells by value in descending order, then set `dp[r][c] = 1 + max(dp[larger neighbour])`. This costs O(m · n · log(m · n)) for the sort. A topological peel (repeatedly remove cells that have no larger neighbour left, counting the layers) reaches O(m · n) without recursion.
-
-There is no space optimization: any cell may be needed again by any neighbour, so the whole `m × n` table has to stay.
-
 ## Complexity
 
 - **Time:** O(m · n). Each cell is solved once, and each solve checks four neighbours. Every later visit is an O(1) lookup.
-- **Space:** O(m · n) for `memo`, plus the recursion stack, which can be as deep as the longest path (up to `m · n` for a snake).
+- **Space:** O(m · n) for `memo`, plus the recursion stack, which can be as deep as the longest path (up to `m · n` for a snake). There is no smaller table: any cell may be needed again by any of its neighbours.
 
 ## Pitfalls
 
 - **Strictly larger.** Equal neighbours are not a step. Using `>=` creates cycles between equal cells and infinite recursion.
 - **No visited set needed.** Increasing values already prevent cycles. Adding and removing a visited mark is harmless but signals a misunderstanding.
-- **Deep recursion.** A snake-shaped grid makes the recursion as deep as the number of cells. If your language has a small stack, use the bottom-up order instead.
+- **Deep recursion.** A snake-shaped grid makes the recursion as deep as the number of cells. If your language has a small stack, peel the grid layer by layer instead (see the topological peeling approach): same O(m · n), no recursion.
 - **Memoize per cell, not per path.** Caching on `(r, c, length so far)` brings the exponential blow-up back.

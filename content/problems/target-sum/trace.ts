@@ -2,10 +2,7 @@ import type { TraceFn } from '@viz';
 
 const FRAME_BUDGET = 1500;
 
-const signed = (x: number) => (x > 0 ? `+${x}` : x < 0 ? `−${-x}` : '0');
-
 const trace: TraceFn<{ nums: number[]; target: number }> = function* ({ nums, target }, v) {
-  const n = nums.length;
   const arr = v.array('nums', nums);
   const vars = v.vars();
   let total = 0;
@@ -13,7 +10,7 @@ const trace: TraceFn<{ nums: number[]; target: number }> = function* ({ nums, ta
   vars.set('total', total).set('target', target);
   yield v.frame(
     5,
-    `total = ${total}. Whatever the signs, the running sum always stays between −${total} and ${total}, so those are the only sums to track.`,
+    `total = ${total}. Call the sum of the numbers that get a + sign P and of the ones that get a − sign N. Every number is in one group, so P + N = ${total}, and the result is P − N = ${target}.`,
   );
 
   if (Math.abs(target) > total) {
@@ -21,64 +18,80 @@ const trace: TraceFn<{ nums: number[]; target: number }> = function* ({ nums, ta
     yield v.frame(8, `Even with every sign the same, the result can't go past ±${total}, so target ${target} is out of reach: 0 ways.`);
     return 0;
   }
-
-  const width = 2 * total + 1;
-  const ways: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(width).fill(0));
-  const blank = ways.map((row) => row.map((): number | string => ''));
-  const grid = v.grid('ways  (rows: numbers used so far, columns: running sum; blank = 0)', blank, {
-    rowLabels: ['none', ...nums.map((num, i) => `${i}: ±${num}`)],
-    colLabels: Array.from({ length: width }, (_, k) => String(k - total)),
-  });
-  ways[0][total] = 1;
-  grid.set(0, total, 1).mark(0, total, 'active').pointer('target', n, target + total);
-  yield v.frame(12, 'Before any number gets a sign, the running sum is 0, in exactly one way.');
-
-  let budget = FRAME_BUDGET;
-  let labelled = false;
-  for (let i = 1; i <= n; i++) {
-    const num = nums[i - 1];
-    if (budget > 0) {
-      budget--;
-      arr.pointer('i', i - 1).mark(i - 1, 'active');
-      if (i > 1) arr.keep(i - 2, 'done');
-      yield v.frame(14, `Give ${num} a sign: every running sum from the row above splits into sum + ${num} and sum − ${num}.`);
-    }
-    for (let sum = -total; sum <= total; sum++) {
-      const count = ways[i - 1][sum + total];
-      if (count === 0) continue;
-      const up = sum + num + total;
-      const down = sum - num + total;
-      const joined = [up, down].filter((col, k) => ways[i][col] !== 0 && (k === 0 || col !== up)).map((col) => col - total);
-      const merges = joined.length > 0 || up === down;
-      ways[i][up] = (ways[i][up] + count) | 0;
-      ways[i][down] = (ways[i][down] + count) | 0;
-      grid.set(i, up, ways[i][up]).set(i, down, ways[i][down]);
-      if (budget > 0) {
-        budget--;
-        grid.mark(i - 1, sum + total, 'compare').mark(i, up, 'active').mark(i, down, 'active');
-        const insight: boolean = !labelled && merges && num > 0;
-        labelled ||= insight;
-        const who = count === 1 ? '1 sign pattern reaches' : `${count} sign patterns reach`;
-        const them = count === 1 ? 'it' : 'them';
-        const note =
-          num === 0
-            ? `${who} ${signed(sum)}. +0 and −0 are different choices that land on the same sum, so the count doubles to ${ways[i][up]}.`
-            : merges
-              ? `${who} ${signed(sum)}; ±${num} sends ${them} to ${signed(sum + num)} and ${signed(sum - num)}. ${joined.map(signed).join(' and ')} already had patterns that got there differently, so the counts add up.`
-              : `${who} ${signed(sum)}. Writing +${num} sends ${them} to ${signed(sum + num)}, writing −${num} sends ${them} to ${signed(sum - num)}.`;
-        yield v.frame(20, note, insight ? 'insight' : undefined);
-      }
-    }
+  if ((total + target) % 2 !== 0) {
+    vars.mark('total', 'bad').mark('target', 'bad');
+    yield v.frame(
+      8,
+      `Adding the two equations gives 2·P = total + target = ${total + target}, which is odd, so no group of whole numbers can have that sum: 0 ways.`,
+    );
+    return 0;
   }
 
-  const answer = ways[n][target + total];
-  arr.pointer('i', null);
-  grid.keep(n, target + total, answer === 0 ? 'bad' : 'found');
+  const goal = (total + target) / 2;
+  vars.set('goal', goal).mark('goal', 'active');
   yield v.frame(
-    24,
-    answer === 0
-      ? `No sign assignment ends on ${target}: the last row has no count in that column, so the answer is 0.`
-      : `After every number has a sign, ${answer === 1 ? '1 sign pattern ends' : `${answer} sign patterns end`} exactly on the target ${target}.`,
+    10,
+    `2·P = ${total} + ${target}, so P = goal = ${goal}. Each subset of nums that adds up to ${goal} is exactly one sign pattern: its numbers get +, the rest get −. Count those subsets.`,
+  );
+
+  const ways = new Array<number>(goal + 1).fill(0);
+  const row = v.array('ways[s]  (subsets of the numbers so far with sum s)', ways);
+  ways[0] = 1;
+  row.set(0, 1).mark(0, 'active');
+  yield v.frame(12, `Before any number is considered, only the empty subset exists, with sum 0: ways[0] = 1. Sums above ${goal} can never help, so the row stops at ${goal}.`);
+
+  let budget = FRAME_BUDGET;
+  const live = () => budget-- > 0;
+  let labelled = false;
+  let explained = false;
+  for (let i = 0; i < nums.length; i++) {
+    const num = nums[i];
+    if (live()) {
+      arr.pointer('i', i).mark(i, 'active');
+      if (i > 0) arr.keep(i - 1, 'done');
+      vars.set('num', num).set('sum', '');
+      yield v.frame(
+        13,
+        num > goal
+          ? `${num} is larger than ${goal}, so no subset with sum up to ${goal} can contain it: it always gets a − sign, and the row stays as it is.`
+          : num === 0
+            ? `${num} can join any subset without changing its sum, so every count doubles: +0 and −0 are two different assignments.`
+            : `Let ${num} join. Sweep the sums downward${goal > num ? ` from ${goal} to ${num}` : ''}, so ways[sum − ${num}] still counts subsets without this ${num} when it is read.`,
+      );
+    }
+    for (let sum = goal; sum >= num; sum--) {
+      const before = ways[sum];
+      const add = ways[sum - num];
+      ways[sum] = (before + add) | 0;
+      row.set(sum, ways[sum]);
+      if (!live()) continue;
+      row.pointer('sum', sum).mark(sum, 'active').mark(sum - num, 'compare');
+      vars.set('sum', sum);
+      const insight: boolean = !labelled && before > 0 && add > 0 && num > 0;
+      labelled ||= insight;
+      let note: string;
+      if (num === 0) {
+        note = `ways[${sum}] = ${before}: leave the 0 out, or put it in, which keeps the sum at ${sum}. ${before} + ${add} = ${ways[sum]}.`;
+      } else if (add === 0) {
+        note = `No subset of the earlier numbers has sum ${sum - num}, so adding ${num} can't reach ${sum}: ways[${sum}] stays ${before}.`;
+      } else if (explained && !insight) {
+        note = `ways[${sum}] = ${before} (without ${num}) + ways[${sum - num}] = ${add} (with ${num}) = ${ways[sum]}.`;
+      } else {
+        note = `Without this ${num}, ways[${sum}] = ${before}: that many subsets already reach ${sum}. With it, every subset counted in ways[${sum - num}] = ${add} gains ${num} and reaches ${sum}. ${before} + ${add} = ${ways[sum]}.`;
+        explained = true;
+      }
+      yield v.frame(15, note, insight ? 'insight' : undefined);
+    }
+    row.pointer('sum', null);
+  }
+
+  const answer = ways[goal];
+  arr.pointer('i', null);
+  if (nums.length > 0) arr.keep(nums.length - 1, 'done');
+  row.pointer('sum', null).keep(goal, answer === 0 ? 'bad' : 'found');
+  yield v.frame(
+    18,
+    `${budget < 0 ? 'The animation skipped the later updates. ' : ''}${answer === 0 ? `No subset adds up to ${goal}, so no sign pattern evaluates to ${target}: 0.` : `${answer} subset${answer === 1 ? ' adds' : 's add'} up to ${goal}, so ${answer} sign pattern${answer === 1 ? '' : 's'} evaluate${answer === 1 ? 's' : ''} to ${target}.`} The row kept ${goal + 1} counts; the running-sum table keeps ${(nums.length + 1) * (2 * total + 1)}.`,
   );
   return answer;
 };

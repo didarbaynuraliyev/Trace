@@ -9,5 +9,35 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Greedy: farthest reach",
+    "why": "One forward pass that keeps a single number, reach: O(n) time and O(1) space. Backtracking explores every route and blows up exponentially, and marking every landing spot costs about 1.5·10¹⁰ writes on the stress test; both time out. Scanning from the end with a moving goal ties at O(n) and O(1), but it always reads the whole array, while the forward scan returns false at the first gap, and its reach is what Jump Game II grows into BFS windows."
+  },
+  "approaches": [
+    {
+      "id": "backtracking",
+      "title": "Backtracking: try every jump",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "It follows one route at a time and forgets which indices are dead ends. On the stress test every index can reach the 0 just before the end, so it tries more than 2¹⁰⁰⁰⁰⁰ routes into it, where the greedy scan looks at each index once."
+    },
+    {
+      "id": "reachable-marks",
+      "title": "Mark every landing spot",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Each reachable index writes a flag for every spot it can land on, even where earlier indices already wrote one: about 1.5·10¹⁰ writes on the stress test, where the greedy scan updates one number per index."
+    },
+    {
+      "id": "greedy-from-end",
+      "title": "Greedy from the end: move the goal left",
+      "time": "O(n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "A tie at O(n) time and O(1) space. But it always scans the whole array, while the forward scan stops at the first index it can't reach, and the forward reach carries straight over to Jump Game II."
+    }
+  ]
 }

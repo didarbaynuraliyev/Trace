@@ -5,15 +5,15 @@
   },
   {
     "title": "Skip it or use it",
-    "body": "Watch the table fill row by row. Stop on the second `a` of \"banana\", where both choices count.",
+    "body": "Watch one row of counts take in the letters of `s` one by one. Stop on the second `a` of \"banana\", where both choices count.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "When s[i-1] equals t[j-1], ways[i][j] = ways[i-1][j] (skip the letter) + ways[i-1][j-1] (use it). Otherwise only the skip option exists."
+      "caption": "When s[i] equals t[j − 1], ways[j] gains ways[j − 1]: ways[j] still counts the ways that skip this letter, and ways[j − 1] counts the ways to spell the shorter prefix before it, which this letter then finishes. Right to left keeps ways[j − 1] at its old value until ways[j] has read it."
     }
   },
   {
     "title": "The approach",
-    "body": "- `ways[i][j]` = number of ways the first `i` letters of `s` spell the first `j` letters of `t`.\n- `ways[i][0] = 1` (spell the empty string by picking nothing), and `ways[0][j] = 0` for `j > 0`.\n- `ways[i][j] = ways[i-1][j]`, plus `ways[i-1][j-1]` when `s[i-1] == t[j-1]`.\n- The answer is `ways[m][n]`. Only the previous row is ever read, so one array of length `n + 1` filled from right to left is enough.\n\nTarget: **O(m · n)** time, **O(n)** space with the one-row version."
+    "body": "- `ways[j]` = number of ways the letters of `s` read so far spell the first `j` letters of `t`. Start with `ways[0] = 1` (pick nothing) and the rest 0.\n- For each letter of `s`, go `j` from `n` **down** to 1: if the letter equals `t[j-1]`, `ways[j] += ways[j-1]` (skip it, or use it as the last letter).\n- Right to left matters: `ways[j-1]` must still be the count from before this letter.\n- Return `ways[n]`. This is the 2-D table `ways[i][j] = ways[i-1][j] + ways[i-1][j-1]` (on a match) kept in a single row.\n\nTarget: **O(m · n)** time, **O(n)** space."
   }
 ]

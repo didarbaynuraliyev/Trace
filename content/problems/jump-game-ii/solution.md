@@ -4,10 +4,6 @@ Treat indices as nodes of a graph, with an edge from `i` to every index `i + 1 �
 
 Here the levels have a special shape. A jump may be shorter than the maximum, so everything reachable within `k` jumps is a block starting at index 0. That makes each level a **contiguous window** `left..right`, sitting right after the previous one. A window is described by two numbers, so the BFS needs no queue and no visited array.
 
-## Brute force
-
-Let `dp[j]` be the fewest jumps to reach `j`. For each `j`, look at every earlier `i` with `i + nums[i] ≥ j` and take `dp[i] + 1`. That is **O(n²)** time and O(n) space, too slow for `n = 2·10⁵`. Pushing every landing spot into a BFS queue has the same problem when jumps are long.
-
 ## BFS by windows
 
 1. Start with the window `left = right = 0` and `jumps = 0`.

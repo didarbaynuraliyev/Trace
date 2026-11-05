@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "BFS by windows",
+    "why": "The windows don't overlap, so every index is scanned exactly once: O(n) time with four integers. The look-back DP checks all n(n − 1)/2 pairs, about 2·10¹⁰ at n = 2·10⁵, and a BFS with a queue rescans spots it has already seen, about 10¹⁰ checks when jumps are long; both time out."
+  },
+  "approaches": [
+    {
+      "id": "quadratic-dp",
+      "title": "DP: look back at every earlier index",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "For every j it checks all earlier i, n(n − 1)/2 checks in total: about 2·10¹⁰ at n = 2·10⁵, even when every jump is 1 or 2. The window scan reads each index once."
+    },
+    {
+      "id": "bfs-queue",
+      "title": "BFS with a queue and a seen array",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "It finds the right levels, but every index taken from the queue scans its whole jump range, mostly spots already seen: about 10¹⁰ checks when jumps are 5·10⁴ to 10⁵ long. The best approach starts each scan where the last window ended and needs no queue."
+    }
+  ]
 }

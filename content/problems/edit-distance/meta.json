@@ -1,6 +1,6 @@
 {
-  "pattern": "2-D DP over prefixes: replace, delete or insert",
-  "complexity": { "time": "O(m · n)", "space": "O(m · n)" },
+  "pattern": "DP over prefixes in one rolling row: replace, delete or insert",
+  "complexity": { "time": "O(m · n)", "space": "O(min(m, n))" },
   "signature": {
     "method": "minDistance",
     "params": [
@@ -10,5 +10,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up DP with one rolling row",
+    "why": "It fills the same (m + 1) · (n + 1) cells as the 2-D table in the same O(m · n) time, but each cell reads only the row above and the cell to its left, so one row over the shorter word plus a saved diagonal, at most 501 numbers, is enough. Plain recursion times out; the memo and the full table are accepted but keep all 501 × 501 cells, and the memo also nests up to m + n = 1000 calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion on the last letters",
+      "time": "O(3^(m+n))",
+      "space": "O(m + n)",
+      "tle": true,
+      "verdict": "Every mismatch branches three ways and the branches overlap almost completely. Two 500-letter words with no letter in common need about 2.3·10³⁸¹ calls, and the random 500-letter stress words still need more than 10²⁹⁰."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(m · n)",
+      "space": "O(m · n)",
+      "tle": false,
+      "verdict": "Accepted, because each (i, j) pair is solved once. But it keeps a 501 × 501 memo, makes a function call per cell, and nests up to m + n = 1000 calls deep."
+    },
+    {
+      "id": "dp-table",
+      "title": "Bottom-up 2-D table",
+      "time": "O(m · n)",
+      "space": "O(m · n)",
+      "tle": false,
+      "verdict": "Accepted with the same time and the clearest picture, but it keeps all (m + 1) · (n + 1) cells, about 2.5·10⁵, when each row only ever reads the row right above it."
+    }
+  ]
 }

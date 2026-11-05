@@ -1,6 +1,6 @@
 {
-  "pattern": "Unbounded knapsack DP: coins in a fixed order count combinations",
-  "complexity": { "time": "O(n·amount)", "space": "O(n·amount)" },
+  "pattern": "Unbounded knapsack DP in one row: coins in the outer loop count combinations",
+  "complexity": { "time": "O(n·amount)", "space": "O(amount)" },
   "signature": {
     "method": "change",
     "params": [
@@ -10,5 +10,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One rolling row, coins in the outer loop",
+    "why": "It fills the same n·amount cells as the 2-D table in the same O(n·amount) time, but each cell reads only the row above at the same amount and its own row further left, so one array of amount + 1 counts replaces all (n + 1)·(amount + 1), about 1.5·10⁶ at the limits. Plain recursion times out; the memo and the full table are accepted but store the whole table, and the memo also nests up to amount + 1 calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: skip a coin or use it again",
+      "time": "O(2^(n + amount))",
+      "space": "O(n + amount)",
+      "tle": true,
+      "verdict": "Nothing is remembered, so every path that reaches the same (coin, leftover) pair solves it again. The first stress test (300 even coins, the odd amount 4999, answer 0) needs about 2·10²³ calls."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(n·amount)",
+      "space": "O(n·amount)",
+      "tle": false,
+      "verdict": "Accepted, because each (i, left) pair is solved once: about 1.1·10⁶ calls on that stress test. But it keeps an n × (amount + 1) memo, about 1.5·10⁶ ints at the limits, and nests up to amount + 1 calls deep (5001 with a coin of 1)."
+    },
+    {
+      "id": "dp-table",
+      "title": "Bottom-up 2-D table",
+      "time": "O(n·amount)",
+      "space": "O(n·amount)",
+      "tle": false,
+      "verdict": "Accepted with the same additions as the best approach and no recursion, but it keeps all (n + 1)·(amount + 1) cells, about 1.5·10⁶ at the limits, although a row only reads the row above it and itself."
+    }
+  ]
 }

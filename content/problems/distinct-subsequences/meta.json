@@ -1,6 +1,6 @@
 {
-  "pattern": "2-D DP over prefixes: skip the character or use it",
-  "complexity": { "time": "O(m · n)", "space": "O(m · n)" },
+  "pattern": "DP over prefixes in one row: skip the letter or use it, right to left",
+  "complexity": { "time": "O(m · n)", "space": "O(n)" },
   "signature": {
     "method": "numDistinct",
     "params": [
@@ -10,5 +10,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One rolling row, filled right to left",
+    "why": "It fills the same m · n cells as the 2-D table in the same O(m · n) time, but row i reads only row i − 1, so one array of n + 1 counts, updated from right to left, replaces all (m + 1) · (n + 1), about 10⁶ at the limits. Plain recursion times out; the memo and the full table are accepted but keep about 10⁶ cells, and the memo always nests m + 1 calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: skip the letter or use it",
+      "time": "O(2^m)",
+      "space": "O(m)",
+      "tle": true,
+      "verdict": "Every matching letter splits the search, and the same (i, j) pairs are solved again and again. On the first stress test, t's 12 a's can be picked from 612 a's in s, but only 2 ways survive to the end: about 3.5·10²⁶ calls."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(m · n)",
+      "space": "O(m · n)",
+      "tle": false,
+      "verdict": "Accepted, because each (i, j) pair is solved once. But it keeps an m × n memo, about 10⁶ ints at the limits, and its first descent skips letter after letter, so the calls always go m + 1 deep (1001 here)."
+    },
+    {
+      "id": "dp-table",
+      "title": "Bottom-up 2-D table",
+      "time": "O(m · n)",
+      "space": "O(m · n)",
+      "tle": false,
+      "verdict": "Accepted with no recursion, but it keeps all (m + 1) · (n + 1) cells, about 10⁶ at the limits, although each row only reads the row above it."
+    }
+  ]
 }

@@ -2,57 +2,31 @@
 
 Build `s3` letter by letter. Each next letter must be the next unused letter of `s1` or the next unused letter of `s2`. When both match, a greedy choice can fail: for `s1 = "aab"`, `s2 = "axy"`, `s3 = "aaxaby"`, taking both leading `a`s from `s1` leaves `b` and `axy` against `xaby`, which is stuck.
 
-The key observation: if you have used `i` letters of `s1` and `j` letters of `s2`, you have matched exactly the first `i + j` letters of `s3`. So the pair `(i, j)` describes the situation completely, and there are only `(m + 1)·(n + 1)` such pairs.
+The key observation: if you have used `i` letters of `s1` and `j` letters of `s2`, you have matched exactly the first `i + j` letters of `s3`. So the pair `(i, j)` describes the situation completely, and there are only `(m + 1)·(n + 1)` such pairs. Put them in a table: `dp[i][j]` is true when the first `i` letters of `s1` and the first `j` letters of `s2` can be merged into the first `i + j` letters of `s3`. The last of those letters, `s3[i + j − 1]`, came either from `s1` (then the cell above, `dp[i − 1][j]`, must be true) or from `s2` (then the cell to the left, `dp[i][j − 1]`, must be true).
 
-## Brute force: plain recursion
+## Bottom-up DP with one rolling row
 
-```java
-boolean can(String s1, String s2, String s3, int i, int j) {
-    if (i == s1.length() && j == s2.length()) return true;
-    int k = i + j;
-    if (i < s1.length() && s1.charAt(i) == s3.charAt(k) && can(s1, s2, s3, i + 1, j)) return true;
-    return j < s2.length() && s2.charAt(j) == s3.charAt(k) && can(s1, s2, s3, i, j + 1);
-}
-```
+Each cell reads only the cell above and the cell to its left. So filling the table row by row needs just one array, overwritten from left to right:
 
-(after checking that the lengths add up). When many letters match on both sides, this explores every interleaving. With `s1 = s2 = "aaa…a"` (100 each) and `s3 = "aaa…ab"`, that is `C(200, 100)` paths: **exponential** time.
+1. If `s2` is longer than `s1`, swap them. Which string is called `s1` doesn't change the answer, and the row should run over the shorter one.
+2. If `m + n != s3.length()`, return `false`.
+3. Make `dp` with `n + 1` cells and set `dp[0] = true`: using nothing builds the empty prefix.
+4. For each row `i = 0..m` and each `j = 0..n`, except `(0, 0)`:
+   - `fromS1 = i > 0 && dp[j] && s1[i − 1] == s3[i + j − 1]`. Before the overwrite, `dp[j]` still holds the row above.
+   - `fromS2 = j > 0 && dp[j − 1] && s2[j − 1] == s3[i + j − 1]`. `dp[j − 1]` is already the new row: the cell to the left.
+   - `dp[j] = fromS1 || fromS2`.
+5. Return `dp[n]`.
 
-## Memoization
-
-`can(i, j)` depends only on `i` and `j`, because `k = i + j` is fixed by them. Remember each result once it is known, and every pair is solved once: **O(m·n)** time and space.
-
-## Bottom-up table
-
-`dp[i][j]` = the first `i` letters of `s1` and the first `j` letters of `s2` can be merged into the first `i + j` letters of `s3`.
-
-1. If `m + n != s3.length()`, return `false`.
-2. `dp[0][0] = true`.
-3. For every cell, the last letter `s3[i + j − 1]` came from one of the two strings:
-   - from `s1`: `dp[i − 1][j]` is true and `s1[i − 1] == s3[i + j − 1]`;
-   - from `s2`: `dp[i][j − 1]` is true and `s2[j − 1] == s3[i + j − 1]`.
-4. Return `dp[m][n]`.
-
-Fill row by row so that the cell above and the cell to the left are ready. A `true` cell is a reachable state; the answer is whether the bottom-right corner is reachable by right and down steps, where a down step uses a letter of `s1` and a right step a letter of `s2`.
-
-## Space optimization: one row
-
-Row `i` reads only row `i − 1` (same column) and itself (one to the left). Keep one boolean array of length `n + 1` and update it in place, left to right:
-
-```java
-dp[j] = (i > 0 && dp[j] && s1.charAt(i - 1) == s3.charAt(i + j - 1))
-     || (j > 0 && dp[j - 1] && s2.charAt(j - 1) == s3.charAt(i + j - 1));
-```
-
-Before the update `dp[j]` still holds the value from the row above. That is **O(n)** extra space, and choosing `s2` as the shorter string gives **O(min(m, n))**.
+In the first example, the cell for one letter of each string is true two ways: `"aa"` is the `a` of `s1` then the `a` of `s2`, or the other way round. The row keeps both possibilities alive instead of committing to one, which is exactly what greedy can't do.
 
 ## Complexity
 
 - **Time:** O(m·n). Every cell does two constant-time checks.
-- **Space:** O(m·n) for the table, O(n) with a single row.
+- **Space:** O(min(m, n)). One row over the shorter string, at most 101 booleans.
 
 ## Pitfalls
 
 - **Length check first:** without it, `s3.charAt(i + j - 1)` can go out of bounds or an answer with leftover letters can look valid.
 - **Use OR, not overwrite:** a cell is true if *either* source works. Assigning the second check's result directly would erase a `true` from the first.
 - **Index of the letter:** cell `(i, j)` checks `s3[i + j − 1]`, the last letter of the prefix, not `s3[i + j]`.
-- **Greedy fails:** preferring `s1` whenever it matches breaks on inputs like the first example. Both options must stay open.
+- **Overwrite column 0 too:** in row `i`, `dp[0]` must turn false as soon as `s1[i − 1]` stops matching `s3[i − 1]`. Skipping it leaves a stale `true` from the row above.

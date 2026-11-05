@@ -1,6 +1,6 @@
 {
-  "pattern": "2-D DP over two prefixes: the next letter of s3 comes from s1 or from s2",
-  "complexity": { "time": "O(m·n)", "space": "O(m·n)" },
+  "pattern": "2-D DP over two prefixes in one rolling row: the next letter of s3 comes from s1 or from s2",
+  "complexity": { "time": "O(m·n)", "space": "O(min(m, n))" },
   "signature": {
     "method": "isInterleave",
     "params": [
@@ -11,5 +11,35 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up DP with one rolling row",
+    "why": "It fills the same (m + 1)·(n + 1) cells as the 2-D table in the same O(m·n) time, but each cell reads only the cell above and the cell to its left, so one row over the shorter string, at most 101 booleans, is enough. Plain recursion times out; the memo and the full table are accepted but keep every cell, and the memo also nests up to m + n = 200 calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion: take from s1, else s2",
+      "time": "O(2^(m+n))",
+      "space": "O(m + n)",
+      "tle": true,
+      "verdict": "When both strings offer the same letter it tries both, and nothing is remembered. On the first stress test (s1 = s2 = 100 a's, s3 = 199 a's and a b) every split of the a's is tried before the b rejects it: about 2.7·10⁵⁹ calls."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(m·n)",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "Accepted, because each (i, j) pair is solved once. But it keeps a 101 × 101 memo of Boolean objects and nests up to m + n = 200 calls deep, where one row of booleans would do."
+    },
+    {
+      "id": "dp-table",
+      "title": "Bottom-up 2-D table",
+      "time": "O(m·n)",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "Accepted with the same time and the clearest picture, but it keeps all (m + 1)·(n + 1) cells, about 10⁴, when each row only ever reads the row right above it."
+    }
+  ]
 }

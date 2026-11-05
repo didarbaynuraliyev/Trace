@@ -1,113 +1,116 @@
 import type { TraceFn } from '@viz';
 
-const LIMIT = 1500;
+const FRAME_BUDGET = 1500;
 
-function script(dist: number[][], word1: string, word2: string): { cells: [number, number][]; edits: string[] } {
-  const cells: [number, number][] = [];
-  const edits: string[] = [];
-  let i = word1.length;
-  let j = word2.length;
-  cells.push([i, j]);
-  while (i > 0 || j > 0) {
-    if (i > 0 && j > 0 && word1[i - 1] === word2[j - 1]) {
-      i--;
-      j--;
-    } else if (i > 0 && dist[i][j] === dist[i - 1][j] + 1) {
-      edits.push(`delete '${word1[i - 1]}'`);
-      i--;
-    } else if (j > 0 && dist[i][j] === dist[i][j - 1] + 1) {
-      edits.push(`insert '${word2[j - 1]}'`);
-      j--;
-    } else {
-      edits.push(`replace '${word1[i - 1]}' with '${word2[j - 1]}'`);
-      i--;
-      j--;
-    }
-    cells.push([i, j]);
-  }
-  return { cells, edits: edits.reverse() };
-}
+const quote = (w: string) => (w.length <= 24 ? `"${w}"` : `the first ${w.length} letters`);
 
 const trace: TraceFn<{ word1: string; word2: string }> = function* ({ word1, word2 }, v) {
-  const m = word1.length;
-  const n = word2.length;
   const a = v.array('word1', word1.split(''), { style: 'chars' });
   const b = v.array('word2', word2.split(''), { style: 'chars' });
-  const dist: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
-  const grid = v.grid(
-    'dist[i][j]  (first i letters of word1 → first j letters of word2)',
-    Array.from({ length: m + 1 }, () => new Array<string | number>(n + 1).fill('')),
-    { rowLabels: ['∅', ...word1.split('')], colLabels: ['∅', ...word2.split('')] },
-  );
-  let frames = 0;
-  const frame = (line: number, note: string, label?: string) => {
-    frames++;
-    return v.frame(line, note, label);
-  };
+  let budget = FRAME_BUDGET;
+  const live = () => budget-- > 0;
 
-  yield frame(5, 'dist[i][j] will be the fewest edits that turn the first i letters of word1 into the first j letters of word2.');
-  for (let i = 0; i <= m; i++) {
-    dist[i][0] = i;
-    grid.set(i, 0, i).mark(i, 0, 'active');
+  if (word2.length > word1.length) {
+    yield v.frame(
+      4,
+      `word2 is the longer word, so call again with the two swapped. The answer is the same both ways (every insert becomes a delete and back), and the row will get one cell per letter of the shorter word.`,
+    );
+    [word1, word2] = [word2, word1];
+    a.setAll(word1.split(''));
+    b.setAll(word2.split(''));
   }
-  yield frame(7, 'Column ∅: turning i letters into the empty string takes exactly i deletions.');
-  for (let j = 0; j <= n; j++) {
-    dist[0][j] = j;
-    grid.set(0, j, j).mark(0, j, 'active');
-  }
-  yield frame(10, 'Row ∅: building j letters out of nothing takes exactly j insertions.');
+  const m = word1.length;
+  const n = word2.length;
+  const dist = Array.from({ length: n + 1 }, (_, j) => j);
+  const row = v.grid('dist  (dist[j]: fewest edits from the word1 letters read so far to the first j of word2)', [dist.map((x): number | string => x)], {
+    rowLabels: ['dist'],
+    colLabels: ['∅', ...word2.split('')],
+  });
+  const vars = v.vars();
+  for (let j = 0; j <= n; j++) row.mark(0, j, 'active');
+  vars.set('i', 0);
+  yield v.frame(
+    10,
+    `One row of ${n + 1} number${n === 0 ? '' : 's'} instead of a ${m + 1} × ${n + 1} table. Row 0 uses no letter of word1, so building j letters of word2 takes exactly j insertions.`,
+  );
 
   let labelled = false;
+  let explainedMatch = false;
+  let explainedMiss = false;
   for (let i = 1; i <= m; i++) {
-    for (let j = 1; j <= n; j++) {
-      const x = word1[i - 1];
-      const y = word2[j - 1];
-      const show = frames < LIMIT;
-      if (x === y) {
-        dist[i][j] = dist[i - 1][j - 1];
-        grid.set(i, j, dist[i][j]);
-        if (!show) continue;
-        grid.mark(i, j, 'active').mark(i - 1, j - 1, 'compare');
-        a.pointer('i-1', i - 1).mark(i - 1, 'found');
-        b.pointer('j-1', j - 1).mark(j - 1, 'found');
-        yield frame(
-          15,
-          `Both prefixes end in '${x}', so keep that letter for free and solve the rest: dist[${i}][${j}] = dist[${i - 1}][${j - 1}] = ${dist[i][j]}.`,
-        );
-        continue;
-      }
-      const replace = dist[i - 1][j - 1];
-      const remove = dist[i - 1][j];
-      const insert = dist[i][j - 1];
-      dist[i][j] = 1 + Math.min(replace, Math.min(remove, insert));
-      grid.set(i, j, dist[i][j]);
-      if (!show) continue;
-      grid.mark(i, j, 'active').mark(i - 1, j - 1, 'compare').mark(i - 1, j, 'compare').mark(i, j - 1, 'compare');
+    let diagonal = dist[0];
+    dist[0] = i;
+    const x = word1[i - 1];
+    row.set(0, 0, i);
+    vars.set('i', i).set('diagonal', diagonal).set('above', '—');
+    if (live()) {
       a.pointer('i-1', i - 1).mark(i - 1, 'active');
-      b.pointer('j-1', j - 1).mark(j - 1, 'active');
-      const insight: boolean = !labelled && i >= 2 && j >= 2;
-      labelled ||= insight;
-      const best = replace <= remove && replace <= insert ? 'replace' : remove <= insert ? 'delete' : 'insert';
-      yield frame(
-        20,
-        `'${x}' ≠ '${y}', so one edit must fix the end. Replace '${x}' with '${y}': 1 + dist[${i - 1}][${j - 1}] = ${1 + replace}. Delete '${x}': 1 + dist[${i - 1}][${j}] = ${1 + remove}. Insert '${y}': 1 + dist[${i}][${j - 1}] = ${1 + insert}. Cheapest is ${best}: ${dist[i][j]}.`,
-        insight ? 'insight' : undefined,
+      b.pointer('j-1', null);
+      row.mark(0, 0, 'active');
+      vars.mark('diagonal', 'active');
+      yield v.frame(
+        14,
+        i === 1
+          ? `Add '${x}', the first letter of word1. The row still holds row 0. Save the old dist[0] = ${diagonal} as diagonal, then set dist[0] = ${i}: turning ${i} letter into nothing takes ${i} deletion.`
+          : `Add '${x}'. The row still holds the answers for ${quote(word1.slice(0, i - 1))}. Save the old dist[0] = ${diagonal} as diagonal, then set dist[0] = ${i}: ${i} deletions.`,
       );
+    }
+
+    for (let j = 1; j <= n; j++) {
+      const y = word2[j - 1];
+      const above = dist[j];
+      const left = dist[j - 1];
+      vars.set('above', above).set('diagonal', diagonal);
+      if (x === y) {
+        dist[j] = diagonal;
+        row.set(0, j, dist[j]);
+        if (live()) {
+          a.pointer('i-1', i - 1).mark(i - 1, 'found');
+          b.pointer('j-1', j - 1).mark(j - 1, 'found');
+          row.mark(0, j, 'active');
+          vars.mark('diagonal', 'found');
+          yield v.frame(
+            18,
+            explainedMatch
+              ? `'${x}' = '${y}': keep it for free, dist[${j}] = diagonal = ${dist[j]}.`
+              : `Both prefixes end in '${x}', so keep that letter for free and solve the rest: dist[${j}] = diagonal = ${dist[j]}, the old dist[${j - 1}] saved before it was overwritten.`,
+          );
+          explainedMatch = true;
+        }
+      } else {
+        dist[j] = 1 + Math.min(diagonal, Math.min(above, left));
+        row.set(0, j, dist[j]);
+        if (live()) {
+          a.pointer('i-1', i - 1).mark(i - 1, 'active');
+          b.pointer('j-1', j - 1).mark(j - 1, 'active');
+          row.mark(0, j, 'active').mark(0, j - 1, 'compare');
+          vars.mark('diagonal', 'compare').mark('above', 'compare');
+          const insight: boolean = !labelled && i >= 2 && j >= 2;
+          labelled ||= insight;
+          const best = diagonal <= above && diagonal <= left ? 'replace' : above <= left ? 'delete' : 'insert';
+          yield v.frame(
+            20,
+            explainedMiss && !insight
+              ? `'${x}' ≠ '${y}': 1 + min(replace ${diagonal}, delete ${above}, insert ${left}) = ${dist[j]}.`
+              : `'${x}' ≠ '${y}', so one edit must fix the end. Replace: 1 + diagonal = ${1 + diagonal}. Delete '${x}': 1 + above (the old dist[${j}]) = ${1 + above}. Insert '${y}': 1 + left (the new dist[${j - 1}]) = ${1 + left}. Cheapest is ${best}: ${dist[j]}.`,
+            insight ? 'insight' : undefined,
+          );
+          explainedMiss = true;
+        }
+      }
+      diagonal = above;
     }
   }
 
   a.pointer('i-1', null);
   b.pointer('j-1', null);
-  const { cells, edits } = script(dist, word1, word2);
-  for (const [i, j] of cells) grid.keep(i, j, 'found');
-  const skipped = frames >= LIMIT ? 'The animation skipped the later cells. ' : '';
-  const how = edits.length === 0
-    ? 'The words are already equal.'
-    : edits.length <= 5
-      ? `Walking back through the table gives one cheapest plan: ${edits.join(', ')}.`
-      : 'The highlighted cells trace one cheapest plan back to the top-left corner.';
-  yield v.frame(24, `${skipped}dist[${m}][${n}] = ${dist[m][n]}. ${how}`);
-  return dist[m][n];
+  row.keep(0, n, 'found').mark(0, n, 'active');
+  const skipped = budget < 0 ? 'The animation skipped the later cells. ' : '';
+  yield v.frame(
+    25,
+    `${skipped}dist[${n}] = ${dist[n]} after the last row: that many edits turn word1 into word2.${m > 0 ? ` The table would have had ${(m + 1) * (n + 1)} cells; the row kept ${n + 1}.` : ''}`,
+  );
+  return dist[n];
 };
 
 export default trace;

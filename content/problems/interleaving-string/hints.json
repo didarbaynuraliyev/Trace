@@ -5,15 +5,15 @@
   },
   {
     "title": "Track how many letters came from each string",
-    "body": "Watch the table until one cell can be reached in two different ways.",
+    "body": "Watch the row until one cell can be reached in two different ways.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "After using i letters of s1 and j letters of s2, exactly i + j letters of s3 are matched, so the pair (i, j) is the whole state. The next letter s3[i+j-1] arrived either from s1 (the cell above) or from s2 (the cell to the left)."
+      "caption": "After using i letters of s1 and j letters of s2, exactly i + j letters of s3 are matched, so the pair (i, j) is the whole state. The next letter s3[i+j-1] arrived either from s1 (the cell above, which dp[j] still holds until it is overwritten) or from s2 (the cell to the left, dp[j-1], already in the new row)."
     }
   },
   {
     "title": "The approach",
-    "body": "- If `s1.length + s2.length != s3.length`, return `false`.\n- `dp[i][j]` = the first `i` letters of `s1` and the first `j` of `s2` can form the first `i + j` of `s3`. `dp[0][0] = true`.\n- `dp[i][j]` is true if `dp[i-1][j]` is true and `s1[i-1] == s3[i+j-1]`, **or** `dp[i][j-1]` is true and `s2[j-1] == s3[i+j-1]`.\n- Return `dp[m][n]`.\n\nTarget: **O(m·n)** time, and **O(n)** space with a single row."
+    "body": "- If `s1.length + s2.length != s3.length`, return `false`.\n- Picture a table: `dp[i][j]` = the first `i` letters of `s1` and the first `j` of `s2` can form the first `i + j` of `s3`, with `dp[0][0] = true`. It is true if `dp[i-1][j]` is true and `s1[i-1] == s3[i+j-1]`, **or** `dp[i][j-1]` is true and `s2[j-1] == s3[i+j-1]`.\n- Each row reads only the row above, so keep one array of `n + 1` booleans over the shorter string and overwrite it left to right: before the overwrite `dp[j]` is the cell above, and `dp[j-1]` is already the new cell to the left.\n- Return `dp[n]`.\n\nTarget: **O(m·n)** time, **O(min(m, n))** space."
   }
 ]

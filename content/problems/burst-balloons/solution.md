@@ -10,24 +10,16 @@ Before that, `k` stood in the middle the whole time, so it separated the range i
 
 If you split at the balloon that bursts **first**, its two neighbours become adjacent right after. A later burst on the left side may then pay with a balloon from the right side. The two halves are no longer independent, and the subproblem would have to remember which balloons are still alive, which means exponentially many states. Choosing the last balloon keeps both walls of every subrange fixed, so a range is fully described by `(left, right)`.
 
-## Brute force: try every order, O(n!)
-
-Recursively try every balloon as the next one to burst, remove it, and recurse on the remaining list. That is `n · (n − 1) · …` orders, already about 3.6 million for `n = 10` and hopeless for `n = 300`. Memoizing on the set of remaining balloons doesn't save it, because there are `2ⁿ` sets.
-
-## Memoization on ranges: O(n³)
-
-Write `solve(left, right)` = most coins from bursting exactly `left..right`, with the outside neighbours still standing:
-
-```
-solve(left, right) = max over k in [left, right] of
-    vals[left-1]·vals[k]·vals[right+1] + solve(left, k-1) + solve(k+1, right)
-```
-
-with `solve(left, right) = 0` when `left > right`. There are O(n²) ranges and each tries O(n) choices of `k`. Caching each range's answer gives O(n³).
-
 ## Bottom-up interval table
 
-A range only needs strictly shorter ranges, so fill `best[left][right]` by increasing length:
+Let `best[left][right]` be the most coins from bursting exactly `left..right` while the outside neighbours are still standing:
+
+```
+best[left][right] = max over last in [left, right] of
+    vals[left-1]·vals[last]·vals[right+1] + best[left][last-1] + best[last+1][right]
+```
+
+An empty range is worth 0. There are O(n²) ranges and each tries O(n) last balloons, so solving each range once gives O(n³). A range only needs strictly shorter ranges, so fill the table by increasing length:
 
 1. For `len = 1..n`, for every `left` with `right = left + len - 1 ≤ n`:
 2. For every `last` in `[left, right]`, compute `vals[left-1]·vals[last]·vals[right+1] + best[left][last-1] + best[last+1][right]` and keep the maximum.

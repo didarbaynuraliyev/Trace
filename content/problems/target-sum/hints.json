@@ -1,19 +1,19 @@
 [
   {
-    "title": "Many patterns, few sums",
-    "body": "There are `2ⁿ` sign patterns, which is about 10¹² for 40 numbers. But the running sum after any prefix always lies between `−total` and `total`. If two different patterns of the first few numbers reach the same running sum, do you need to keep them apart?"
+    "title": "Plus group, minus group",
+    "body": "There are `2ⁿ` sign patterns, about 10¹² for 40 numbers, so don't list them. Every pattern splits the numbers into the ones with a `+` and the ones with a `−`. The two groups together add up to `total`, and the result is their difference. If you know `total` and `target`, what must the `+` group add up to?"
   },
   {
-    "title": "Count ways per running sum",
-    "body": "Watch each row spread out from the row above until two sign patterns land on the same sum.",
+    "title": "Count subsets per sum",
+    "body": "Once the `+` group's sum is fixed, count the subsets with that sum. Watch one row of counts take in the numbers one by one, until a sum is reached both with and without the current number.",
     "visual": {
       "example": 0,
       "until": "insight",
-      "caption": "Row i stores, for every running sum, how many sign patterns of the first i numbers reach it. Each count moves to sum + num and sum − num, and counts that land on the same sum are added together."
+      "caption": "ways[s] counts the subsets of the numbers so far with sum s. A new number either stays out (ways[s], unchanged) or joins a subset with sum s − num (ways[s − num]). Sweeping s downward keeps ways[s − num] from already including this number."
     }
   },
   {
     "title": "The approach",
-    "body": "- Let `total = sum(nums)`. If `|target| > total`, return 0.\n- `ways[i][s]` = number of sign patterns of the first `i` numbers with sum `s`, stored at column `s + total`. Start with `ways[0][0] = 1`.\n- For every non-zero `ways[i-1][s]`, add it to `ways[i][s + num]` and `ways[i][s - num]`.\n- Return `ways[n][target]`.\n\nAlternative: the positive part must sum to `(total + target) / 2`, so count subsets with that sum (0 if the parity is wrong).\n\nTarget: **O(n·total)** time, **O(total)** space with two rows."
+    "body": "- Let `total = sum(nums)`. The `+` group `P` and the `−` group `N` satisfy `P + N = total` and `P − N = target`, so `P = (total + target) / 2`.\n- If `|target| > total` or `total + target` is odd, return 0.\n- Count the subsets with sum `goal = P`: `ways[0] = 1`, then for each `num`, for `s` from `goal` **down** to `num`: `ways[s] += ways[s - num]`.\n- Return `ways[goal]`. A 0 doubles every count, which is right: `+0` and `−0` are different assignments.\n\nTarget: **O(n·total)** time, **O(total)** space."
   }
 ]
