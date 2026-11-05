@@ -7,10 +7,6 @@ Two observations make one pass enough:
 1. If the gains of all stations add up to a negative number, no start can work: the loop needs more fuel than exists.
 2. If a drive that starts at `a` runs dry while leaving station `b`, then **no station between `a` and `b` can be the start either**, so the next candidate is `b + 1`.
 
-## Brute force
-
-Try every station as the start and simulate the loop until the tank goes negative or the car returns. Each simulation is O(n), so the total is **O(n²)** time and O(1) space. On a road where every attempt gets almost all the way around before failing, that is around 2·10¹⁰ steps for `n = 2·10⁵`.
-
 ## One pass with restarts
 
 Keep `total`, `tank` and `start = 0`. For each station `i`:

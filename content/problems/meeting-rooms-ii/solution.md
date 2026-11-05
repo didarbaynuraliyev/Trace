@@ -4,10 +4,6 @@ Hand out rooms the way a receptionist would: meetings arrive in order of their s
 
 When a meeting arrives, which room should it try? The one that **becomes free earliest**. If even that room is still busy, every room is busy, and a new one is unavoidable. If it is free, reusing it never hurts, because the meeting has to go somewhere and any free room is as good as another for the meetings that come later. So you only ever need the smallest end time among the rooms, which is exactly what a min-heap gives you.
 
-## Brute force: O(n²)
-
-The number of rooms needed is the largest number of meetings running at the same moment. That maximum is always reached at some meeting's start, so for every meeting count how many meetings are running at its start (`start_j <= start_i < end_j`) and take the largest count. That compares every pair, about 4·10¹⁰ checks for `2·10⁵` meetings. Assigning each meeting to the first free room in a list is just as slow when many rooms are open.
-
 ## Min-heap of end times
 
 1. Sort the meetings by start.
@@ -21,7 +17,7 @@ Each meeting adds one entry and removes at most one, so the heap grows by one ex
 
 With `[2,8], [9,11], [0,6], [7,12], [11,14]`, the start order is `[0,6], [2,8], [7,12], [9,11], [11,14]`. `[0,6]` opens room 1, heap `{6}`. `[2,8]`: 6 > 2, so room 1 is busy and room 2 opens, heap `{6, 8}`. `[7,12]`: 6 ≤ 7, so it reuses room 1, heap `{8, 12}`. `[9,11]`: 8 ≤ 9, reuse, heap `{11, 12}`. `[11,14]`: 11 ≤ 11, reuse, heap `{12, 14}`. Two rooms.
 
-An equivalent approach sorts all starts and all ends separately and sweeps through them with two pointers, counting how many meetings are running.
+Sorting all starts and all ends separately and sweeping them with two pointers gives the same count at the same cost, but it no longer knows which meeting is in which room. The heap does, because each entry is a real room.
 
 ## Complexity
 

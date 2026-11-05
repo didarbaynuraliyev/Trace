@@ -4,10 +4,6 @@ Look at the smallest card in the hand, say `x`. In a run of consecutive numbers,
 
 So there is never a real choice. Build that run, remove its cards, and repeat with the new smallest card. If a needed card is missing at any point, no split exists.
 
-## Brute force
-
-Sort the cards into a list. Repeatedly take the first element and search for and delete each of the next `groupSize - 1` values. Each deletion from the middle of an array list shifts the elements behind it, so with `n = 2·10⁵` cards this is **O(n²)** time, and a backtracking search that tries different groupings is far worse.
-
 ## Greedy with an ordered map
 
 1. If `hand.length % groupSize != 0`, return `false`.

@@ -10,5 +10,19 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Greedy: merge every safe triplet",
+    "why": "One pass with three numbers: O(n) time and O(1) space. Trying every combination of three triplets is O(n³), about 1.7·10¹⁴ combinations at n = 10⁵; it is accepted here only because every test has at most 4 triplets."
+  },
+  "approaches": [
+    {
+      "id": "every-three-triplets",
+      "title": "Brute force: try every three triplets",
+      "time": "O(n³)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted only because every test here has at most 4 triplets. At n = 10⁵ it would try about 1.7·10¹⁴ combinations, most of them doomed by a triplet that overshoots the target, which the greedy throws out with a single check."
+    }
+  ]
 }

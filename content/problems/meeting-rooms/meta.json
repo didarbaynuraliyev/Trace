@@ -1,11 +1,33 @@
 {
   "pattern": "Sort by start, then compare each meeting with the one before it",
-  "complexity": { "time": "O(n log n)", "space": "O(1) besides the sort" },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(1) besides the sort"
+  },
   "signature": {
     "method": "canAttendMeetings",
-    "params": [{ "name": "intervals", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "intervals",
+        "type": "int[][]"
+      }
+    ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sort by start, compare neighbours",
+    "why": "Once the meetings are sorted by start, a clash can only be between neighbours, so a single O(n) scan follows the O(n log n) sort, with O(1) extra space. Comparing every pair needs no sort, but when nothing clashes it checks about 2·10¹⁰ pairs at n = 2·10⁵ and times out."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: compare every pair",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "In an unsorted list a clashing meeting can be anywhere, so proving that nothing clashes takes all n·(n − 1)/2 pair checks: about 2·10¹⁰ at n = 2·10⁵."
+    }
+  ]
 }

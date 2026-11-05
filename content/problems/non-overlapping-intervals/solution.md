@@ -6,10 +6,6 @@ Which meeting should go in first? The one that **ends earliest**. Whatever the b
 
 So: go through the intervals by end time and keep each one that fits after the last one you kept.
 
-## Brute force: O(n²) DP
-
-Sort by start. Let `best[i]` be the most intervals you can keep if interval `i` is the last one kept: `best[i] = 1 + max(best[j])` over all earlier `j` with `end[j] <= start[i]`. The answer is `n - max(best)`. It is correct, but it compares every pair, about 5·10⁹ steps for `10⁵` intervals.
-
 ## Greedy: sort by end, keep what fits
 
 1. Sort the intervals by end.
@@ -25,6 +21,6 @@ With `[2,6], [1,3], [5,8], [3,5], [7,9]`, the order by end is `[1,3], [3,5], [2,
 
 ## Pitfalls
 
-- **Sorting by start and keeping the first one is wrong.** With `[0,10], [1,3], [3,5], [5,7]`, it keeps `[0,10]` and removes the other three, while removing only `[0,10]` is enough.
+- **Sorting by start and always keeping the earlier interval is wrong.** With `[0,10], [1,3], [3,5], [5,7]`, it keeps `[0,10]` and removes the other three, while removing only `[0,10]` is enough. Sorting by start works only if, on a conflict, you keep whichever interval ends first.
 - **Touching is not a conflict.** Use `start >= lastEnd`, not `>`. `[1,3]` and `[3,5]` can both stay.
 - **Don't start `lastEnd` at 0.** Starts can be negative, so an interval like `[-5,-3]` would wrongly look like a conflict. Use `Integer.MIN_VALUE`, or keep the first interval before the loop.

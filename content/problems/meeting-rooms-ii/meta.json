@@ -1,11 +1,41 @@
 {
   "pattern": "Sort by start, min-heap of the times rooms become free",
-  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "minMeetingRooms",
-    "params": [{ "name": "intervals", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "intervals",
+        "type": "int[][]"
+      }
+    ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Min-heap of room end times",
+    "why": "Meetings are handed out in start order, and the heap keeps the room that frees up first on top, so each meeting costs O(log n): O(n log n) time and O(n) space. Counting the meetings running at every start compares every pair, about 4·10¹⁰ checks at n = 2·10⁵, and times out. Two sorted arrays tie at O(n log n) time and O(n) space and run faster in practice, but they only count busy rooms; the heap stays Best because it puts every meeting in a real room, which follow-ups such as finding the busiest room need."
+  },
+  "approaches": [
+    {
+      "id": "count-at-every-start",
+      "title": "Count meetings running at every start",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "For every meeting it rechecks all n meetings to count who is running at its start: n² = 4·10¹⁰ checks at n = 2·10⁵, where the heap handles each meeting once after the sort."
+    },
+    {
+      "id": "sorted-starts-and-ends",
+      "title": "Two sorted arrays: starts and ends",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "A tie at O(n log n) time and O(n) space, and faster in practice, because it sorts two plain int arrays and boxes nothing. But once starts and ends are sorted apart, it knows how many rooms are busy, not which meeting sits in which room."
+    }
+  ]
 }

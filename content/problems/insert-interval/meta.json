@@ -10,5 +10,19 @@
     "returns": "int[][]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One pass: left, overlapping, right",
+    "why": "It walks the already sorted list once: O(n) time, and the result list is its only extra memory. Appending and sorting is accepted, but it needs a general O(n log n) sort (about 3.3·10⁶ comparisons for 2·10⁵ intervals in random order) and an extra copy of the list to rediscover an order the input already has."
+  },
+  "approaches": [
+    {
+      "id": "sort-and-merge",
+      "title": "Append, sort and merge",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, but it sorts a list that is already sorted except for one interval. A general sort costs about 3.3·10⁶ comparisons at n = 2·10⁵; Java's TimSort spots the long sorted run and gets by with about 2·10⁵ here, while the one-pass approach uses that order on purpose and never sorts."
+    }
+  ]
 }

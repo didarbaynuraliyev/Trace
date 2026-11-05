@@ -8,10 +8,6 @@ The existing intervals are sorted and don't overlap, so on a number line they lo
 
 So one left-to-right pass can copy group 1, absorb group 2, add the grown interval, and copy group 3.
 
-## Brute force: O(n log n), or O(n²)
-
-Append `newInterval` and run the usual merge: sort by start, then combine overlapping neighbours. That is O(n log n) for the sort, and it ignores that the input was already sorted. Worse versions insert the interval into a list and then delete each overlapped neighbour with `list.remove(i)`, which shifts the rest of the list each time and can cost O(n²).
-
 ## One pass in three phases
 
 Keep `start` and `end` of the new interval and an index `i`.
@@ -35,3 +31,4 @@ Only the first and last absorbed blocks can move `start` and `end`. The blocks i
 - **The phase 2 test uses the grown `end`.** After absorbing `[7,9]`, the new interval ends at 9, not 8. A block starting at 9 must be absorbed as well.
 - **Touching counts.** Phase 1 uses `<` (a block ending exactly at `start` overlaps), and phase 2 uses `<=`.
 - **The list can be empty**, and the new interval can lie before or after everything. All three loops simply run zero times where there is nothing to do, so no special cases are needed.
+- **Build a new list instead of deleting in place.** Inserting the new interval into an `ArrayList` and calling `remove(i)` for every interval it swallows shifts the whole tail each time. That is O(n²): about 2·10¹⁰ element moves when the new interval covers all 2·10⁵ intervals.

@@ -4,10 +4,6 @@ A piece that contains some letter must stretch at least to that letter's **last*
 
 Grow the first piece from index 0. Every letter you meet may push the required end further to the right. Once your position catches up with that required end, every letter inside the piece has appeared for the last time, and you can cut. Then start the next piece right after.
 
-## Brute force
-
-For every candidate cut position, check whether any letter appears on both sides, for example by comparing the sets of letters left and right of the cut. Taking every valid cut gives the answer, but each check costs O(n), so this is **O(n²)** time. It works for 500 characters, but it hides the simple structure.
-
 ## Greedy with last occurrences
 
 1. First pass: `last[c] = i` for every index, so `last[c]` ends up as the last index of letter `c`.

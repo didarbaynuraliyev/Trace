@@ -9,5 +9,19 @@
     "returns": "List<Integer>"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Greedy with a last-occurrence table",
+    "why": "Two passes over the string and a 26-entry table of last copies: O(n) time and O(1) extra space. Rescanning the rest of the string for every letter finds the same last copies again and again, which is O(n²): about 1.2·10⁵ comparisons at n = 500, where the table needs 1,000 steps."
+  },
+  "approaches": [
+    {
+      "id": "rescan-for-last-copy",
+      "title": "Rescan the rest for each letter's last copy",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted only because s has at most 500 letters. Every letter scans the whole rest of the string for its last copy, up to about 1.2·10⁵ comparisons at n = 500, where the best approach reads each position twice."
+    }
+  ]
 }

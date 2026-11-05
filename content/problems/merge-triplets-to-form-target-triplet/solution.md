@@ -7,10 +7,6 @@ A merge replaces values by maxima, so values never decrease. Two consequences fo
 
 So the question becomes: if you merge *all* the safe triplets together, do you get exactly the target?
 
-## Brute force
-
-Try every subset of triplets, merge each subset, and check whether the result equals the target. That is **O(2ⁿ · n)** time, hopeless beyond a few dozen triplets. Simulating random sequences of merges is no better.
-
 ## Greedy: merge every safe triplet
 
 1. Start with `merged = [0, 0, 0]`. All values are at least 1, so this is below everything.

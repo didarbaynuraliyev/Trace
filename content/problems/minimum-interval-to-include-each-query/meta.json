@@ -1,14 +1,37 @@
 {
   "pattern": "Offline sweep: sorted queries, min-heap of (size, end)",
-  "complexity": { "time": "O(n log n + q log q)", "space": "O(n + q)" },
+  "complexity": {
+    "time": "O(n log n + q log q)",
+    "space": "O(n + q)"
+  },
   "signature": {
     "method": "minInterval",
     "params": [
-      { "name": "intervals", "type": "int[][]" },
-      { "name": "queries", "type": "int[]" }
+      {
+        "name": "intervals",
+        "type": "int[][]"
+      },
+      {
+        "name": "queries",
+        "type": "int[]"
+      }
     ],
     "returns": "int[]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sorted queries + min-heap sweep",
+    "why": "Answering the queries from the smallest value up lets every interval enter the heap once and leave it at most once, so the work is O(n log n + q log q). Scanning every interval for every query reads the statement literally but needs n·q = 10¹⁰ checks at 10⁵ intervals and 10⁵ queries, and times out."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: scan every interval per query",
+      "time": "O(n·q)",
+      "space": "O(1) besides the answer",
+      "tle": true,
+      "verdict": "Every query re-reads all n intervals, including ones that ended long before it or start far after it: n·q = 10¹⁰ checks at 10⁵ intervals and 10⁵ queries."
+    }
+  ]
 }

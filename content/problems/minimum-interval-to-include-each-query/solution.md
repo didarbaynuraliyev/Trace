@@ -7,10 +7,6 @@ An interval `[left, right]` contains `q` when `left <= q` and `right >= q`. Both
 
 Among the intervals that are still in play, you want the smallest size, so keep them in a min-heap ordered by size. The answers are produced in sorted order, so remember each query's original index and write the answer there.
 
-## Brute force: O(n·q)
-
-For each query, scan every interval and keep the smallest size among those that contain it. With `10⁵` intervals and `10⁵` queries that is 10¹⁰ checks.
-
 ## Sorted queries and a min-heap
 
 1. Sort the intervals by `left`.

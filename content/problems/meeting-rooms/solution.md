@@ -4,10 +4,6 @@ Lay the meetings out on a calendar in time order. A clash, if there is one, show
 
 Why is the meeting right above the only one to check? Suppose every earlier pair of neighbours was fine. Then each earlier meeting was over by the time the next one started, so all of them were over by the time the previous meeting started. If the current meeting clashes with anything, it must clash with the previous one.
 
-## Brute force: O(n²)
-
-Compare every pair: two meetings clash when each one starts before the other one ends, `a[0] < b[1] && b[0] < a[1]`. That is n²/2 checks, about 2·10¹⁰ for `2·10⁵` meetings.
-
 ## Sort, then compare neighbours
 
 1. Sort the meetings by start.

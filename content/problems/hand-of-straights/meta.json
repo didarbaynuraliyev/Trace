@@ -10,5 +10,19 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Greedy with an ordered map",
+    "why": "The TreeMap hands over the smallest card left and takes a card away in O(log n), because it keeps each distinct number once with a count, so the whole split costs O(n log n). The plain list makes the same greedy moves, but each of them reads or shifts the list: about 2.5·10¹⁰ card steps on the stress test at n = 2·10⁵, so it times out."
+  },
+  "approaches": [
+    {
+      "id": "list-scan",
+      "title": "Same greedy on an unsorted list",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Finding the smallest card reads the whole list, and every removal searches for its card and shifts everything behind it: about 2.5·10¹⁰ card steps on the stress test at n = 2·10⁵, where the TreeMap pays O(log n) per card."
+    }
+  ]
 }

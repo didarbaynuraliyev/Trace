@@ -10,5 +10,19 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One pass with restarts",
+    "why": "One pass with O(1) state: a failed drive rules out every station it passed through, so the scan jumps past the whole stretch and reads each station once. Trying every start drives those stretches again from scratch, about 2·10¹⁰ legs on the stress test at n = 2·10⁵, and times out."
+  },
+  "approaches": [
+    {
+      "id": "try-every-start",
+      "title": "Brute force: try every start",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Each start simulates the loop from scratch until the tank runs dry. When every attempt gets almost all the way around, that is about 2·10¹⁰ legs at n = 2·10⁵, where the one-pass scan reads each station once."
+    }
+  ]
 }

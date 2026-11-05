@@ -9,5 +9,35 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Greedy: range of open counts",
+    "why": "One pass with two integers, lo and hi: O(n) time and O(1) space. Backtracking tries every reading of every star and times out (about 2.0·10⁴⁶ calls for 98 stars followed by \"((\"), and the DP table checks up to 5,050 cells of a 101 × 101 table. Two stacks tie on O(n) time but store up to n positions and need a second pass for the leftover '('."
+  },
+  "approaches": [
+    {
+      "id": "backtracking",
+      "title": "Backtracking: try every reading of each star",
+      "time": "O(3ᵏ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Each star branches three ways and nothing is remembered, so a string that can't be balanced must try every reading first: 98 stars followed by \"((\" take about 2.0·10⁴⁶ calls."
+    },
+    {
+      "id": "dp-table",
+      "title": "DP table over (index, open count)",
+      "time": "O(n²)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "Accepted, but at n = 100 it checks up to 5,050 cells of a 101 × 101 table. Each row's true cells form one unbroken run, so the two ends, lo and hi, carry the same information in O(1) space."
+    },
+    {
+      "id": "two-stacks",
+      "title": "Two stacks of positions: '(' and stars",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "A tie on O(n) time, but it stores up to n positions (100 at the limit) and needs a second pass to pair each leftover '(' with a later star. The range does both in one pass with two integers."
+    }
+  ]
 }

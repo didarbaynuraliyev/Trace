@@ -4,10 +4,6 @@ Without stars, one counter solves the problem: add 1 for `'('`, subtract 1 for `
 
 With stars, each choice of stars gives its own counter. Instead of following every choice, track the **set** of values the counter could have right now. That set turns out to always be a contiguous range `[lo, hi]`, so two numbers describe all `3ᵏ` choices at once.
 
-## Brute force
-
-Recurse over the string with the current counter. A `'*'` branches three ways: `+1`, `0` and `-1`. Prune when the counter goes negative and accept when the end is reached at 0. In the worst case this is **O(3ᵏ)** for `k` stars: a string of 98 stars followed by `"(("` explores an astronomical number of branches before giving up. Memoising on `(index, counter)` brings it down to O(n²), but the range idea is simpler and faster.
-
 ## Greedy: the range of open counts
 
 Keep `lo` and `hi`, the smallest and largest possible number of unclosed `'('`.
