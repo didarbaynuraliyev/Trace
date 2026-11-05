@@ -1,16 +1,56 @@
 {
   "pattern": "Bellman-Ford limited to k + 1 rounds",
-  "complexity": { "time": "O(k · (n + E))", "space": "O(n)" },
+  "complexity": {
+    "time": "O(k · (n + E))",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "findCheapestPrice",
     "params": [
-      { "name": "n", "type": "int" },
-      { "name": "flights", "type": "int[][]" },
-      { "name": "src", "type": "int" },
-      { "name": "dst", "type": "int" },
-      { "name": "k", "type": "int" }
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "flights",
+        "type": "int[][]"
+      },
+      {
+        "name": "src",
+        "type": "int"
+      },
+      {
+        "name": "dst",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
     ],
     "returns": "int"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bellman-Ford limited to k + 1 rounds",
+    "why": "Each of the k + 1 rounds scans every flight once and keeps just two arrays of n prices, with no heap and no adjacency lists: at most (k + 1)·E ≈ 5·10⁵ simple steps at n = 100. Trying every route by DFS is exponential and times out; Dijkstra over (city, flights used) is accepted and can stop early, but it may expand a city once per flight count, pays a log factor per heap entry and can hold (k + 1)·E entries."
+  },
+  "approaches": [
+    {
+      "id": "dfs-every-route",
+      "title": "DFS over every route of ≤ k + 1 flights",
+      "time": "O(nᵏ⁺¹)",
+      "space": "O(n + E)",
+      "tle": true,
+      "verdict": "It re-solves the same (city, flights left) question for every route that reaches it. On the 100-city stress map, where every city flies to every later one and k = 98, that is 2⁹⁹ ≈ 6·10²⁹ calls for only about 10⁴ different questions."
+    },
+    {
+      "id": "dijkstra-with-stops",
+      "title": "Dijkstra over (city, flights used)",
+      "time": "O(k·E·log(k·E))",
+      "space": "O(n + k·E)",
+      "tle": false,
+      "verdict": "Accepted, and it stops as soon as it pops dst. But a city may be expanded once per flight count, so the heap can take (k + 1)·E ≈ 5·10⁵ entries at n = 100, each with a log factor, where Bellman-Ford keeps two arrays of n prices."
+    }
+  ]
 }

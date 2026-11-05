@@ -1,11 +1,41 @@
 {
   "pattern": "Topological sort of letters (Kahn's algorithm)",
-  "complexity": { "time": "O(C)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(C)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "alienOrder",
-    "params": [{ "name": "words", "type": "String[]" }],
+    "params": [
+      {
+        "name": "words",
+        "type": "String[]"
+      }
+    ],
     "returns": "String"
   },
   "compare": "custom",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Neighbour rules, then Kahn's algorithm",
+    "why": "It compares only neighbouring words, which is enough to find every rule, then places letters front to back and spots a cycle by counting the letters it placed. The three-colour DFS ties on time and space, but it needs a VISITING colour to tell a cycle from a letter reached twice and builds the answer backwards; Kahn's queue also gives the smallest valid alphabet if you swap it for a min-heap. Comparing every pair of words is accepted but does up to 50 times as many comparisons, and every extra rule it finds is already forced by the neighbour rules."
+  },
+  "approaches": [
+    {
+      "id": "compare-all-pairs",
+      "title": "Rules from every pair of words",
+      "time": "O(n·C)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted, but 100 words give 4,950 pairs where 99 neighbour pairs suffice: up to about 5·10⁵ letter comparisons instead of 10⁴. Whenever an alphabet exists, every extra rule is already forced by the neighbour rules, so the extra work changes nothing."
+    },
+    {
+      "id": "dfs-three-colors",
+      "title": "DFS with three colours",
+      "time": "O(C)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "A tie on time and space. It needs a VISITING colour to tell a cycle apart from a letter reached twice, and it finishes letters back to front, so the answer has to be reversed at the end."
+    }
+  ]
 }

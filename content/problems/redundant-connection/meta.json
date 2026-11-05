@@ -1,11 +1,41 @@
 {
   "pattern": "Union-find: the first edge inside one group closes the cycle",
-  "complexity": { "time": "O(n·α(n))", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n·α(n))",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "findRedundantConnection",
-    "params": [{ "name": "edges", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "edges",
+        "type": "int[][]"
+      }
+    ],
     "returns": "int[]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Union-find with rank and path compression",
+    "why": "It reads the edges once, in order, with two int arrays and near-constant finds, and stops at the first edge whose ends already share a root, which is the answer. Peeling leaves ties (strictly linear, but α(n) stays below 5 for any real input), yet it must build adjacency lists, peel the whole graph and then scan the edges a second time. A fresh DFS before every edge re-walks the graph built so far and times out."
+  },
+  "approaches": [
+    {
+      "id": "dfs-before-each-edge",
+      "title": "DFS before adding each edge",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every search can walk the whole graph built so far. On a chain of 10⁵ nodes whose extra edge comes last, the searches visit about 5·10⁹ nodes in total."
+    },
+    {
+      "id": "peel-leaves",
+      "title": "Peel leaves until only the cycle is left",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "A tie: strictly linear, against union-find's near-linear O(n·α(n)). It needs adjacency lists holding every edge twice, peels the whole graph even when the cycle closes early, and then reads the edges again to pick the last cycle edge."
+    }
+  ]
 }

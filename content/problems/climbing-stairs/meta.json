@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 1000
+  "timeLimitMs": 1000,
+  "best": {
+    "title": "Bottom-up with two variables",
+    "why": "It counts every step once in a single O(n) loop and keeps only the last two counts, so it needs O(1) memory and no call stack. Plain recursion recounts the same steps and times out; the memo version is just as fast but stores n + 1 slots and goes up to n calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion on the last move",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Both branches recurse and ways(i − 2) is counted inside both, so the calls grow like the Fibonacci numbers: about 2.3·10⁹ calls for n = 44, far past the 1-second limit."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it keeps an (n + 1)-slot memo and goes up to n calls deep. The loop gets the same counts from two variables."
+    }
+  ]
 }

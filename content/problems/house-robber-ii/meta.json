@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Two straight streets, two variables each",
+    "why": "It runs the straight-street rule twice, on houses 0..n − 2 and 1..n − 1, keeping two rolling variables per pass: O(n) time and O(1) memory. Plain recursion with a tookFirst flag re-solves the same houses and times out; the memo version is just as fast but stores a 2 × n table and goes up to n + 1 calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion with a tookFirst flag",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Both choices recurse and best(i + 2) is solved inside both of them, so the calls grow like the Fibonacci numbers: about 1.6·10²¹ calls for 100 houses."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo per (house, flag)",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it keeps a 2 × n memo and goes up to n + 1 calls deep. Cutting the circle into two straight streets needs no flag and no table."
+    }
+  ]
 }

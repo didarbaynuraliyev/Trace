@@ -4,10 +4,6 @@ Airports are nodes and tickets are directed edges. A trip that uses every ticket
 
 The greedy idea of always flying to the alphabetically smallest destination is almost right. It only goes wrong when it walks into a dead end too early, like flying JFK → BOS in the first example while five tickets are still unused. But a dead end is useful information: if nothing leaves an airport, the trip has to **end** there. So instead of undoing the move, record that airport as the last stop and keep using the remaining tickets from the airports before it. Those detours get spliced in ahead of it.
 
-## Brute force: backtracking
-
-Try destinations in alphabetical order with a DFS, mark tickets as used, and undo a choice when the trip gets stuck before all tickets are used. The first complete trip found is the answer. It works, but every dead end forces an undo and a re-search, and with many repeated tickets the search can walk into the same dead ends over and over. Removing and re-inserting tickets in sorted lists also adds an O(E) cost per step.
-
 ## Hierholzer's algorithm with a stack
 
 1. Map each airport to a min-heap of its destinations, so the smallest unused one is always on top.

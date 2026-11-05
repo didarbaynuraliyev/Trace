@@ -4,10 +4,6 @@ At most `k` stops means at most `k + 1` flights. So the question is: what is the
 
 That quantity grows naturally one flight at a time. If you know the cheapest prices with at most r flights, then one more pass over all flights gives the cheapest prices with at most r + 1 flights: either keep the old price, or take an r-flight route and add one flight to it.
 
-## Brute force: try every route
-
-Explore every route from `src` with a DFS, stopping after `k + 1` flights, and keep the cheapest one that ends in `dst`. The number of routes grows exponentially with `k`: on a dense map of 100 cities, routes of up to 99 flights are far too many to list.
-
 ## Bellman-Ford with k + 1 rounds
 
 1. `cost[src] = 0`, every other city ∞.

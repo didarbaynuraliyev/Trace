@@ -1,10 +1,40 @@
 {
   "pattern": "Min-heap frontier: always swim to the lowest reachable cell",
-  "complexity": { "time": "O(n² log n)", "space": "O(n²)" },
+  "complexity": {
+    "time": "O(n² log n)",
+    "space": "O(n²)"
+  },
   "signature": {
     "method": "swimInWater",
-    "params": [{ "name": "grid", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
     "returns": "int"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Min-heap over the frontier",
+    "why": "It grows one region from the start, always through the lowest square on its border, and stops as soon as it pops the goal: every square is pushed and popped at most once. Binary search on the time ties at O(n² log n) but floods the grid from scratch about 18 times at n = 500, and trying every time in turn floods it more than 120,000 times and times out."
+  },
+  "approaches": [
+    {
+      "id": "try-every-time",
+      "title": "Try every time t with a fresh BFS",
+      "time": "O(n⁴)",
+      "space": "O(n²)",
+      "tle": true,
+      "verdict": "Each new time puts only one more square under water, yet every check floods from scratch. On the 500 × 500 stress test a high wall keeps the answer above 249,500, so it floods the 125,000-square top half more than 120,000 times: about 1.6·10¹⁰ square visits."
+    },
+    {
+      "id": "binary-search-bfs",
+      "title": "Binary search on t + BFS",
+      "time": "O(n² log n)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "A tie on paper, and accepted. But it floods the grid from scratch about 18 times (log₂ 250,000) at n = 500, where the heap grows one region once and stops at the goal."
+    }
+  ]
 }

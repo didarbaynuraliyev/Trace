@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Bottom-up with two variables",
+    "why": "It prices every step once in a single O(n) loop and keeps only the last two prices, so it needs O(1) memory and no call stack. Plain recursion prices the same steps over and over and times out; the memo version is just as fast but stores n + 1 prices and goes up to n calls deep."
+  },
+  "approaches": [
+    {
+      "id": "plain-recursion",
+      "title": "Plain recursion on the last move",
+      "time": "O(2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Both branches recurse and reach(i − 2) is priced inside both, so the calls grow like the Fibonacci numbers: 3.3·10⁸ calls for 40 steps already, and about 1.4·10²⁰⁹ for 1000."
+    },
+    {
+      "id": "memoized-recursion",
+      "title": "Recursion with a memo",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it keeps an (n + 1)-slot memo and goes up to n calls deep, 1000 at the limits. The loop gets the same prices from two variables."
+    }
+  ]
 }

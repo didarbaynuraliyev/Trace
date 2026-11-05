@@ -7,33 +7,9 @@ On a straight street the rule is `best(i) = max(best(i − 1), best(i − 2) + n
 
 Solve both straight streets and return the larger answer. For `[6, 2, 3, 7, 1]` the first street gives 13 (houses 0 and 3) and the second gives 9, so the answer is 13.
 
-## Brute force: plain recursion, O(2ⁿ)
+## Two straight streets, two variables each
 
-Make the rob-or-skip choice recursively and remember whether house 0 was robbed, so that the last house can be refused in that case:
-
-```java
-int best(int[] nums, int i, boolean tookFirst) {
-    if (i >= nums.length) return 0;
-    if (i == nums.length - 1 && tookFirst) return 0;
-    int skip = best(nums, i + 1, tookFirst);
-    int rob = nums[i] + best(nums, i + 2, tookFirst || i == 0);
-    return Math.max(skip, rob);
-}
-```
-
-Calling `best(nums, 0, false)` is correct, but the two branches overlap heavily and the number of calls grows exponentially.
-
-## Memoization: O(n)
-
-The state is `(i, tookFirst)`, only `2n` combinations. Cache each result in a `2 × n` table and every state is solved once: O(n) time and memory. Notice that `tookFirst` never changes after house 0, which already hints that there are really two separate problems.
-
-## Bottom-up table
-
-Split the two cases explicitly: one table for houses `0..n − 2`, one for houses `1..n − 1`, each filled left to right with the straight-street rule. The animation draws them as the two rows of one grid.
-
-## Two straight streets, two variables each: O(1) space
-
-Each straight street only ever reads the last two entries of its row, so a helper `robLine(nums, from, to)` with `twoBack` and `oneBack` is enough. Call it for `(0, n − 2)` and `(1, n − 1)` and return the maximum. A single house is a special case: both ranges would be empty, so return `nums[0]` directly.
+Each straight street is the ordinary House Robber problem: fill in the best haul house by house, left to right, where each entry reads only the two entries before it. So no table is needed, and a helper `robLine(nums, from, to)` with `twoBack` and `oneBack` is enough. Call it for `(0, n − 2)` and `(1, n − 1)` and return the maximum. The animation draws each street as one row of a grid so you can follow the values, but the code only ever keeps the last two. A single house is a special case: both ranges would be empty, so return `nums[0]` directly.
 
 ## Complexity
 

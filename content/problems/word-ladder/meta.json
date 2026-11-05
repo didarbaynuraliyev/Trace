@@ -1,15 +1,49 @@
 {
   "pattern": "BFS on an implicit graph, with wildcard buckets as the edges",
-  "complexity": { "time": "O(N·L²)", "space": "O(N·L²)" },
+  "complexity": {
+    "time": "O(N·L²)",
+    "space": "O(N·L²)"
+  },
   "signature": {
     "method": "ladderLength",
     "params": [
-      { "name": "beginWord", "type": "String" },
-      { "name": "endWord", "type": "String" },
-      { "name": "wordList", "type": "List<String>" }
+      {
+        "name": "beginWord",
+        "type": "String"
+      },
+      {
+        "name": "endWord",
+        "type": "String"
+      },
+      {
+        "name": "wordList",
+        "type": "List<String>"
+      }
     ],
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "BFS over wildcard buckets",
+    "why": "Each word finds its neighbours with L bucket lookups that return exactly the words that fit, and each bucket is scanned once, so the search is O(N·L²). Trying all 26 letters per position is also accepted and keeps less in memory (the words, O(N·L), instead of N·L patterns), but it builds and hashes 26 candidates for every letter, almost all of them non-words. Comparing every pair of words is O(N²·L) and times out."
+  },
+  "approaches": [
+    {
+      "id": "compare-every-pair",
+      "title": "BFS comparing each word with the whole list",
+      "time": "O(N²·L)",
+      "space": "O(N·L)",
+      "tle": true,
+      "verdict": "Every word the search reaches is compared with all N list words. With 5·10⁴ reachable words that is about 2.5·10⁹ comparisons, nearly all of them between words that aren't neighbours."
+    },
+    {
+      "id": "try-every-letter",
+      "title": "BFS trying all 26 letters at each position",
+      "time": "O(26·N·L²)",
+      "space": "O(N·L)",
+      "tle": false,
+      "verdict": "Accepted, and it uses less memory than the buckets, but it builds and looks up 26 candidates for every letter where a bucket needs one lookup: 1.3·10⁷ candidate strings at 5·10⁴ words of length 10, almost all of them misses."
+    }
+  ]
 }

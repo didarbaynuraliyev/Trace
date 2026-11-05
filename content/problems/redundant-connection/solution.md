@@ -4,15 +4,6 @@ A tree with one extra edge contains exactly one cycle, and removing any edge of 
 
 Replay the edges in order. As long as every edge joins two nodes that were not yet connected, the graph stays a forest. The first edge whose ends are *already* connected is the one that completes the cycle. Every other edge on the cycle had to be present already for that path to exist, so they all come earlier in the list. The first edge that closes a cycle is therefore exactly the last cycle edge, which is the answer.
 
-## Brute force
-
-Two natural versions, both **O(n²)**:
-
-- Go forward, and before adding each edge run a DFS to check whether its ends are already connected. Each search can walk the whole graph built so far.
-- Go backward, removing one edge at a time and checking with a DFS whether the rest is still connected.
-
-With 10⁵ edges, a long chain makes either version take billions of steps.
-
 ## Union-find
 
 1. Give every node `parent[x] = x`, so each node is the root of its own group.

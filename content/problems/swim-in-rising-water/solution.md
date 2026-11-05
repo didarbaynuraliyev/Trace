@@ -4,12 +4,6 @@ A route is open at time `t` exactly when its highest square has elevation at mos
 
 Think of the water rising one unit at a time. The squares you can reach form a growing region around the start. The region can only grow through a square on its border, and the cheapest one to open is the lowest border square. So always step into the lowest border square, and remember the highest elevation you ever had to step into.
 
-## Brute force: try every water level
-
-For each time `t = 0, 1, 2, …`, run a BFS from the start through squares with elevation at most `t` and stop at the first `t` that reaches the goal. That is up to `n²` searches of `n²` squares each, **O(n⁴)**. On a 500 × 500 grid where a high wall splits the grid in two, that is around 10¹⁰ steps.
-
-Binary search over `t` with the same BFS brings this down to O(n² log n). That is a valid alternative.
-
 ## Min-heap over the frontier
 
 1. Push the start square into a min-heap keyed by elevation and mark it seen.

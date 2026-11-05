@@ -6,48 +6,16 @@ Don't try to list sequences. Look at the **last move** instead. A sequence that 
 
 For `n = 4`: `ways(2) = 1 + 1 = 2`, `ways(3) = 2 + 1 = 3`, `ways(4) = 3 + 2 = 5`.
 
-## Brute force: plain recursion, O(2ⁿ)
+## Bottom-up with two variables
 
-Turn the recurrence straight into code:
+The recurrence only ever asks about lower steps, so the counts can be filled in from the ground up, like a table `ways[0..n]` with `ways[0] = ways[1] = 1`. But when `ways[i]` is computed, only `ways[i − 1]` and `ways[i − 2]` are read, and anything older is never touched again. So keep two variables instead of the table:
 
-```java
-int ways(int i) {
-    if (i <= 1) return 1;
-    return ways(i - 1) + ways(i - 2);
-}
-```
+1. Start with `twoBelow = 1` (`ways[0]`) and `oneBelow = 1` (`ways[1]`).
+2. For each step from 2 to `n`, `current = oneBelow + twoBelow`.
+3. Slide up one step: `twoBelow = oneBelow`, then `oneBelow = current`.
+4. After the loop, `oneBelow` is `ways(n)`.
 
-It is correct, but every call branches into two, and the same subproblems are solved again and again: `ways(n − 2)` is computed twice, `ways(n − 3)` three times, `ways(n − 4)` five times. The call tree has about 1.6ⁿ nodes, which for `n = 45` is billions of calls.
-
-## Memoization: O(n)
-
-There are only `n + 1` different questions (`ways(0)` … `ways(n)`). Store each answer the first time it is computed and return the stored value afterwards:
-
-```java
-int ways(int i, int[] memo) {
-    if (i <= 1) return 1;
-    if (memo[i] == 0) memo[i] = ways(i - 1, memo) + ways(i - 2, memo);
-    return memo[i];
-}
-```
-
-Every value is now computed once, so the time drops to O(n). It still uses O(n) memory for the memo and for the call stack.
-
-## Bottom-up table
-
-The recursion always asks for smaller steps first, so fill the table in that order and drop the recursion:
-
-```java
-int[] ways = new int[n + 1];
-ways[0] = 1;
-ways[1] = 1;
-for (int i = 2; i <= n; i++) ways[i] = ways[i - 1] + ways[i - 2];
-return ways[n];
-```
-
-## Two variables: O(1) space
-
-When `ways[i]` is computed, only `ways[i − 1]` and `ways[i − 2]` are read. Anything older is never touched again. So keep two variables, `oneBelow` and `twoBelow`, and slide them up one step per iteration: the new count becomes `oneBelow`, and the old `oneBelow` becomes `twoBelow`. After the loop, `oneBelow` is `ways(n)`.
+For `n = 4`, `oneBelow` takes the values `2, 3, 5`.
 
 ## Complexity
 

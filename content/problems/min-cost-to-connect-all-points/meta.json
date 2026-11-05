@@ -1,10 +1,48 @@
 {
   "pattern": "Prim's algorithm on a dense graph",
-  "complexity": { "time": "O(n²)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "minCostConnectPoints",
-    "params": [{ "name": "points", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "points",
+        "type": "int[][]"
+      }
+    ],
     "returns": "int"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Prim's algorithm with an array",
+    "why": "On a complete graph a plain scan is the right tool: n rounds of two O(n) passes, about 8·10⁶ steps at n = 2000, with O(n) memory and no stored links. Rescanning every crossing link each step is O(n³) and times out; Kruskal and heap-based Prim are accepted, but both hold about 2·10⁶ links (Kruskal also sorts them all), which costs an extra log factor and O(n²) memory."
+  },
+  "approaches": [
+    {
+      "id": "scan-crossing-links",
+      "title": "Rescan every crossing link each step",
+      "time": "O(n³)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Each step re-measures every pair of a tree point and an outside point, though only the pairs with the newest point changed: about 1.3·10⁹ distances at n = 2000, where Prim's array needs 2·10⁶."
+    },
+    {
+      "id": "kruskal",
+      "title": "Kruskal: sort all links + union-find",
+      "time": "O(n² log n)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "Accepted, but it builds and sorts all n(n − 1)/2 links, about 2·10⁶ arrays (70 MB) at n = 2000, and usually stops long before the end of the list. In the judge it runs more than ten times slower than the array version."
+    },
+    {
+      "id": "prim-heap",
+      "title": "Prim with a min-heap of links",
+      "time": "O(n² log n)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "Accepted, but on a complete graph each outside point collects one heap entry per tree point while only the cheapest matters: about 2·10⁶ pushes at n = 2000, and the heap grows to nearly all of them."
+    }
+  ]
 }

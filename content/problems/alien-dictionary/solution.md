@@ -2,11 +2,7 @@
 
 A sorted dictionary hides its alphabet in the places where neighbouring words first differ. If `"cabe"` comes right before `"caed"`, the words agree on `ca` and first differ at `b` vs `e`, so `b` comes before `e`. Everything after that position says nothing, because the order of the two words was already decided there.
 
-Each such fact is a directed edge between two letters. The alphabet is any ordering of the letters that respects every edge: a **topological order**. If the edges form a cycle, no alphabet exists.
-
-## Brute force
-
-Try every ordering of the distinct letters and check whether the word list is sorted under it. With `U` distinct letters that is `U!` orderings, hopeless beyond about ten letters.
+Each such fact is a directed edge between two letters. The alphabet is any ordering of the letters that respects every edge: a **topological order**. If the edges form a cycle, no alphabet exists. There's no need to try orderings one by one, which for 26 letters would mean 26! ≈ 4·10²⁶ candidates.
 
 ## Rules from neighbours, then Kahn's algorithm
 

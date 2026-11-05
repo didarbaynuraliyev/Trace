@@ -4,10 +4,6 @@ Treat every word as a node and connect two words when they differ in exactly one
 
 The real work is finding a word's neighbours quickly. Two words are neighbours exactly when they become equal after replacing the same position with `*`: `cot` and `cut` both turn into `c*t`. So group the words by these patterns once, and a word's neighbours are simply the other words in its `L` buckets.
 
-## Brute force: compare every pair
-
-Run the same BFS, but find the neighbours of each word by comparing it letter by letter with every word in the list. Each comparison costs O(L), and every word that is reached gets compared with all `N` words, so this is **O(N²·L)**. With 5·10⁴ words that is billions of character comparisons.
-
 ## BFS over wildcard buckets
 
 1. If `endWord` is not in `wordList`, return 0, since the last word of a ladder must come from the list.

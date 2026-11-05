@@ -6,5 +6,19 @@
     "params": [{ "name": "tickets", "type": "List<List<String>>" }],
     "returns": "List<String>"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Hierholzer's algorithm with a stack",
+    "why": "It never undoes a flight: each ticket is pushed onto the stack and popped once, and a dead end is simply written down as the end of the trip, so the whole search is O(E log E) for the heaps. Backtracking finds the same trip on these small tests, but it flies into dead ends, undoes them and searches again: 300 tickets laid out as 100 airports in a row, each with a side trip that sorts after the next airport, take it 2¹⁰² − 3 ≈ 5·10³⁰ calls."
+  },
+  "approaches": [
+    {
+      "id": "backtracking",
+      "title": "Backtracking DFS over sorted tickets",
+      "time": "O(E · ∏ dᵥ!)",
+      "space": "O(E)",
+      "tle": false,
+      "verdict": "Accepted only because every test here is small. Each dead end is flown, undone and searched again, so with dᵥ tickets leaving airport v it can try them in every order: 100 airports in a row, each with a side trip that sorts after the next airport (300 tickets), take 2¹⁰² − 3 ≈ 5·10³⁰ calls."
+    }
+  ]
 }

@@ -4,12 +4,6 @@ The cheapest network never contains a cycle: dropping any link on a cycle keeps 
 
 Grow that tree one point at a time. Split the points into "in the tree" and "outside". Some link must cross between the two groups, and the cheapest crossing link is always part of an optimal tree. If an optimal tree used a different crossing link instead, swapping it for the cheaper one would not cost more.
 
-## Brute force
-
-Each step, scan every pair of an inside point and an outside point to find the cheapest crossing link. That is up to `n²/4` pairs per step and `n` steps, so **O(n³)**: about 3 seconds for 2000 points.
-
-Kruskal's algorithm (sort all `n²/2` links, then join with union-find) is correct and runs in **O(n² log n)** time, but it also needs **O(n²)** memory for the link list.
-
 ## Prim's algorithm with an array
 
 Instead of rescanning pairs, remember for every outside point the cheapest link it has into the tree, in `best[i]`.
