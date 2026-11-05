@@ -4,10 +4,6 @@ Read the string from the left. Whatever the split is, its first piece is some pr
 
 So the search tries every possible first piece, keeps the palindromic ones, and recurses on the remainder. When the remainder is empty, the pieces collected along the way form one answer.
 
-## Brute force
-
-There are `n − 1` gaps between letters, and each gap is either a cut or not, so there are `2ⁿ⁻¹` ways to split `s`. Generating all of them and then checking every piece costs O(n · 2ⁿ) even when almost nothing is a palindrome. Backtracking has the same worst case (for `"aaaa…"` every split is valid), but it stops exploring a branch as soon as one piece fails.
-
 ## Backtracking on the next piece
 
 1. `backtrack(start, parts)` splits `s[start..]`.
@@ -28,4 +24,4 @@ For `"noon"`: `n | o | o | n` comes first, then backing up turns `o | o` into `o
 
 - **Off-by-one in `substring`:** the piece is `s.substring(start, end + 1)`, because the end index is exclusive.
 - **Store a copy** of `parts`, not the shared list.
-- **Precomputing palindromes** with a table `isPal[i][j]` removes the repeated two-pointer checks. It is a nice optimisation but does not change the exponential bound, because the output itself can be exponential.
+- **Precomputing palindromes** with a table `palindrome[lo][hi]` removes the repeated two-pointer checks at the cost of O(n²) memory. It helps on strings full of palindromes but does not change the exponential bound, because the output itself can be exponential.

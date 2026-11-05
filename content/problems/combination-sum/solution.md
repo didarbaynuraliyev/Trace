@@ -4,10 +4,6 @@ Build a combination one number at a time and keep track of how much is still mis
 
 The only trap is duplicates. `[2, 2, 5]` and `[5, 2, 2]` are the same combination, so the search must produce each one in a single canonical order. The simplest canonical order is non-decreasing: once you have picked candidate `i`, you may pick `i` again or anything after it, but never an earlier one.
 
-## Brute force
-
-Generate every sequence of picks whose sum is at most `target`, sort each sequence that hits the target, and drop repeats with a set. It works, but it explores the same combination once per ordering (`[2, 2, 5]` alone is found three times) and needs extra memory and sorting to clean up.
-
 ## Backtracking in sorted order
 
 1. Sort `candidates` ascending.

@@ -10,5 +10,27 @@
       { "method": "search", "params": [{ "name": "word", "type": "String" }], "returns": "boolean" }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Trie with wildcard DFS",
+    "why": "A fixed letter follows one edge and a dot branches only into letters that stored words actually have there, so the stress test's 4·10⁴ searches visit about 1.9·10⁶ nodes, and no search can visit more nodes than the trie holds. Scanning a word list compares every search with every stored word (1.6·10⁹ checks) and times out; expanding each dot into all 26 letters is accepted but builds and hashes about 1.1·10⁷ candidate words, and every extra dot would multiply that by 26."
+  },
+  "approaches": [
+    {
+      "id": "scan-word-list",
+      "title": "List of words, scan on every search",
+      "time": "O(1) per addWord, O(N · L) per search",
+      "space": "O(total letters added)",
+      "tle": true,
+      "verdict": "A search that finds nothing compares the pattern with every stored word: the stress test's 4·10⁴ searches over 4·10⁴ stored words make about 1.6·10⁹ word checks."
+    },
+    {
+      "id": "expand-dots-hash-set",
+      "title": "Hash set, try all 26 letters per dot",
+      "time": "O(L) per addWord, O(26ᵈ · L) per search with d dots",
+      "space": "O(total letters added)",
+      "tle": false,
+      "verdict": "Accepted, but a search that misses tries every letter for every dot, 676 lookups for two dots, even when no stored word comes close: about 1.1·10⁷ lookups of 10-letter strings on the stress test, where the trie visits 1.9·10⁶ nodes. It only works because a pattern has at most 2 dots."
+    }
+  ]
 }

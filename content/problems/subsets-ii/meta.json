@@ -9,5 +9,19 @@
     "returns": "List<List<Integer>>"
   },
   "compare": "unordered-deep",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sort, then skip equal values per depth",
+    "why": "It never builds a repeat: after sorting, a call skips any value equal to the one it just tried, so it makes one call per distinct subset (11 calls for ten equal numbers) and keeps only an O(n) path. Generating all subsets and deduplicating with a set has the same O(n · 2ⁿ) worst case, but always builds, copies and hashes all 1,024 at n = 10 and needs a hash set on top of the answer."
+  },
+  "approaches": [
+    {
+      "id": "generate-all-then-dedupe",
+      "title": "Generate all 2ⁿ subsets, dedupe with a set",
+      "time": "O(n · 2ⁿ)",
+      "space": "O(2ⁿ) for the set",
+      "tle": false,
+      "verdict": "Accepted, because n ≤ 10 caps it at 1,024 subsets. But it builds, copies and hashes every one of them however many values repeat: with ten equal numbers it keeps 11 and throws 1,013 away, where the same-depth skip makes 11 calls."
+    }
+  ]
 }

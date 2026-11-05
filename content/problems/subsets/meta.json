@@ -9,5 +9,27 @@
     "returns": "List<List<Integer>>"
   },
   "compare": "unordered-deep",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Backtracking: take or skip each number",
+    "why": "A tie: all three are O(n · 2ⁿ), the size of the answer itself (5,120 numbers at n = 10), and bitmask and cascading need only O(1) extra space, with cascading doing the least work. Take-or-skip stays Best as a stated pedagogy exception: it's this section's template, and the same choose, recurse, undo shape solves Subsets II, Combination Sum and N-Queens. Those cut branches halfway, which a mask can't do, and in Combination Sum or N-Queens cascading would have to keep every partial path in memory."
+  },
+  "approaches": [
+    {
+      "id": "bitmask",
+      "title": "Bitmask: count from 0 to 2ⁿ − 1",
+      "time": "O(n · 2ⁿ)",
+      "space": "O(1) extra",
+      "tle": false,
+      "verdict": "A tie in complexity, but every mask re-tests all n bits: 10,240 tests at n = 10, half of which find a 0 and add nothing, where take-or-skip makes 2,047 calls. A mask also can't stop halfway, so the idea doesn't extend to searches that prune."
+    },
+    {
+      "id": "cascading",
+      "title": "Cascading: double the list for each number",
+      "time": "O(n · 2ⁿ)",
+      "space": "O(1) extra",
+      "tle": false,
+      "verdict": "A tie, and the least work of all: 1,023 copies at n = 10, each one an answer, with no recursion or undo. It isn't Best only because it keeps every partial result, which is free here, where every partial is an answer, but not in Combination Sum or N-Queens."
+    }
+  ]
 }

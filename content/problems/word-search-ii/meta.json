@@ -10,5 +10,27 @@
     "returns": "List<String>"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Trie + backtracking DFS with pruning",
+    "why": "One walk over the board checks every word at once, each step follows a single child pointer, and branches whose words are all found are cut off, so the stress test takes about 1.1·10⁶ calls. Searching word by word repeats the shared a-only walks for each of 20,400 words (4.4·10⁹ calls) and times out; a hash set of prefixes walks the same paths but copies and hashes the whole path at every step, and can't drop finished branches."
+  },
+  "approaches": [
+    {
+      "id": "search-each-word",
+      "title": "Search for each word separately",
+      "time": "O(W · m · n · 4 · 3ᴸ⁻¹) for W words",
+      "space": "O(L)",
+      "tle": true,
+      "verdict": "Every word gets its own board search, so shared beginnings are walked again for every word. The stress test's 20,400 words all start with 6 to 8 a's on a board of 124 a's: about 4.4·10⁹ calls (around 9 s), where one trie walk makes 1.1·10⁶."
+    },
+    {
+      "id": "prefix-hash-set",
+      "title": "Hash set of every prefix + DFS",
+      "time": "O(m · n · 4 · 3ᴸ⁻¹ · L)",
+      "space": "O(total letters · L)",
+      "tle": false,
+      "verdict": "Accepted, but every step copies the whole path into a new String and hashes it (about 7·10⁶ letters on the stress test) where the trie follows one pointer, and finished prefixes can't be cut off, so it makes 1.34·10⁶ calls to the trie's 1.07·10⁶."
+    }
+  ]
 }

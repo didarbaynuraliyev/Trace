@@ -10,5 +10,19 @@
     "returns": "List<List<Integer>>"
   },
   "compare": "unordered-deep",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sorted backtracking, skip equal siblings",
+    "why": "Skipping a value that the current call has already tried builds each distinct combination exactly once, so repeated values cost no more than distinct ones: one hundred 1s with target 30 take 31 calls. The same search without the skip, deduplicating with a set afterwards, reaches C(100, 30) ≈ 2.9·10²⁵ copies of that one answer and times out."
+  },
+  "approaches": [
+    {
+      "id": "dedupe-with-set",
+      "title": "Every index choice, deduped with a set",
+      "time": "O(n · 2ⁿ)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Correct, but it times out on repeated values: it builds every choice of positions, so with one hundred 1s and target 30 it would reach the single answer C(100, 30) ≈ 2.9·10²⁵ times before the set throws the copies away. The skip makes that 31 calls."
+    }
+  ]
 }

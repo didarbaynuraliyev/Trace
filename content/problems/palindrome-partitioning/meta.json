@@ -9,5 +9,27 @@
     "returns": "List<List<String>>"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Backtracking with two-pointer checks",
+    "why": "It cuts only palindromic pieces, so a branch ends at its first bad piece, and it needs only O(n) extra memory. Trying every cut mask builds all 32,768 splits of a 16-letter string even when one is valid. A palindrome table saves the repeated comparisons (43,682 on sixteen a's) but costs an n × n table, and both stay O(n · 2ⁿ) because the 32,768 answers there must still be cut and copied."
+  },
+  "approaches": [
+    {
+      "id": "every-cut-mask",
+      "title": "Brute force: every set of cuts, then check",
+      "time": "O(n · 2ⁿ)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, because n ≤ 16 caps the splits at 2¹⁵ = 32,768. But it builds every split in full before checking a piece: for \"qwertyuiopasdfgh\" it cuts 278,528 pieces to keep a single split, where backtracking makes 17 calls."
+    },
+    {
+      "id": "palindrome-table",
+      "title": "Precomputed palindrome table",
+      "time": "O(n · 2ⁿ)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "Accepted, and it pays off when pieces are checked over and over: on sixteen a's its 136-cell table replaces 43,682 two-pointer comparisons. But copying the 32,768 answers keeps it at O(n · 2ⁿ), the table takes O(n²) memory, and on strings with few palindromes it does more work: 136 comparisons for \"qwertyuiopasdfgh\" against 120."
+    }
+  ]
 }

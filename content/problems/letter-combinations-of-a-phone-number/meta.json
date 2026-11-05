@@ -9,5 +9,19 @@
     "returns": "List<String>"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Backtracking with one StringBuilder",
+    "why": "It makes the same O(n · 4ⁿ) strings as any approach must, but walks the tree depth first with one StringBuilder of at most n letters and creates a String only for each finished answer, so it needs O(n) extra memory. The queue version also allocates every prefix as its own String (340 strings for \"9999\", where 256 are answers) and holds a whole level of them before the last digit."
+  },
+  "approaches": [
+    {
+      "id": "bfs-queue",
+      "title": "Iterative BFS: a queue of prefixes",
+      "time": "O(n · 4ⁿ)",
+      "space": "O(n · 4ⁿ)",
+      "tle": false,
+      "verdict": "Accepted and just as fast at n ≤ 4, but it builds every prefix as a new String and keeps a whole level of them in the queue: for \"9999\" it creates 340 strings for 256 answers and holds 64 three-letter prefixes at once, where backtracking needs one 4-letter builder."
+    }
+  ]
 }

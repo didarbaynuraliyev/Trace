@@ -4,10 +4,6 @@ If the cell `(r, c)` holds `word[0]`, the word exists from there exactly when on
 
 The only state the recursion needs besides the position is *which cells the current path already uses*. Rather than a separate visited set, overwrite the cell with `#` while it is on the path. No letter equals `#`, so the ordinary "does this cell match?" check rejects it. When the search leaves the cell, it writes the letter back, because a different path may legitimately pass through it.
 
-## Brute force
-
-List every simple path of length `L` in the grid and compare its letters with the word. That is the same tree of paths, but without stopping at the first mismatching letter, so it explores far more of it.
-
 ## DFS with backtracking
 
 1. For every cell `(r, c)`, call `search(r, c, 0)` and return `true` on the first success.

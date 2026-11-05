@@ -10,5 +10,27 @@
     "returns": "List<List<Integer>>"
   },
   "compare": "unordered-deep",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sorted backtracking with an early break",
+    "why": "It builds each combination exactly once, in sorted order, and stops a loop at the first candidate bigger than what is left, so no call is wasted on an overshoot. With candidates 2…31 and target 20 it makes 627 calls; trying every order of picks makes 10,946 and throws away 4,044 repeated sequences, and leaving the array unsorted turns each overshoot into a dead call (2,893 of 3,055 calls with candidates 11…40 and target 40)."
+  },
+  "approaches": [
+    {
+      "id": "every-order-then-dedupe",
+      "title": "Every order of picks, deduped with a set",
+      "time": "O(n^(t/m))",
+      "space": "O(t/m + k)",
+      "tle": false,
+      "verdict": "Accepted, because targets stay at most 40. But it reaches each combination once per ordering and sorts and hashes every hit: with candidates 2…31 and target 20 it finds 4,181 sequences for 137 combinations and throws 4,044 away, in 10,946 calls instead of 627."
+    },
+    {
+      "id": "unsorted-no-pruning",
+      "title": "Unsorted backtracking with no early break",
+      "time": "O(n^(t/m + 1))",
+      "space": "O(t/m)",
+      "tle": false,
+      "verdict": "Accepted and never repeats a combination, but without sorting it can't stop at the first candidate that is too big, so every overshoot costs a call: with candidates 11…40 and target 40 it makes 3,055 calls, 2,893 of them dead ends, where the sorted search makes 162."
+    }
+  ]
 }

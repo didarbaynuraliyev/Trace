@@ -4,12 +4,6 @@ Store the words in a trie, so that every stored word is a path of letter edges f
 
 With "bed", "cat" and "cot" stored, `search(".ot")` lets the dot be `b` first. `b` has no `o` child, so that branch dies at once. It then lets the dot be `c`, follows `o` and `t`, and lands on the flagged node "cot".
 
-## Brute force
-
-Keep a list of words. For each search, compare the pattern with every stored word of the same length, letter by letter, letting a dot match anything. That is O(n · L) per search: with 4·10⁴ stored words and 4·10⁴ searches, about 1.6·10⁹ comparisons.
-
-Another option is a hash set, with every dot replaced by each of the 26 letters in turn. That is 26ᵈ lookups per search, each of which hashes the whole word. It works for at most 2 dots, but it repeats work the trie gets for free: patterns that differ only after the dot share all of their earlier steps.
-
 ## Trie with wildcard DFS
 
 - **addWord(word):** an ordinary trie insert. Walk from the root, create each missing child, and set `end = true` on the last node.

@@ -9,5 +9,35 @@
     "returns": "List<List<Integer>>"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Backtracking with a used[] array",
+    "why": "A tie with swapping in place: both are O(n · n!) time and O(n) space, and swapping even skips the used[] checks (5,466 of the 7,422 loop steps at n = 6 land on a placed number). used[] stays Best because it leaves nums untouched and handles Permutations II with one extra condition after sorting, a check that swapping breaks. Insertion ties on time but holds a whole level of shorter orderings, and the brute force builds 46,656 sequences for 720 answers."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: all nⁿ sequences, then filter",
+      "time": "O(n · nⁿ)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted only because n ≤ 6 caps nⁿ at 46,656 sequences. It still throws away 45,936 of them (98.5%) to keep 720, because a repeat is noticed only once a sequence is full, while used[] never builds one."
+    },
+    {
+      "id": "insert-at-every-position",
+      "title": "Insert each number into every gap",
+      "time": "O(n · n!)",
+      "space": "O(n!) extra",
+      "tle": false,
+      "verdict": "Accepted and a tie on time, but it builds level by level: at n = 6 the last round keeps all 120 orderings of length 5 in memory while it builds the answer, and the 153 shorter orderings it built are thrown away. used[] keeps a single path of at most 6 numbers."
+    },
+    {
+      "id": "swap-in-place",
+      "title": "Swap each free number into place",
+      "time": "O(n · n!)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "A tie on time and space, and it does less work: its loop visits only free numbers, 1,956 steps at n = 6 against 7,422 for used[]. It isn't Best because it reorders nums as it runs, and its swaps break the sort-and-skip-neighbours check that Permutations II needs."
+    }
+  ]
 }

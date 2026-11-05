@@ -4,10 +4,6 @@ An ordering is built position by position. The first position can hold any of th
 
 Unlike subsets, order matters here, so every call loops over **all** indices, not just the ones after the last pick. The `used` flags are what stop a number from appearing twice.
 
-## Brute force
-
-Generate all `nⁿ` sequences of length `n` and keep those without repeats. For `n = 6` that is 46,656 sequences for 720 answers, and the gap grows quickly. Checking "is this number already in the path?" by scanning the path also adds a factor of `n` to every step; a boolean array answers it in O(1).
-
 ## Backtracking with a used array
 
 1. `backtrack()` fills position `path.size()`.
@@ -16,6 +12,8 @@ Generate all `nⁿ` sequences of length `n` and keep those without repeats. For 
    - mark `used[i] = true` and append `nums[i]`,
    - recurse to fill the next position,
    - remove `nums[i]` and set `used[i] = false`.
+
+The `used` array answers "is `nums[i]` already in the path?" in O(1). Scanning the path instead would add a factor of `n` to every step.
 
 With `[7, 2, 5]` the search records `[7, 2, 5]`, frees 5 (nothing else fits position 2), frees 2, puts 5 in position 1 and then 2 in position 2, giving `[7, 5, 2]`.
 

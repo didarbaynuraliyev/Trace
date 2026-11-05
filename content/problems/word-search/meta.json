@@ -10,5 +10,27 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "DFS that marks the path in place",
+    "why": "It drops a path at its first wrong letter and remembers the path by writing # into the board, so it needs only O(L) memory for the recursion. Building whole paths before comparing makes about 9·10⁶ calls on a 6 × 6 test that this search settles in 92, and a visited matrix runs the very same search but adds an m × n table."
+  },
+  "approaches": [
+    {
+      "id": "all-paths-then-compare",
+      "title": "Brute force: build every path, then compare",
+      "time": "O(m · n · 3^L · L)",
+      "space": "O(L)",
+      "tle": false,
+      "verdict": "Accepted, because the board is at most 6 × 6. But no letter is checked until a path is complete: on the 6 × 6 test whose word ends in z it builds all 1,863,024 paths of 15 cells (about 9·10⁶ calls), where the best approach gives up after 92 calls."
+    },
+    {
+      "id": "visited-matrix",
+      "title": "Backtracking with a separate visited matrix",
+      "time": "O(m · n · 3^L)",
+      "space": "O(m · n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, since it explores exactly the same paths. It only adds an m × n boolean matrix, where writing # into the board needs no memory beyond the recursion. Use it when the board must not be modified."
+    }
+  ]
 }

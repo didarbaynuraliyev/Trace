@@ -2,10 +2,6 @@
 
 Every answer has exactly one letter per digit, in order, so the answers are the leaves of a tree: level `i` branches on the letters of `digits[i]`. For `"47"` the root has branches `g`, `h`, `i`, and each of those has `p`, `q`, `r`, `s`, giving 12 leaves. Backtracking is a depth-first walk of that tree with a single shared buffer for the current path.
 
-## Brute force
-
-A hard-coded nest of loops works for a fixed length but not for an arbitrary one. An iterative alternative keeps a list of partial strings and, for each digit, replaces it with every string extended by every letter. It has the same O(n · 4ⁿ) cost but builds many intermediate strings.
-
 ## Backtracking over digits
 
 1. If `digits` is empty, return an empty list. (Without this check the recursion would record the empty string as an answer.)

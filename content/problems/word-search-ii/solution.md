@@ -4,10 +4,6 @@ Finding one word on a board is a backtracking walk: step to a neighbour that hol
 
 A trie of the words shares those beginnings. Walk the board and the trie at the same time: stepping onto a cell means following the edge for that cell's letter. If the trie has no such edge, no word continues this way, and the walk stops at once. One walk from s reaches "stop", backs up to "st", and goes on to "star" without repeating the first two steps.
 
-## Brute force
-
-Run the classic single-word search for every word: try each cell as a start, then backtrack through matching neighbours. One word of length L costs up to O(m · n · 3ᴸ). On a board made almost entirely of a's, with thousands of words like "aaaaaaab…", every word repeats the same enormous set of a-only walks before failing. The stress test does exactly that and takes about 10 seconds this way.
-
 ## Trie + backtracking DFS
 
 1. **Build the trie.** Insert each word, and store the word itself on its last node (`node.word = word`). The DFS can then read the word off the node without rebuilding it from the path.
