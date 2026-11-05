@@ -7,5 +7,35 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "DFS that returns the area",
+    "why": "Every cell is sunk once and each call returns its share of the area, so the size falls out of the recursion with no queue, counter or extra array. BFS ties at O(m·n) and never recurses, which makes it the safer pick on a small call stack; DFS stays Best for its shorter code, and the judge's 256 MB stack covers the deepest stress test. A fresh search from every land cell re-measures each island once per cell and times out, and union-find allocates parent and size arrays of m·n ints."
+  },
+  "approaches": [
+    {
+      "id": "search-from-every-cell",
+      "title": "Brute force: a fresh search from every cell",
+      "time": "O((m·n)²)",
+      "space": "O(m·n)",
+      "tle": true,
+      "verdict": "Each land cell measures its whole island again with a new visited array, so an island of k cells costs k² steps. The random 300 × 300 stress test is mostly one island of about 62,000 cells, roughly 3.8·10⁹ steps, where sinking measures it once."
+    },
+    {
+      "id": "union-find",
+      "title": "Union-find with island sizes",
+      "time": "O(m·n · α(m·n))",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "Practically a tie in time, since α(m·n) stays below 5. But it allocates parent and size arrays of m·n ints however little land there is, and every merge pays for two finds. It shines when land appears one cell at a time and the largest island is needed after each one."
+    },
+    {
+      "id": "bfs-queue",
+      "title": "BFS with a queue and a counter",
+      "time": "O(m·n)",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "A tie: every cell is still sunk once, and the queue can hold O(m·n) cells just as the recursion can go O(m·n) deep. It needs its own queue and counter, but it never recurses: on the 300 × 300 snake stress test the DFS goes about 22,800 calls deep, too deep for a default 1–2 MB Java thread stack."
+    }
+  ]
 }

@@ -2,10 +2,6 @@
 
 A tree on `n` nodes always has exactly `n - 1` edges. Think of adding the edges one by one, starting from `n` separate pieces. An edge that joins two different pieces reduces the count by one. An edge whose ends are already in the same piece reduces nothing and closes a cycle. So with exactly `n - 1` edges, the graph is a tree precisely when no edge lands inside a single piece: then the `n - 1` merges take `n` pieces down to one.
 
-## Brute force: search before every edge
-
-Before adding each edge, run a DFS from one end to see whether the other end is already reachable. If it is, the edge closes a cycle. Each search can visit the whole graph built so far, so this is **O(n·(n + e))**. A long path of 10⁵ nodes makes every search walk nearly everything added before it.
-
 ## Union-find
 
 1. If `edges.length != n - 1`, return `false` straight away.
@@ -16,8 +12,6 @@ Before adding each edge, run a DFS from one end to see whether the other end is 
 6. If every edge merged two groups, return `true`.
 
 **Path compression** keeps the trees flat: after `find(x)` walks up to the root, every node on that walk is pointed straight at the root. In the second example, `find(3)` walks `3 → 2 → 0` and then points `3` directly at `0`. That same find shows that `3` and `0` share root `0`, so the edge `3–0` closes the cycle `0–1–3`.
-
-An equally good alternative: check `edges.length == n - 1`, then run one BFS or DFS from node 0 and check that it reaches all `n` nodes. That is O(n + e) as well.
 
 ## Complexity
 

@@ -9,5 +9,27 @@
   "supportClasses": ["GraphNode"],
   "distinctFrom": "node",
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "BFS with an original → copy map",
+    "why": "One hash-map lookup per neighbour entry gives O(V + E) time, and the waiting nodes sit in a queue on the heap. Searching a list of copies instead costs O(V) per lookup; recursive DFS does the same O(V + E) work with the same map, but nests one call per node on a long path, so on large graphs it is limited by the thread's stack size."
+  },
+  "approaches": [
+    {
+      "id": "list-of-copies",
+      "title": "List of copies searched with indexOf",
+      "time": "O(V·(V + E))",
+      "space": "O(V)",
+      "tle": false,
+      "verdict": "Accepted only because the graph has at most 100 nodes. Every lookup scans the list of originals, so a complete graph of 100 nodes costs about 5·10⁵ comparisons for its 9,900 neighbour entries, where the hash map answers each lookup in one step."
+    },
+    {
+      "id": "recursive-dfs",
+      "title": "Recursive DFS with the same map",
+      "time": "O(V + E)",
+      "space": "O(V)",
+      "tle": false,
+      "verdict": "Accepted and does the same work as the BFS. The cost is the call stack: on a ring or a chain it nests one call per node, so a large path-shaped graph can overflow a normal thread stack, while the BFS queue grows on the heap."
+    }
+  ]
 }

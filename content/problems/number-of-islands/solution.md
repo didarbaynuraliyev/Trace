@@ -2,10 +2,6 @@
 
 An island is a connected group of land cells, so the count we want is the number of connected groups. If we count an island the moment we see its first cell and then immediately erase the whole island, every later cell of that island is already water when the scan reaches it. Each island then gets counted exactly once.
 
-## Brute force: repeated relabelling
-
-Give every land cell its own label, then sweep the grid over and over, letting each land cell take the smallest label among itself and its land neighbours. Stop when a sweep changes nothing and count the distinct labels. It works, but a long winding island passes its label along one cell per sweep, so it can need O(m·n) sweeps of O(m·n) each: **O((m·n)²)**. On a 1000 × 1000 snake-shaped island that is hopeless.
-
 ## Flood fill with BFS
 
 1. Scan the cells row by row.

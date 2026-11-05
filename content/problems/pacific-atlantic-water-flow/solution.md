@@ -2,10 +2,6 @@
 
 Asking "where can water from this cell go?" for every cell is expensive, because many searches cover the same ground. Ask the reverse instead: "which cells can send water to the Pacific?" Water flows from a cell to a neighbour that is not higher. So if we start at the ocean and only step to neighbours that are **at least as high**, every cell we reach has a downhill path back to that ocean. Do this once per ocean and keep the cells both searches reached.
 
-## Brute force: a flood from every cell
-
-From each cell, run a search that follows the water downhill (to neighbours that are `<=`) and check whether it touches a Pacific edge and an Atlantic edge. One search can visit O(m·n) cells, and there are m·n of them, so this is **O((m·n)²)**. On a 300 × 300 slope that rises towards the bottom right, every interior cell's search covers a whole rectangle of cells without ever finding the Atlantic. That's about 2·10⁹ steps.
-
 ## Reverse BFS from both coasts
 
 1. Create `pacific` and `atlantic` boolean grids and a queue for each.

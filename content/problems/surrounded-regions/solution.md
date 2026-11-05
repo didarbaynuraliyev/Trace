@@ -2,10 +2,6 @@
 
 A region escapes capture exactly when one of its cells sits on the edge of the board. So instead of asking "is this region fenced in?" for every region, ask the easier question "which O cells are connected to the edge?". Start at the O's on the edge and spread inward: everything the spread reaches is safe, and every O it never reaches is, by definition, fenced in.
 
-## Brute force: search from every O
-
-For each `'O'`, run a fresh search through its region and check whether it ever reaches an edge cell. A region with `k` cells is explored once per cell, `k` times, so one big fenced region of almost the whole board costs **O((m·n)²)**. On a 200 × 200 board that is over a billion steps. Remembering the answer per region fixes that, but at that point you are halfway to the approach below.
-
 ## Flood fill from the edge
 
 1. Scan the board. Each `'O'` on the outer edge can't be captured: overwrite it with a temporary `'S'` (safe) and put it in a queue.

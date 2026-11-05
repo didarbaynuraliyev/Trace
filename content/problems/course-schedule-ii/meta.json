@@ -1,14 +1,37 @@
 {
   "pattern": "Topological sort (Kahn's algorithm) that records the order",
-  "complexity": { "time": "O(V + E)", "space": "O(V + E)" },
+  "complexity": {
+    "time": "O(V + E)",
+    "space": "O(V + E)"
+  },
   "signature": {
     "method": "findOrder",
     "params": [
-      { "name": "numCourses", "type": "int" },
-      { "name": "prerequisites", "type": "int[][]" }
+      {
+        "name": "numCourses",
+        "type": "int"
+      },
+      {
+        "name": "prerequisites",
+        "type": "int[][]"
+      }
     ],
     "returns": "int[]"
   },
   "compare": "custom",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Kahn's algorithm with a recorded order",
+    "why": "Building the unlocks lists once lets every pair be relaxed exactly once, so the whole run is O(V + E) with a plain queue and no recursion. Kahn's algorithm without the lists re-reads all E pairs for every course it takes, about 2·10¹⁰ checks at the limits, and times out. A three-colour DFS that reverses its finishing order is equally fast, but it recurses as deep as the longest chain of courses."
+  },
+  "approaches": [
+    {
+      "id": "rescan-pairs",
+      "title": "Kahn without lists: rescan every pair",
+      "time": "O(V · E)",
+      "space": "O(V)",
+      "tle": true,
+      "verdict": "To find what a course unlocks it reads the whole prerequisites list, so each of the 10⁵ courses costs 2·10⁵ pair checks: about 2·10¹⁰ in all, nearly every one wasted."
+    }
+  ]
 }

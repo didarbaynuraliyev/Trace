@@ -2,10 +2,6 @@
 
 Breadth-first search reaches cells in order of distance: first everything 1 step away, then everything 2 steps away, and so on. If all gates start in the same queue at distance 0, the search grows one ring at a time around every gate *at once*. The first time any ring touches a room, it comes from the nearest gate. That first value is final, so no room needs updating twice.
 
-## Brute force: one search per gate
-
-Run a separate BFS from each gate and keep the smallest distance seen for every room. Each search can cover the whole grid, so with `g` gates this is **O(g·m·n)**. Pruning (only entering a room when the new distance is smaller) helps on some inputs, but gates processed in an unlucky order still flood most of the grid again and again. With hundreds of gates on a 1000 × 1000 floor plan that is billions of steps.
-
 ## Multi-source BFS
 
 1. Scan the grid and push every gate `(r, c)` onto one queue.

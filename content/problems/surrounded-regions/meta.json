@@ -8,5 +8,27 @@
   },
   "inPlace": "board",
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Flood fill from the border",
+    "why": "One flood from all edge O's at once marks every safe cell in the board itself, so it needs no visited matrix and no list of region cells, and it never walks into a fenced region. A fresh search from every O re-explores each fenced region once per cell and times out; searching region by region is also O(m·n) but adds an m × n visited matrix and a list of each region's cells."
+  },
+  "approaches": [
+    {
+      "id": "search-from-every-o",
+      "title": "Brute force: search from every O",
+      "time": "O((m·n)²)",
+      "space": "O(m·n)",
+      "tle": true,
+      "verdict": "Each O explores its whole region again to look for the edge, so a fenced region of k cells costs k² steps. The 200 × 200 stress test with one fenced block of 39,204 O's needs about 1.5·10⁹ steps, where the border flood never enters that block."
+    },
+    {
+      "id": "per-region-bfs",
+      "title": "One search per region, flip it if fenced",
+      "time": "O(m·n)",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "A tie on paper: O(m·n) time and space. But it explores every region, safe or not, and needs a separate m × n visited matrix plus a list of the current region's cells, where the border flood marks safe cells in the board itself and never enters a fenced region."
+    }
+  ]
 }

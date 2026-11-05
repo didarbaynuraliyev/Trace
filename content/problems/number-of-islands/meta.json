@@ -7,5 +7,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "BFS flood fill that sinks each island",
+    "why": "One scan meets each island exactly once, and sinking land to '0' doubles as the visited mark, so it needs no memory besides the queue. Restarting the scan from the top after every island rereads the sunk rows once per island and times out; union-find is practically a tie in time, but it always allocates parent and rank arrays of m·n ints and pays two finds per merge."
+  },
+  "approaches": [
+    {
+      "id": "rescan-for-land",
+      "title": "Restart the scan after every island",
+      "time": "O((m·n)²)",
+      "space": "O(m·n)",
+      "tle": true,
+      "verdict": "Every island sends the scan back to (0,0), so it rereads all the sunk cells before the next piece of land. The random 1000 × 1000 stress test has about 87,000 islands, so about 4·10¹⁰ cell reads, and the checkerboard test with 500,000 one-cell islands needs 2.5·10¹¹."
+    },
+    {
+      "id": "union-find",
+      "title": "Union-find: join each cell to up and left",
+      "time": "O(m·n · α(m·n))",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "Practically a tie in time, since α(m·n) stays below 5. But it allocates parent and rank arrays of m·n ints up front (8 MB at 1000 × 1000) whatever the map looks like, and every merge pays for two finds. It earns its keep when land appears one cell at a time and the count is needed after each one."
+    }
+  ]
 }

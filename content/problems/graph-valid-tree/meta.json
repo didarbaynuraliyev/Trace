@@ -1,14 +1,45 @@
 {
   "pattern": "Union-find: an edge inside one group closes a cycle",
-  "complexity": { "time": "O(n + e·α(n))", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n + e·α(n))",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "validTree",
     "params": [
-      { "name": "n", "type": "int" },
-      { "name": "edges", "type": "int[][]" }
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "edges",
+        "type": "int[][]"
+      }
     ],
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Union-find with rank and path compression",
+    "why": "Each edge costs two near-constant finds straight off the edge list, with just two int arrays, and the loop stops at the first edge that closes a cycle. A BFS from node 0 ties (strictly linear, but α(n) stays below 5 for any real input), yet it must first build adjacency lists holding every edge twice. Quick-find rescans all n labels on every merge and times out."
+  },
+  "approaches": [
+    {
+      "id": "quick-find",
+      "title": "Quick-find: relabel the whole group",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every merge reads all n labels to rename one group, and a tree needs n − 1 merges: about 10¹⁰ label checks for a path of 10⁵ nodes."
+    },
+    {
+      "id": "bfs-reach-all",
+      "title": "Count check + BFS from node 0",
+      "time": "O(n + e)",
+      "space": "O(n + e)",
+      "tle": false,
+      "verdict": "A tie: linear time, and since e = n − 1 after the count check its lists are O(n) as well. It just needs adjacency lists that store every edge twice, built in full before the search can start."
+    }
+  ]
 }

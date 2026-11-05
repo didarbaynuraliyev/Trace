@@ -2,10 +2,6 @@
 
 With no edges, every node is its own component, so there are `n`. Now add the edges one at a time. An edge between two different components fuses them into one, so the count drops by exactly one. An edge inside a single component changes nothing. The answer is therefore `n` minus the number of edges that joined two different components. All we need is a fast way to ask "are these two nodes already in the same component?" while edges keep arriving.
 
-## Brute force: search without an adjacency list
-
-Start a search from each node that hasn't been seen yet, and count the searches. If you find a node's neighbours by scanning the whole edge list every time, each step of the search costs O(e), so the total is **O(n·e)**. With 10⁵ nodes and 10⁵ edges that is 10¹⁰ steps. (Building an adjacency list first turns the same idea into an O(n + e) solution.)
-
 ## Union-find with path compression and union by rank
 
 1. Give every node `parent[x] = x`: each node is the root of its own group. Set `components = n`.

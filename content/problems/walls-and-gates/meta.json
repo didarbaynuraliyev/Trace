@@ -8,5 +8,27 @@
   },
   "inPlace": "rooms",
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Multi-source BFS from all gates",
+    "why": "All gates start in one queue, so the rings grow in order of distance and each room is written once, by its nearest gate: O(m·n) however many gates there are. Searching from every room re-walks the same corridors for each room, and searching from each gate keeps overwriting rooms that a later gate is closer to; both time out on the 1000 × 1000 stress tests."
+  },
+  "approaches": [
+    {
+      "id": "search-from-each-room",
+      "title": "BFS from every room to its nearest gate",
+      "time": "O((m·n)²)",
+      "space": "O(m·n)",
+      "tle": true,
+      "verdict": "Every room starts its own search and walks ground its neighbours already covered. With a gate in every row of column 0 on a 1000 × 1000 grid, a room in column c searches about 2c² cells before it meets a gate: about 4·10¹¹ cell visits in total."
+    },
+    {
+      "id": "search-from-each-gate",
+      "title": "BFS from each gate separately",
+      "time": "O(g·m·n)",
+      "space": "O(m·n)",
+      "tle": true,
+      "verdict": "No value is final until every gate has run, so later gates keep overwriting earlier ones. With a gate in every row of column 0 on a 1000 × 1000 grid, gate r rewrites every room in rows r to 999: about 5·10⁸ writes, where the multi-source BFS writes each room once."
+    }
+  ]
 }

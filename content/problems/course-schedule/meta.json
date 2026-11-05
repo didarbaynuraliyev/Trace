@@ -1,13 +1,44 @@
 {
   "pattern": "Topological sort (Kahn's algorithm)",
-  "complexity": { "time": "O(V + E)", "space": "O(V + E)" },
+  "complexity": {
+    "time": "O(V + E)",
+    "space": "O(V + E)"
+  },
   "signature": {
     "method": "canFinish",
     "params": [
-      { "name": "numCourses", "type": "int" },
-      { "name": "prerequisites", "type": "int[][]" }
+      {
+        "name": "numCourses",
+        "type": "int"
+      },
+      {
+        "name": "prerequisites",
+        "type": "int[][]"
+      }
     ],
     "returns": "boolean"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Kahn's algorithm (BFS topological sort)",
+    "why": "It relaxes each pair once and needs no recursion: O(V + E) with a plain queue, so a 10⁵-long chain of courses is no problem. The three-colour DFS ties on time and space, but it recurses as deep as the longest chain and needs a third colour to tell a cycle from a shared prerequisite. The repeated scan re-reads every pair for every course it takes and times out."
+  },
+  "approaches": [
+    {
+      "id": "repeated-scan",
+      "title": "Repeated scan for a free course",
+      "time": "O(V·(V + E))",
+      "space": "O(V)",
+      "tle": true,
+      "verdict": "Every round re-reads all E pairs to take a single course. A chain of 10⁵ courses with 2·10⁵ pairs needs 10⁵ rounds, about 2·10¹⁰ pair checks."
+    },
+    {
+      "id": "dfs-three-colors",
+      "title": "DFS with three colours",
+      "time": "O(V + E)",
+      "space": "O(V + E)",
+      "tle": false,
+      "verdict": "A tie on time and space. It recurses as deep as the longest chain, 10⁵ calls here, which can overflow Java's default stack, and it needs the VISITING colour to tell a cycle apart from a course that is simply reached twice."
+    }
+  ]
 }

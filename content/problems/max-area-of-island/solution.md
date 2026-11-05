@@ -2,10 +2,6 @@
 
 A flood fill that starts on an island reaches exactly that island's cells. If every visited cell adds 1 to a counter, the fill doesn't just discover the island, it measures it. Sinking cells as we go (setting them to `0`) means each island is measured once, and the scan skips over it afterwards.
 
-## Brute force: a fresh search from every cell
-
-For every land cell, run a new search with its own `visited` array and count what it reaches, keeping the largest count. Each search is correct, but a big island is measured once per cell it contains. An island of `k` cells costs `k²`, so the total is **O((m·n)²)**. On a 300 × 300 grid that is mostly land that's billions of steps.
-
 ## DFS that returns the area
 
 Define `area(r, c)`:

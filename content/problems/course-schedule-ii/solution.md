@@ -2,10 +2,6 @@
 
 Draw an arrow `b → a` for every pair `[a, b]`. A valid order lists every course after all the courses that point into it, which is a topological order of this graph. A course with no incoming arrows can always go next. Placing it removes its outgoing arrows, which may leave new courses with nothing to wait for. If the graph has a cycle, the courses on it never run out of incoming arrows, so they can never be placed.
 
-## Brute force: rescan for a free course
-
-Repeatedly scan all unplaced courses for one whose prerequisites are all placed, append it, and scan again. Each scan costs O(V + E) and there are V of them, so this is **O(V·(V + E))**. With 10⁵ courses in a long chain, every scan has to walk almost the whole list before it finds the next free course.
-
 ## Kahn's algorithm with a recorded order
 
 1. Build adjacency lists `unlocks[b]` and the count `indegree[a]` of prerequisites for each course.

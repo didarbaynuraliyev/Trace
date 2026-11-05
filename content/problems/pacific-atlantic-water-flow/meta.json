@@ -7,5 +7,19 @@
     "returns": "List<List<Integer>>"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Reverse BFS from both coasts",
+    "why": "Each of the two searches climbs uphill from its coast and marks a cell at most once, so the whole island costs O(m·n): at most 1.8·10⁵ cell visits at 300 × 300. Searching downhill from every cell separately repeats that walk for each of the 9·10⁴ cells and times out."
+  },
+  "approaches": [
+    {
+      "id": "search-from-every-cell",
+      "title": "Search downhill from every cell",
+      "time": "O((m·n)²)",
+      "space": "O(m·n)",
+      "tle": true,
+      "verdict": "Every cell runs its own search over paths its neighbours already walked. On the 300 × 300 stress test with height r + c, an interior cell's rain covers the whole rectangle above and left of it without reaching the Atlantic: about 2·10⁹ cell visits."
+    }
+  ]
 }

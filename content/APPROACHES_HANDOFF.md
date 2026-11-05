@@ -167,7 +167,7 @@ export default trace;
 
 - **Follow its own `Solution.java` line by line.** `v.frame(line, note, label?)` highlights `line`, a 1-based line in this approach's `Solution.java`. Use the same order of operations and the same return value.
 - **Use `import type` only.** The input is a deep copy, so mutating it is fine.
-- **Frames:** aim for 15–120 per example. The content test requires more than 1 and at most 400 per example. `runTrace` stops at 2,500 frames. If an approach can explode on a custom input in the "Your input" field, cap your own frames the way `network-delay-time/trace.ts` does (`LIMIT = 1500` with a `capped` helper).
+- **Frames:** aim for 15–120 per example. The content test requires more than 1 and at most 400 per example. `runTrace` stops at 2,500 frames. If an approach can explode on a custom input in the "Your input" field, use a **frame budget**: `const FRAME_BUDGET = 1500; let budget = FRAME_BUDGET; const live = () => budget-- > 0;`. Only call `v.frame` (and set marks) while `live()` is true, keep running the algorithm to the end, and always yield one final summary frame that says steps were skipped. See `walls-and-gates/approaches/search-from-each-room/trace.ts`. Don't use the older `capped` wrapper (`network-delay-time`, `rotting-oranges`): it still builds every frame it hides, so a 30 × 30 custom input can take 40 s.
 - **Make the cost visible.** For slow approaches, keep a running counter in `v.vars()` ("checks", "comparisons", "calls", "relaxations") and mark wasted work `bad`. The learner should *see* why it loses.
 - **Notes explain why, not just what.** Write "9 + 1 = 10, not 7", not "compare".
 - **Marks have fixed meanings:** `active` is what's being looked at now, `compare` is the other side of a comparison, `found` is part of the answer, `done` is processed, `bad` is a violation or wasted work, `muted` is outside the search space.
@@ -184,7 +184,8 @@ export default trace;
 | Grid | `valid-sudoku/approaches/*`, `rotting-oranges/approaches/simulate-each-minute` |
 | Linked list (incl. cycles) | `linked-list-cycle/approaches/hash-set`, `reverse-linked-list/trace.ts` |
 | Tree + recursion with a call stack | `diameter-of-binary-tree/approaches/height-at-every-node`, `invert-binary-tree/trace.ts` |
-| Graph, with a frame cap | `network-delay-time/approaches/*` |
+| Graph | `network-delay-time/approaches/*`, `course-schedule/approaches/*` |
+| Frame budget for big custom inputs | `walls-and-gates/approaches/search-from-each-room` |
 | Design problem (ops/args) | `kth-largest-element-in-a-stream/approaches/*`, `implement-trie-prefix-tree/approaches/*` |
 | Roundtrip (encode/decode) | `encode-and-decode-strings/approaches/escape-delimiter` |
 | Plain recursion vs memo | `house-robber/approaches/*`, `longest-common-subsequence/approaches/*` |
@@ -286,6 +287,7 @@ If several agents work in parallel:
 - **Tiny examples give tiny traces.** Fewer than 15 frames is fine when the example is tiny. Don't pad with filler frames.
 - **Write verdict numbers at the problem's own limits** from `problem.md`, not LeetCode's. Many limits here are raised above LeetCode's.
 - **Remove contradictions.** One old `solution.md` claimed an `int` sum "never leaves the int range". It wraps, and only happens to give the right answer. The claim was deleted when the Gauss-sum approach got its own write-up.
+- **Custom-checker problems** (`"compare": "custom"`, for example `course-schedule-ii` and `alien-dictionary`): the judge accepts any valid answer, but the content test compares an approach animation's answer with the example's `expected` **exactly**. Only add approaches whose animation returns exactly the expected answer on every example (for example, one that keeps the same queue order). If the natural alternative (such as DFS) finds a different valid order, describe it in `best.why` or `solution.md` instead of adding it as an approach.
 - **Known fragile references** (timing margins on the main solution, unrelated to approaches): `climbing-stairs`, `powx-n`, `detect-squares`, `balanced-binary-tree`. Some generators can't fully separate complexities: `counting-bits`, `min-cost-to-connect-all-points` (Kruskal), `find-median-from-data-stream` (O(n) insert). Expect "accepted" for slow alternatives there and word them honestly.
 
 ---
