@@ -295,6 +295,8 @@ If several agents work in parallel:
 
 ## 10. What's done and what's left
 
+> **Status, 2026-11-06: all 150 problems have ranked approaches** (293 alternatives: 102 proven to time out, 2 proven to run out of memory, 189 accepted). The per-problem suggestions below are kept as a record of the plan. Use this guide when you add a new problem or revisit an existing one.
+
 **Done (26):**
 - Arrays & Hashing: all 9.
 - Two Pointers: `valid-palindrome`.
