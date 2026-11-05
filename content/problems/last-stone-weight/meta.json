@@ -1,10 +1,40 @@
 {
   "pattern": "Max-heap: always take the two largest",
-  "complexity": { "time": "O(n log n)", "space": "O(n)" },
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
   "signature": {
     "method": "lastStoneWeight",
-    "params": [{ "name": "stones", "type": "int[]" }],
+    "params": [
+      {
+        "name": "stones",
+        "type": "int[]"
+      }
+    ],
     "returns": "int"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Max-heap simulation",
+    "why": "A max-heap exposes the two heaviest stones and inserts any leftover in O(log n) per smash, finishing in O(n log n) time. Re-sorting the pile every round costs O(n² log n), and keeping a sorted ArrayList still shifts O(n) elements per insertion for O(n²) total time."
+  },
+  "approaches": [
+    {
+      "id": "sort-every-round",
+      "title": "Sort the whole pile every round",
+      "time": "O(n² log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted because stones.length ≤ 30 (a few thousand comparisons at most), but re-sorts the entire remaining list after every single smash."
+    },
+    {
+      "id": "sorted-list-insert",
+      "title": "Sorted list + binary-search insert",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted at n ≤ 30 and sorts only once, but inserting a small leftover near the front shifts O(n) elements in the ArrayList each round."
+    }
+  ]
 }

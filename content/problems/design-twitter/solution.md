@@ -4,10 +4,6 @@ Store each user's tweets in a list as they arrive, stamped with a global clock. 
 
 At any moment the next tweet of the feed must be the newest *unread* tweet of one of the sources. So keep exactly one candidate per source, the newest tweet not yet taken, in a max-heap ordered by time. Pop the root into the feed and replace it with the same user's next older tweet.
 
-## Brute force: gather and sort
-
-For `getNewsFeed`, copy every tweet of the user and of all followees into one list, sort it by time and take the first 10. That costs O(T log T) per call, where `T` is the total number of tweets involved, even though only 10 are needed. A user who follows many busy accounts pays for all of their history on every refresh.
-
 ## Heap merge
 
 - **State:** `tweets`: user → list of `(time, tweetId)`, oldest first. `following`: user → set of followees. A counter `clock`.

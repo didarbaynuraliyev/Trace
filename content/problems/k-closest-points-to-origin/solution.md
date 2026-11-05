@@ -4,10 +4,6 @@ Think of a shortlist with `k` places. Each new point is added to the shortlist; 
 
 Distances only need to be compared, never reported, so use `x² + y²`. Squaring is monotonic for non-negative numbers, so it ranks points exactly like `√(x² + y²)` while staying in integers.
 
-## Brute force: O(n log n)
-
-Sort all points by `x² + y²` and return the first `k`. This is short and correct, and fine for `n ≤ 10⁴`. It just orders all `n` points when only the best `k` matter.
-
 ## Max-heap of size k
 
 1. Create a max-heap ordered by squared distance.
@@ -16,11 +12,9 @@ Sort all points by `x² + y²` and return the first `k`. This is short and corre
 
 For `[(1,3), (-2,2), (2,-1), (4,0), (-1,-1)]` and `k = 2`, the squared distances are `10, 8, 5, 16, 2`. After the first two points the heap holds `{10, 8}`. `(2,-1)` with `5` arrives and the root `10` is evicted. `(4,0)` with `16` is itself the farthest and is evicted at once. `(-1,-1)` with `2` pushes out `8`, leaving `{5, 2}`.
 
-**Quickselect** is another option: partition the points around a pivot distance until the first `k` positions hold the closest points. It runs in O(n) on average but O(n²) in the worst case, and it rearranges the input.
-
 ## Complexity
 
-- **Time:** O(n log k): each of the `n` points costs at most one push and one pop on a heap of size `k + 1`.
+- **Time:** O(n log k) worst case: each of the `n` points costs at most one push and one pop on a heap of size `k + 1`.
 - **Space:** O(k) for the heap, plus the output.
 
 ## Pitfalls

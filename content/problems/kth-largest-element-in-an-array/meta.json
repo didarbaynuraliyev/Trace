@@ -1,13 +1,52 @@
 {
   "pattern": "Min-heap of size k (or quickselect)",
-  "complexity": { "time": "O(n log k)", "space": "O(k)" },
+  "complexity": {
+    "time": "O(n log k)",
+    "space": "O(k)"
+  },
   "signature": {
     "method": "findKthLargest",
     "params": [
-      { "name": "nums", "type": "int[]" },
-      { "name": "k", "type": "int" }
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
     ],
     "returns": "int"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Min-heap of size k",
+    "why": "Guarantees O(n log k) worst-case time in O(k) space without mutating nums, and works on streams of arbitrary length. Repeated max selection times out in O(n·k), sorting orders all n elements in O(n log n), and 3-way Quickselect beats the heap on average time (O(n) expected, O(1) extra space) when mutating nums is allowed, but carries an O(n²) worst case."
+  },
+  "approaches": [
+    {
+      "id": "select-max-k-times",
+      "title": "Scan for the maximum k times",
+      "time": "O(n · k)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Rescans all n slots on each of the k rounds: at n = 10⁵ and k = 5·10⁴ that is 5·10⁹ checks, exceeding the time limit."
+    },
+    {
+      "id": "sort",
+      "title": "Sort the entire array",
+      "time": "O(n log n)",
+      "space": "O(log n)",
+      "tle": false,
+      "verdict": "Accepted and fast in practice (~1.7·10⁶ comparisons at n = 10⁵), but mutates nums and sorts all n elements even when k is tiny."
+    },
+    {
+      "id": "quickselect",
+      "title": "In-place 3-way Quickselect",
+      "time": "O(n) avg, O(n²) worst",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Fastest O(n) average time and O(1) space when nums fits in memory and may be mutated, but lacks a worst-case O(n log k) guarantee and cannot stream."
+    }
+  ]
 }

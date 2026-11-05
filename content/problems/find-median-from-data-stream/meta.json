@@ -1,14 +1,54 @@
 {
   "pattern": "Two heaps: smaller half and larger half",
-  "complexity": { "time": "O(log n) per addNum, O(1) per findMedian", "space": "O(n)" },
+  "complexity": {
+    "time": "O(log n) per addNum, O(1) per findMedian",
+    "space": "O(n)"
+  },
   "kind": "design",
   "design": {
     "className": "MedianFinder",
-    "constructor": { "params": [] },
+    "constructor": {
+      "params": []
+    },
     "methods": [
-      { "method": "addNum", "params": [{ "name": "num", "type": "int" }], "returns": "void" },
-      { "method": "findMedian", "params": [], "returns": "double" }
+      {
+        "method": "addNum",
+        "params": [
+          {
+            "name": "num",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "method": "findMedian",
+        "params": [],
+        "returns": "double"
+      }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Two heaps around the median cut",
+    "why": "Keeping the smaller half in a max-heap and the larger half in a min-heap exposes the middle value(s) at the roots in O(1) while updating in O(log n) per addNum—directly answering the follow-up. Re-sorting on every query times out, and binary-search insertion into a sorted list still shifts O(n) elements per addNum."
+  },
+  "approaches": [
+    {
+      "id": "sort-on-find",
+      "title": "Sort the list on every findMedian",
+      "time": "O(1) addNum, O(n log n) findMedian",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Re-sorts all values on every query: across 10⁵ alternating addNum and findMedian calls that is ~8·10¹⁰ operations, hitting the time limit."
+    },
+    {
+      "id": "sorted-insert",
+      "title": "Sorted list + binary-search insert",
+      "time": "O(n) addNum, O(1) findMedian",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted (~0.34 s on the descending stress test thanks to fast System.arraycopy shifts), but moves up to 5·10⁹ references across 10⁵ inserts instead of O(log n) heap swaps."
+    }
+  ]
 }

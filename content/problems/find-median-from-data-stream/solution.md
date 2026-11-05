@@ -7,10 +7,6 @@ Two rules keep this picture true:
 1. **Order:** every value in `low` is ≤ every value in `high`.
 2. **Balance:** `low` has the same number of values as `high`, or one more.
 
-## Brute force: sort on demand
-
-Append to a list and sort it on every `findMedian`: O(n log n) per query, so with 10⁵ queries about 10¹⁰ steps. Keeping the list sorted by inserting with binary search is better but still shifts O(n) elements per `addNum`.
-
 ## Two heaps
 
 - `addNum(num)`: push `num` into `low`, then move `low`'s root (its largest value) into `high`. That value was ≥ everything left in `low`, so the order rule holds no matter where `num` belonged. If `high` now has more values than `low`, move `high`'s root (its smallest value) back into `low` to restore the balance.

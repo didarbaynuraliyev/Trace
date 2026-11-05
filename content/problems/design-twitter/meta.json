@@ -1,37 +1,91 @@
 {
   "pattern": "Merge k sorted lists with a max-heap",
-  "complexity": { "time": "O(f log f) per feed, O(1) otherwise", "space": "O(tweets + follows)" },
+  "complexity": {
+    "time": "O(f log f) per feed, O(1) otherwise",
+    "space": "O(tweets + follows)"
+  },
   "kind": "design",
   "design": {
     "className": "Twitter",
-    "constructor": { "params": [] },
+    "constructor": {
+      "params": []
+    },
     "methods": [
       {
         "method": "postTweet",
         "params": [
-          { "name": "userId", "type": "int" },
-          { "name": "tweetId", "type": "int" }
+          {
+            "name": "userId",
+            "type": "int"
+          },
+          {
+            "name": "tweetId",
+            "type": "int"
+          }
         ],
         "returns": "void"
       },
-      { "method": "getNewsFeed", "params": [{ "name": "userId", "type": "int" }], "returns": "List<Integer>" },
+      {
+        "method": "getNewsFeed",
+        "params": [
+          {
+            "name": "userId",
+            "type": "int"
+          }
+        ],
+        "returns": "List<Integer>"
+      },
       {
         "method": "follow",
         "params": [
-          { "name": "followerId", "type": "int" },
-          { "name": "followeeId", "type": "int" }
+          {
+            "name": "followerId",
+            "type": "int"
+          },
+          {
+            "name": "followeeId",
+            "type": "int"
+          }
         ],
         "returns": "void"
       },
       {
         "method": "unfollow",
         "params": [
-          { "name": "followerId", "type": "int" },
-          { "name": "followeeId", "type": "int" }
+          {
+            "name": "followerId",
+            "type": "int"
+          },
+          {
+            "name": "followeeId",
+            "type": "int"
+          }
         ],
         "returns": "void"
       }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Per-user lists + k-way max-heap",
+    "why": "Each user's tweet list is already sorted by posting time, so a max-heap holding one candidate per followed source extracts the 10 newest in O(f log f) time and O(f) temporary space regardless of history depth. Scanning one global tweet log inspects strangers' tweets in O(totalTweets), and gathering followed histories copies and sorts up to O(U log U) old tweets on every refresh."
+  },
+  "approaches": [
+    {
+      "id": "global-log-scan",
+      "title": "Single global log + backward scan",
+      "time": "O(T) per feed, O(1) otherwise",
+      "space": "O(tweets + follows)",
+      "tle": false,
+      "verdict": "Accepted without stress tests, but a quiet user's feed scans backward through up to 3·10⁴ tweets from unfollowed accounts."
+    },
+    {
+      "id": "gather-and-sort",
+      "title": "Gather followed tweets and sort",
+      "time": "O(U log U) per feed, O(1) otherwise",
+      "space": "O(tweets + follows)",
+      "tle": false,
+      "verdict": "Skips unfollowed users, yet copies and re-sorts the entire tweet history of every followed account whenever getNewsFeed is called, just to keep the top 10."
+    }
+  ]
 }

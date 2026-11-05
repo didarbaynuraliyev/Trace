@@ -8,10 +8,6 @@ That gives a lower bound that is also achievable:
 
 If there are more tasks than holes, the rounds simply grow longer. Longer rounds only widen the gaps, so no cooldown breaks and no idling is needed. The answer is then `tasks.length`. In general the answer is `max(frameLength, tasks.length)`.
 
-## Brute force: simulate with a heap
-
-Simulate time step by step. Keep a max-heap of remaining counts and a queue of letters that are cooling down, each with the time it becomes available again. At each step, move ready letters from the queue back into the heap, then run the letter with the most remaining runs (or idle if the heap is empty). Always running the most frequent available letter is the right greedy choice. This takes O(answer · log 26) time: correct and fast enough, but more code and more ways to make a mistake than the formula.
-
 ## Counting formula
 
 1. Count each letter in an array of 26.

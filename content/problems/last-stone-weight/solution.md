@@ -2,10 +2,6 @@
 
 The rules are a direct simulation: take the two largest values, maybe put their difference back, repeat. The only question is how to find the two largest values fast while new values keep arriving. A **max-heap** does exactly that: the largest value is always at the root, and both removing it and inserting a new value cost O(log n).
 
-## Brute force: O(n² log n)
-
-Sort the stones, smash the last two, insert the leftover, and sort again. Every round removes at least one stone, so there are up to `n - 1` rounds of O(n log n) each. With `n ≤ 30` this is fast enough in practice, but it does a lot of repeated work.
-
 ## Max-heap simulation
 
 1. Push every stone into a max-heap.

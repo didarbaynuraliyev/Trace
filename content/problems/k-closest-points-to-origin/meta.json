@@ -1,14 +1,45 @@
 {
   "pattern": "Max-heap of size k: evict the farthest",
-  "complexity": { "time": "O(n log k)", "space": "O(k)" },
+  "complexity": {
+    "time": "O(n log k)",
+    "space": "O(k)"
+  },
   "signature": {
     "method": "kClosest",
     "params": [
-      { "name": "points", "type": "int[][]" },
-      { "name": "k", "type": "int" }
+      {
+        "name": "points",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
     ],
     "returns": "int[][]"
   },
   "compare": "unordered",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Max-heap of size k",
+    "why": "Directly answers the follow-up with guaranteed O(n log k) worst-case time and O(k) memory, without mutating points and working online on streams. Sorting orders all n points in O(n log n); Quickselect wins on average time (O(n) expected, O(1) extra space) for mutable in-memory arrays, but carries an O(n²) worst case and rearranges the input."
+  },
+  "approaches": [
+    {
+      "id": "sort-all",
+      "title": "Sort all points by distance²",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted at n ≤ 10⁴, but sorts all n points (~1.3·10⁵ comparisons) and allocates O(n) space even when k = 1."
+    },
+    {
+      "id": "quickselect",
+      "title": "In-place Quickselect partition",
+      "time": "O(n) avg, O(n²) worst",
+      "space": "O(1) extra",
+      "tle": false,
+      "verdict": "Faster O(n) expected time and O(1) extra space when mutating points is allowed, but degrades to O(n²) on adversarial pivots and cannot stream."
+    }
+  ]
 }

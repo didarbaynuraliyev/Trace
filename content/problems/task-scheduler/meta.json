@@ -1,13 +1,36 @@
 {
   "pattern": "Greedy counting: the most frequent task sets the frame",
-  "complexity": { "time": "O(m), m = tasks.length", "space": "O(1)" },
+  "complexity": {
+    "time": "O(m), m = tasks.length",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "leastInterval",
     "params": [
-      { "name": "tasks", "type": "char[]" },
-      { "name": "n", "type": "int" }
+      {
+        "name": "tasks",
+        "type": "char[]"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      }
     ],
     "returns": "int"
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Greedy frame-length formula",
+    "why": "Counting the maximum frequency and how many letters tie for it computes the exact schedule length in one O(m) pass with 26 counters and no priority queue. Step-by-step simulation with a max-heap and cooldown queue reaches the same answer but steps through up to m · n ≈ 10⁶ ticks."
+  },
+  "approaches": [
+    {
+      "id": "heap-cooldown-queue",
+      "title": "Simulate with max-heap + cooldown queue",
+      "time": "O(m · n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted and builds an explicit schedule tick by tick, but simulates up to ~10⁶ time units (at m = 10⁴, n = 100) with heap operations instead of O(m) arithmetic."
+    }
+  ]
 }
