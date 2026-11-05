@@ -2,10 +2,6 @@
 
 After you walk once around the outside of the grid, the cells you haven't visited form a smaller rectangle, and reading *its* spiral is the same problem again. So all you need to track is the current rectangle: its `top` and `bottom` rows and its `left` and `right` columns. Every finished edge moves one of those four walls inward by one.
 
-## Brute force: simulate with a visited grid
-
-Walk in a direction (right, down, left, up) and turn clockwise whenever the next cell is outside the grid or already visited. It is O(m·n) time, but it needs an extra `m × n` boolean grid and the turning logic is easy to get wrong.
-
 ## Four shrinking boundaries
 
 For

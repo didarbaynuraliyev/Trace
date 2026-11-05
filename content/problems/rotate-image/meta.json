@@ -1,12 +1,42 @@
 {
   "pattern": "Transpose, then reverse every row",
-  "complexity": { "time": "O(n²)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(n²)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "rotate",
-    "params": [{ "name": "matrix", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      }
+    ],
     "returns": "void"
   },
   "inPlace": "matrix",
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Transpose, then reverse every row",
+    "why": "It ties with the four-way swap at O(n²) time and O(1) extra space, and beats the copy, which needs a second n × n grid that the problem forbids. It's kept over the four-way swap for clarity: each step is a plain mirror with one obvious index pair, (r, c) ↔ (c, r) and then left ↔ right, while the four-way swap juggles four index pairs per cycle. In raw work the four-way swap is slightly ahead, since it writes each cell once (about n² writes against about 2n²)."
+  },
+  "approaches": [
+    {
+      "id": "copy-into-new-grid",
+      "title": "Copy into a second grid",
+      "time": "O(n²)",
+      "space": "O(n²)",
+      "tle": false,
+      "verdict": "Accepted, because the judge only looks at the final grid, but it builds a second n × n grid (400 ints at n = 20), which the problem rules out. The two flips make the same turn with one temporary variable."
+    },
+    {
+      "id": "four-way-swap",
+      "title": "Four-way swap, ring by ring",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "A tie on complexity, and it even writes each cell only once: 400 writes at n = 20 against 780 for the two flips. It isn't Best because every cycle juggles four index pairs, (layer, i), (i, last), (last, n − 1 − i) and (n − 1 − i, layer), which are easy to get wrong."
+    }
+  ]
 }

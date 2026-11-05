@@ -7,5 +7,27 @@
     "returns": "String"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Grade-school digit array",
+    "why": "It does one constant-time step per digit pair, m·n in all, adding each product straight into its two slots of one int array. Writing out shifted rows is accepted but re-adds the whole running total for every row, O(n · (m + n)) with new strings each time; repeated addition depends on the value of num2 and times out."
+  },
+  "approaches": [
+    {
+      "id": "repeated-addition",
+      "title": "Repeated addition: add num1, num2 times",
+      "time": "O(10ⁿ · (m + n))",
+      "space": "O(m + n)",
+      "tle": true,
+      "verdict": "The loop runs once per unit of num2, so the work grows with its value: \"7\" × \"123456789\" already takes 1.2·10⁸ string additions and times out, and a 2000-digit num2 could need up to 10²⁰⁰⁰."
+    },
+    {
+      "id": "row-by-row",
+      "title": "Paper method: add each shifted row",
+      "time": "O(n · (m + n))",
+      "space": "O(m + n)",
+      "tle": false,
+      "verdict": "Accepted: about 1.2·10⁷ digit steps at 2000 × 2000 digits against 4·10⁶ digit products, plus new strings for every row. Re-adding whole shifted rows makes \"7\" times a 2000-digit number cost about 4·10⁶ steps where the digit array needs 2000."
+    }
+  ]
 }

@@ -2,10 +2,6 @@
 
 Adding 1 only ever changes a **suffix** of the number: the trailing 9s turn into 0s and the digit just before them goes up by one. Everything further left stays the same. If every digit is 9, the number grows by one digit: `99…9 + 1 = 100…0`.
 
-## Brute force: convert to a number
-
-Build the value as `value = value * 10 + digit`, add 1, and split it back into digits. It is O(n), but a `long` only holds about 18 digits and the input can have 100, so the result overflows. Using `BigInteger` would work but misses the point of the exercise.
-
 ## Carry from the right
 
 Walk from the last index to the first:

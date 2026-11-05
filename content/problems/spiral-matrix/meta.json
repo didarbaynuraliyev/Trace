@@ -1,11 +1,33 @@
 {
   "pattern": "Four shrinking boundaries",
-  "complexity": { "time": "O(m·n)", "space": "O(1) besides the output" },
+  "complexity": {
+    "time": "O(m·n)",
+    "space": "O(1) besides the output"
+  },
   "signature": {
     "method": "spiralOrder",
-    "params": [{ "name": "matrix", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      }
+    ],
     "returns": "List<Integer>"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Four shrinking boundaries",
+    "why": "Four integers describe the unvisited rectangle, so it needs O(1) extra space besides the output and reads each cell once. Walking and turning at visited cells is just as fast, but it keeps an m × n visited grid only to learn where to turn, which the four boundaries already know."
+  },
+  "approaches": [
+    {
+      "id": "walk-with-visited-grid",
+      "title": "Walk and turn, with a visited grid",
+      "time": "O(m·n)",
+      "space": "O(m·n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it keeps an m × n visited grid (100 booleans at 10 × 10) plus two direction tables, only to know when to turn. Four boundary integers carry the same information."
+    }
+  ]
 }

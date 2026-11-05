@@ -9,5 +9,43 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "XOR every number",
+    "why": "It's the only approach here with both O(n) time and O(1) extra space. Counting each value rescans the array and times out (about 9·10¹⁰ comparisons at n = 3·10⁵), sorting adds a log n factor and reorders the input, and the hash set and the 2·sum(set) − sum trick are linear but keep up to 1.5·10⁵ boxed values (and the trick needs longs to avoid overflow)."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: count each value",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "Every index costs a full scan of the array, so when the lone value comes last it makes about 9·10¹⁰ comparisons at n = 3·10⁵."
+    },
+    {
+      "id": "sort-and-scan",
+      "title": "Sort, then check pairs",
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted, but the sort does about 18 comparisons per element at n = 3·10⁵ just to make partners neighbours, and it reorders the caller's array."
+    },
+    {
+      "id": "set-sum",
+      "title": "2 · sum of distinct values − sum",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and linear, but the set keeps every distinct value (about 1.5·10⁵ boxed Integers), and the sums reach about 3·10¹⁴, so they need longs or a wrap-around argument."
+    },
+    {
+      "id": "hash-set",
+      "title": "Hash set: add first copy, remove second",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and linear, but it can hold n / 2 + 1 boxed Integers (1.5·10⁵ at n = 3·10⁵) to do the toggling that XOR does inside one int. The follow-up asks for O(1) extra space."
+    }
+  ]
 }

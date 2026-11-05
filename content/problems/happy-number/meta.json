@@ -7,5 +7,19 @@
     "returns": "boolean"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Floyd's slow and fast pointers",
+    "why": "It has the same O(log n) time as the hash set but stores nothing: two ints are the only extra memory, which is what the follow-up asks for. It wins on memory, not on work: it calls next() up to about three times as often as the set (22 against 11 for n = 15)."
+  },
+  "approaches": [
+    {
+      "id": "hash-set",
+      "title": "Remember every number in a hash set",
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, with fewer next() calls, but it stores every number on the path (up to 20 boxed Integers for an int input) where Floyd's two pointers keep two ints."
+    }
+  ]
 }

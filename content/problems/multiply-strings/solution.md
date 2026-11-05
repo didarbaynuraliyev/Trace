@@ -4,11 +4,6 @@ In long multiplication every step multiplies one digit by one digit. If digits a
 
 So the shifted rows of the paper method don't have to be written out. Every digit product can be added straight into its two slots.
 
-## Brute force
-
-- **Repeated addition** of `num1`, `num2` times, is hopeless: `num2` can have 2000 digits.
-- **Adding shifted pieces one at a time:** for every digit pair, build the string `a·b` followed by the right number of zeros and add it to a running total with string addition. Each addition costs O(m + n), so the whole thing is O(m·n·(m + n)), roughly 1.6·10¹⁰ steps for two 2000-digit numbers.
-
 ## Grade-school multiplication into one array
 
 ```

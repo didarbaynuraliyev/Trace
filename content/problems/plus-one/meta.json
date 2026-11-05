@@ -7,5 +7,27 @@
     "returns": "int[]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Carry from the right, stop early",
+    "why": "It does the least work: it stops at the first digit below 9 and changes the array in place, so [2, 0, 2, 6] costs one digit and no allocation; only an all-9 input needs the new n + 1 array. Full addition into a new array always walks all n digits and allocates n + 1 slots (plus a trimmed copy when the sum doesn't grow), and the BigInteger round trip converts every digit both ways in O(n²)."
+  },
+  "approaches": [
+    {
+      "id": "big-integer",
+      "title": "Convert to a BigInteger and back",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, since 100 digits is tiny, but it converts all n digits into a BigInteger and back (O(n²) with Java's decimal conversion) when adding 1 usually changes only the last digit. A long would overflow past 18 digits."
+    },
+    {
+      "id": "new-array",
+      "title": "Full addition into a new array",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted with the same O(n) worst case, but it always visits all n digits and allocates n + 1 slots plus a trimmed copy, even when only the last digit changes. The in-place loop stops at the first digit below 9."
+    }
+  ]
 }

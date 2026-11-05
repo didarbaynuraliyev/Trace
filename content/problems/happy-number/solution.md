@@ -4,12 +4,6 @@ Each number leads to exactly one next number, so the process walks along a fixed
 
 So there are only two outcomes: the path reaches `1` (whose next number is `1` again), or it falls into a loop that doesn't contain `1`. Telling them apart is cycle detection.
 
-## Brute force: remember what you've seen
-
-Keep a `HashSet` of every number visited. Step forward until you see `1` (happy) or a number already in the set (a loop, so not happy).
-
-For `15`: 15, 26, 40, 16, 37, 58, 89, 145, 42, 20, 4, **16**: 16 is already in the set, so the answer is `false`. This is O(log n) time but also uses memory for the set.
-
 ## Slow and fast pointers
 
 Treat the sequence like a linked list in which `next(x)` is the pointer. Move `slow` one step and `fast` two steps at a time.
@@ -24,7 +18,7 @@ Stop when `fast == 1` or `fast == slow`, and return `fast == 1`.
 ## Complexity
 
 - **Time:** O(log n). The first step costs O(log n) for the digits of `n`; after it every value is below 1000, so the walk to the loop and around it takes a constant number of steps.
-- **Space:** O(1): two integers. (The set version also stays small, because every value after the first is below 1000, but it needs that extra argument.)
+- **Space:** O(1): two integers. (A hash set of seen numbers also stays small, at most 20 entries for an `int`, because every value after the first is at most 730. But it does have to store them.)
 
 ## Pitfalls
 

@@ -7,10 +7,6 @@ A clockwise quarter turn moves the value at `(r, c)` to `(c, n − 1 − r)`. Th
 
 Each mirror pairs cells up two by two, so both can be done with plain swaps and no second grid.
 
-## Brute force: a second grid
-
-Allocate `result[n][n]`, set `result[c][n - 1 - r] = matrix[r][c]` for every cell, then copy `result` back. It is O(n²) time, but also O(n²) extra memory, which the problem forbids.
-
 ## Transpose, then reverse every row
 
 Take
@@ -49,4 +45,4 @@ Each row is reversed with two indices, `left` and `right`, that swap and walk to
 - **Transpose only half the grid.** Let the inner loop start at `c = r + 1`. Looping over every `(r, c)` swaps each pair twice and puts everything back.
 - **Order matters for the direction.** Transpose + reverse rows turns clockwise. Transpose + reverse columns (or reverse rows first, then transpose) turns counter-clockwise.
 - **The diagonal never moves** during the transpose, and the middle cell of an odd-length row never moves during the reversal. Swapping a cell with itself is harmless but pointless.
-- **Layer-by-layer rotation** also works in O(1) space: walk the rings from the outside in and rotate four cells at a time. It is easy to get the indices wrong, which is why the two-flip version is popular in interviews.
+- **Layer-by-layer rotation** also works in O(1) space, and it writes each cell only once: walk the rings from the outside in and rotate four cells at a time. Its four index pairs are easy to get wrong, which is why the two-flip version is popular in interviews.

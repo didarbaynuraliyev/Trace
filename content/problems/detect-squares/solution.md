@@ -6,10 +6,6 @@ So a query only has to guess **one** corner. Loop over the stored points, keep t
 
 Duplicates multiply: if `d` is stored 2 times, `(x, qy)` 1 time and `(qx, y)` 3 times, there are `2 · 1 · 3 = 6` different ways to pick the three corners.
 
-## Brute force: every pair per query
-
-For each query, try every pair of stored points as the two corners next to `q` (one in its column, one in its row), then look up the fourth corner. That is O(N²) per query for `N` stored points: with 1500 points and 1500 queries, over three billion pair checks.
-
 ## Count map + diagonal corners
 
 Keep two structures:

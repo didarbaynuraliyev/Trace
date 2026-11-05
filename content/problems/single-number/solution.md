@@ -8,12 +8,6 @@ Three facts make this work:
 - `x ^ 0 = x`: 0 is a neutral starting point.
 - XOR is commutative and associative, so `5 ^ 9 ^ 2 ^ 9 ^ 5` equals `(5 ^ 5) ^ (9 ^ 9) ^ 2 = 2` even though the copies are far apart.
 
-## Brute force
-
-For each position, scan the whole array for another position with the same value. The first value that finds no partner is the answer. That is **O(n²)**: with `n = 3·10⁵` it is tens of billions of comparisons.
-
-Counting occurrences in a hash map is **O(n)** time but needs **O(n)** extra memory, and sorting first is **O(n log n)**.
-
 ## XOR everything
 
 1. Set `result = 0`.

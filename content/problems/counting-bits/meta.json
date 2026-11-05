@@ -9,5 +9,19 @@
     "returns": "int[]"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "DP: bits[i >> 1] + (i & 1)",
+    "why": "It fills each entry with one lookup and one addition: 10⁵ steps at n = 10⁵. Counting each number from scratch is also accepted, because the judge can't tell O(n) from O(n log n) at these limits, but it does about 16 times the work (about 1.6·10⁶ shift steps), recounting bits the table already holds."
+  },
+  "approaches": [
+    {
+      "id": "count-each-number",
+      "title": "Count each number's bits from scratch",
+      "time": "O(n log n)",
+      "space": "O(1) besides the output",
+      "tle": false,
+      "verdict": "Accepted, because the judge can't tell O(n log n) from O(n) at these limits: both finish in a few milliseconds. It still does about 16 times the work, about 1.6·10⁶ shift steps at n = 10⁵ against 10⁵ lookups, recounting bits that bits[i >> 1] already knows."
+    }
+  ]
 }

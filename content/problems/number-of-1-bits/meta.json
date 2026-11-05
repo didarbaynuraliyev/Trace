@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "n & (n − 1) drops the lowest 1-bit",
+    "why": "For a 32-bit int all three approaches are O(1), so big-O can't separate them: this is a tie. It wins on work: its loop runs once per 1-bit (1 pass for 128, at most 31), while checking every bit always makes 32 passes, and the binary string first allocates up to 31 characters and then visits every digit, 0s included."
+  },
+  "approaches": [
+    {
+      "id": "binary-string",
+      "title": "Integer.toBinaryString, count the '1's",
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "tle": false,
+      "verdict": "Accepted, but it allocates a String of up to 31 characters and touches every digit twice, once to build it and once to count: 8 characters each way for 128, which n & (n − 1) settles in 1 pass."
+    },
+    {
+      "id": "check-every-bit",
+      "title": "Check all 32 bits with n & 1",
+      "time": "O(32)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "A tie in big-O, since both loops are bounded by a constant for a 32-bit int. It just always makes 32 passes: 32 instead of 1 for 128, and 32 instead of 30 even for 2147483645."
+    }
+  ]
 }

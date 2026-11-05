@@ -9,10 +9,6 @@ bits[13] = bits[6] + 1 = 2 + 1 = 3
 
 Since `i >> 1 < i` for every `i ≥ 1`, filling the table from left to right guarantees that `bits[i >> 1]` is ready when you need it.
 
-## Brute force
-
-For each `i`, count its bits from scratch: shift it right until it becomes 0 (or use `n & (n − 1)`). Each number takes up to about 17 steps for `n = 10⁵`, so the total is **O(n log n)**. It's fast enough here, but it ignores all the work already done.
-
 ## DP on the last bit
 
 1. `bits = new int[n + 1]`, so `bits[0] = 0`.

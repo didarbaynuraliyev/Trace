@@ -1,12 +1,42 @@
 {
   "pattern": "First row and column as marker storage",
-  "complexity": { "time": "O(m·n)", "space": "O(1)" },
+  "complexity": {
+    "time": "O(m·n)",
+    "space": "O(1)"
+  },
   "signature": {
     "method": "setZeroes",
-    "params": [{ "name": "matrix", "type": "int[][]" }],
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      }
+    ],
     "returns": "void"
   },
   "inPlace": "matrix",
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "First row and column as markers",
+    "why": "It makes the same two passes as the flag arrays, O(m·n), but stores the row and column flags in row 0 and column 0 of the matrix itself, so the extra memory is one boolean instead of m + n. The brute-force copy keeps m·n extra ints and rewrites a whole row and column for every zero, about 7·10⁹ writes on a 2400 × 2400 stress grid, so it times out."
+  },
+  "approaches": [
+    {
+      "id": "copy-and-clear",
+      "title": "Brute force: copy, then clear per zero",
+      "time": "O(m·n·(m + n))",
+      "space": "O(m·n)",
+      "tle": true,
+      "verdict": "Every original zero rewrites its whole row and column, even the parts already cleared: on the 2400 × 2400 stress grid about 1.4·10⁶ zeros write 4,800 cells each, about 7·10⁹ writes. It also keeps a full copy of the grid, up to 6·10⁶ ints."
+    },
+    {
+      "id": "row-column-flags",
+      "title": "Two flag arrays: zeroRow and zeroCol",
+      "time": "O(m·n)",
+      "space": "O(m + n)",
+      "tle": false,
+      "verdict": "Accepted and just as fast, but it keeps m + n booleans (5,000 at 3000 × 2000), which the follow-up asks you to avoid. The best approach keeps the same flags in row 0 and column 0 of the matrix and needs one extra boolean."
+    }
+  ]
 }

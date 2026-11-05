@@ -10,5 +10,19 @@
       { "method": "count", "params": [{ "name": "point", "type": "int[]" }], "returns": "int" }
     ]
   },
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Count map + diagonal corner",
+    "why": "Choosing only the diagonal corner fixes the other two, so a query is one pass over the distinct points with three count lookups: O(p) per count, and repeated points cost nothing extra. Checking every pair of stored copies guesses two corners instead of one, O(N²) per query, and times out with 1500 points and 1500 queries."
+  },
+  "approaches": [
+    {
+      "id": "pair-scan",
+      "title": "Every pair of stored points per query",
+      "time": "O(1) add, O(N²) count for N added points",
+      "space": "O(N)",
+      "tle": true,
+      "verdict": "Every query checks all N² pairs of stored copies: with 1500 points added, 1500 queries make 3.4·10⁹ pair checks, where the diagonal-corner loop looks at no more than 900 distinct points per query."
+    }
+  ]
 }

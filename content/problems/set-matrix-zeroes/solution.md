@@ -2,12 +2,6 @@
 
 The final grid depends only on two facts: which rows contain an original zero and which columns do. That is one yes/no per row and one per column. The first column has a slot for every row, and the first row has a slot for every column, so the grid can store those answers itself. Any slot that gets a `0` written into it was going to be cleared anyway.
 
-## Brute force: clear a row and a column per zero
-
-Copy which cells are zero, then for every original zero write `0` across its row and down its column. With `k` zeros that is O(k·(m + n)) work. When half the rows and half the columns cross in zeros, `k ≈ m·n / 4`, and a `2400 × 2400` grid needs billions of writes.
-
-Two boolean arrays `zeroRow[m]` and `zeroCol[n]` fix the time (O(m·n)) but use O(m + n) memory.
-
 ## Markers in the first row and column
 
 1. **Record.** Scan every cell. For a `0` at `(r, c)`:
