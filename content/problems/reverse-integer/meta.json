@@ -9,5 +9,19 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Pop, push and guard",
+    "why": "It is the only approach here that follows the rule against anything wider than 32 bits: the guard compares result with Integer.MAX_VALUE / 10 before multiplying, so no overflow ever happens. It also needs O(1) space, while the string version builds two strings of up to 10 digits."
+  },
+  "approaches": [
+    {
+      "id": "string-and-long",
+      "title": "Reverse the string, parse into a long",
+      "time": "O(log |x|)",
+      "space": "O(log |x|)",
+      "tle": false,
+      "verdict": "Breaks the problem's rule, so it's shown only for comparison: it parses into a 64-bit long so that a value like 9999999991 can exist long enough to be compared with 2³¹ − 1. The judge accepts it because it can't see which types the code uses."
+    }
+  ]
 }

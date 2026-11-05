@@ -10,10 +10,6 @@ round 3: take 1 → result = 011
 …29 more rounds shift 011 to the top: 0110 0000 … 0000 = 1610612736
 ```
 
-## Brute force
-
-Turn `n` into a 32-character binary string padded with zeros, reverse the string and parse it back with `Integer.parseUnsignedInt(s, 2)`. It works, but it allocates strings and hides the bit logic the interviewer wants to see. It is still O(32).
-
 ## Shift out, shift in
 
 1. `result = 0`.

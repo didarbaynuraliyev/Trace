@@ -11,10 +11,6 @@ x = 4    → pop 4 → result 1704
 
 The catch is overflow. `result * 10` can exceed `2³¹ − 1`, Java silently wraps it, and you can't detect that afterwards without a wider type. So check **before** multiplying.
 
-## Brute force
-
-Turn `x` into a string, reverse it, and parse it back, catching the exception when it doesn't fit. Or accumulate in a `long` and compare at the end. Both are O(log |x|) and fine in practice, but the problem forbids anything wider than 32 bits, and the interviewer wants to see the guard.
-
 ## Pop, push and guard
 
 1. `result = 0`.

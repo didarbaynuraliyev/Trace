@@ -9,5 +9,27 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Shift out, shift in",
+    "why": "All three run in constant time on 32 bits. The shift loop is the default answer because it needs nothing else: no temporary strings (the string version pads, reverses and parses 32 characters) and no precomputed table. The byte table does fewer steps per call (4 lookups instead of 32 rounds), but only after a 256-step build, so it answers the follow-up rather than the question."
+  },
+  "approaches": [
+    {
+      "id": "binary-string",
+      "title": "Binary string, reversed and parsed",
+      "time": "O(1) (32 characters)",
+      "space": "O(1) (32-character strings)",
+      "tle": false,
+      "verdict": "Accepted, but it builds several 32-character strings, makes 16 swaps and parses 32 digits to do what 32 register shifts do. It needs parseUnsignedInt: Integer.parseInt throws for every input with bit 0 set."
+    },
+    {
+      "id": "byte-table",
+      "title": "Byte lookup table, four lookups",
+      "time": "O(1) (4 lookups)",
+      "space": "O(1) (256-entry table)",
+      "tle": false,
+      "verdict": "A tie in big-O, and cheaper per call: 4 lookups instead of 32 rounds. But it needs a 256-entry table built before the first call, which only pays off when the function runs many times, as in the follow-up."
+    }
+  ]
 }

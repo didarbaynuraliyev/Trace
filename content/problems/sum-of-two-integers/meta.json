@@ -10,5 +10,19 @@
     "returns": "int"
   },
   "compare": "exact",
-  "timeLimitMs": 2000
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "XOR and carry",
+    "why": "Both approaches are O(1) on 32-bit ints, but XOR/AND adds all 32 columns at once in each round and stops as soon as no carries are left. It never needs more rounds than the ripple adder's 32 columns: 3 rounds for 7 + 5, at most 11 for two non-negative inputs up to 1000, and 32 only when a carry crosses the full width, as in −1 + 1."
+  },
+  "approaches": [
+    {
+      "id": "ripple-carry",
+      "title": "Ripple-carry adder, one bit at a time",
+      "time": "O(1) (always 32 columns)",
+      "space": "O(1)",
+      "tle": false,
+      "verdict": "Accepted, but it always walks all 32 columns with a full adder on one bit each, even for 7 + 5, which the XOR/AND loop finishes in 3 rounds."
+    }
+  ]
 }

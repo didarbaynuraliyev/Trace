@@ -24,10 +24,6 @@ The right-hand side is again an addition, but of the partial sum and the carries
   round 3: a = 1100, b = 0000 → 12
 ```
 
-## Brute force
-
-Without `+` or `-` the only "naive" option is to simulate a ripple-carry adder: walk the 32 bit positions one by one, keep a carry bit, and set each result bit with `^` and `&`. It is correct and also O(32), just longer to write.
-
 ## XOR and carry
 
 1. While `b != 0`:
