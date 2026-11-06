@@ -2,6 +2,54 @@
 
 A local practice platform for the NeetCode 150. Solve problems in Java, get judged against hidden and stress tests, watch every algorithm move step by step, and open hints only when you need them.
 
+![The roadmap: overall progress, clean solves, practice time and all 150 problems grouped by topic](docs/screenshots/roadmap.png)
+
+## A quick tour
+
+### Every approach, compared and ranked
+
+Each problem puts its best solution next to the slower ones, with time, space and a verdict the judge has actually confirmed. Here Bellman-Ford really does time out and Floyd-Warshall really does run out of memory on the stress tests, and the card under the table explains why Dijkstra wins.
+
+![Network Delay Time: three approaches with their complexity and verdicts, and why Dijkstra is the best](docs/screenshots/approaches.png)
+
+### Watch the algorithm move
+
+Step through any approach on the examples or on your own input. The graph, the heap and the variables change with every step, the matching line of code is highlighted, and each step explains what just happened.
+
+![Dijkstra halfway through: settled edges highlighted, the min-heap of pending arrivals and the step caption](docs/screenshots/animation.png)
+
+### Visualize your own code
+
+Run *your* solution under the Java debugger and replay it line by line: arrays with index pointers, maps, sets, stacks, linked lists, trees and the call stack.
+
+![Your own Two Sum code replayed step by step, with the seen map filling up](docs/screenshots/your-code.png)
+
+### Judged like the real thing
+
+**Submit** runs the examples, the hidden tests and generated stress tests, so an O(n²) answer to an O(n) problem fails with Time Limit Exceeded. Solving without opening hints or the solution counts as a clean solve.
+
+![Group Anagrams accepted: every test passed and solved without hints](docs/screenshots/judge.png)
+
+### Hints that show, not tell
+
+Hints open one at a time, from a gentle nudge to the full approach. The visual hint animates the key idea on an example.
+
+![Longest Consecutive Sequence: a visual hint animating why only the start of a run is counted](docs/screenshots/hints.png)
+
+### Easy on the eyes
+
+Three themes for long sessions: **Paper**, **Dusk** and **Ember** (left to right), plus **Auto**, which follows macOS.
+
+![The same roadmap in the Paper, Dusk and Ember themes](docs/screenshots/themes.png)
+
+### Works on a phone too
+
+<p align="center">
+  <img src="docs/screenshots/phone.png" width="560" alt="Trace on a phone: the roadmap and the ranked approaches for 3Sum">
+</p>
+
+## How it works
+
 ```
  Browser · React + TypeScript
 ┌─────────────┐  ┌─────────────┐  ┌───────────────────────┐
