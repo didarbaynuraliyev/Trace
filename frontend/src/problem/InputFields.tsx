@@ -3,6 +3,8 @@ import { formatJson } from '../lib/format';
 
 export type DraftInput = Record<string, string>;
 
+const MAX_INPUT_CHARS = 20_000;
+
 export function draftFrom(input: Record<string, Json>): DraftInput {
   return Object.fromEntries(Object.entries(input).map(([k, v]) => [k, JSON.stringify(v)]));
 }
@@ -12,6 +14,10 @@ export function parseDraft(draft: DraftInput, params: Param[]): { value: Record<
   for (const p of params) {
     const text = (draft[p.name] ?? '').trim();
     if (!text) return { value: null, error: `Enter a value for ${p.name}` };
+    if (text.length > MAX_INPUT_CHARS) {
+      const size = text.length.toLocaleString('en-US');
+      return { value: null, error: `${p.name} is too long: ${size} characters, and the limit is 20,000. Try a smaller input.` };
+    }
     try {
       value[p.name] = JSON.parse(text) as Json;
     } catch {
@@ -42,7 +48,7 @@ export function InputFields({
           <textarea
             id={`${idPrefix}-${p.name}`}
             value={draft[p.name] ?? ''}
-            onChange={(e) => onChange({ ...draft, [p.name]: e.target.value.slice(0, 20_000) })}
+            onChange={(e) => onChange({ ...draft, [p.name]: e.target.value })}
             rows={1}
             spellCheck={false}
             className="min-h-9 resize-y rounded-md border border-line bg-panel-2 px-2.5 py-1.5 font-mono text-[12.5px] text-fg"

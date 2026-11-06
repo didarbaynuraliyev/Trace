@@ -23,10 +23,10 @@ interface Ctx {
 
 const at = (r: number, c: number) => `(${r}, ${c})`;
 
-function* show(ctx: Ctx, line: number, note: string, label?: string): Generator<Frame, void, void> {
+function* show(ctx: Ctx, line: number, note: string | (() => string), label?: string): Generator<Frame, void, void> {
   if (ctx.frames >= LIMIT) return;
   ctx.frames++;
-  yield ctx.v.frame(line, note, label);
+  yield ctx.v.frame(line, typeof note === 'function' ? note() : note, label);
 }
 
 function pathFrom(ctx: Ctx, r: number, c: number): [number, number][] {
@@ -40,9 +40,9 @@ function pathFrom(ctx: Ctx, r: number, c: number): [number, number][] {
 }
 
 function describe(ctx: Ctx, cells: [number, number][]): string {
-  const values = cells.map(([r, c]) => String(ctx.matrix[r][c]));
-  if (values.length <= 8) return values.join(' → ');
-  return `${values.slice(0, 6).join(' → ')} → … → ${values[values.length - 1]}`;
+  const value = ([r, c]: [number, number]) => String(ctx.matrix[r][c]);
+  if (cells.length <= 8) return cells.map(value).join(' → ');
+  return `${cells.slice(0, 6).map(value).join(' → ')} → … → ${value(cells[cells.length - 1])}`;
 }
 
 function inside(ctx: Ctx, r: number, c: number): boolean {
@@ -57,13 +57,13 @@ function* longestFrom(ctx: Ctx, r: number, c: number): Generator<Frame, number, 
     memoGrid.mark(r, c, 'found');
     const insight: boolean = !ctx.labelled && memo[r][c] >= 2;
     if (insight) ctx.labelled = true;
-    const known = memo[r][c] === 1
+    const known = () => memo[r][c] === 1
       ? `an earlier search already found that ${value} has no larger neighbour`
       : `the best climb out of ${value} (${describe(ctx, pathFrom(ctx, r, c))}) was found by an earlier search`;
     yield* show(
       ctx,
       19,
-      `memo[${r}][${c}] is already ${memo[r][c]}: ${known}, so reuse the number instead of walking it again.`,
+      () => `memo[${r}][${c}] is already ${memo[r][c]}: ${known()}, so reuse the number instead of walking it again.`,
       insight ? 'insight' : undefined,
     );
     return memo[r][c];
@@ -115,7 +115,7 @@ function* longestFrom(ctx: Ctx, r: number, c: number): Generator<Frame, number, 
   yield* show(
     ctx,
     30,
-    `memo[${r}][${c}] = ${longest}: the longest climb from ${value} is ${describe(ctx, pathFrom(ctx, r, c))}. It doesn't depend on how we got here, so it is final.`,
+    () => `memo[${r}][${c}] = ${longest}: the longest climb from ${value} is ${describe(ctx, pathFrom(ctx, r, c))}. It doesn't depend on how we got here, so it is final.`,
   );
   calls.pop();
   return longest;

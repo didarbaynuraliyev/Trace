@@ -27,8 +27,42 @@ function setMark<K extends string | number>(table: MarkTable<K>, key: K, mark: M
 const list = (i: number | readonly number[]): readonly number[] => (typeof i === 'number' ? [i] : i);
 const keyOf = (k: Scalar) => String(k);
 
-export function createViz(): Viz {
+export interface FrameBudget {
+  frames: number;
+  cells: number;
+  ms: number;
+}
+
+export interface FrameTally {
+  created: number;
+  deferred: number;
+}
+
+export class TraceTimeout extends Error {
+  constructor(readonly last: Frame) {
+    super('The animation ran out of time');
+  }
+}
+
+const UNLIMITED: FrameBudget = { frames: Infinity, cells: Infinity, ms: Infinity };
+const TIME_CHECK_EVERY = 256;
+const deferredFrames = new WeakMap<Frame, () => Frame>();
+
+export function isDeferred(frame: Frame): boolean {
+  return deferredFrames.has(frame);
+}
+
+export function materialize(frame: Frame): Frame {
+  return deferredFrames.get(frame)?.() ?? frame;
+}
+
+export function createViz(budget: FrameBudget = UNLIMITED, tally: FrameTally = { created: 0, deferred: 0 }): Viz {
   const items: Item[] = [];
+  const started = Date.now();
+  const placeholder = deferredPlaceholder(items, tally);
+  let frames = 0;
+  let cells = 0;
+  let calls = 0;
   const add = <T extends Item>(item: T): T => {
     items.push(item);
     return item;
@@ -66,18 +100,87 @@ export function createViz(): Viz {
         kind: 'graph', id: id(), label, directed: options?.directed ?? false, nodes: [], edges: [], edgeMarks: {},
         edgeSticky: {}, badges: {}, pointers: {}, ...structuredClone(marked),
       })),
-    frame: (line, note, label) => snapshot(items, line, note, label),
+    frame: (line, note, label) => {
+      calls++;
+      if (calls % TIME_CHECK_EVERY === 0 && Date.now() - started > budget.ms) {
+        throw new TraceTimeout(placeholder.defer(line, note, label));
+      }
+      if (frames >= budget.frames || cells >= budget.cells) return placeholder.defer(line, note, label);
+      frames++;
+      tally.created++;
+      cells += items.reduce((sum, item) => sum + weight(item), 0);
+      return snapshot(items, line, note, label);
+    },
   };
 }
 
 function snapshot(items: Item[], line: number | null, note: string, label?: string): Frame {
   const frame: Frame = { line, note, items: structuredClone(items) };
   if (label) frame.label = label;
+  clearFrameMarks(items);
+  return frame;
+}
+
+function deferredPlaceholder(items: Item[], tally: FrameTally) {
+  const frame: Frame = { line: null, note: '', items: [] };
+  let marks = items.map(marksOf);
+  deferredFrames.set(frame, () => {
+    const built = snapshot(items, frame.line, frame.note, frame.label);
+    built.items.forEach((item, i) => {
+      if ('marks' in item && marks[i]?.marks) item.marks = marks[i].marks;
+      if (item.kind === 'graph' && marks[i]?.edgeMarks) item.edgeMarks = marks[i].edgeMarks;
+    });
+    return built;
+  });
+  return {
+    defer(line: number | null, note: string, label?: string): Frame {
+      tally.deferred++;
+      frame.line = line;
+      frame.note = note;
+      if (label) frame.label = label;
+      else delete frame.label;
+      marks = items.map(marksOf);
+      clearFrameMarks(items);
+      return frame;
+    },
+  };
+}
+
+function marksOf(item: Item) {
+  return {
+    marks: 'marks' in item ? item.marks : undefined,
+    edgeMarks: item.kind === 'graph' ? item.edgeMarks : undefined,
+  };
+}
+
+function clearFrameMarks(items: Item[]) {
   for (const item of items) {
     if ('marks' in item) item.marks = {};
     if (item.kind === 'graph') item.edgeMarks = {};
   }
-  return frame;
+}
+
+function weight(item: Item): number {
+  switch (item.kind) {
+    case 'array':
+      return 1 + item.values.length;
+    case 'grid':
+      return 1 + item.cells.length * (item.cells[0]?.length ?? 0);
+    case 'map':
+      return 1 + item.entries.length;
+    case 'vars':
+      return 1 + item.vars.length;
+    case 'linked':
+      return 1 + item.nodes.length;
+    case 'graph':
+      return 1 + item.nodes.length + item.edges.length;
+    case 'tree':
+      return 1 + Object.keys(item.nodes).length;
+    case 'calls':
+      return 1 + item.frames.length;
+    default:
+      return 1 + item.values.length;
+  }
 }
 
 function arrayHandle(item: ArrayItem): ArrayHandle {
