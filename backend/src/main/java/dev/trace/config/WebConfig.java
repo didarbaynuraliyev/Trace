@@ -1,8 +1,10 @@
 package dev.trace.config;
 
+import java.time.Duration;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.FileSystemResource;
+import org.springframework.http.CacheControl;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -10,6 +12,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 @RequiredArgsConstructor
 public class WebConfig implements WebMvcConfigurer {
+    private static final Duration HASHED_ASSET_LIFETIME = Duration.ofDays(365);
+
     private final TraceProperties properties;
 
     @Override
@@ -19,8 +23,13 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        String frontend = properties.frontendDir() + "/";
+        registry.addResourceHandler("/assets/**")
+                .addResourceLocations(new FileSystemResource(frontend + "assets/"))
+                .setCacheControl(CacheControl.maxAge(HASHED_ASSET_LIFETIME).cachePublic().immutable());
         registry.addResourceHandler("/**")
-                .addResourceLocations(new FileSystemResource(properties.frontendDir() + "/"))
+                .addResourceLocations(new FileSystemResource(frontend))
+                .setCacheControl(CacheControl.noCache())
                 .resourceChain(true)
                 .addResolver(new SpaResourceResolver());
     }

@@ -1,6 +1,6 @@
 import { api } from '../api/client';
 import { Button, ErrorBox, Spinner } from '../components/ui';
-import { isGood, STATUS_LABEL } from '../lib/format';
+import { formatWhen, isGood, STATUS_LABEL } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 
 export function SubmissionsTab({
@@ -30,7 +30,7 @@ export function SubmissionsTab({
             </p>
             <p className="font-mono text-[11px] text-fg-3">
               {a.passed ?? 0}/{a.total ?? 0} tests · {a.runtimeMs?.toFixed(1) ?? '–'} ms ·{' '}
-              {new Date(a.createdAt).toLocaleString()}
+              <time dateTime={a.createdAt}>{formatWhen(a.createdAt)}</time>
             </p>
           </div>
           <Button onClick={() => onLoad(a.code)}>Load code</Button>

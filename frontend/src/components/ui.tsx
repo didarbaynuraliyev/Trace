@@ -55,9 +55,9 @@ const DIFFICULTY: Record<Difficulty, string> = {
   hard: 'text-hard bg-hard/10',
 };
 
-export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
+export function DifficultyBadge({ difficulty, className = '' }: { difficulty: Difficulty; className?: string }) {
   return (
-    <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide capitalize ${DIFFICULTY[difficulty]}`}>
+    <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide capitalize ${DIFFICULTY[difficulty]} ${className}`}>
       {difficulty}
     </span>
   );

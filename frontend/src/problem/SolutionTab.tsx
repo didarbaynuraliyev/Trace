@@ -148,8 +148,14 @@ function Comparison({ rows, selected, onSelect }: { rows: Row[]; selected: strin
               />
               {row.title}
             </span>
-            <span className="font-mono text-[11.5px] text-fg-2">{row.time}</span>
-            <span className="font-mono text-[11.5px] text-fg-2">{row.space}</span>
+            <span className="font-mono text-[11.5px] text-fg-2">
+              <span className="text-fg-3 sm:hidden">time </span>
+              {row.time}
+            </span>
+            <span className="font-mono text-[11.5px] text-fg-2">
+              <span className="text-fg-3 sm:hidden">space </span>
+              {row.space}
+            </span>
             <span className="ml-auto flex sm:ml-0 sm:justify-end">
               <VerdictBadge row={row} />
             </span>

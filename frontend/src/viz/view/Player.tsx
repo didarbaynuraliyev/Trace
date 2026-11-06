@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { CodeView } from '../../components/CodeView';
 import { Icon } from '../../components/Icon';
 import { IconButton } from '../../components/ui';
@@ -7,6 +7,25 @@ import { SceneView } from './SceneView';
 
 const SPEEDS = [0.5, 1, 2, 4];
 const BASE_DELAY_MS = 1100;
+
+function useDocked(mounted: boolean) {
+  const dock = useRef<HTMLDivElement>(null);
+  const dockEnd = useRef<HTMLDivElement>(null);
+  const [docked, setDocked] = useState(false);
+
+  useEffect(() => {
+    const end = dockEnd.current;
+    if (!mounted || !end || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      const dockBottom = dock.current?.getBoundingClientRect().bottom ?? 0;
+      setDocked(!entry.isIntersecting && entry.boundingClientRect.top > dockBottom + 1);
+    });
+    observer.observe(end);
+    return () => observer.disconnect();
+  }, [mounted]);
+
+  return { dock, dockEnd, docked };
+}
 
 export function Player({
   frames,
@@ -28,6 +47,7 @@ export function Player({
   const [speed, setSpeed] = useState(1);
   const last = Math.max(0, frames.length - 1);
   const frame = frames[Math.min(index, last)];
+  const { dock, dockEnd, docked } = useDocked(Boolean(frame));
 
   useEffect(() => {
     setIndex(0);
@@ -89,7 +109,11 @@ export function Player({
         )}
       </div>
 
-      <div className="sticky bottom-0 z-10 flex flex-col gap-1.5 rounded-xl border border-line-strong bg-panel-2 px-2 pt-2 pb-1.5 shadow-dock">
+      <div
+        ref={dock}
+        data-docked={docked || undefined}
+        className="sticky bottom-0 z-10 flex flex-col gap-1.5 rounded-xl border border-line-strong bg-panel-2 px-2 pt-2 pb-1.5 shadow-dock data-docked:after:absolute data-docked:after:-inset-x-px data-docked:after:top-[calc(100%+1px)] data-docked:after:h-5 data-docked:after:bg-[var(--dock-skirt,var(--c-panel))]"
+      >
         <p aria-live="polite" className="min-h-9 px-1.5 text-[13.5px] leading-snug text-fg">
           <span className="mr-2 font-mono text-[11px] text-fg-3">
             {index + 1}/{frames.length}
@@ -135,6 +159,7 @@ export function Player({
           </label>
         </div>
       </div>
+      <div ref={dockEnd} aria-hidden="true" className="-mt-3 h-px" />
       {footer && <p className="text-xs text-fg-3">{footer}</p>}
     </div>
   );

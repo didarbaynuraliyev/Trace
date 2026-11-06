@@ -114,6 +114,8 @@ function TestList({ tests, onRevealLine }: { tests: TestResult[]; onRevealLine: 
 }
 
 function TestDetail({ test, onRevealLine }: { test: TestResult; onRevealLine: (line: number) => void }) {
+  const showActual = (test.actual !== undefined && test.actual !== null) || test.status === 'wrong_answer';
+  const showExpected = test.expected !== undefined;
   return (
     <div className="flex flex-col gap-2.5">
       {test.status !== 'passed' && (
@@ -122,13 +124,13 @@ function TestDetail({ test, onRevealLine }: { test: TestResult; onRevealLine: (l
           {test.timeMs !== null && <span className="ml-2 font-mono text-xs text-fg-3">{test.timeMs.toFixed(1)} ms</span>}
         </p>
       )}
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        {test.actual !== undefined && test.actual !== null || test.status === 'wrong_answer' ? (
+      <div className={`grid gap-2.5 ${showActual && showExpected ? 'sm:grid-cols-2' : ''}`}>
+        {showActual && (
           <Field label="Your output">
             <Mono tone={test.status === 'wrong_answer' ? 'bad' : 'normal'}>{formatJson(test.actual, 3000)}</Mono>
           </Field>
-        ) : null}
-        {test.expected !== undefined && (
+        )}
+        {showExpected && (
           <Field label="Expected">
             <Mono>{formatJson(test.expected, 3000)}</Mono>
           </Field>

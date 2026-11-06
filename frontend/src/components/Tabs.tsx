@@ -33,7 +33,7 @@ export function Tabs<T extends string>({
   };
 
   return (
-    <div role="tablist" aria-label={label} className="flex items-center gap-0.5 overflow-x-auto">
+    <div role="tablist" aria-label={label} className="@container flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto">
       {tabs.map((tab, index) => {
         const selected = tab.id === active;
         return (
@@ -56,7 +56,7 @@ export function Tabs<T extends string>({
             }`}
           >
             {tab.icon && <Icon name={tab.icon} size={14} />}
-            <span className={tab.icon && !selected ? 'max-sm:sr-only' : undefined}>{tab.label}</span>
+            <span className={tab.icon && !selected ? '@max-lg:sr-only' : undefined}>{tab.label}</span>
             {tab.badge}
             {selected && <span className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent" />}
           </button>

@@ -37,7 +37,7 @@ export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDe
 function Neighbor({ to, icon, label }: { to: ProblemDetail['next']; icon: 'prev' | 'next'; label: string }) {
   if (!to) {
     return (
-      <span className="inline-flex size-8 items-center justify-center text-fg-3/40" aria-hidden="true">
+      <span className="inline-flex size-8 shrink-0 items-center justify-center text-fg-3/40" aria-hidden="true">
         <Icon name={icon} />
       </span>
     );
@@ -47,7 +47,7 @@ function Neighbor({ to, icon, label }: { to: ProblemDetail['next']; icon: 'prev'
       to={`/p/${to.slug}`}
       aria-label={`${label}: ${to.title}`}
       title={to.title}
-      className="inline-flex size-8 items-center justify-center rounded-md text-fg-2 hover:bg-raised hover:text-fg"
+      className="inline-flex size-8 shrink-0 items-center justify-center rounded-md text-fg-2 hover:bg-raised hover:text-fg"
     >
       <Icon name={icon} />
     </Link>

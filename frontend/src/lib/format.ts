@@ -21,6 +21,13 @@ export function formatHours(totalSeconds: number): string {
   return `${Math.round(totalSeconds / 60)} min`;
 }
 
+const WHEN = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+export function formatWhen(iso: string): string {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? iso : WHEN.format(date);
+}
+
 export const STATUS_LABEL: Record<string, string> = {
   accepted: 'Accepted',
   passed: 'Passed',

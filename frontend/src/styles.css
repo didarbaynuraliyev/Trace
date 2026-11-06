@@ -266,6 +266,8 @@ samp {
   border-radius: 5px;
   padding: 0.08em 0.35em;
   color: var(--c-fg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .prose-trace pre {
   background: var(--c-panel-2);

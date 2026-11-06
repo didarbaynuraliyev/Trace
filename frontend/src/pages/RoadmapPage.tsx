@@ -203,31 +203,37 @@ function CategoryCard({ category, full, index }: { category: Category; full: Cat
 function ProblemRow({ problem }: { problem: ProblemSummary }) {
   const content = (
     <>
-      <StatusIcon status={problem.status} clean={problem.solvedClean} />
-      <span className="w-7 font-mono text-[11px] text-fg-3">{problem.number}</span>
-      <span className="min-w-0 flex-1 truncate">{problem.title}</span>
-      {problem.approaches > 1 && (
-        <span
-          title={`${problem.approaches} approaches, ranked`}
-          className="shrink-0 rounded-full border border-accent/40 px-1.5 py-0.5 text-[10px] font-medium text-accent"
-        >
-          {problem.approaches} approaches
+      <span className="mt-px shrink-0">
+        <StatusIcon status={problem.status} clean={problem.solvedClean} />
+      </span>
+      <span className="w-7 shrink-0 font-mono text-[11px] leading-5 text-fg-3">{problem.number}</span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
+        <span className="min-w-0 text-pretty sm:flex-1">{problem.title}</span>
+        <span className="flex shrink-0 items-center gap-1.5">
+          {problem.approaches > 1 && (
+            <span
+              title={`${problem.approaches} approaches, ranked`}
+              className="rounded-full border border-accent/40 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-accent"
+            >
+              {problem.approaches} approaches
+            </span>
+          )}
+          {problem.available ? (
+            <DifficultyBadge difficulty={problem.difficulty} className="w-16 text-center" />
+          ) : (
+            <span className="w-16 rounded-full border border-line px-2 py-0.5 text-center text-[10px] text-fg-3">soon</span>
+          )}
         </span>
-      )}
-      {problem.available ? (
-        <DifficultyBadge difficulty={problem.difficulty} />
-      ) : (
-        <span className="rounded-full border border-line px-2 py-0.5 text-[10px] text-fg-3">soon</span>
-      )}
+      </span>
     </>
   );
   if (!problem.available) {
-    return <div className="flex items-center gap-2.5 py-2 text-sm text-fg-3">{content}</div>;
+    return <div className="flex items-start gap-2.5 py-2 text-sm text-fg-3">{content}</div>;
   }
   return (
     <Link
       to={`/p/${problem.slug}`}
-      className="-mx-2 flex items-center gap-2.5 rounded-md px-2 py-2 text-sm text-fg transition hover:bg-raised"
+      className="-mx-2 flex items-start gap-2.5 rounded-md px-2 py-2 text-sm text-fg transition hover:bg-raised"
     >
       {content}
     </Link>

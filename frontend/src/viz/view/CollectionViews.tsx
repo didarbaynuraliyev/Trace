@@ -53,6 +53,7 @@ export function VarsView({ item }: { item: VarsItem }) {
   return (
     <Panel label={item.label}>
       <div className="flex max-w-xl flex-wrap gap-1.5">
+        {item.vars.length === 0 && <span className="font-mono text-xs text-fg-3">none yet</span>}
         {item.vars.map(([name, value]) => {
           const mark = markOf(item, name);
           return (

@@ -45,7 +45,7 @@ export function TraceModal({ trace, onClose }: { trace: TraceRun; onClose: () =>
           </h2>
           <IconButton icon="x" label="Close" onClick={onClose} />
         </header>
-        <div className="overflow-auto p-5">
+        <div className="overflow-auto p-5 [--dock-skirt:var(--c-bg)]">
           <Player frames={frames} code={trace.code} errorLine={r.errorLine} footer={footer || undefined} title="Trace of your code" />
         </div>
       </div>
