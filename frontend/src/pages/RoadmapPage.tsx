@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Category, ProblemSummary, Roadmap, Stats } from '../api/types';
-import { Logo, ThemeMenu } from '../components/Brand';
+import { HoneLink, Logo, ThemeMenu } from '../components/Brand';
 import { Icon } from '../components/Icon';
 import { DifficultyBadge, ErrorBox, Spinner, StatusIcon } from '../components/ui';
 import { formatHours } from '../lib/format';
@@ -24,6 +24,7 @@ export function RoadmapPage() {
                 runner: {system.data.runner}
               </span>
             )}
+            <HoneLink />
             <ThemeMenu />
           </div>
         </div>

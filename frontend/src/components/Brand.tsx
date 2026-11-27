@@ -4,6 +4,20 @@ import { THEME_CHOICES, type Theme, type ThemeChoice, useTheme } from '../lib/th
 import { Icon } from './Icon';
 import { IconButton } from './ui';
 
+export const HONE_URL = 'http://localhost:5190';
+
+export function HoneLink({ className = '' }: { className?: string }) {
+  return (
+    <a
+      href={HONE_URL}
+      title="Open Hone, the interview lessons"
+      className={`inline-flex h-8 shrink-0 items-center rounded-md px-2.5 text-[13px] text-fg-2 hover:bg-raised hover:text-fg ${className}`}
+    >
+      Hone
+    </a>
+  );
+}
+
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <Link to="/" className="-m-1 inline-flex shrink-0 items-center gap-2 rounded-md p-1 text-fg" aria-label="Trace home">
