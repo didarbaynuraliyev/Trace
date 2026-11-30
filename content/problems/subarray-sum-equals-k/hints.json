@@ -1,0 +1,19 @@
+[
+  {
+    "title": "A block is a difference",
+    "body": "Starting at every index and extending a running sum is correct but costs **O(n²)**. Growing and shrinking a window doesn't save you either: a negative number can pull a sum that is already too big back down to `k`. Instead, think about the total of everything from the start of the array up to some index. How can the sum of a block in the middle be written with two of those totals?"
+  },
+  {
+    "title": "Look back for the right total",
+    "body": "Watch the running total and the table of totals seen so far, until the first block that sums to `k` turns up.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The running total is 7 now. A total of 7 − 3 = 4 was reached once before, right after the 4, so the numbers in between, 2 and 1, sum to 3."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep a running total `prefix` and a hash map from every total seen so far to **how many times** it occurred. Seed it with `0 → 1` for the empty prefix before the first number.\n\n- For each number, add it to `prefix`.\n- Add `map.get(prefix - k)` (0 if missing) to the answer: every earlier occurrence of that total starts a block that ends here and sums to `k`.\n- Then increment `map[prefix]`.\n\nLook up **before** you record the new total, so a block is never empty. Target: **O(n)** time, **O(n)** space."
+  }
+]

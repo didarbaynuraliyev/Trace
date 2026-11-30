@@ -1,0 +1,37 @@
+{
+  "pattern": "Prefix sums: count earlier totals in a hash map",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "signature": {
+    "method": "subarraySum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Prefix sums + hash map of counts",
+    "why": "One pass with one map lookup and one map update per number, so it's O(n). Brute force re-adds overlapping blocks from every start and times out. A sliding window would also be linear, but it gives wrong answers here: with negative numbers a window's sum can drop as it widens, so shrinking it skips valid blocks."
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "title": "Brute force: every start, running sum",
+      "time": "O(n²)",
+      "space": "O(1)",
+      "tle": true,
+      "verdict": "It sums all n·(n + 1)/2 blocks, about 2·10¹⁰ additions at n = 2·10⁵, because every start re-adds the numbers the previous start already added."
+    }
+  ]
+}

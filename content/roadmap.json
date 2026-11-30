@@ -275,6 +275,14 @@
         { "slug": "sum-of-two-integers", "title": "Sum of Two Integers", "difficulty": "medium" },
         { "slug": "reverse-integer", "title": "Reverse Integer", "difficulty": "medium" }
       ]
+    },
+    {
+      "id": "beyond-150",
+      "title": "Beyond the 150",
+      "summary": "Asked often in interviews at large companies, but not part of the NeetCode 150.",
+      "problems": [
+        { "slug": "subarray-sum-equals-k", "title": "Subarray Sum Equals K", "difficulty": "medium" }
+      ]
     }
   ]
 }

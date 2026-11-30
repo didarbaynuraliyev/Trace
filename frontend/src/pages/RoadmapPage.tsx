@@ -103,7 +103,7 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
 function Today({ stats, next, topic }: { stats: Stats; next: ProblemSummary | undefined; topic: string | undefined }) {
   return (
     <div className="grid content-start gap-4 border-line p-6 max-lg:border-b lg:border-r">
-      <h1 className="text-[2.1rem] leading-none font-semibold tracking-[-0.02em]">NeetCode 150</h1>
+      <h1 className="text-[2.1rem] leading-none font-semibold tracking-[-0.02em]">NeetCode 150 and beyond</h1>
       <p className="text-fg-2">Solve in Java, watch the algorithm move, and open a hint only when you need one.</p>
       <p className="text-sm text-fg-3">
         {stats.solved} solved, {stats.solvedClean} of them without hints. {stats.attempted} attempted.{' '}

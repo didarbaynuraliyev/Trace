@@ -1,6 +1,6 @@
 # Trace
 
-A local practice platform for the NeetCode 150. Solve problems in Java, get judged against hidden and stress tests, watch every algorithm move step by step, and open hints only when you need them.
+A local practice platform for the NeetCode 150, plus problems beyond it that large companies often ask ("Beyond the 150", the last group on the roadmap). Solve problems in Java, get judged against hidden and stress tests, watch every algorithm move step by step, and open hints only when you need them.
 
 ![The roadmap: overall progress, clean solves, practice time and all 150 problems grouped by topic](docs/screenshots/roadmap.png)
 
