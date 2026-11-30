@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { ProblemDetail, Progress } from '../api/types';
-import { HoneLink, Logo, ThemeMenu } from '../components/Brand';
+import { HoneLink, Logo } from '../components/Brand';
 import { Icon } from '../components/Icon';
 import { DifficultyBadge } from '../components/ui';
 import { formatDuration, formatHours } from '../lib/format';
@@ -18,7 +18,7 @@ export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDe
       <span className="hidden text-fg-3 sm:inline" aria-hidden="true">
         /
       </span>
-      <h1 className="min-w-0 truncate text-[13.5px] font-medium">
+      <h1 className="min-w-0 truncate font-sans text-[13.5px] font-medium">
         {problem.number}. {problem.title}
       </h1>
       <span className="hidden md:inline">
@@ -30,7 +30,6 @@ export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDe
       <Neighbor to={problem.previous} icon="prev" label="Previous problem" />
       <Neighbor to={problem.next} icon="next" label="Next problem" />
       <HoneLink className="max-sm:hidden" />
-      <ThemeMenu />
     </header>
   );
 }

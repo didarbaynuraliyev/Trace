@@ -2,7 +2,6 @@ import Editor, { type OnMount } from '@monaco-editor/react';
 import { useEffect, useRef, useState } from 'react';
 import type { CompileError } from '../api/types';
 import { Spinner } from '../components/ui';
-import { useTheme } from '../lib/theme';
 import { applyEditorTheme, monaco } from './monaco';
 
 export interface EditorMarker {
@@ -34,13 +33,10 @@ export function CodeEditor({
   onSubmit: () => void;
   revealLine: { line: number; nonce: number } | null;
 }) {
-  const [theme] = useTheme();
-  const [themeName, setThemeName] = useState(() => applyEditorTheme(theme));
+  const [themeName] = useState(applyEditorTheme);
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const actions = useRef({ onRun, onSubmit });
   actions.current = { onRun, onSubmit };
-
-  useEffect(() => setThemeName(applyEditorTheme(theme)), [theme]);
 
   useEffect(() => {
     const model = editorRef.current?.getModel();

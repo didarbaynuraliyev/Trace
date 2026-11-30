@@ -56,7 +56,7 @@ export function ResultView({
               <button
                 type="button"
                 onClick={() => onRevealLine(e.line)}
-                className="w-full rounded-md border border-bad/30 bg-bad/10 px-3 py-2 text-left font-mono text-[12.5px] text-fg hover:border-bad/60"
+                className="w-full rounded-md border border-bad/50 bg-panel px-3 py-2 text-left font-mono text-[12.5px] text-fg hover:border-bad/60"
               >
                 <span className="text-bad">Line {e.line}:</span> {e.message}
               </button>
@@ -74,7 +74,7 @@ export function ResultView({
 
 function AcceptedBanner({ progress }: { progress: Progress | null }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-found/40 bg-found/10 px-4 py-3">
+    <div className="flex items-center gap-3 rounded-md border border-found/50 bg-panel px-4 py-3">
       <Icon name="check" size={20} className="text-found" />
       <p className="text-sm text-fg">
         {progress?.solvedClean ? 'Solved without hints. Nice work.' : 'Solved. Try it again later without help to make it stick.'}

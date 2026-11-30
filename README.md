@@ -38,9 +38,7 @@ Hints open one at a time, from a gentle nudge to the full approach. The visual h
 
 ### Easy on the eyes
 
-Three themes for long sessions: **Paper**, **Dusk** and **Ember** (left to right), plus **Auto**, which follows macOS.
-
-![The same roadmap in the Paper, Dusk and Ember themes](docs/screenshots/themes.png)
+One dark palette, shared with Hone: a warm near-black ground, bone-coloured text, IBM Plex for text, headings and code, and two figure inks, blue and brown, that also mark progress. The screenshots on this page were taken before the redesign of 30 November 2026, so their colours and the roadmap's top differ; everything they show still works the same way.
 
 ### Works on a phone too
 
@@ -106,7 +104,7 @@ The server only listens on 127.0.0.1. Without the Docker image, submitted code r
 - **Several approaches, ranked.** Every problem (all 150, marked "N approaches" on the roadmap) compares its best solution with 1–5 alternatives side by side (time, space, verdict), mark the best one and explain why it wins, and give every approach its own code, animation and write-up. "Times out" and "Out of memory" aren't guesses: `./trace.sh verify` judges every approach with the app's own limits and fails if a slow approach doesn't actually hit the limit it claims, or a correct one doesn't pass.
 - **Visualize my code** steps through your own solution line by line, so you can see where it goes wrong.
 - The timer starts when you start typing. Notes and code autosave per problem.
-- The sun/moon button picks a color theme: **Paper** (warm light, for bright rooms), **Dusk** (soft slate dark, for evenings), **Ember** (warm dark with less blue, for late nights) or **Auto**, which follows the macOS appearance. None of them uses pure black or pure white. Body text stays between 10:1 and 13.5:1 contrast and every secondary color is at least 4.5:1 (WCAG AA), so nothing glares and nothing is too faint to read.
+- One dark palette with no pure black or pure white. Body text stays at APCA Lc 90 or more, and every other text colour, including faded cells in the animations, at 4.5:1 or more (WCAG AA). `frontend/src/lib/palette.test.ts` checks it.
 
 ## Content
 

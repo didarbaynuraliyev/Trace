@@ -50,43 +50,27 @@ export function IconButton({
 }
 
 const DIFFICULTY: Record<Difficulty, string> = {
-  easy: 'text-easy bg-easy/10',
-  medium: 'text-medium bg-medium/10',
-  hard: 'text-hard bg-hard/10',
+  easy: 'text-easy',
+  medium: 'text-medium',
+  hard: 'text-hard',
 };
 
 export function DifficultyBadge({ difficulty, className = '' }: { difficulty: Difficulty; className?: string }) {
   return (
-    <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide capitalize ${DIFFICULTY[difficulty]} ${className}`}>
+    <span className={`rounded-sm border border-current/35 px-1.5 text-[11px] font-medium capitalize ${DIFFICULTY[difficulty]} ${className}`}>
       {difficulty}
     </span>
   );
 }
 
+const STATUS_TITLE: Record<ProgressStatus, string> = { new: 'Not started', attempted: 'Attempted', solved: 'Solved' };
+
 export function StatusIcon({ status, clean }: { status: ProgressStatus; clean?: boolean }) {
-  if (status === 'solved') {
-    return (
-      <span
-        className={`inline-flex size-[18px] items-center justify-center rounded-full ${clean ? 'bg-found text-accent-ink' : 'bg-found/20 text-found'}`}
-        title={clean ? 'Solved without hints' : 'Solved'}
-      >
-        <Icon name="check" size={12} />
-        <span className="sr-only">{clean ? 'Solved without hints' : 'Solved'}</span>
-      </span>
-    );
-  }
-  if (status === 'attempted') {
-    return (
-      <span className="inline-flex size-[18px] items-center justify-center" title="Attempted">
-        <span className="size-2.5 rounded-full border-2 border-medium" />
-        <span className="sr-only">Attempted</span>
-      </span>
-    );
-  }
+  const title = status === 'solved' && clean ? 'Solved without hints' : STATUS_TITLE[status];
   return (
-    <span className="inline-flex size-[18px] items-center justify-center" title="Not started">
-      <span className="size-2.5 rounded-full border border-line-strong" />
-      <span className="sr-only">Not started</span>
+    <span className={`status-square is-${status}${status === 'solved' && clean ? ' is-clean' : ''}`} title={title}>
+      {status === 'solved' && <Icon name="check" size={11} />}
+      <span className="sr-only">{title}</span>
     </span>
   );
 }
@@ -102,7 +86,7 @@ export function Spinner({ label = 'Loading' }: { label?: string }) {
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="rounded-lg border border-bad/40 bg-bad/10 p-4 text-sm text-fg">
+    <div role="alert" className="rounded-md border border-bad/60 bg-panel p-4 text-sm text-fg">
       <p className="font-medium text-bad">Something went wrong</p>
       <p className="mt-1 text-fg-2">{message}</p>
       {onRetry && (
@@ -121,7 +105,7 @@ export function Choice({ active, onClick, children }: { active: boolean; onClick
       role="radio"
       aria-checked={active}
       onClick={onClick}
-      className={`h-7 rounded-full border px-3 text-xs transition ${
+      className={`h-7 rounded-md border px-3 text-xs transition ${
         active ? 'border-accent bg-accent-soft text-fg' : 'border-line text-fg-2 hover:border-line-strong'
       }`}
     >

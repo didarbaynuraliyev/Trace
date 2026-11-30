@@ -229,7 +229,7 @@ function LeftPane({
   const revealHints = (count: number) => void session.save({ hintsRevealed: count }).catch(() => undefined);
   const viewSolution = () => void session.save({ solutionViewed: true }).catch(() => undefined);
   const hintBadge = (
-    <span className="rounded-full bg-raised px-1.5 font-mono text-[10px] text-fg-3">
+    <span className="rounded-sm border border-line px-1 text-[10px] tabular-nums text-fg-3">
       {progress.hintsRevealed}/{problem.hints.length}
     </span>
   );

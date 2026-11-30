@@ -2,8 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Category, ProblemSummary, Roadmap, Stats } from '../api/types';
-import { HoneLink, Logo, ThemeMenu } from '../components/Brand';
-import { Icon } from '../components/Icon';
+import { HoneLink, Logo } from '../components/Brand';
 import { DifficultyBadge, ErrorBox, Spinner, StatusIcon } from '../components/ui';
 import { formatHours } from '../lib/format';
 import { readStored, writeStored } from '../lib/storage';
@@ -15,17 +14,12 @@ export function RoadmapPage() {
 
   return (
     <div className="min-h-full">
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-line bg-bg">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <Logo />
-          <div className="flex items-center gap-2">
-            {system.data && (
-              <span className="hidden rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-fg-3 sm:inline">
-                runner: {system.data.runner}
-              </span>
-            )}
+          <div className="flex items-center gap-3">
+            {system.data && <span className="hidden text-xs text-fg-3 sm:inline">Runner: {system.data.runner}</span>}
             <HoneLink />
-            <ThemeMenu />
           </div>
         </div>
       </header>
@@ -49,8 +43,9 @@ export function RoadmapPage() {
 function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
   const [query, setQuery] = useState('');
   const [hideUpcoming, setHideUpcoming] = useState(() => readStored('trace.hideUpcoming') === 'true');
-  const all = roadmap.categories.flatMap((c) => c.problems);
-  const next = all.find((p) => p.available && p.status !== 'solved');
+  const next = roadmap.categories
+    .flatMap((category) => category.problems.map((problem) => ({ problem, topic: category.title })))
+    .find(({ problem }) => problem.available && problem.status !== 'solved');
 
   const categories = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -71,9 +66,12 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
 
   return (
     <>
-      <Hero stats={roadmap.stats} next={next} />
-      <div className="mt-10 mb-5 flex flex-wrap items-center gap-3">
-        <h2 className="mr-auto text-lg font-semibold">Roadmap</h2>
+      <section className="mt-8 grid overflow-hidden rounded-lg border border-line bg-panel lg:grid-cols-[5fr_7fr]">
+        <Today stats={roadmap.stats} next={next?.problem} topic={next?.topic} />
+        <ProgressMap categories={roadmap.categories} stats={roadmap.stats} />
+      </section>
+      <div className="mt-12 mb-6 flex flex-wrap items-center gap-3">
+        <h2 className="mr-auto text-xl font-semibold">Problems by topic</h2>
         <label className="relative">
           <span className="sr-only">Search problems</span>
           <input
@@ -81,7 +79,7 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
             value={query}
             onChange={(e) => setQuery(e.target.value.slice(0, 80))}
             placeholder="Search problems"
-            className="h-9 w-56 rounded-lg border border-line bg-panel px-3 text-sm text-fg placeholder:text-fg-3"
+            className="h-9 w-56 rounded-md border border-line-strong bg-panel-2 px-3 text-sm text-fg placeholder:text-fg-3"
           />
         </label>
         <label className="flex cursor-pointer items-center gap-2 text-sm text-fg-2">
@@ -90,11 +88,11 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
         </label>
       </div>
       {categories.length === 0 ? (
-        <p className="rounded-xl border border-line bg-panel p-8 text-center text-sm text-fg-3">No problems match your search.</p>
+        <p className="border-t border-line-strong pt-4 text-sm text-fg-3">No problems match your search.</p>
       ) : (
-        <div className="gap-4 lg:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
-          {categories.map((category, index) => (
-            <CategoryCard key={category.id} category={category} index={index} full={roadmap.categories.find((c) => c.id === category.id)!} />
+        <div className="gap-x-10 lg:columns-2 [&>*]:mb-10 [&>*]:break-inside-avoid">
+          {categories.map((category) => (
+            <CategoryBlock key={category.id} category={category} full={roadmap.categories.find((c) => c.id === category.id)!} />
           ))}
         </div>
       )}
@@ -102,95 +100,90 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
   );
 }
 
-function Hero({ stats, next }: { stats: Stats; next: ProblemSummary | undefined }) {
+function Today({ stats, next, topic }: { stats: Stats; next: ProblemSummary | undefined; topic: string | undefined }) {
   return (
-    <section className="mt-10 grid gap-6 rounded-2xl border border-line bg-panel p-6 md:grid-cols-[auto_1fr] md:items-center md:p-8">
-      <ProgressRing value={stats.solved} total={stats.total} />
-      <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">NeetCode 150, one step at a time</h1>
-        <p className="mt-2 max-w-xl text-sm text-fg-2">
-          Solve in Java, watch the algorithm move, and only peek at hints when you need them. {stats.available} of{' '}
-          {stats.total} problems are ready.
+    <div className="grid content-start gap-4 border-line p-6 max-lg:border-b lg:border-r">
+      <h1 className="text-[2.1rem] leading-none font-semibold tracking-[-0.02em]">NeetCode 150</h1>
+      <p className="text-fg-2">Solve in Java, watch the algorithm move, and open a hint only when you need one.</p>
+      <p className="text-sm text-fg-3">
+        {stats.solved} solved, {stats.solvedClean} of them without hints. {stats.attempted} attempted.{' '}
+        {formatHours(stats.timeSpentSec)} of practice.
+        {stats.available < stats.total && ` ${stats.available} of ${stats.total} problems are ready.`}
+      </p>
+      {next ? (
+        <Link to={`/p/${next.slug}`} className="grid gap-0.5 rounded-md border border-line bg-panel-2 px-4 py-3 text-fg hover:border-line-strong">
+          <span className="text-xs text-fg-3">{next.status === 'attempted' ? 'Continue' : 'Next to solve'}</span>
+          <strong className="font-serif text-lg font-semibold">{next.title}</strong>
+          <span className="text-xs text-fg-3">
+            {topic}, {next.difficulty}
+          </span>
+        </Link>
+      ) : (
+        <p className="text-sm text-fg-2">Every available problem is solved.</p>
+      )}
+    </div>
+  );
+}
+
+function ProgressMap({ categories, stats }: { categories: Category[]; stats: Stats }) {
+  return (
+    <div className="grid content-start gap-4 p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+        <h2 className="text-lg font-semibold">
+          {stats.solved} of {stats.total} solved
+        </h2>
+        <p className="flex gap-4 text-xs text-fg-3" aria-hidden="true">
+          <span className="inline-flex items-center gap-1.5">
+            <i className="map-cell is-attempted" /> attempted
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <i className="map-cell is-solved" /> solved
+          </span>
         </p>
-        <dl className="mt-5 flex flex-wrap gap-2">
-          <Stat label="solved without hints" value={stats.solvedClean} />
-          <Stat label="attempted" value={stats.attempted} />
-          <Stat label="practiced" value={formatHours(stats.timeSpentSec)} />
-        </dl>
-        {next && (
-          <Link
-            to={`/p/${next.slug}`}
-            className="mt-6 inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink transition hover:brightness-110"
-          >
-            {next.status === 'attempted' ? 'Continue' : 'Start'}: {next.title}
-            <Icon name="next" size={16} />
-          </Link>
-        )}
       </div>
-    </section>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded-lg border border-line bg-panel-2 px-3 py-2">
-      <dt className="text-[11px] text-fg-3">{label}</dt>
-      <dd className="font-mono text-base font-semibold text-fg">{value}</dd>
+      <ul className="grid gap-1.5">
+        {categories.map((category) => {
+          const solved = category.problems.filter((p) => p.status === 'solved').length;
+          return (
+            <li
+              key={category.id}
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 sm:grid-cols-[minmax(0,10.5rem)_minmax(0,1fr)_auto]"
+            >
+              <a href={`#cat-${category.id}`} className="truncate text-[13px] text-fg-2 hover:text-fg hover:underline">
+                {category.title}
+              </a>
+              <span className="col-span-2 row-start-2 flex flex-wrap gap-[3px] sm:col-span-1 sm:row-start-1 sm:col-start-2" aria-hidden="true">
+                {category.problems.map((p) => (
+                  <span key={p.slug} className={`map-cell is-${p.status}`} title={p.title} />
+                ))}
+              </span>
+              <small className="text-right text-xs tabular-nums text-fg-3">
+                {solved}/{category.problems.length}
+              </small>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
 
-function ProgressRing({ value, total }: { value: number; total: number }) {
-  const radius = 52;
-  const circumference = 2 * Math.PI * radius;
-  const ratio = total ? value / total : 0;
-  return (
-    <div className="relative mx-auto size-36" role="img" aria-label={`${value} of ${total} problems solved`}>
-      <svg viewBox="0 0 128 128" className="size-full -rotate-90">
-        <circle cx="64" cy="64" r={radius} fill="none" stroke="var(--c-raised)" strokeWidth="10" />
-        <circle
-          cx="64"
-          cy="64"
-          r={radius}
-          fill="none"
-          stroke="var(--c-accent)"
-          strokeWidth="10"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={circumference * (1 - ratio)}
-          style={{ transition: 'stroke-dashoffset 600ms ease' }}
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-mono text-3xl font-semibold">{value}</span>
-        <span className="text-xs text-fg-3">of {total} solved</span>
-      </div>
-    </div>
-  );
-}
-
-function CategoryCard({ category, full, index }: { category: Category; full: Category; index: number }) {
+function CategoryBlock({ category, full }: { category: Category; full: Category }) {
   const solved = full.problems.filter((p) => p.status === 'solved').length;
   const ready = full.problems.filter((p) => p.available).length;
   return (
-    <section className="rounded-xl border border-line bg-panel p-4" aria-labelledby={`cat-${category.id}`}>
-      <header className="flex items-start gap-3">
-        <span className="mt-0.5 font-mono text-xs text-fg-3">{String(index + 1).padStart(2, '0')}</span>
-        <div className="min-w-0 flex-1">
-          <h3 id={`cat-${category.id}`} className="font-semibold">
-            {category.title}
-          </h3>
-          <p className="mt-0.5 text-xs text-fg-3">{category.summary}</p>
-        </div>
-        <span className="font-mono text-xs text-fg-2">
-          {solved}/{full.problems.length}
+    <section className="border-t border-line-strong pt-4" aria-labelledby={`cat-${category.id}`}>
+      <header className="flex items-baseline gap-3">
+        <h3 id={`cat-${category.id}`} className="min-w-0 flex-1 scroll-mt-20 text-lg font-semibold">
+          {category.title}
+        </h3>
+        <span className="shrink-0 text-xs tabular-nums text-fg-3">
+          {solved} of {full.problems.length} solved
         </span>
       </header>
-      <div className="mt-3 h-1 overflow-hidden rounded-full bg-raised" aria-hidden="true">
-        <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${(solved / full.problems.length) * 100}%` }} />
-      </div>
-      {ready === 0 && <p className="mt-3 text-xs text-fg-3">Coming soon</p>}
-      <ul className="mt-2 divide-y divide-line">
+      <p className="mt-1 text-sm text-fg-2">{category.summary}</p>
+      {ready === 0 && <p className="mt-2 text-xs text-fg-3">Coming soon</p>}
+      <ul className="mt-3 divide-y divide-line border-b border-line">
         {category.problems.map((p) => (
           <li key={p.slug}>
             <ProblemRow problem={p} />
@@ -207,22 +200,19 @@ function ProblemRow({ problem }: { problem: ProblemSummary }) {
       <span className="mt-px shrink-0">
         <StatusIcon status={problem.status} clean={problem.solvedClean} />
       </span>
-      <span className="w-7 shrink-0 font-mono text-[11px] leading-5 text-fg-3">{problem.number}</span>
+      <span className="w-8 shrink-0 text-[12px] leading-5 tabular-nums text-fg-3">{problem.number}</span>
       <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
         <span className="min-w-0 text-pretty sm:flex-1">{problem.title}</span>
         <span className="flex shrink-0 items-center gap-1.5">
           {problem.approaches > 1 && (
-            <span
-              title={`${problem.approaches} approaches, ranked`}
-              className="rounded-full border border-accent/40 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-accent"
-            >
+            <span title={`${problem.approaches} approaches, ranked`} className="text-[11px] tabular-nums text-fg-3">
               {problem.approaches} approaches
             </span>
           )}
           {problem.available ? (
             <DifficultyBadge difficulty={problem.difficulty} className="w-16 text-center" />
           ) : (
-            <span className="w-16 rounded-full border border-line px-2 py-0.5 text-center text-[10px] text-fg-3">soon</span>
+            <span className="w-16 rounded-sm border border-line px-1.5 text-center text-[11px] text-fg-3">soon</span>
           )}
         </span>
       </span>
@@ -232,10 +222,7 @@ function ProblemRow({ problem }: { problem: ProblemSummary }) {
     return <div className="flex items-start gap-2.5 py-2 text-sm text-fg-3">{content}</div>;
   }
   return (
-    <Link
-      to={`/p/${problem.slug}`}
-      className="-mx-2 flex items-start gap-2.5 rounded-md px-2 py-2 text-sm text-fg transition hover:bg-raised"
-    >
+    <Link to={`/p/${problem.slug}`} className="-mx-2 flex items-start gap-2.5 rounded-md px-2 py-2 text-sm text-fg hover:bg-raised">
       {content}
     </Link>
   );

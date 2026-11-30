@@ -78,7 +78,7 @@ export function TreeView({ item }: { item: TreeItem }) {
             const b = center(e.to);
             return (
               <g key={`${e.from}-${e.to}`}>
-                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--c-line-strong)" strokeWidth={1.6} />
+                <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--c-line-strong)" strokeWidth={1.5} />
                 {e.label && (
                   <text
                     x={a.x + (b.x - a.x) * 0.62 + 6}

@@ -52,7 +52,7 @@ export function LinkedView({ item }: { item: LinkedItem }) {
           d={arrowPath(a, b, kind === 'next' ? 'below' : 'above')}
           fill="none"
           stroke={kind === 'random' ? 'var(--c-p5)' : 'var(--c-fg-3)'}
-          strokeWidth={kind === 'next' ? 1.6 : 1.2}
+          strokeWidth={1.5}
           strokeDasharray={kind === 'next' ? undefined : '4 3'}
           markerEnd={`url(#${marker}-${kind})`}
         />,

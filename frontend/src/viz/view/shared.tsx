@@ -64,7 +64,7 @@ export function markOf<K extends string | number>(
 export function Panel({ label, meta, children, wide }: { label: string; meta?: ReactNode; children: ReactNode; wide?: boolean }) {
   return (
     <section className={`min-w-0 ${wide ? 'w-full' : ''}`} aria-label={label}>
-      <header className="mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-mono text-[11px] tracking-wide text-fg-3">
+      <header className="mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-mono text-[11px] text-fg-3">
         <span className="text-fg-2">{label}</span>
         {meta}
       </header>

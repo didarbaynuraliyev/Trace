@@ -88,14 +88,14 @@ export function GraphView({ item }: { item: GraphItem }) {
             const mark = edgeMark(item, e.from, e.to);
             const stroke = mark ? EDGE_COLOR[mark] : 'var(--c-fg-3)';
             return (
-              <g key={`${e.from}-${e.to}`} style={{ transition: 'opacity 200ms' }} opacity={mark === 'muted' ? 0.35 : 1}>
+              <g key={`${e.from}-${e.to}`} style={{ transition: 'opacity 200ms', opacity: mark === 'muted' ? 'var(--fade)' : undefined }}>
                 <line
                   x1={a.x + ux * R + ox}
                   y1={a.y + uy * R + oy}
                   x2={b.x - ux * (R + 2) + ox}
                   y2={b.y - uy * (R + 2) + oy}
                   stroke={stroke}
-                  strokeWidth={mark && mark !== 'done' ? 2.6 : 1.5}
+                  strokeWidth={mark && mark !== 'done' ? 2.5 : 1.5}
                   markerEnd={item.directed ? `url(#${marker})` : undefined}
                 />
                 {e.weight !== undefined && (

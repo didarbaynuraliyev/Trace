@@ -51,7 +51,7 @@ function SingleSolution({ problem }: { problem: ProblemDetail }) {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-2">
         {problem.pattern && (
-          <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent">{problem.pattern}</span>
+          <span className="rounded-sm border border-accent/40 px-2 py-0.5 text-xs text-accent">{problem.pattern}</span>
         )}
         {problem.complexity && <ComplexityChips time={problem.complexity.time} space={problem.complexity.space} />}
       </div>
@@ -169,7 +169,7 @@ function Comparison({ rows, selected, onSelect }: { rows: Row[]; selected: strin
 function VerdictBadge({ row }: { row: Row }) {
   if (row.best) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-accent-ink">
+      <span className="inline-flex items-center gap-1 rounded-sm bg-accent px-1.5 py-px text-[11px] font-semibold text-accent-ink">
         <Icon name="check" size={11} />
         Best
       </span>
@@ -177,12 +177,12 @@ function VerdictBadge({ row }: { row: Row }) {
   }
   if (row.tle || row.oom) {
     return (
-      <span className="rounded-full bg-bad/12 px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-bad">
+      <span className="rounded-sm border border-bad/50 px-1.5 py-px text-[11px] font-medium whitespace-nowrap text-bad">
         {row.oom ? 'Out of memory' : 'Times out'}
       </span>
     );
   }
-  return <span className="rounded-full border border-line px-2 py-0.5 text-[11px] text-fg-2">Accepted</span>;
+  return <span className="rounded-sm border border-line px-1.5 py-px text-[11px] text-fg-2">Accepted</span>;
 }
 
 function VerdictNote({ approach }: { approach: Approach }) {
@@ -200,8 +200,8 @@ function VerdictNote({ approach }: { approach: Approach }) {
 function ComplexityChips({ time, space }: { time: string; space: string }) {
   return (
     <>
-      <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-fg-2">time {time}</span>
-      <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-fg-2">space {space}</span>
+      <span className="rounded-sm border border-line px-2 py-0.5 font-mono text-[11px] text-fg-2">time {time}</span>
+      <span className="rounded-sm border border-line px-2 py-0.5 font-mono text-[11px] text-fg-2">space {space}</span>
     </>
   );
 }

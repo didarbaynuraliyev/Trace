@@ -29,7 +29,7 @@ export function TraceModal({ trace, onClose }: { trace: TraceRun; onClose: () =>
     .join(' · ');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-3" onMouseDown={onClose}>
       <div
         ref={dialog}
         role="dialog"

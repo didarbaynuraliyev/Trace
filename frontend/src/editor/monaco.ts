@@ -1,6 +1,6 @@
 import { loader } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor';
-import { cssVar, isDarkTheme, type Theme } from '../lib/theme';
+import { cssVar } from '../lib/theme';
 import EditorWorker from './editor.worker.ts?worker';
 
 self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
@@ -16,9 +16,9 @@ export function hex6(value: string): string {
 const color = (name: string) => hex6(cssVar(name));
 const token = (name: string) => color(name).replace('#', '');
 
-export function applyEditorTheme(theme: Theme): string {
-  const name = `trace-${theme}`;
-  const base = isDarkTheme(theme) ? 'vs-dark' : 'vs';
+export function applyEditorTheme(): string {
+  const name = 'trace';
+  const base = 'vs-dark';
   try {
     monaco.editor.defineTheme(name, {
       base,
