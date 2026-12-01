@@ -96,6 +96,14 @@ Requirements: JDK 21 (newer works too), Node 20.19+, and optionally Docker.
 
 The server only listens on 127.0.0.1. Without the Docker image, submitted code runs as a normal process on your machine, which is fine for your own code. Build the image before exposing Trace anywhere else.
 
+Trace lives in the `Prep` folder next to Hone and Accounts; `../start.sh` starts all three.
+
+### Signing in
+
+Problems, runs and submissions are open to everyone. **Sign in** in the header goes to the shared sign-in page of Accounts (Keycloak on http://localhost:8180, started with `../Accounts/accounts.sh`), the same account as in Hone; signed in to one app, the other signs you in without asking for the password again. Signed in, solved problems, code, notes, hints, time and submissions are saved to your account. Signed out, nothing is saved, and the editor and notes say so.
+
+The backend signs in with the authorization code flow and PKCE as the confidential client `trace`; `trace.sh` reads the client secret from `~/.config/prep-auth/secrets.env`, which `accounts.sh` creates. Progress and attempts in `data/trace.db` are keyed by the account's id. The session cookie is `TRACE_SESSION`, and every change needs the `TRACE_XSRF` cookie's value in an `X-XSRF-TOKEN` header. In `./trace.sh dev`, Vite forwards `/api`, `/oauth2`, `/login/oauth2` and `/logout` to the backend and keeps the browser's host, so the callback is http://localhost:5173/login/oauth2/code/accounts. The backend tests sign in against a fake Accounts server: the code flow with PKCE, a token from another issuer refused, CSRF and sign-out.
+
 ## Using it
 
 - **Description** shows the statement and examples. **Run** (`⌘/Ctrl '`) checks the examples plus your own test cases. **Submit** (`⌘/Ctrl ↵`) runs every hidden and stress test.
@@ -103,7 +111,7 @@ The server only listens on 127.0.0.1. Without the Docker image, submitted code r
 - **Solution** has an animated walkthrough synced to the code (on the examples or any input you type), plus the write-up and complexity.
 - **Several approaches, ranked.** Every problem (all 150, marked "N approaches" on the roadmap) compares its best solution with 1–5 alternatives side by side (time, space, verdict), mark the best one and explain why it wins, and give every approach its own code, animation and write-up. "Times out" and "Out of memory" aren't guesses: `./trace.sh verify` judges every approach with the app's own limits and fails if a slow approach doesn't actually hit the limit it claims, or a correct one doesn't pass.
 - **Visualize my code** steps through your own solution line by line, so you can see where it goes wrong.
-- The timer starts when you start typing. Notes and code autosave per problem.
+- The timer starts when you start typing. Notes and code autosave per problem while you are signed in.
 - One dark palette with no pure black or pure white. Body text stays at APCA Lc 90 or more, and every other text colour, including faded cells in the animations, at 4.5:1 or more (WCAG AA). `frontend/src/lib/palette.test.ts` checks it.
 
 ## Content

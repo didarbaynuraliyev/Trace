@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Category, ProblemSummary, Roadmap, Stats } from '../api/types';
+import { AccountButton } from '../components/AccountButton';
 import { HoneLink, Logo } from '../components/Brand';
 import { DifficultyBadge, ErrorBox, Spinner, StatusIcon } from '../components/ui';
 import { formatHours } from '../lib/format';
@@ -20,6 +21,7 @@ export function RoadmapPage() {
           <div className="flex items-center gap-3">
             {system.data && <span className="hidden text-xs text-fg-3 sm:inline">Runner: {system.data.runner}</span>}
             <HoneLink />
+            <AccountButton />
           </div>
         </div>
       </header>

@@ -116,7 +116,7 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
       <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line px-3">
         <span className="font-mono text-xs text-fg-2">Java 21</span>
         <span aria-live="polite" className="text-[11px] text-fg-3">
-          {{ idle: '', saving: 'Saving…', saved: 'Saved', error: 'Not saved' }[session.saveState]}
+          {{ idle: '', saving: 'Saving…', saved: 'Saved', error: 'Not saved', 'signed-out': 'Sign in to save' }[session.saveState]}
         </span>
         <div className="flex-1" />
         <Button variant="ghost" icon="reset" onClick={reset}>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { ProblemDetail, Progress } from '../api/types';
+import { AccountButton } from '../components/AccountButton';
 import { HoneLink, Logo } from '../components/Brand';
 import { Icon } from '../components/Icon';
 import { DifficultyBadge } from '../components/ui';
@@ -30,6 +31,7 @@ export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDe
       <Neighbor to={problem.previous} icon="prev" label="Previous problem" />
       <Neighbor to={problem.next} icon="next" label="Next problem" />
       <HoneLink className="max-sm:hidden" />
+      <AccountButton />
     </header>
   );
 }

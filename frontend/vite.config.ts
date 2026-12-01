@@ -5,6 +5,9 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 const backend = `http://127.0.0.1:${process.env.TRACE_PORT ?? '8080'}`;
+const backendPaths = Object.fromEntries(
+  ['/api', '/oauth2', '/login/oauth2', '/logout'].map((path) => [path, { target: backend, changeOrigin: false }]),
+);
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
@@ -14,7 +17,7 @@ export default defineConfig({
   server: {
     port: 5173,
     fs: { allow: ['..'] },
-    proxy: { '/api': backend },
+    proxy: backendPaths,
   },
   build: {
     chunkSizeWarningLimit: 4000,

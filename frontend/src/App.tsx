@@ -1,11 +1,26 @@
-import { lazy, Suspense } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { Link, Route, Routes, useNavigate } from 'react-router-dom';
+import { setAccountState, startAccount, takeReturn } from './api/account';
 import { Spinner } from './components/ui';
 import { RoadmapPage } from './pages/RoadmapPage';
 
 const ProblemPage = lazy(() => import('./pages/ProblemPage'));
 
+function useAccountSession() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    const failed = new URLSearchParams(window.location.search).get('signin') === 'failed';
+    void startAccount().then((state) => {
+      if (failed && state.status === 'signed-out') setAccountState({ status: 'signed-out', failed: true });
+      const back = takeReturn();
+      if (back) navigate(back, { replace: true });
+      else if (failed) navigate(window.location.pathname, { replace: true });
+    });
+  }, [navigate]);
+}
+
 export function App() {
+  useAccountSession();
   return (
     <Suspense
       fallback={

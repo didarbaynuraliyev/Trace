@@ -3,6 +3,17 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 PORT="${TRACE_PORT:-8080}"
+SECRETS="$HOME/.config/prep-auth/secrets.env"
+
+client_secret() {
+  if [[ -f "$SECRETS" ]]; then
+    local line
+    line="$(grep '^TRACE_CLIENT_SECRET=' "$SECRETS" || true)"
+    echo "${line#TRACE_CLIENT_SECRET=}"
+  else
+    echo "Sign-in is not set up yet: run ../Accounts/accounts.sh once. Trace works without it." >&2
+  fi
+}
 
 java_bin() {
   if [[ -x /usr/libexec/java_home ]] && home="$(/usr/libexec/java_home -v 21 2>/dev/null)"; then
@@ -37,13 +48,13 @@ start() {
     build
   fi
   echo "Trace is starting at http://127.0.0.1:${PORT}"
-  TRACE_PORT="$PORT" TRACE_HOME="$PWD" exec "$(java_bin)" -jar backend/build/libs/trace.jar
+  TRACE_CLIENT_SECRET="$(client_secret)" TRACE_PORT="$PORT" TRACE_HOME="$PWD" exec "$(java_bin)" -jar backend/build/libs/trace.jar
 }
 
 dev() {
   frontend_deps
   ./gradlew -q :runner:jar
-  TRACE_PORT="$PORT" ./gradlew -q :backend:bootRun &
+  TRACE_CLIENT_SECRET="$(client_secret)" TRACE_PORT="$PORT" ./gradlew -q :backend:bootRun &
   trap 'kill %1 2>/dev/null || true' EXIT
   (cd frontend && TRACE_PORT="$PORT" npm run dev)
 }

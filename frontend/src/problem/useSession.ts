@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api } from '../api/client';
+import { useAccount } from '../api/account';
+import { api, ApiError } from '../api/client';
 import type { Json, JudgeResult, ProblemDetail, Progress, ProgressUpdate, TraceResult } from '../api/types';
 import { useAsync } from '../lib/useAsync';
 import { useTimer } from './useTimer';
 
 export type Busy = null | 'run' | 'submit' | 'trace';
-export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
+export type SaveState = 'idle' | 'saving' | 'saved' | 'error' | 'signed-out';
+
+export const needsSignIn = (error: unknown) => error instanceof ApiError && error.status === 401;
 
 export interface TraceRun {
   result: TraceResult;
@@ -24,17 +27,20 @@ export function useSession(slug: string) {
   const [trace, setTrace] = useState<TraceRun | null>(null);
   const [attemptsVersion, setAttemptsVersion] = useState(0);
   const dirty = useRef(false);
+  const signedOut = useAccount().status === 'signed-out';
 
   const detail: ProblemDetail | null = problem.data?.slug === slug ? problem.data : null;
   const state: Progress | null = progress.data?.slug === slug ? progress.data : null;
 
   const save = useCallback(
-    (update: ProgressUpdate) =>
-      api.updateProgress(slug, update).then((p) => {
+    (update: ProgressUpdate) => {
+      if (signedOut) return Promise.reject(new ApiError('Sign in to save your progress', 401));
+      return api.updateProgress(slug, update).then((p) => {
         progress.setData(p);
         return p;
-      }),
-    [slug, progress],
+      });
+    },
+    [slug, progress, signedOut],
   );
 
   const timer = useTimer(slug, (seconds) => void save({ addSeconds: seconds }).catch(() => undefined));
@@ -58,7 +64,7 @@ export function useSession(slug: string) {
     const id = window.setTimeout(() => {
       save({ code })
         .then(() => setSaveState('saved'))
-        .catch(() => setSaveState('error'));
+        .catch((error: unknown) => setSaveState(needsSignIn(error) ? 'signed-out' : 'error'));
     }, 900);
     return () => window.clearTimeout(id);
   }, [code, save]);

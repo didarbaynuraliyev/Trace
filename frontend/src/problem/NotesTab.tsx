@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Progress, ProgressUpdate } from '../api/types';
+import { needsSignIn } from './useSession';
 
 export function NotesTab({ progress, save }: { progress: Progress; save: (update: ProgressUpdate) => Promise<unknown> }) {
   const [notes, setNotes] = useState(progress.notes ?? '');
-  const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error' | 'signed-out'>('idle');
   const dirty = useRef(false);
 
   useEffect(() => {
@@ -12,12 +13,18 @@ export function NotesTab({ progress, save }: { progress: Progress; save: (update
     const id = window.setTimeout(() => {
       save({ notes })
         .then(() => setStatus('saved'))
-        .catch(() => setStatus('error'));
+        .catch((error: unknown) => setStatus(needsSignIn(error) ? 'signed-out' : 'error'));
     }, 700);
     return () => window.clearTimeout(id);
   }, [notes, save]);
 
-  const label = { idle: '', saving: 'Saving…', saved: 'Saved', error: 'Could not save, will retry on next edit' }[status];
+  const label = {
+    idle: '',
+    saving: 'Saving…',
+    saved: 'Saved',
+    error: 'Could not save, will retry on next edit',
+    'signed-out': 'Sign in to keep your notes',
+  }[status];
 
   return (
     <div className="flex h-full flex-col gap-2">

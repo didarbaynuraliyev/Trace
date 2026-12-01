@@ -9,6 +9,7 @@ import type {
   SystemInfo,
   TraceResult,
 } from './types';
+import { csrfToken, setAccountState } from './account';
 
 export class ApiError extends Error {
   constructor(
@@ -20,16 +21,18 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const changes = (init?.method ?? 'GET') !== 'GET';
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       ...init,
-      headers: { 'Content-Type': 'application/json', ...init?.headers },
+      headers: { 'Content-Type': 'application/json', ...(changes ? { 'X-XSRF-TOKEN': csrfToken() } : {}), ...init?.headers },
     });
   } catch {
     throw new ApiError('Cannot reach the Trace server. Is it running?', 0);
   }
   const body = await response.json().catch(() => null);
+  if (response.status === 401) setAccountState({ status: 'signed-out' });
   if (!response.ok) throw new ApiError(body?.message ?? `Request failed (${response.status})`, response.status);
   return body as T;
 }
