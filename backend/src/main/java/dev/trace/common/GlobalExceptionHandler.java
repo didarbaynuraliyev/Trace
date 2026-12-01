@@ -15,6 +15,11 @@ public class GlobalExceptionHandler {
         return error(HttpStatus.NOT_FOUND, "not_found", e.getMessage());
     }
 
+    @ExceptionHandler(SignInRequiredException.class)
+    public ResponseEntity<ApiError> signInRequired(SignInRequiredException e) {
+        return error(HttpStatus.UNAUTHORIZED, "sign_in_required", e.getMessage());
+    }
+
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ApiError> badRequest(BadRequestException e) {
         return error(HttpStatus.BAD_REQUEST, "bad_request", e.getMessage());

@@ -1,5 +1,6 @@
 package dev.trace.progress;
 
+import dev.trace.account.CurrentAccount;
 import dev.trace.common.BadRequestException;
 import dev.trace.progress.dto.AttemptResponse;
 import dev.trace.progress.dto.ProgressResponse;
@@ -8,6 +9,7 @@ import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
@@ -22,22 +24,29 @@ public class ProgressService {
 
     private final ProgressRepository progress;
     private final AttemptRepository attempts;
+    private final CurrentAccount account;
     private final Clock clock;
 
     public ProgressResponse get(String slug) {
-        return ProgressMapper.toResponse(find(slug));
+        String problem = checked(slug);
+        return ProgressMapper.toResponse(account.id()
+                .map(user -> find(user, problem))
+                .orElseGet(() -> ProgressRecord.empty(null, problem)));
     }
 
     public Map<String, ProgressRecord> all() {
-        return progress.findAll().stream().collect(Collectors.toMap(ProgressRecord::slug, Function.identity()));
+        return account.id().map(progress::findAll).orElseGet(List::of).stream()
+                .collect(Collectors.toMap(ProgressRecord::slug, Function.identity()));
     }
 
     public List<AttemptResponse> attempts(String slug) {
-        return attempts.findLatest(checked(slug), ATTEMPT_HISTORY).stream().map(ProgressMapper::toResponse).toList();
+        String problem = checked(slug);
+        return account.id().map(user -> attempts.findLatest(user, problem, ATTEMPT_HISTORY)).orElseGet(List::of)
+                .stream().map(ProgressMapper::toResponse).toList();
     }
 
     public ProgressResponse update(String slug, ProgressUpdateRequest request) {
-        ProgressRecord current = find(slug);
+        ProgressRecord current = find(account.requireId(), checked(slug));
         ProgressRecord updated = current
                 .withCode(limited(request.code(), current.code()))
                 .withNotes(limited(request.notes(), current.notes()))
@@ -50,16 +59,25 @@ public class ProgressService {
     }
 
     public void recordRun(String slug, String code) {
-        ProgressRecord current = find(slug);
-        String status = current.isSolved() ? ProgressRecord.SOLVED : ProgressRecord.ATTEMPTED;
-        progress.save(current.withStatus(status).withCode(code).withUpdatedAt(now()));
+        account.id().ifPresent(user -> {
+            ProgressRecord current = find(user, checked(slug));
+            String status = current.isSolved() ? ProgressRecord.SOLVED : ProgressRecord.ATTEMPTED;
+            progress.save(current.withStatus(status).withCode(code).withUpdatedAt(now()));
+        });
     }
 
     public ProgressResponse recordSubmission(String slug, String code, SubmissionOutcome outcome) {
+        String problem = checked(slug);
+        Optional<String> user = account.id();
+        if (user.isEmpty()) return ProgressMapper.toResponse(ProgressRecord.empty(null, problem));
+        return recordSubmission(user.get(), problem, code, outcome);
+    }
+
+    private ProgressResponse recordSubmission(String user, String slug, String code, SubmissionOutcome outcome) {
         String timestamp = now();
-        attempts.insert(new AttemptRecord(0, slug, outcome.status(), outcome.passed(), outcome.total(),
+        attempts.insert(new AttemptRecord(0, user, slug, outcome.status(), outcome.passed(), outcome.total(),
                 outcome.runtimeMs(), code, timestamp));
-        ProgressRecord current = find(slug);
+        ProgressRecord current = find(user, slug);
         boolean firstSolve = outcome.accepted() && !current.isSolved();
         boolean clean = firstSolve && current.hintsRevealed() == 0 && !current.solutionViewed();
         ProgressRecord updated = current
@@ -72,8 +90,8 @@ public class ProgressService {
         return ProgressMapper.toResponse(updated);
     }
 
-    private ProgressRecord find(String slug) {
-        return progress.find(checked(slug)).orElseGet(() -> ProgressRecord.empty(slug));
+    private ProgressRecord find(String user, String slug) {
+        return progress.find(user, slug).orElseGet(() -> ProgressRecord.empty(user, slug));
     }
 
     private static String checked(String slug) {

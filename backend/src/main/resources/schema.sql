@@ -1,5 +1,6 @@
 CREATE TABLE IF NOT EXISTS progress (
-    slug            TEXT PRIMARY KEY,
+    user_id         TEXT    NOT NULL,
+    slug            TEXT    NOT NULL,
     status          TEXT    NOT NULL DEFAULT 'new',
     code            TEXT,
     notes           TEXT,
@@ -8,11 +9,13 @@ CREATE TABLE IF NOT EXISTS progress (
     solved_clean    INTEGER NOT NULL DEFAULT 0,
     time_spent_sec  INTEGER NOT NULL DEFAULT 0,
     first_solved_at TEXT,
-    updated_at      TEXT
+    updated_at      TEXT,
+    PRIMARY KEY (user_id, slug)
 );
 
 CREATE TABLE IF NOT EXISTS attempts (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    TEXT NOT NULL,
     slug       TEXT NOT NULL,
     status     TEXT NOT NULL,
     passed     INTEGER,
@@ -22,4 +25,4 @@ CREATE TABLE IF NOT EXISTS attempts (
     created_at TEXT NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS attempts_by_slug ON attempts (slug, created_at);
+CREATE INDEX IF NOT EXISTS attempts_by_user_and_slug ON attempts (user_id, slug, created_at);

@@ -5,6 +5,13 @@ server:
     enabled: true
     mime-types: application/json,text/html,text/css,application/javascript
     min-response-size: 2048
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: TRACE_SESSION
+        http-only: true
+        same-site: lax
 
 spring:
   application:
@@ -17,3 +24,7 @@ trace:
   home: ${TRACE_HOME:.}
   runner:
     mode: ${TRACE_RUNNER:auto}
+  accounts:
+    issuer: ${ACCOUNTS_ISSUER:http://localhost:8180/realms/prep}
+    client-id: trace
+    client-secret: ${TRACE_CLIENT_SECRET:}

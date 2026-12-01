@@ -2,6 +2,7 @@ package dev.trace.progress;
 
 public record AttemptRecord(
         long id,
+        String userId,
         String slug,
         String status,
         Integer passed,

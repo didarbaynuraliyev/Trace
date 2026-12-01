@@ -10,11 +10,11 @@ import org.springframework.stereotype.Repository;
 @RequiredArgsConstructor
 public class ProgressRepository {
     private static final String UPSERT = """
-            INSERT INTO progress (slug, status, code, notes, hints_revealed, solution_viewed, solved_clean,
+            INSERT INTO progress (user_id, slug, status, code, notes, hints_revealed, solution_viewed, solved_clean,
                                   time_spent_sec, first_solved_at, updated_at)
-            VALUES (:slug, :status, :code, :notes, :hintsRevealed, :solutionViewed, :solvedClean,
+            VALUES (:userId, :slug, :status, :code, :notes, :hintsRevealed, :solutionViewed, :solvedClean,
                     :timeSpentSec, :firstSolvedAt, :updatedAt)
-            ON CONFLICT (slug) DO UPDATE SET
+            ON CONFLICT (user_id, slug) DO UPDATE SET
                 status = excluded.status, code = excluded.code, notes = excluded.notes,
                 hints_revealed = excluded.hints_revealed, solution_viewed = excluded.solution_viewed,
                 solved_clean = excluded.solved_clean, time_spent_sec = excluded.time_spent_sec,
@@ -23,15 +23,19 @@ public class ProgressRepository {
 
     private final JdbcClient jdbc;
 
-    public Optional<ProgressRecord> find(String slug) {
-        return jdbc.sql("SELECT * FROM progress WHERE slug = :slug")
+    public Optional<ProgressRecord> find(String userId, String slug) {
+        return jdbc.sql("SELECT * FROM progress WHERE user_id = :userId AND slug = :slug")
+                .param("userId", userId)
                 .param("slug", slug)
                 .query(ProgressRecord.class)
                 .optional();
     }
 
-    public List<ProgressRecord> findAll() {
-        return jdbc.sql("SELECT * FROM progress").query(ProgressRecord.class).list();
+    public List<ProgressRecord> findAll(String userId) {
+        return jdbc.sql("SELECT * FROM progress WHERE user_id = :userId")
+                .param("userId", userId)
+                .query(ProgressRecord.class)
+                .list();
     }
 
     public void save(ProgressRecord record) {

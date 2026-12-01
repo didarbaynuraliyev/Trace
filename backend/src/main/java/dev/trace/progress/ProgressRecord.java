@@ -4,6 +4,7 @@ import lombok.With;
 
 @With
 public record ProgressRecord(
+        String userId,
         String slug,
         String status,
         String code,
@@ -19,8 +20,8 @@ public record ProgressRecord(
     public static final String ATTEMPTED = "attempted";
     public static final String SOLVED = "solved";
 
-    public static ProgressRecord empty(String slug) {
-        return new ProgressRecord(slug, NEW, null, null, 0, false, false, 0, null, null);
+    public static ProgressRecord empty(String userId, String slug) {
+        return new ProgressRecord(userId, slug, NEW, null, null, 0, false, false, 0, null, null);
     }
 
     public boolean isSolved() {
