@@ -6,6 +6,12 @@ import EditorWorker from './editor.worker.ts?worker';
 self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
 loader.config({ monaco });
 
+export const EDITOR_FONT = "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace";
+
+if (typeof document !== 'undefined' && document.fonts) {
+  void document.fonts.load("400 14px 'IBM Plex Mono'").then(() => monaco.editor.remeasureFonts());
+}
+
 export function hex6(value: string): string {
   const v = value.trim();
   const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])?$/i.exec(v);

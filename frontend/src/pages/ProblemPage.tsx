@@ -4,7 +4,7 @@ import type { Json, ProblemDetail } from '../api/types';
 import { PrepBar } from '../components/PrepBar';
 import { SplitPane } from '../components/SplitPane';
 import { TabPanel, Tabs } from '../components/Tabs';
-import { Button, ErrorBox, Kbd, Spinner } from '../components/ui';
+import { Button, buttonClass, ErrorBox, Kbd } from '../components/ui';
 import { CodeEditor, toMarkers, type EditorMarker } from '../editor/CodeEditor';
 import { DescriptionTab } from '../problem/DescriptionTab';
 import { HintsTab } from '../problem/HintsTab';
@@ -24,7 +24,7 @@ type ConsoleTab = 'testcases' | 'result' | 'visualize';
 
 export default function ProblemPage() {
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col text-sm">
       <PrepBar />
       <ProblemBody />
     </div>
@@ -38,19 +38,19 @@ function ProblemBody() {
 
   if (session.problem.error) {
     return (
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center gap-4 px-4">
+      <main className="grid max-w-[37rem] content-start justify-items-start gap-4 px-6 py-14 max-md:px-4">
         <ErrorBox message={session.problem.error} onRetry={session.problem.reload} />
-        <Link to="/" className="text-sm text-accent underline underline-offset-4">
-          Back to the practice problems
+        <Link to="/" className={buttonClass()}>
+          Back to Practice
         </Link>
       </main>
     );
   }
   if (!problem || !session.progress.data || session.code === null) {
     return (
-      <div className="flex flex-1 items-center justify-center">
-        <Spinner label="Loading the problem" />
-      </div>
+      <p role="status" className="px-6 py-9 text-sm text-fg-3 max-md:px-4">
+        Loading the problem…
+      </p>
     );
   }
   return <Workspace key={slug} session={session} problem={problem} />;
@@ -126,9 +126,9 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
 
   const editor = (
     <section aria-label="Editor" className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-line bg-panel lg:min-h-0">
-      <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line px-3">
+      <div className="flex h-12 shrink-0 items-center gap-2 border-b border-line px-3">
         <span className="font-mono text-xs text-fg-2">Java 21</span>
-        <span aria-live="polite" className="text-[11px] text-fg-3">
+        <span aria-live="polite" className="text-xs text-fg-3">
           {{ idle: '', saving: 'Saving…', saved: 'Saved', error: 'Not saved', 'signed-out': 'Sign in to save' }[session.saveState]}
         </span>
         <div className="flex-1" />
@@ -162,8 +162,8 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
             { id: 'visualize', label: 'Visualize my code', icon: 'spark' },
           ]}
         />
-        <div className="ml-auto hidden pr-2 text-[11px] text-fg-3 xl:block">
-          <Kbd>⌘ '</Kbd> run · <Kbd>⌘ ↵</Kbd> submit
+        <div className="ml-auto hidden pr-2 text-xs text-fg-3 xl:block">
+          <Kbd>⌘ '</Kbd> runs, <Kbd>⌘ ↵</Kbd> submits
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-auto p-4">
@@ -242,8 +242,8 @@ function LeftPane({
   const revealHints = (count: number) => void session.save({ hintsRevealed: count }).catch(() => undefined);
   const viewSolution = () => void session.save({ solutionViewed: true }).catch(() => undefined);
   const hintBadge = (
-    <span className="rounded-sm border border-line px-1 text-[10px] tabular-nums text-fg-3">
-      {progress.hintsRevealed}/{problem.hints.length}
+    <span className="rounded-sm border border-line px-1 text-xs tabular-nums text-fg-3">
+      {progress.hintsRevealed} of {problem.hints.length}
     </span>
   );
 

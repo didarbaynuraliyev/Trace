@@ -15,7 +15,7 @@ function SignInLink({ failed }: { failed: boolean }) {
   return (
     <>
       {failed && (
-        <span role="status" className="shrink-0 text-nav text-bad max-md:hidden">
+        <span role="status" className="shrink-0 text-sm text-bad max-md:hidden">
           Sign-in did not finish
         </span>
       )}
@@ -43,7 +43,7 @@ function AccountMenu({ account }: { account: Account }) {
   return (
     <>
       <button type="button" popoverTarget={noteId} aria-label={`Account, signed in as ${account.email}`} className={BAR_CONTROL}>
-        <span aria-hidden="true" className="inline-grid size-[1.35rem] place-items-center rounded-sm border border-line-strong bg-raised text-letter font-semibold text-fg">
+        <span aria-hidden="true" className="inline-grid size-[1.35rem] place-items-center rounded-sm border border-line-strong bg-raised text-xs font-semibold text-fg">
           {account.email.slice(0, 1).toUpperCase()}
         </span>
         <span className="max-md:hidden">Account</span>
@@ -51,7 +51,7 @@ function AccountMenu({ account }: { account: Account }) {
       <div
         id={noteId}
         popover="auto"
-        className="m-0 w-[min(24rem,calc(100vw-2rem))] rounded-md border border-line-strong bg-panel-2 p-4 text-nav text-fg shadow-pop [inset:3.75rem_1.5rem_auto_auto] max-md:w-auto max-md:[inset:3.75rem_1rem_auto]"
+        className="m-0 w-[min(24rem,calc(100vw-2rem))] rounded-md border border-line-strong bg-panel-2 p-4 text-sm text-fg shadow-pop [inset:3.75rem_1.5rem_auto_auto] max-md:w-auto max-md:[inset:3.75rem_1rem_auto]"
       >
         <p>
           Signed in as <strong>{account.email}</strong>
@@ -63,7 +63,7 @@ function AccountMenu({ account }: { account: Account }) {
           <button
             type="submit"
             disabled={leaving}
-            className="inline-flex min-h-10 items-center rounded-md border border-line-strong bg-raised px-4 text-nav font-semibold text-fg hover:border-fg-2 disabled:opacity-60"
+            className="inline-flex min-h-10 items-center rounded-md border border-line-strong bg-raised px-4 text-sm font-semibold text-fg hover:border-fg-2 disabled:opacity-60"
           >
             {leaving ? 'Signing out…' : 'Sign out'}
           </button>

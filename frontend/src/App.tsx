@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { setAccountState, startAccount, takeReturn } from './api/account';
 import { PrepBar } from './components/PrepBar';
-import { Spinner } from './components/ui';
+import { buttonClass } from './components/ui';
 import { RoadmapPage } from './pages/RoadmapPage';
 
 const ProblemPage = lazy(() => import('./pages/ProblemPage'));
@@ -28,8 +28,11 @@ export function App() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-full items-center justify-center">
-          <Spinner />
+        <div className="flex h-full flex-col">
+          <PrepBar />
+          <p role="status" className="px-6 py-9 text-sm text-fg-3 max-md:px-4">
+            Loading the problem…
+          </p>
         </div>
       }
     >
@@ -46,11 +49,11 @@ function NotFound() {
   return (
     <div className="flex h-full flex-col">
       <PrepBar />
-      <main className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-        <p className="font-mono text-sm text-fg-3">404</p>
-        <h1 className="text-xl font-semibold">This page doesn't exist</h1>
-        <Link to="/" className="text-accent underline underline-offset-4">
-          Back to the practice problems
+      <main className="grid max-w-[37rem] justify-items-start gap-4 px-6 py-14">
+        <h1 className="text-xxl font-semibold tracking-[-0.02em]">There is no page at this address</h1>
+        <p>The problem may have been renamed or moved.</p>
+        <Link to="/" className={buttonClass()}>
+          Back to Practice
         </Link>
       </main>
     </div>

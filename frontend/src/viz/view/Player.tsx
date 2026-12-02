@@ -114,9 +114,9 @@ export function Player({
         data-docked={docked || undefined}
         className="sticky bottom-0 z-10 flex flex-col gap-1.5 rounded-xl border border-line-strong bg-panel-2 px-2 pt-2 pb-1.5 shadow-dock data-docked:after:absolute data-docked:after:-inset-x-px data-docked:after:top-[calc(100%+1px)] data-docked:after:h-5 data-docked:after:bg-[var(--dock-skirt,var(--c-panel))]"
       >
-        <p aria-live="polite" className="min-h-9 px-1.5 text-[13.5px] leading-snug text-fg">
-          <span className="mr-2 font-mono text-[11px] text-fg-3">
-            {index + 1}/{frames.length}
+        <p aria-live="polite" className="min-h-9 px-1.5 text-xs leading-snug text-fg">
+          <span className="mr-2 font-mono text-xs text-fg-3">
+            {index + 1} of {frames.length}
           </span>
           {frame.note}
         </p>
@@ -128,9 +128,9 @@ export function Player({
             type="button"
             onClick={() => (index >= last ? (setIndex(0), setPlaying(true)) : setPlaying((p) => !p))}
             aria-label={playing ? 'Pause' : 'Play'}
-            className="inline-flex size-9 items-center justify-center rounded-full bg-accent text-accent-ink transition hover:brightness-110"
+            className="inline-flex size-10 items-center justify-center rounded-md border border-accent bg-accent text-accent-ink hover:border-fg"
           >
-            <Icon name={playing ? 'pause' : 'play'} size={15} />
+            <Icon name={playing ? 'pause' : 'play'} size={20} />
           </button>
           <IconButton icon="next" label="Next step" onClick={() => stepBy(1)} disabled={index >= last} />
           <IconButton icon="last" label="Last step" onClick={() => go(last)} disabled={index >= last} />

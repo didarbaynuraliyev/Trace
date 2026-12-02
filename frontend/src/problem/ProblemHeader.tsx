@@ -10,13 +10,13 @@ const TARGET_MINUTES = { easy: 15, medium: 25, hard: 40 };
 export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDetail; progress: Progress | null; timer: TimerState }) {
   return (
     <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel px-3 sm:gap-3">
-      <Link to="/" className="hidden shrink-0 text-[13px] text-fg-3 hover:text-fg sm:inline">
+      <Link to="/" className="hidden shrink-0 text-xs text-fg-3 hover:text-fg sm:inline">
         All problems
       </Link>
       <span className="hidden text-fg-3 sm:inline" aria-hidden="true">
         /
       </span>
-      <h1 className="min-w-0 truncate font-sans text-[13.5px] font-medium">
+      <h1 className="min-w-0 truncate font-sans text-sm font-medium">
         {problem.number}. {problem.title}
       </h1>
       <span className="hidden md:inline">
@@ -56,10 +56,10 @@ function Timer({ timer, target, total }: { timer: TimerState; target: number; to
   return (
     <div
       className="flex shrink-0 items-center gap-1 rounded-lg border border-line bg-panel-2 py-0.5 pr-1 pl-1.5 sm:pl-2.5"
-      title={`Target ${target / 60} min · total practice on this problem ${formatHours(total)}`}
+      title={`Target ${target / 60} min, ${formatHours(total)} of practice on this problem in all`}
     >
       <Icon name="clock" size={14} className={`max-sm:hidden ${over ? 'text-medium' : 'text-fg-3'}`} />
-      <span className={`w-12 text-center font-mono text-[13px] tabular-nums ${over ? 'text-medium' : 'text-fg'}`}>
+      <span className={`w-12 text-center font-mono text-xs tabular-nums ${over ? 'text-medium' : 'text-fg'}`}>
         {formatDuration(timer.elapsed)}
       </span>
       <button

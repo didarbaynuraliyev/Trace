@@ -18,7 +18,7 @@ export function TestcasesView({
   const add = () => onChange([...cases, draftFrom(problem.examples[0]?.input ?? {})]);
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-[13px] text-fg-2">
+      <p className="text-xs text-fg-2">
         Run checks every example plus your own cases. Expected answers for your cases come from the reference solution.
       </p>
       {problem.examples.map((example, i) => (

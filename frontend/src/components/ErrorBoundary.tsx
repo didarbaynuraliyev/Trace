@@ -15,8 +15,12 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <main className="mx-auto flex h-full max-w-lg flex-col justify-center px-4">
-        <ErrorBox message={this.state.error.message} onRetry={() => window.location.reload()} />
+      <main className="px-6 py-14 max-md:px-4">
+        <ErrorBox
+          message="This page did not load. Check that Trace is still running in the terminal, then reload the page."
+          onRetry={() => window.location.reload()}
+          retryLabel="Reload the page"
+        />
       </main>
     );
   }

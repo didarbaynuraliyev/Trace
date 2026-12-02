@@ -28,8 +28,8 @@ export function SubmissionsTab({
             <p className={`text-sm font-semibold ${isGood(a.status) ? 'text-found' : 'text-bad'}`}>
               {STATUS_LABEL[a.status] ?? a.status}
             </p>
-            <p className="font-mono text-[11px] text-fg-3">
-              {a.passed ?? 0}/{a.total ?? 0} tests · {a.runtimeMs?.toFixed(1) ?? '–'} ms ·{' '}
+            <p className="font-mono text-xs text-fg-3">
+              {a.passed ?? 0} of {a.total ?? 0} tests, {a.runtimeMs?.toFixed(1) ?? '–'} ms,{' '}
               <time dateTime={a.createdAt}>{formatWhen(a.createdAt)}</time>
             </p>
           </div>

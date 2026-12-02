@@ -2,7 +2,7 @@ import Editor, { type OnMount } from '@monaco-editor/react';
 import { useEffect, useRef, useState } from 'react';
 import type { CompileError } from '../api/types';
 import { Spinner } from '../components/ui';
-import { applyEditorTheme, monaco } from './monaco';
+import { applyEditorTheme, EDITOR_FONT, monaco } from './monaco';
 
 export interface EditorMarker {
   line: number;
@@ -73,8 +73,8 @@ export function CodeEditor({
       onMount={onMount}
       loading={<Spinner label="Loading editor" />}
       options={{
-        fontFamily: "'JetBrains Mono Variable', ui-monospace, monospace",
-        fontSize: 13.5,
+        fontFamily: EDITOR_FONT,
+        fontSize: 14,
         lineHeight: 22,
         minimap: { enabled: false },
         scrollBeyondLastLine: false,

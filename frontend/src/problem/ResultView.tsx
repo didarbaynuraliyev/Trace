@@ -37,14 +37,14 @@ export function ResultView({
         <h3 className={`text-lg font-semibold ${good ? 'text-found' : 'text-bad'}`}>{STATUS_LABEL[result.status] ?? result.status}</h3>
         {result.total !== null && (
           <span className="font-mono text-xs text-fg-3">
-            {result.passed}/{result.total} tests passed{result.runtimeMs !== null ? ` · ${result.runtimeMs.toFixed(1)} ms` : ''}
+            {result.passed} of {result.total} tests passed{result.runtimeMs !== null ? `, ${result.runtimeMs.toFixed(1)} ms` : ''}
           </span>
         )}
         <span className="text-xs text-fg-3">{result.mode === 'submit' ? 'all tests' : 'examples and custom tests'}</span>
       </header>
       {good && result.mode === 'submit' && <AcceptedBanner progress={progress} />}
       {result.status === 'time_limit' && (
-        <p className="text-[13px] text-fg-2">
+        <p className="text-xs text-fg-2">
           Your code was too slow on a large input. Look for a nested loop or repeated work you can replace with a hash map,
           two pointers, or a precomputed table.
         </p>
@@ -56,7 +56,7 @@ export function ResultView({
               <button
                 type="button"
                 onClick={() => onRevealLine(e.line)}
-                className="w-full rounded-md border border-bad/50 bg-panel px-3 py-2 text-left font-mono text-[12.5px] text-fg hover:border-bad/60"
+                className="w-full rounded-md border border-bad/50 bg-panel px-3 py-2 text-left font-mono text-xs text-fg hover:border-bad/60"
               >
                 <span className="text-bad">Line {e.line}:</span> {e.message}
               </button>
@@ -65,7 +65,7 @@ export function ResultView({
         </ul>
       ) : null}
       {!result.tests && result.message && !result.compileErrors?.length && (
-        <p className="rounded-md bg-panel-2 p-3 font-mono text-[12.5px] text-fg-2">{result.message}</p>
+        <p className="rounded-md bg-panel-2 p-3 font-mono text-xs text-fg-2">{result.message}</p>
       )}
       {result.tests && <TestList tests={result.tests} onRevealLine={onRevealLine} />}
     </div>
@@ -99,7 +99,7 @@ function TestList({ tests, onRevealLine }: { tests: TestResult[]; onRevealLine: 
             role="tab"
             aria-selected={i === selected}
             onClick={() => setSelected(i)}
-            className={`inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-xs transition ${
+            className={`inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-xs ${
               i === selected ? 'border-line-strong bg-raised text-fg' : 'border-line text-fg-2 hover:border-line-strong'
             }`}
           >
@@ -151,7 +151,7 @@ function TestDetail({ test, onRevealLine }: { test: TestResult; onRevealLine: (l
       </Field>
       {test.stdout && (
         <Field label="Stdout">
-          <pre className="max-h-40 overflow-auto rounded-md bg-panel-2 px-2.5 py-1.5 font-mono text-[12px] text-fg-2">{test.stdout}</pre>
+          <pre className="max-h-40 overflow-auto rounded-md bg-panel-2 px-2.5 py-1.5 font-mono text-xs text-fg-2">{test.stdout}</pre>
         </Field>
       )}
     </div>
@@ -161,7 +161,7 @@ function TestDetail({ test, onRevealLine }: { test: TestResult; onRevealLine: (l
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-1 text-[11px] font-medium text-fg-3">{label}</p>
+      <p className="mb-1 text-xs font-medium text-fg-3">{label}</p>
       {children}
     </div>
   );
@@ -169,7 +169,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function Mono({ children, tone = 'normal' }: { children: string; tone?: 'normal' | 'bad' }) {
   return (
-    <p className={`break-all rounded-md bg-panel-2 px-2.5 py-1.5 font-mono text-[12.5px] ${tone === 'bad' ? 'text-bad' : 'text-fg'}`}>
+    <p className={`break-all rounded-md bg-panel-2 px-2.5 py-1.5 font-mono text-xs ${tone === 'bad' ? 'text-bad' : 'text-fg'}`}>
       {children}
     </p>
   );

@@ -17,7 +17,7 @@ export function HintsTab({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-[13px] text-fg-2">
+      <p className="text-xs text-fg-2">
         Open hints one at a time, from a gentle nudge to the full approach. Solving without opening any of them counts as a
         clean solve.
       </p>
@@ -27,7 +27,7 @@ export function HintsTab({
           <section
             key={index}
             aria-label={`Hint ${index + 1}`}
-            className={`rounded-xl border p-4 transition ${open ? 'border-line bg-panel' : 'border-dashed border-line-strong'}`}
+            className={`rounded-xl border p-4 ${open ? 'border-line bg-panel' : 'border-dashed border-line-strong'}`}
           >
             <header className="flex items-center gap-2">
               <span className="inline-flex size-6 items-center justify-center rounded-full bg-raised font-mono text-xs text-fg-2">
@@ -50,7 +50,7 @@ export function HintsTab({
                       autoPlay
                       title="Visual hint"
                     />
-                    {hint.visual.caption && <p className="text-[13px] font-medium text-fg">{hint.visual.caption}</p>}
+                    {hint.visual.caption && <p className="text-xs font-medium text-fg">{hint.visual.caption}</p>}
                   </>
                 )}
               </div>

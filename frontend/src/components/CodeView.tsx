@@ -30,7 +30,7 @@ export const CodeView = memo(function CodeView({
     <div
       ref={container}
       aria-label={label}
-      className="relative h-full overflow-auto rounded-lg border border-line bg-panel-2 py-2 font-mono text-[12.5px] leading-[21px]"
+      className="relative h-full overflow-auto rounded-md border border-line bg-panel-2 py-2 font-mono text-code"
     >
       <pre className="min-w-max">
         {lines.map((tokens, index) => {

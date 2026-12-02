@@ -10,8 +10,8 @@ export function DescriptionTab({ problem, progress }: { problem: ProblemDetail; 
   return (
     <article className="flex flex-col gap-5">
       <header>
-        <p className="font-mono text-[11px] text-fg-3">{problem.categoryTitle}</p>
-        <h1 className="mt-1 flex items-center gap-2.5 text-xl font-semibold tracking-tight">
+        <p className="font-mono text-xs text-fg-3">{problem.categoryTitle}</p>
+        <h1 className="mt-1 flex items-center gap-2.5 text-lg font-semibold tracking-[-0.01em]">
           {progress && <StatusIcon status={progress.status} clean={progress.solvedClean} />}
           {problem.number}. {problem.title}
         </h1>
@@ -33,19 +33,19 @@ export function DescriptionTab({ problem, progress }: { problem: ProblemDetail; 
       <section aria-label="Examples" className="flex flex-col gap-3">
         {problem.examples.map((example, index) => (
           <div key={index} className="rounded-xl border border-line bg-panel p-3.5">
-            <h3 className="mb-2 text-[13px] font-semibold">Example {index + 1}</h3>
+            <h3 className="mb-2 text-xs font-semibold">Example {index + 1}</h3>
             {problem.kind === 'design' ? (
               <InputView input={example.input} outputs={example.expected} />
             ) : (
               <>
                 <InputView input={example.input} />
-                <p className="mt-2 font-mono text-[12.5px]">
+                <p className="mt-2 font-mono text-xs">
                   <span className="text-fg-3">Output: </span>
                   <span className="text-fg">{formatJson(example.expected, 2000)}</span>
                 </p>
               </>
             )}
-            {example.explanation && <p className="mt-1.5 text-[13px] text-fg-2">{example.explanation}</p>}
+            {example.explanation && <p className="mt-1.5 text-xs text-fg-2">{example.explanation}</p>}
           </div>
         ))}
       </section>

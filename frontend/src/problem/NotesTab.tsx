@@ -29,7 +29,7 @@ export function NotesTab({ progress, save }: { progress: Progress; save: (update
   return (
     <div className="flex h-full flex-col gap-2">
       <div className="flex items-center justify-between">
-        <label htmlFor="problem-notes" className="text-[13px] text-fg-2">
+        <label htmlFor="problem-notes" className="text-xs text-fg-2">
           Your notes: the key insight, mistakes you made, things to revisit.
         </label>
         <span aria-live="polite" className={`text-xs ${status === 'error' ? 'text-bad' : 'text-fg-3'}`}>

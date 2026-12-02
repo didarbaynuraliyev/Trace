@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Approach, Json, ProblemDetail } from '../api/types';
 import { Icon } from '../components/Icon';
 import { Markdown } from '../components/Markdown';
-import { Button, Choice } from '../components/ui';
+import { Button, Choice, CHOICE_GROUP } from '../components/ui';
 import { draftFrom, InputFields, parseDraft, type DraftInput } from './InputFields';
 import { ReferencePlayer } from './ReferencePlayer';
 
@@ -31,7 +31,7 @@ export function SolutionTab({
     return (
       <div className="rounded-xl border border-dashed border-line-strong p-6 text-center">
         <h3 className="font-semibold">Full solution</h3>
-        <p className="mx-auto mt-2 max-w-sm text-[13px] text-fg-2">
+        <p className="mx-auto mt-2 max-w-sm text-xs text-fg-2">
           {problem.solution.approaches.length > 0
             ? `${problem.solution.approaches.length + 1} approaches ranked from simplest to best, each with an animated walkthrough, its Java code and the reasoning.`
             : 'An animated walkthrough of the optimal approach, the Java code, and the reasoning behind it.'}{' '}
@@ -71,14 +71,14 @@ function Approaches({ problem }: { problem: ProblemDetail }) {
     <div className="flex flex-col gap-5">
       <Comparison rows={rows} selected={selected} onSelect={setSelected} />
       {problem.solution.bestWhy && (
-        <p className="rounded-xl border border-accent/30 bg-accent-soft px-3.5 py-3 text-[13px] leading-relaxed text-fg">
-          <strong className="font-semibold text-accent">Why it's the best. </strong>
+        <p className="rounded-xl border border-accent/30 bg-accent-soft px-3.5 py-3 text-xs leading-relaxed text-fg">
+          <strong className="font-semibold text-accent">Why it is the best. </strong>
           {problem.solution.bestWhy}
         </p>
       )}
       <section aria-label={`${row.title} walkthrough`} className="flex flex-col gap-3">
         <header className="flex flex-wrap items-center gap-2">
-          <h3 className="mr-1 text-[15px] font-semibold text-fg">{row.title}</h3>
+          <h3 className="mr-1 text-sm font-semibold text-fg">{row.title}</h3>
           <ComplexityChips time={row.time} space={row.space} />
           <VerdictBadge row={row} />
         </header>
@@ -122,7 +122,7 @@ function Comparison({ rows, selected, onSelect }: { rows: Row[]; selected: strin
     <section aria-label="Compare approaches" className="overflow-hidden rounded-xl border border-line">
       <div
         aria-hidden="true"
-        className="hidden gap-3 border-b border-line bg-panel-2 px-3 py-2 text-[11px] text-fg-3 sm:grid sm:grid-cols-[minmax(0,1fr)_7rem_6rem_6.5rem]"
+        className="hidden gap-3 border-b border-line bg-panel-2 px-3 py-2 text-xs text-fg-3 sm:grid sm:grid-cols-[minmax(0,1fr)_7rem_6rem_6.5rem]"
       >
         <span>Approach</span>
         <span>Time</span>
@@ -137,22 +137,22 @@ function Comparison({ rows, selected, onSelect }: { rows: Row[]; selected: strin
             role="radio"
             aria-checked={row.id === selected}
             onClick={() => onSelect(row.id)}
-            className={`flex w-full flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-3 py-2.5 text-left transition last:border-b-0 sm:grid sm:grid-cols-[minmax(0,1fr)_7rem_6rem_6.5rem] ${
+            className={`flex w-full flex-wrap items-center gap-x-3 gap-y-1 border-b border-line px-3 py-2.5 text-left last:border-b-0 sm:grid sm:grid-cols-[minmax(0,1fr)_7rem_6rem_6.5rem] ${
               row.id === selected ? 'bg-raised' : 'hover:bg-panel-2'
             }`}
           >
-            <span className="flex min-w-0 basis-full items-center gap-2 text-[13px] font-medium text-fg sm:basis-auto">
+            <span className="flex min-w-0 basis-full items-center gap-2 text-xs font-medium text-fg sm:basis-auto">
               <span
                 aria-hidden="true"
                 className={`size-1.5 shrink-0 rounded-full ${row.id === selected ? 'bg-accent' : 'bg-line-strong'}`}
               />
               {row.title}
             </span>
-            <span className="font-mono text-[11.5px] text-fg-2">
+            <span className="font-mono text-xs text-fg-2">
               <span className="text-fg-3 sm:hidden">time </span>
               {row.time}
             </span>
-            <span className="font-mono text-[11.5px] text-fg-2">
+            <span className="font-mono text-xs text-fg-2">
               <span className="text-fg-3 sm:hidden">space </span>
               {row.space}
             </span>
@@ -169,7 +169,7 @@ function Comparison({ rows, selected, onSelect }: { rows: Row[]; selected: strin
 function VerdictBadge({ row }: { row: Row }) {
   if (row.best) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-sm bg-accent px-1.5 py-px text-[11px] font-semibold text-accent-ink">
+      <span className="inline-flex items-center gap-1 rounded-sm bg-accent px-1.5 py-px text-xs font-semibold text-accent-ink">
         <Icon name="check" size={11} />
         Best
       </span>
@@ -177,20 +177,20 @@ function VerdictBadge({ row }: { row: Row }) {
   }
   if (row.tle || row.oom) {
     return (
-      <span className="rounded-sm border border-bad/50 px-1.5 py-px text-[11px] font-medium whitespace-nowrap text-bad">
+      <span className="rounded-sm border border-bad/50 px-1.5 py-px text-xs font-medium whitespace-nowrap text-bad">
         {row.oom ? 'Out of memory' : 'Times out'}
       </span>
     );
   }
-  return <span className="rounded-sm border border-line px-1.5 py-px text-[11px] text-fg-2">Accepted</span>;
+  return <span className="rounded-sm border border-line px-1.5 py-px text-xs text-fg-2">Accepted</span>;
 }
 
 function VerdictNote({ approach }: { approach: Approach }) {
   const fails = approach.tle || approach.oom;
   const proof = approach.oom ? 'runs out of memory on the large ones' : 'hits the time limit on the large ones';
   return (
-    <p className={`rounded-lg border px-3 py-2 text-[13px] leading-relaxed text-fg ${fails ? 'border-bad/30 bg-bad/8' : 'border-line bg-panel-2'}`}>
-      <strong className={`font-semibold ${fails ? 'text-bad' : 'text-fg'}`}>Why it isn't the best. </strong>
+    <p className={`rounded-lg border px-3 py-2 text-xs leading-relaxed text-fg ${fails ? 'border-bad/30 bg-bad/8' : 'border-line bg-panel-2'}`}>
+      <strong className={`font-semibold ${fails ? 'text-bad' : 'text-fg'}`}>Why it is not the best. </strong>
       {approach.verdict}
       {fails && ` The judge confirms it: this code passes the small tests, then ${proof}.`}
     </p>
@@ -200,8 +200,8 @@ function VerdictNote({ approach }: { approach: Approach }) {
 function ComplexityChips({ time, space }: { time: string; space: string }) {
   return (
     <>
-      <span className="rounded-sm border border-line px-2 py-0.5 font-mono text-[11px] text-fg-2">time {time}</span>
-      <span className="rounded-sm border border-line px-2 py-0.5 font-mono text-[11px] text-fg-2">space {space}</span>
+      <span className="rounded-sm border border-line px-2 py-0.5 font-mono text-xs text-fg-2">time {time}</span>
+      <span className="rounded-sm border border-line px-2 py-0.5 font-mono text-xs text-fg-2">space {space}</span>
     </>
   );
 }
@@ -214,7 +214,7 @@ function Walkthrough({ problem, approach, code, title }: { problem: ProblemDetai
 
   return (
     <div className="flex flex-col gap-3">
-      <div role="radiogroup" aria-label="Input for the animation" className="flex flex-wrap gap-1.5">
+      <div role="radiogroup" aria-label="Input for the animation" className={CHOICE_GROUP}>
         {problem.examples.map((_, index) => (
           <Choice key={index} active={choice === index} onClick={() => setChoice(index)}>
             Example {index + 1}

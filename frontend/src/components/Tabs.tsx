@@ -51,7 +51,7 @@ export function Tabs<T extends string>({
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => onKey(e, index)}
             title={tab.label}
-            className={`relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] transition ${
+            className={`relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs ${
               selected ? 'text-fg' : 'text-fg-3 hover:text-fg-2'
             }`}
           >

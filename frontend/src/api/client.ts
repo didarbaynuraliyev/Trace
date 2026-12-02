@@ -30,7 +30,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { 'Content-Type': 'application/json', ...(changes ? { 'X-XSRF-TOKEN': csrfToken() } : {}), ...init?.headers },
     });
   } catch {
-    throw new ApiError('Cannot reach the Practice server (Trace). Is it running?', 0);
+    throw new ApiError('Practice did not answer. Check that Trace is still running in the terminal, then try again.', 0);
   }
   const body = await response.json().catch(() => null);
   if (response.status === 401) setAccountState({ status: 'signed-out' });

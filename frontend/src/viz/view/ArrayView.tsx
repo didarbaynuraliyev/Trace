@@ -66,7 +66,7 @@ function Cells({ item, width, step }: { item: ArrayItem; width: number; step: nu
         </div>
       ))}
       {item.values.length === 0 && (
-        <span className="flex h-10 items-center font-mono text-xs text-fg-3" style={{ width: step * 2 }}>
+        <span className="flex h-10 items-center font-mono text-[12px]/4 text-fg-3" style={{ width: step * 2 }}>
           empty
         </span>
       )}

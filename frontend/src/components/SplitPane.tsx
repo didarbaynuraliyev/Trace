@@ -84,7 +84,7 @@ export function SplitPane({
         }`}
       >
         <span
-          className={`absolute rounded-full bg-line transition group-hover:bg-accent group-focus-visible:bg-accent ${
+          className={`absolute rounded-full bg-line group-hover:bg-accent group-focus-visible:bg-accent ${
             horizontal ? 'inset-y-0 left-1/2 w-px -translate-x-1/2' : 'inset-x-0 top-1/2 h-px -translate-y-1/2'
           }`}
         />

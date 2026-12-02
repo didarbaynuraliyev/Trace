@@ -47,7 +47,7 @@ export function ReferencePlayer({
   if (trace === null) {
     return (
       <p className="text-sm text-fg-3">
-        This animation isn't in the current build of the app. Stop Trace and start it again with{' '}
+        This animation is not in the current build of the app. Stop Trace and start it again with{' '}
         <code className="font-mono text-fg-2">./trace.sh</code>, which rebuilds when problems have changed.
       </p>
     );
@@ -63,5 +63,5 @@ function errorMessage(error: string): string {
   if (/call stack|too much recursion/i.test(error)) {
     return 'This input makes the animation recurse too deeply to draw. Try a smaller input; the Java judge itself handles it fine.';
   }
-  return `The animation can't run on this input: ${error}. Check that it follows the constraints.`;
+  return `The animation cannot run on this input: ${error}. Check that it follows the constraints.`;
 }

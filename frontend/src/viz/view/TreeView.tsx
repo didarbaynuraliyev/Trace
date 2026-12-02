@@ -122,7 +122,7 @@ export function TreeView({ item }: { item: TreeItem }) {
             </div>
           );
         })}
-        {Object.keys(item.nodes).length === 0 && <p className="font-mono text-xs text-fg-3">empty tree</p>}
+        {Object.keys(item.nodes).length === 0 && <p className="font-mono text-[12px]/4 text-fg-3">empty tree</p>}
       </FitToWidth>
     </Panel>
   );

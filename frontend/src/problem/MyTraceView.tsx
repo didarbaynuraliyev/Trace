@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Json, ProblemDetail } from '../api/types';
-import { Button, Choice, ErrorBox, Spinner } from '../components/ui';
+import { Button, Choice, CHOICE_GROUP, ErrorBox, Spinner } from '../components/ui';
 import { formatJson } from '../lib/format';
 import { parseDraft, type DraftInput } from './InputFields';
 import type { Busy, TraceRun } from './useSession';
@@ -31,11 +31,11 @@ export function MyTraceView({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-[13px] text-fg-2">
+      <p className="text-xs text-fg-2">
         Runs <strong className="text-fg">your</strong> code under a Java debugger and animates every line it executes:
         variables, arrays, maps and the call stack. Small inputs work best.
       </p>
-      <div role="radiogroup" aria-label="Input to trace" className="flex flex-wrap gap-1.5">
+      <div role="radiogroup" aria-label="Input to trace" className={CHOICE_GROUP}>
         {options.map((o, i) => (
           <Choice key={o.label} active={i === choice} onClick={() => setChoice(i)}>
             {o.label}
@@ -72,9 +72,9 @@ function TraceSummary({ trace, onOpen }: { trace: TraceRun; onOpen: () => void }
         {r.status === 'truncated' && <span className="text-medium"> ({r.message})</span>}
       </p>
       {r.error ? (
-        <p className="font-mono text-[12.5px] text-bad">{r.error}</p>
+        <p className="font-mono text-xs text-bad">{r.error}</p>
       ) : (
-        r.status === 'ok' && <p className="font-mono text-[12.5px] text-fg-2">returned {formatJson(r.result)}</p>
+        r.status === 'ok' && <p className="font-mono text-xs text-fg-2">returned {formatJson(r.result)}</p>
       )}
       <Button icon="play" onClick={onOpen} className="self-start" disabled={!r.steps?.length}>
         Open visualization

@@ -26,7 +26,7 @@ export function TraceModal({ trace, onClose }: { trace: TraceRun; onClose: () =>
     r.stdout ? `Printed: ${r.stdout.trim().slice(0, 300)}` : null,
   ]
     .filter(Boolean)
-    .join(' · ');
+    .join('. ');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-3" onMouseDown={onClose}>

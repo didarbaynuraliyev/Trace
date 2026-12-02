@@ -42,7 +42,7 @@ export function InputFields({
     <div className="flex flex-col gap-2.5">
       {params.map((p) => (
         <label key={p.name} htmlFor={`${idPrefix}-${p.name}`} className="flex flex-col gap-1">
-          <span className="font-mono text-[11px] text-fg-3">
+          <span className="font-mono text-xs text-fg-3">
             {p.name} <span className="text-fg-3/70">({p.type})</span>
           </span>
           <textarea
@@ -51,7 +51,7 @@ export function InputFields({
             onChange={(e) => onChange({ ...draft, [p.name]: e.target.value })}
             rows={1}
             spellCheck={false}
-            className="min-h-9 resize-y rounded-md border border-line bg-panel-2 px-2.5 py-1.5 font-mono text-[12.5px] text-fg"
+            className="min-h-9 resize-y rounded-md border border-line bg-panel-2 px-2.5 py-1.5 font-mono text-xs text-fg"
           />
         </label>
       ))}
@@ -67,9 +67,9 @@ function OperationsTable({ ops, args, outputs }: { ops: string[]; args: Json[][]
   const results = Array.isArray(outputs) ? outputs : null;
   return (
     <div className="overflow-x-auto rounded-md bg-panel-2">
-      <table className="w-full font-mono text-[12.5px]">
+      <table className="w-full font-mono text-xs">
         <thead>
-          <tr className="text-left text-[11px] text-fg-3">
+          <tr className="text-left text-xs text-fg-3">
             <th scope="col" className="px-2.5 py-1.5 font-normal">#</th>
             <th scope="col" className="px-2.5 py-1.5 font-normal">call</th>
             {results && <th scope="col" className="px-2.5 py-1.5 font-normal">returns</th>}
@@ -97,7 +97,7 @@ export function InputView({ input, outputs }: { input: Record<string, Json>; out
   return (
     <div className="flex flex-col gap-1.5">
       {Object.entries(input).map(([name, value]) => (
-        <div key={name} className="rounded-md bg-panel-2 px-2.5 py-1.5 font-mono text-[12.5px]">
+        <div key={name} className="rounded-md bg-panel-2 px-2.5 py-1.5 font-mono text-xs">
           <span className="text-fg-3">{name} = </span>
           <span className="break-all text-fg">{formatJson(value, 2000)}</span>
         </div>

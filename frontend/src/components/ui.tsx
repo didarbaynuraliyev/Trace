@@ -5,11 +5,14 @@ import { Icon, type IconName } from './Icon';
 type Variant = 'primary' | 'secondary' | 'ghost' | 'success';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-ink hover:brightness-110 font-semibold',
-  success: 'bg-found text-accent-ink hover:brightness-110 font-semibold',
-  secondary: 'bg-raised text-fg border border-line hover:border-line-strong',
-  ghost: 'text-fg-2 hover:text-fg hover:bg-raised',
+  primary: 'border-accent bg-accent font-semibold text-accent-ink hover:border-fg',
+  success: 'border-found bg-found font-semibold text-accent-ink hover:border-fg',
+  secondary: 'border-line-strong bg-raised font-semibold text-fg hover:border-fg-2',
+  ghost: 'border-transparent text-fg-2 hover:bg-raised hover:text-fg',
 };
+
+export const buttonClass = (variant: Variant = 'secondary') =>
+  `inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-4 text-sm disabled:cursor-default disabled:opacity-40 ${VARIANTS[variant]}`;
 
 export function Button({
   variant = 'secondary',
@@ -21,10 +24,10 @@ export function Button({
   return (
     <button
       type="button"
-      className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] transition disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
+      className={`${buttonClass(variant)} ${className}`}
       {...rest}
     >
-      {icon && <Icon name={icon} size={15} />}
+      {icon && <Icon name={icon} size={16} />}
       {children}
     </button>
   );
@@ -41,10 +44,10 @@ export function IconButton({
       type="button"
       aria-label={label}
       title={label}
-      className={`inline-flex size-8 items-center justify-center rounded-md text-fg-2 transition hover:bg-raised hover:text-fg disabled:opacity-40 ${className}`}
+      className={`inline-flex size-10 items-center justify-center rounded-md border border-transparent text-fg-2 enabled:hover:bg-raised enabled:hover:text-fg disabled:cursor-default disabled:opacity-40 ${className}`}
       {...rest}
     >
-      <Icon name={icon} size={16} />
+      <Icon name={icon} size={20} />
     </button>
   );
 }
@@ -57,7 +60,7 @@ const DIFFICULTY: Record<Difficulty, string> = {
 
 export function DifficultyBadge({ difficulty, className = '' }: { difficulty: Difficulty; className?: string }) {
   return (
-    <span className={`rounded-sm border border-current/35 px-1.5 text-[11px] font-medium capitalize ${DIFFICULTY[difficulty]} ${className}`}>
+    <span className={`rounded-sm border border-current/35 px-1.5 text-xs font-medium capitalize ${DIFFICULTY[difficulty]} ${className}`}>
       {difficulty}
     </span>
   );
@@ -77,26 +80,27 @@ export function StatusIcon({ status, clean }: { status: ProgressStatus; clean?: 
 
 export function Spinner({ label = 'Loading' }: { label?: string }) {
   return (
-    <span role="status" className="inline-flex items-center gap-2 text-fg-3 text-sm">
+    <span role="status" className="inline-flex items-center gap-2 text-sm text-fg-3">
       <span className="size-4 animate-spin rounded-full border-2 border-line-strong border-t-accent" />
-      {label}
+      {label}…
     </span>
   );
 }
 
-export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
+export function ErrorBox({ message, onRetry, retryLabel = 'Try again' }: { message: string; onRetry?: () => void; retryLabel?: string }) {
   return (
-    <div role="alert" className="rounded-md border border-bad/60 bg-panel p-4 text-sm text-fg">
-      <p className="font-medium text-bad">Something went wrong</p>
-      <p className="mt-1 text-fg-2">{message}</p>
+    <div role="alert" className="grid max-w-[37rem] justify-items-start gap-3 text-sm text-fg">
+      <p>{message}</p>
       {onRetry && (
-        <Button className="mt-3" onClick={onRetry} icon="reset">
-          Try again
+        <Button onClick={onRetry} icon="reset">
+          {retryLabel}
         </Button>
       )}
     </div>
   );
 }
+
+export const CHOICE_GROUP = 'flex w-fit max-w-full flex-wrap gap-0.5 rounded-md border border-line bg-panel-2 p-[3px]';
 
 export function Choice({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
@@ -105,9 +109,7 @@ export function Choice({ active, onClick, children }: { active: boolean; onClick
       role="radio"
       aria-checked={active}
       onClick={onClick}
-      className={`h-7 rounded-md border px-3 text-xs transition ${
-        active ? 'border-accent bg-accent-soft text-fg' : 'border-line text-fg-2 hover:border-line-strong'
-      }`}
+      className={`min-h-8 rounded-sm px-3 text-sm ${active ? 'bg-accent font-semibold text-accent-ink' : 'text-fg-2 hover:text-fg'}`}
     >
       {children}
     </button>
@@ -116,6 +118,6 @@ export function Choice({ active, onClick, children }: { active: boolean; onClick
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="rounded border border-line bg-panel-2 px-1 font-mono text-[10px] text-fg-3">{children}</kbd>
+    <kbd className="rounded-sm border border-line px-1 font-mono text-xs text-fg-3">{children}</kbd>
   );
 }
