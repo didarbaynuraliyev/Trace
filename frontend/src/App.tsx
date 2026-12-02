@@ -49,7 +49,7 @@ function NotFound() {
   return (
     <div className="flex h-full flex-col">
       <PrepBar />
-      <main className="grid max-w-[37rem] justify-items-start gap-4 px-6 py-14">
+      <main className="mx-auto grid w-full max-w-[37rem] content-start justify-items-start gap-4 px-6 py-14">
         <h1 className="text-xxl font-semibold tracking-[-0.02em]">There is no page at this address</h1>
         <p>The problem may have been renamed or moved.</p>
         <Link to="/" className={buttonClass()}>

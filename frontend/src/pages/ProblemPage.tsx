@@ -38,7 +38,7 @@ function ProblemBody() {
 
   if (session.problem.error) {
     return (
-      <main className="grid max-w-[37rem] content-start justify-items-start gap-4 px-6 py-14 max-md:px-4">
+      <main className="mx-auto grid w-full max-w-[37rem] content-start justify-items-start gap-4 px-6 py-14">
         <ErrorBox message={session.problem.error} onRetry={session.problem.reload} />
         <Link to="/" className={buttonClass()}>
           Back to Practice
