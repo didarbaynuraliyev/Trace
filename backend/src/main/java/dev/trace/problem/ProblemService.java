@@ -19,8 +19,6 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class ProblemService {
-    private static final String LEETCODE_URL = "https://leetcode.com/problems/%s/";
-
     private final ContentRepository content;
     private final ProgressService progressService;
     private final StarterCodeGenerator starters;
@@ -47,7 +45,7 @@ public class ProblemService {
                 .filter(e -> content.isAvailable(e.slug()))
                 .toList();
         int index = available.stream().map(RoadmapFile.Entry::slug).toList().indexOf(slug);
-        return ProblemMapper.toDetail(problem, starters.generate(problem.meta()), LEETCODE_URL.formatted(slug),
+        return ProblemMapper.toDetail(problem, starters.generate(problem.meta()),
                 ProblemMapper.toNeighbor(index > 0 ? available.get(index - 1) : null),
                 ProblemMapper.toNeighbor(index + 1 < available.size() ? available.get(index + 1) : null));
     }

@@ -1,5 +1,4 @@
 import type { ProblemDetail } from '../api/types';
-import { Icon } from '../components/Icon';
 import { Markdown } from '../components/Markdown';
 import { DifficultyBadge, StatusIcon } from '../components/ui';
 import { formatJson } from '../lib/format';
@@ -17,14 +16,6 @@ export function DescriptionTab({ problem, progress }: { problem: ProblemDetail; 
         </h1>
         <div className="mt-2 flex items-center gap-3 text-xs">
           <DifficultyBadge difficulty={problem.difficulty} />
-          <a
-            href={problem.leetcodeUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-1 text-fg-3 hover:text-fg"
-          >
-            Original on LeetCode <Icon name="external" size={12} />
-          </a>
         </div>
       </header>
 

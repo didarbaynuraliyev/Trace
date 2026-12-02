@@ -1,6 +1,6 @@
 # Writing a problem
 
-Every problem lives in `content/problems/<slug>/`, where `<slug>` matches `content/roadmap.json` (it is also the LeetCode URL slug). A problem shows up in the app as soon as `meta.json` and `Solution.java` exist, so add all files before you consider it done.
+Every problem lives in `content/problems/<slug>/`, where `<slug>` matches `content/roadmap.json`. A problem shows up in the app as soon as `meta.json` and `Solution.java` exist, so add all files before you consider it done.
 
 `content/problems/two-sum/` is the reference example. Copy its shape.
 
@@ -16,7 +16,7 @@ content/problems/<slug>/
 └── trace.ts         step-by-step animation of Solution.java
 ```
 
-Never copy LeetCode or NeetCode text, examples or code. Write statements, examples, hints and solutions yourself.
+Never copy text, examples or code from other practice sites. Write statements, examples, hints and solutions yourself.
 
 ## meta.json
 
@@ -34,7 +34,7 @@ Never copy LeetCode or NeetCode text, examples or code. Write statements, exampl
 }
 ```
 
-- **Types** the judge can convert: `int long double boolean char String`, their boxed forms, any array of those (`int[]`, `char[][]`, `String[]`), `List<...>` of any of those (`List<List<Integer>>`), `ListNode`, `TreeNode`. JSON shapes: arrays are JSON arrays, `char` is a one-letter string, `ListNode`/`TreeNode` use LeetCode's level-order arrays (`[1,null,2]`).
+- **Types** the judge can convert: `int long double boolean char String`, their boxed forms, any array of those (`int[]`, `char[][]`, `String[]`), `List<...>` of any of those (`List<List<Integer>>`), `ListNode`, `TreeNode`. JSON shapes: arrays are JSON arrays, `char` is a one-letter string, `ListNode`/`TreeNode` use level-order arrays with `null` for a missing child (`[1,null,2]`).
 - **compare**: `exact` (default), `unordered` (top-level order doesn't matter, e.g. Top K), `unordered-deep` (order doesn't matter at any level, e.g. Group Anagrams, 3Sum). Floating point numbers always compare with a 1e-5 tolerance.
 - **kind**: omit for normal problems. For encode/decode problems use `"kind": "roundtrip"` plus `"roundtrip": { "signature": { ...decode method... } }`. The judge calls `decode(encode(input))` on two separate instances and expects the original first argument back.
 - **supportClasses**: `["ListNode"]`, `["TreeNode"]`, `["RandomNode"]` (a `Node` with `val`, `next`, `random`) or `["GraphNode"]` (a `Node` with `val`, `List<Node> neighbors`) when the signature uses them. JSON shapes: ListNode `[1,2,3]`, TreeNode level order `[1,null,2]`, RandomNode `[[7,null],[13,0]]` (value, index of the random target), GraphNode adjacency list `[[2,4],[1,3],[2,4],[1,3]]` (node values are 1..n). A `null` ListNode/TreeNode/Node answer is reported as `[]`.
@@ -118,7 +118,7 @@ Return 1–3 inputs (parameter name → Java value). Size them so the reference 
 
 ## approaches/ (optional): several solutions, ranked
 
-Adding approaches to more problems? Start with `content/APPROACHES_HANDOFF.md`: the workflow, the rules for picking the best approach, lessons learned, and suggested approaches for every remaining problem.
+Adding approaches to more problems? Start with `content/APPROACHES_GUIDE.md`: the workflow, the rules for picking the best approach, and lessons learned.
 
 The top-level `Solution.java`, `trace.ts` and `solution.md` are always the **best** approach. Slower or weaker alternatives live in `approaches/<id>/`, each with three files:
 
@@ -199,7 +199,7 @@ Rules:
 | `v.stack(label)` / `v.queue(label)` | A vertical stack (top at the top) / a horizontal queue (front on the left). |
 | `v.grid(label, cells, { rowLabels, colLabels })` | A 2-D table: matrices, boards, DP tables. |
 | `v.linked(label)` | Linked-list nodes with `next` (solid), `prev` (dashed) and `random` (purple) arrows. Nodes stay where they are while arrows change, so rewiring is visible. |
-| `v.tree(label, levelOrder?, { mode })` | A tree. `'binary'` (default) builds from a LeetCode level-order array and lays nodes out by in-order position; `'nary'` is for tries, with edge labels. Heaps: `v.tree('heap', heapArray)` and `setLevelOrder` after each change. |
+| `v.tree(label, levelOrder?, { mode })` | A tree. `'binary'` (default) builds from a level-order array and lays nodes out by in-order position; `'nary'` is for tries, with edge labels. Heaps: `v.tree('heap', heapArray)` and `setLevelOrder` after each change. |
 | `v.graph(label, { directed })` | Nodes and edges in a circle, or at `{x, y}` coordinates when every node has them. Weighted edges show their weight; `badge` shows a value above a node (distance, in-degree). |
 | `v.frame(line, note, label?)` | Takes the snapshot. Yield its result. |
 

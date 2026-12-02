@@ -10,4 +10,4 @@
 
 ## Compared with the best approach
 
-Level-order BFS matches LeetCode's visual array notation closely and runs purely iteratively, making it immune to `StackOverflowError` in environments with small thread stacks. However, `serialize` needs a nullable queue (`LinkedList`, since `ArrayDeque` forbids `null`) and `deserialize` requires manual index-pair stepping with empty-tree special cases, whereas preorder recursion uses identical 6-line symmetry for both reading and writing.
+Level-order BFS matches the usual level-order array notation for trees closely and runs purely iteratively, making it immune to `StackOverflowError` in environments with small thread stacks. However, `serialize` needs a nullable queue (`LinkedList`, since `ArrayDeque` forbids `null`) and `deserialize` requires manual index-pair stepping with empty-tree special cases, whereas preorder recursion uses identical 6-line symmetry for both reading and writing.

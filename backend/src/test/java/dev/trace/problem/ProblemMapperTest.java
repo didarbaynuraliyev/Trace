@@ -80,7 +80,7 @@ class ProblemMapperTest {
         RoadmapFile.Category category = new RoadmapFile.Category("arrays", "Arrays", "", List.of(ENTRY));
         ProblemContent content = new ProblemContent(3, ENTRY, category, meta, new TestsFile(List.of(), List.of()), "",
                 "## Intuition", List.of(), "class Best {}", approaches, Path.of("."));
-        return ProblemMapper.toDetail(content, "", "", null, null);
+        return ProblemMapper.toDetail(content, "", null, null);
     }
 
     private static ProblemMeta meta(List<ProblemMeta.Approach> approaches, ProblemMeta.Best best) {

@@ -10,7 +10,6 @@ public record ProblemDetailResponse(
         String difficulty,
         String categoryId,
         String categoryTitle,
-        String leetcodeUrl,
         String statement,
         List<Example> examples,
         String pattern,

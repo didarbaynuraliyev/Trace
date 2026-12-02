@@ -26,20 +26,21 @@ public final class ProblemMapper {
     public static ProblemSummaryResponse toSummary(int number, RoadmapFile.Entry entry, int approaches, ProgressRecord progress) {
         String status = progress == null ? ProgressRecord.NEW : progress.status();
         boolean clean = progress != null && progress.solvedClean();
+        String updatedAt = progress == null ? null : progress.updatedAt();
         return new ProblemSummaryResponse(number, entry.slug(), entry.title(), entry.difficulty(), approaches > 0, approaches,
-                status, clean);
+                status, clean, updatedAt);
     }
 
     public static CategoryResponse toCategory(RoadmapFile.Category category, List<ProblemSummaryResponse> problems) {
         return new CategoryResponse(category.id(), category.title(), category.summary(), problems);
     }
 
-    public static ProblemDetailResponse toDetail(ProblemContent p, String starterCode, String leetcodeUrl,
+    public static ProblemDetailResponse toDetail(ProblemContent p, String starterCode,
                                                  Neighbor previous, Neighbor next) {
         ProblemMeta meta = p.meta();
         return new ProblemDetailResponse(
                 p.number(), p.entry().slug(), p.entry().title(), p.entry().difficulty(),
-                p.category().id(), p.category().title(), leetcodeUrl, p.statement(),
+                p.category().id(), p.category().title(), p.statement(),
                 examples(p.tests()), meta.pattern(), complexity(meta.complexity()), signature(meta),
                 starterCode, p.hints().stream().map(ProblemMapper::hint).toList(),
                 solution(p), previous, next,

@@ -8,5 +8,6 @@ public record ProblemSummaryResponse(
         boolean available,
         int approaches,
         String status,
-        boolean solvedClean) {
+        boolean solvedClean,
+        String updatedAt) {
 }

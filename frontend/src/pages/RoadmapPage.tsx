@@ -1,10 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Category, ProblemSummary, Roadmap, Stats } from '../api/types';
 import { PrepBar } from '../components/PrepBar';
-import { DifficultyBadge, ErrorBox, StatusIcon } from '../components/ui';
+import { CHOICE_GROUP, Choice, DifficultyBadge, ErrorBox, StatusIcon, buttonClass } from '../components/ui';
 import { formatHours } from '../lib/format';
+import {
+  ALL_TOPICS,
+  knownTopic,
+  nextProblem,
+  solvedIn,
+  tryAgain,
+  visibleTopics,
+  workedOn,
+  type DifficultyFilter,
+  type Placed,
+  type StatusFilter,
+} from '../lib/practiceList';
 import { readStored, writeStored } from '../lib/storage';
 import { useAsync } from '../lib/useAsync';
 
@@ -31,100 +43,146 @@ export function RoadmapPage() {
   );
 }
 
+const DIFFICULTIES: { value: DifficultyFilter; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'easy', label: 'Easy' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'hard', label: 'Hard' },
+];
+
+const STATUSES: { value: StatusFilter; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'new', label: 'Not started' },
+  { value: 'attempted', label: 'Attempted' },
+  { value: 'solved', label: 'Solved' },
+];
+
+function useStoredChoice<T extends string>(key: string, choices: { value: T }[], fallback: T) {
+  const [value, setValue] = useState<T>(() => {
+    const stored = readStored(key);
+    return choices.find((c) => c.value === stored)?.value ?? fallback;
+  });
+  const choose = (next: T) => {
+    writeStored(key, next);
+    setValue(next);
+  };
+  return [value, choose] as const;
+}
+
 function RoadmapContent({ roadmap, runner }: { roadmap: Roadmap; runner: string | undefined }) {
-  useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (id) document.getElementById(id)?.scrollIntoView();
-  }, []);
+  const { categories } = roadmap;
+  const next = nextProblem(categories);
+  const again = tryAgain(categories, next?.problem.slug);
+  const [params, setParams] = useSearchParams();
+  const fromOldLink = window.location.hash.startsWith('#cat-') ? decodeURIComponent(window.location.hash.slice(5)) : undefined;
+  const topic =
+    knownTopic(categories, params.get('topic')) ?? knownTopic(categories, fromOldLink) ?? next?.topic.id ?? categories[0]?.id ?? ALL_TOPICS;
+  const [difficulty, setDifficulty] = useStoredChoice('trace.difficulty', DIFFICULTIES, 'all');
+  const [status, setStatus] = useStoredChoice('trace.status', STATUSES, 'all');
   const [query, setQuery] = useState('');
-  const [hideUpcoming, setHideUpcoming] = useState(() => readStored('trace.hideUpcoming') === 'true');
-  const next = roadmap.categories
-    .flatMap((category) => category.problems.map((problem) => ({ problem, topic: category.title })))
-    .find(({ problem }) => problem.available && problem.status !== 'solved');
+  const heading = useRef<HTMLHeadingElement>(null);
 
-  const categories = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return roadmap.categories
-      .map((c) => ({
-        ...c,
-        problems: c.problems.filter((p) => (!q || p.title.toLowerCase().includes(q)) && (!hideUpcoming || p.available)),
-      }))
-      .filter((c) => c.problems.length > 0);
-  }, [roadmap, query, hideUpcoming]);
+  const chooseTopic = (id: string, reveal: boolean) => {
+    setParams(
+      (current) => {
+        const updated = new URLSearchParams(current);
+        updated.set('topic', id);
+        return updated;
+      },
+      { replace: true },
+    );
+    if (reveal) requestAnimationFrame(() => heading.current?.scrollIntoView({ block: 'nearest' }));
+  };
 
-  const toggleUpcoming = () => {
-    setHideUpcoming((v) => {
-      writeStored('trace.hideUpcoming', String(!v));
-      return !v;
-    });
+  const clearFilters = () => {
+    setDifficulty('all');
+    setStatus('all');
+    setQuery('');
   };
 
   return (
     <>
       <section className="grid overflow-hidden rounded-lg border border-line bg-panel min-[62rem]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <Today stats={roadmap.stats} next={next?.problem} topic={next?.topic} runner={runner} />
-        <ProgressMap categories={roadmap.categories} stats={roadmap.stats} />
+        <Today stats={roadmap.stats} next={next} again={again} runner={runner} />
+        <TopicMap categories={categories} stats={roadmap.stats} selected={topic} onSelect={(id) => chooseTopic(id, true)} />
       </section>
-      <div className="mt-14 mb-6 flex flex-wrap items-center gap-3">
-        <h2 className="mr-auto text-xl font-semibold">Problems by topic</h2>
-        <label className="relative">
-          <span className="sr-only">Search problems</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value.slice(0, 80))}
-            placeholder="Search problems"
-            className="h-10 w-56 rounded-md border border-line-strong bg-raised px-3 text-sm text-fg placeholder:text-fg-3"
-          />
-        </label>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-fg-2">
-          <input type="checkbox" checked={hideUpcoming} onChange={toggleUpcoming} className="accent-[var(--c-accent)]" />
-          Only available
-        </label>
-      </div>
-      {categories.length === 0 ? (
-        <p className="border-t border-line-strong pt-4 text-sm text-fg-3">No problems match your search.</p>
-      ) : (
-        <div className="gap-x-6 lg:columns-2 [&>*]:mb-9 [&>*]:break-inside-avoid">
-          {categories.map((category) => (
-            <CategoryBlock key={category.id} category={category} full={roadmap.categories.find((c) => c.id === category.id)!} />
-          ))}
-        </div>
-      )}
+      <ProblemTable
+        categories={categories}
+        topic={topic}
+        filters={{ topic, difficulty, status, query }}
+        heading={heading}
+        onTopic={(id) => chooseTopic(id, false)}
+        onDifficulty={setDifficulty}
+        onStatus={setStatus}
+        onQuery={setQuery}
+        onClear={clearFilters}
+      />
     </>
   );
 }
 
-function Today({ stats, next, topic, runner }: { stats: Stats; next: ProblemSummary | undefined; topic: string | undefined; runner: string | undefined }) {
+function Today({ stats, next, again, runner }: { stats: Stats; next: Placed | undefined; again: Placed | undefined; runner: string | undefined }) {
   return (
     <div className="grid content-start gap-4 border-line p-6 max-[62rem]:border-b min-[62rem]:border-r">
-      <h1 className="text-xxl font-semibold tracking-[-0.02em]">NeetCode 150 and beyond</h1>
+      <h1 className="text-xxl font-semibold tracking-[-0.02em]">Practice</h1>
       <p className="text-fg-2">Solve in Java, watch the algorithm move, and open a hint only when you need one.</p>
       <p className="text-sm text-fg-3">
-        {stats.solved} solved, {stats.solvedClean} of them without hints. {stats.attempted} attempted.{' '}
-        {formatHours(stats.timeSpentSec)} of practice.
+        {stats.solved} solved, {stats.solvedClean} of them without hints. {stats.attempted} attempted. {formatHours(stats.timeSpentSec)} of practice.
         {stats.available < stats.total && ` ${stats.available} of ${stats.total} problems are ready.`}
       </p>
       {next ? (
-        <Link to={`/p/${next.slug}`} className="grid gap-0.5 rounded-md border border-line bg-panel-2 px-4 py-3 text-fg hover:border-line-strong">
-          <span className="text-sm text-fg-3">{next.status === 'attempted' ? 'Continue solving' : 'Next to solve'}</span>
-          <strong className="font-serif text-lg font-semibold">{next.title}</strong>
+        <Link
+          to={`/p/${next.problem.slug}`}
+          className="grid gap-0.5 rounded-md border border-line bg-panel-2 px-4 py-3 text-fg hover:border-line-strong"
+        >
+          <span className="text-sm text-fg-3">{next.problem.status === 'attempted' ? 'Continue solving' : 'Next to solve'}</span>
+          <strong className="font-serif text-lg font-semibold">{next.problem.title}</strong>
           <span className="text-sm text-fg-3">
-            {topic}, {next.difficulty}
+            {next.topic.title}, {next.problem.difficulty}
           </span>
         </Link>
       ) : (
         <p className="text-sm text-fg-2">Every available problem is solved.</p>
       )}
+      {again && <TryAgain again={again} />}
       {runner && <p className="text-sm text-fg-3">{runnerNote(runner)}</p>}
     </div>
+  );
+}
+
+function TryAgain({ again }: { again: Placed }) {
+  const when = workedOn(again.problem.updatedAt);
+  return (
+    <Link to={`/p/${again.problem.slug}`} className="grid gap-0.5 rounded-md border border-line px-4 py-2.5 text-fg hover:border-line-strong">
+      <span className="text-sm text-fg-3">Try again</span>
+      <strong className="font-medium">{again.problem.title}</strong>
+      <span className="text-xs text-fg-3">
+        {again.topic.title}, {again.problem.difficulty}
+        {when && `, worked on ${when.toLowerCase()}`}
+      </span>
+    </Link>
   );
 }
 
 const runnerNote = (runner: string) =>
   runner.startsWith('docker') ? 'Your code runs in a Docker sandbox.' : `Your code runs on this computer with ${runner.replace(/^local /, '')}.`;
 
-function ProgressMap({ categories, stats }: { categories: Category[]; stats: Stats }) {
+const MAP_ROW =
+  'grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-sm px-2 py-1 text-left md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_5.5rem]';
+const mapRowState = (on: boolean) => (on ? 'bg-raised shadow-[inset_3px_0_0_var(--color-accent)]' : 'hover:bg-panel-2');
+const mapTitleState = (on: boolean) => (on ? 'font-semibold text-fg' : 'text-fg-2');
+
+function TopicMap({
+  categories,
+  stats,
+  selected,
+  onSelect,
+}: {
+  categories: Category[];
+  stats: Stats;
+  selected: string;
+  onSelect: (id: string) => void;
+}) {
   return (
     <div className="grid content-start gap-4 p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
@@ -140,89 +198,236 @@ function ProgressMap({ categories, stats }: { categories: Category[]; stats: Sta
           </span>
         </p>
       </div>
-      <ul className="grid gap-2">
+      <ul className="-mx-2 grid gap-0.5" aria-label="Topics">
         {categories.map((category) => {
-          const solved = category.problems.filter((p) => p.status === 'solved').length;
+          const on = category.id === selected;
           return (
-            <li
-              key={category.id}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_5.5rem]"
-            >
-              <a href={`#cat-${category.id}`} className="truncate text-sm text-fg-2 hover:text-fg hover:underline">
-                {category.title}
-              </a>
-              <span className="col-span-2 row-start-2 flex flex-wrap gap-[3px] md:col-span-1 md:row-start-1 md:col-start-2" aria-hidden="true">
-                {category.problems.map((p) => (
-                  <span key={p.slug} className={`map-cell is-${p.status}`} title={p.title} />
-                ))}
-              </span>
-              <small className="text-right text-xs whitespace-nowrap tabular-nums text-fg-3">
-                {solved} of {category.problems.length}
-              </small>
+            <li key={category.id}>
+              <button type="button" aria-pressed={on} onClick={() => onSelect(category.id)} className={`${MAP_ROW} ${mapRowState(on)}`}>
+                <span className={`truncate text-sm ${mapTitleState(on)}`}>{category.title}</span>
+                <span className="col-span-2 row-start-2 flex flex-wrap gap-[3px] md:col-span-1 md:row-start-1 md:col-start-2" aria-hidden="true">
+                  {category.problems.map((p) => (
+                    <span key={p.slug} className={`map-cell is-${p.status}`} title={p.title} />
+                  ))}
+                </span>
+                <small className="text-right text-xs whitespace-nowrap tabular-nums text-fg-3">
+                  {solvedIn(category.problems)} of {category.problems.length}
+                </small>
+              </button>
             </li>
           );
         })}
+        <li>
+          <button
+            type="button"
+            aria-pressed={selected === ALL_TOPICS}
+            onClick={() => onSelect(ALL_TOPICS)}
+            className={`${MAP_ROW} ${mapRowState(selected === ALL_TOPICS)}`}
+          >
+            <span className={`truncate text-sm ${mapTitleState(selected === ALL_TOPICS)}`}>All topics</span>
+            <span className="max-md:hidden" />
+            <small className="text-right text-xs whitespace-nowrap tabular-nums text-fg-3">
+              {stats.solved} of {stats.total}
+            </small>
+          </button>
+        </li>
       </ul>
     </div>
   );
 }
 
-function CategoryBlock({ category, full }: { category: Category; full: Category }) {
-  const solved = full.problems.filter((p) => p.status === 'solved').length;
-  const ready = full.problems.filter((p) => p.available).length;
+interface TableProps {
+  categories: Category[];
+  topic: string;
+  filters: {
+    topic: string;
+    difficulty: DifficultyFilter;
+    status: StatusFilter;
+    query: string;
+  };
+  heading: RefObject<HTMLHeadingElement | null>;
+  onTopic: (id: string) => void;
+  onDifficulty: (value: DifficultyFilter) => void;
+  onStatus: (value: StatusFilter) => void;
+  onQuery: (value: string) => void;
+  onClear: () => void;
+}
+
+function ProblemTable({ categories, topic, filters, heading, onTopic, onDifficulty, onStatus, onQuery, onClear }: TableProps) {
+  const all = topic === ALL_TOPICS;
+  const chosen = categories.find((c) => c.id === topic);
+  const scope = chosen ? chosen.problems : categories.flatMap((c) => c.problems);
+  const shown = visibleTopics(categories, filters);
+  const empty = shown.every((t) => t.problems.length === 0);
+  const filtered = filters.difficulty !== 'all' || filters.status !== 'all' || filters.query.trim() !== '';
+
   return (
-    <section className="border-t border-line-strong pt-4" aria-labelledby={`cat-${category.id}`}>
-      <header className="flex items-baseline gap-3">
-        <h3 id={`cat-${category.id}`} className="min-w-0 flex-1 text-lg font-semibold">
-          {category.title}
-        </h3>
-        <span className="shrink-0 text-xs tabular-nums text-fg-3">
-          {solved} of {full.problems.length} solved
+    <section className="mt-14 grid gap-4" aria-labelledby="problems-title">
+      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 ref={heading} id="problems-title" className="text-xl font-semibold">
+          {chosen?.title ?? 'All topics'}
+        </h2>
+        <span className="text-sm tabular-nums text-fg-3">
+          {solvedIn(scope)} of {scope.length} solved
         </span>
       </header>
-      <p className="mt-2 text-sm text-fg-2">{category.summary}</p>
-      {ready === 0 && <p className="mt-2 text-xs text-fg-3">Coming soon</p>}
-      <ul className="mt-2 divide-y divide-line border-b border-line">
-        {category.problems.map((p) => (
-          <li key={p.slug}>
-            <ProblemRow problem={p} />
-          </li>
-        ))}
-      </ul>
+      {chosen && <p className="max-w-[46rem] text-fg-2">{chosen.summary}</p>}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <label className="flex items-center gap-2 text-sm text-fg-3">
+          Topic
+          <select
+            value={topic}
+            onChange={(e) => onTopic(e.target.value)}
+            className="h-10 max-w-[16rem] rounded-md border border-line-strong bg-raised px-2 text-sm text-fg"
+          >
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.title}
+              </option>
+            ))}
+            <option value={ALL_TOPICS}>All topics</option>
+          </select>
+        </label>
+        <ChoiceRow label="Difficulty" choices={DIFFICULTIES} value={filters.difficulty} onChange={onDifficulty} />
+        <ChoiceRow label="Status" choices={STATUSES} value={filters.status} onChange={onStatus} />
+        <label className="relative">
+          <span className="sr-only">Search problems</span>
+          <input
+            type="search"
+            value={filters.query}
+            onChange={(e) => onQuery(e.target.value.slice(0, 80))}
+            placeholder="Search problems"
+            className="h-10 w-56 rounded-md border border-line-strong bg-raised px-3 text-sm text-fg placeholder:text-fg-3"
+          />
+        </label>
+      </div>
+      {empty ? (
+        <div className="grid justify-items-start gap-3 border-t border-line-strong pt-4">
+          <p className="text-sm text-fg-2">{chosen ? `No problems in ${chosen.title} match these filters.` : 'No problems match these filters.'}</p>
+          {filtered && (
+            <button type="button" onClick={onClear} className={buttonClass()}>
+              Clear filters
+            </button>
+          )}
+        </div>
+      ) : (
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">{chosen ? `Problems in ${chosen.title}` : 'Problems in all topics'}</caption>
+          <thead className="border-b border-line-strong text-xs text-fg-3">
+            <tr>
+              <th scope="col" className="w-[8.5rem] py-2 pr-3 font-normal max-sm:w-8">
+                <span className="max-sm:sr-only">Status</span>
+              </th>
+              <th scope="col" className="w-12 py-2 pr-3 font-normal max-sm:hidden">
+                No.
+              </th>
+              <th scope="col" className="py-2 pr-3 font-normal">
+                Problem
+              </th>
+              <th scope="col" className="w-24 py-2 pr-3 font-normal max-sm:hidden">
+                Difficulty
+              </th>
+              <th scope="col" className="w-28 py-2 pr-3 font-normal max-md:hidden">
+                Approaches
+              </th>
+              <th scope="col" className="w-32 py-2 text-right font-normal max-md:hidden">
+                Last worked on
+              </th>
+            </tr>
+          </thead>
+          {shown.map((group) => {
+            const full = categories.find((c) => c.id === group.id)?.problems ?? group.problems;
+            return (
+              <tbody key={group.id}>
+                {all && (
+                  <tr>
+                    <th scope="rowgroup" colSpan={6} className="pt-7 pb-2 text-left font-normal">
+                      <span className="text-lg font-semibold text-fg">{group.title}</span>
+                      <span className="ml-3 text-xs tabular-nums text-fg-3">
+                        {solvedIn(full)} of {full.length} solved
+                      </span>
+                    </th>
+                  </tr>
+                )}
+                {group.problems.map((p) => (
+                  <ProblemRow key={p.slug} problem={p} />
+                ))}
+              </tbody>
+            );
+          })}
+        </table>
+      )}
     </section>
   );
 }
 
-function ProblemRow({ problem }: { problem: ProblemSummary }) {
-  const content = (
-    <>
-      <span className="mt-[0.3rem] shrink-0">
-        <StatusIcon status={problem.status} clean={problem.solvedClean} />
-      </span>
-      <span className="w-8 shrink-0 text-xs leading-[1.72rem] tabular-nums text-fg-3">{problem.number}</span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
-        <span className="min-w-0 font-medium text-pretty group-hover:underline sm:flex-1">{problem.title}</span>
-        <span className="flex shrink-0 items-center gap-1.5">
-          {problem.approaches > 1 && (
-            <span title={`${problem.approaches} approaches, ranked`} className="text-xs tabular-nums text-fg-3">
-              {problem.approaches} approaches
-            </span>
-          )}
-          {problem.available ? (
-            <DifficultyBadge difficulty={problem.difficulty} className="w-16 text-center" />
-          ) : (
-            <span className="w-16 rounded-sm border border-line px-1.5 text-center text-xs text-fg-3">soon</span>
-          )}
-        </span>
-      </span>
-    </>
-  );
-  if (!problem.available) {
-    return <div className="flex items-start gap-2.5 py-2 text-base text-fg-3">{content}</div>;
-  }
+function ChoiceRow<T extends string>({
+  label,
+  choices,
+  value,
+  onChange,
+}: {
+  label: string;
+  choices: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
   return (
-    <Link to={`/p/${problem.slug}`} className="group flex items-start gap-2.5 py-2 text-base text-fg">
-      {content}
-    </Link>
+    <div className="flex items-center gap-2 text-sm text-fg-3">
+      <span id={`filter-${label}`}>{label}</span>
+      <div role="radiogroup" aria-labelledby={`filter-${label}`} className={CHOICE_GROUP}>
+        {choices.map((c) => (
+          <Choice key={c.value} active={value === c.value} onClick={() => onChange(c.value)}>
+            {c.label}
+          </Choice>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const STATUS_WORD: Record<ProblemSummary['status'], string> = {
+  new: 'Not started',
+  attempted: 'Attempted',
+  solved: 'Solved',
+};
+
+function ProblemRow({ problem }: { problem: ProblemSummary }) {
+  const when = workedOn(problem.updatedAt);
+  const word = problem.status === 'solved' && problem.solvedClean ? 'Clean solve' : STATUS_WORD[problem.status];
+  return (
+    <tr className="border-b border-line align-top">
+      <td className="py-2.5 pr-3">
+        <span className="inline-flex items-center gap-2 pt-[0.2rem]">
+          <StatusIcon status={problem.status} clean={problem.solvedClean} />
+          <span aria-hidden="true" className="text-sm text-fg-3 max-sm:hidden">
+            {word}
+          </span>
+        </span>
+      </td>
+      <td className="py-2.5 pr-3 text-xs leading-[1.72rem] tabular-nums text-fg-3 max-sm:hidden">{problem.number}</td>
+      <td className="py-2.5 pr-3">
+        {problem.available ? (
+          <Link to={`/p/${problem.slug}`} className="font-medium text-fg text-pretty hover:underline">
+            {problem.title}
+          </Link>
+        ) : (
+          <span className="text-fg-3">{problem.title}</span>
+        )}
+        <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-3 sm:hidden">
+          {problem.available ? <DifficultyBadge difficulty={problem.difficulty} /> : 'soon'}
+          {when && <span>{when}</span>}
+        </span>
+      </td>
+      <td className="py-2.5 pr-3 max-sm:hidden">
+        {problem.available ? (
+          <DifficultyBadge difficulty={problem.difficulty} />
+        ) : (
+          <span className="rounded-sm border border-line px-1.5 text-xs text-fg-3">soon</span>
+        )}
+      </td>
+      <td className="py-2.5 pr-3 text-sm tabular-nums text-fg-3 max-md:hidden">{problem.approaches > 1 ? `${problem.approaches} approaches` : ''}</td>
+      <td className="py-2.5 text-right text-sm text-fg-3 max-md:hidden">{when}</td>
+    </tr>
   );
 }

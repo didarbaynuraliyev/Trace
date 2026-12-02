@@ -11,6 +11,7 @@ export interface ProblemSummary {
   approaches: number;
   status: ProgressStatus;
   solvedClean: boolean;
+  updatedAt: string | null;
 }
 
 export interface Category {
@@ -75,7 +76,6 @@ export interface ProblemDetail {
   difficulty: Difficulty;
   categoryId: string;
   categoryTitle: string;
-  leetcodeUrl: string;
   statement: string;
   examples: Example[];
   pattern: string | null;
