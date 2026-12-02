@@ -27,8 +27,9 @@ public final class ProblemMapper {
         String status = progress == null ? ProgressRecord.NEW : progress.status();
         boolean clean = progress != null && progress.solvedClean();
         String updatedAt = progress == null ? null : progress.updatedAt();
+        String solvedAt = progress == null ? null : progress.firstSolvedAt();
         return new ProblemSummaryResponse(number, entry.slug(), entry.title(), entry.difficulty(), approaches > 0, approaches,
-                status, clean, updatedAt);
+                status, clean, updatedAt, solvedAt);
     }
 
     public static CategoryResponse toCategory(RoadmapFile.Category category, List<ProblemSummaryResponse> problems) {

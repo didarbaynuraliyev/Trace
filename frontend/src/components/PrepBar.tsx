@@ -40,6 +40,9 @@ export function PrepBar() {
       </a>
       <nav aria-label="Hone" className="flex min-w-0 shrink-0 items-center gap-0.5 overflow-x-auto max-md:shrink rounded-md border border-line p-0.5">
         <a href={`${HONE_URL}/`} className={TAB}>
+          Today
+        </a>
+        <a href={`${HONE_URL}/lessons`} className={TAB}>
           Lessons
         </a>
         <Link to="/" aria-current={pathname === '/' ? 'page' : 'true'} className={TAB}>

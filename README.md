@@ -86,7 +86,7 @@ Trace lives in the `Prep` folder next to Hone and Accounts; `../start.sh` starts
 
 ### Inside Hone
 
-People open Trace as the **Practice** tab of Hone, at http://localhost:5190/practice/. Hone's dev server forwards everything under `/practice` to this server, so both run on one address with one top bar: Hone, then Lessons, Practice and Review, Search and Account. Lessons, Review and Search are Hone's pages; the bar links there on http://localhost:5190. Everything Trace serves sits under `/practice`: the server's context path, Vite's `base`, the router's `basename` and the API at `/practice/api`. Trace's own address, http://127.0.0.1:8080/practice/, still works on its own.
+People open Trace as the **Practice** tab of Hone, at http://localhost:5190/practice/. Hone's dev server forwards everything under `/practice` to this server, so both run on one address with one top bar: Hone, then Today, Lessons, Practice and Review, Search and Account. Today, Lessons, Review and Search are Hone's pages; the bar links there on http://localhost:5190. Everything Trace serves sits under `/practice`: the server's context path, Vite's `base`, the router's `basename` and the API at `/practice/api`. Trace's own address, http://127.0.0.1:8080/practice/, still works on its own.
 
 ### Signing in
 

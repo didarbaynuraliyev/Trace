@@ -12,6 +12,7 @@ export interface ProblemSummary {
   status: ProgressStatus;
   solvedClean: boolean;
   updatedAt: string | null;
+  solvedAt: string | null;
 }
 
 export interface Category {

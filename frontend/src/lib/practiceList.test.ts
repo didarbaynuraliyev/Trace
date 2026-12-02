@@ -12,6 +12,7 @@ const problem = (slug: string, status: ProgressStatus = 'new', difficulty: Diffi
   status,
   solvedClean: false,
   updatedAt,
+  solvedAt: null,
 });
 
 const topic = (id: string, problems: ProblemSummary[]): Category => ({
