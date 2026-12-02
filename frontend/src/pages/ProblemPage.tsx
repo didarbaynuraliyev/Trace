@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type { Json, ProblemDetail } from '../api/types';
+import { PrepBar } from '../components/PrepBar';
 import { SplitPane } from '../components/SplitPane';
 import { TabPanel, Tabs } from '../components/Tabs';
 import { Button, ErrorBox, Kbd, Spinner } from '../components/ui';
@@ -22,23 +23,32 @@ type LeftTab = 'description' | 'hints' | 'solution' | 'notes' | 'submissions';
 type ConsoleTab = 'testcases' | 'result' | 'visualize';
 
 export default function ProblemPage() {
+  return (
+    <div className="flex h-full flex-col">
+      <PrepBar />
+      <ProblemBody />
+    </div>
+  );
+}
+
+function ProblemBody() {
   const { slug = '' } = useParams();
   const session = useSession(slug);
   const problem = session.problem.data;
 
   if (session.problem.error) {
     return (
-      <main className="mx-auto flex h-full max-w-lg flex-col justify-center gap-4 px-4">
+      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center gap-4 px-4">
         <ErrorBox message={session.problem.error} onRetry={session.problem.reload} />
         <Link to="/" className="text-sm text-accent underline underline-offset-4">
-          Back to the roadmap
+          Back to the practice problems
         </Link>
       </main>
     );
   }
   if (!problem || !session.progress.data || session.code === null) {
     return (
-      <div className="flex h-full items-center justify-center">
+      <div className="flex flex-1 items-center justify-center">
         <Spinner label="Loading the problem" />
       </div>
     );
@@ -50,6 +60,9 @@ const LEFT_TABS: LeftTab[] = ['description', 'hints', 'solution', 'notes', 'subm
 
 function Workspace({ session, problem }: { session: Session; problem: ProblemDetail }) {
   const progress = session.progress.data!;
+  useEffect(() => {
+    document.title = `${problem.title} | Hone`;
+  }, [problem.title]);
   const [params, setParams] = useSearchParams();
   const requested = params.get('tab') as LeftTab | null;
   const leftTab: LeftTab = requested && LEFT_TABS.includes(requested) ? requested : 'description';
@@ -182,7 +195,7 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
   );
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex min-h-0 flex-1 flex-col">
       <ProblemHeader problem={problem} progress={progress} timer={session.timer} />
       <main className="flex min-h-0 flex-1 flex-col overflow-auto p-2 lg:overflow-hidden">
         <SplitPane

@@ -1,6 +1,6 @@
 # Trace
 
-A local practice platform for the NeetCode 150, plus problems beyond it that large companies often ask ("Beyond the 150", the last group on the roadmap). Solve problems in Java, get judged against hidden and stress tests, watch every algorithm move step by step, and open hints only when you need them.
+The Practice tab of Hone: a local practice platform for the NeetCode 150, plus problems beyond it that large companies often ask ("Beyond the 150", the last group on the roadmap). Solve problems in Java, get judged against hidden and stress tests, watch every algorithm move step by step, and open hints only when you need them.
 
 ![The roadmap: overall progress, clean solves, practice time and all 150 problems grouped by topic](docs/screenshots/roadmap.png)
 
@@ -81,7 +81,7 @@ One dark palette, shared with Hone: a warm near-black ground, bone-coloured text
 Requirements: JDK 21 (newer works too), Node 20.19+, and optionally Docker.
 
 ```bash
-./trace.sh            # first run builds everything, then serves http://127.0.0.1:8080
+./trace.sh            # first run builds everything, then serves http://127.0.0.1:8080/practice/
 ./trace.sh docker     # optional: build the sandbox image; Trace switches to Docker automatically
 ```
 
@@ -89,7 +89,7 @@ Requirements: JDK 21 (newer works too), Node 20.19+, and optionally Docker.
 |---|---|
 | `./trace.sh` | Start Trace (builds on first run). `TRACE_PORT=9000 ./trace.sh` to change the port. |
 | `./trace.sh build` | Rebuild everything. Run it after adding or editing problems, since animations are bundled into the web app. |
-| `./trace.sh dev` | Backend plus the Vite dev server with hot reload on http://localhost:5173. |
+| `./trace.sh dev` | Backend plus the Vite dev server with hot reload on http://localhost:5173/practice/. |
 | `./trace.sh verify [slug]` | Check problem content: reference solution vs examples, stress tests, and trace answers vs expected outputs. |
 | `java -jar runner/build/libs/runner.jar check content/problems/<slug> My.java` | Judge any solution file against a problem's full test set from the command line. |
 | `./trace.sh test` | Runner, backend and frontend unit tests. |
@@ -98,11 +98,15 @@ The server only listens on 127.0.0.1. Without the Docker image, submitted code r
 
 Trace lives in the `Prep` folder next to Hone and Accounts; `../start.sh` starts all three.
 
+### Inside Hone
+
+People open Trace as the **Practice** tab of Hone, at http://localhost:5190/practice/. Hone's dev server forwards everything under `/practice` to this server, so both run on one address with one top bar: Hone, then Lessons, Practice and Review, Search and Account. Lessons, Review and Search are Hone's pages; the bar links there on http://localhost:5190. Everything Trace serves sits under `/practice`: the server's context path, Vite's `base`, the router's `basename` and the API at `/practice/api`. Trace's own address, http://127.0.0.1:8080/practice/, still works on its own.
+
 ### Signing in
 
-Problems, runs and submissions are open to everyone. **Sign in** in the header goes to the shared sign-in page of Accounts (Keycloak on http://localhost:8180, started with `../Accounts/accounts.sh`), the same account as in Hone; signed in to one app, the other signs you in without asking for the password again. Signed in, solved problems, code, notes, hints, time and submissions are saved to your account. Signed out, nothing is saved, and the editor and notes say so.
+Problems, runs and submissions are open to everyone. **Sign in** in the top bar goes to the shared sign-in page of Accounts (Keycloak on http://localhost:8180, started with `../Accounts/accounts.sh`), the same account as in Hone. Inside Hone the two stay in step: when Hone is signed in and Practice is not, Practice signs in by itself (once per tab, so a failed sign-in cannot loop), and **Sign out** in Practice hands over to Hone, which saves your lessons, signs out of Practice and then out of Accounts. Signed in, solved problems, code, notes, hints, time and submissions are saved to your account. Signed out, nothing is saved, and the editor and notes say so.
 
-The backend signs in with the authorization code flow and PKCE as the confidential client `trace`; `trace.sh` reads the client secret from `~/.config/prep-auth/secrets.env`, which `accounts.sh` creates. Progress and attempts in `data/trace.db` are keyed by the account's id. The session cookie is `TRACE_SESSION`, and every change needs the `TRACE_XSRF` cookie's value in an `X-XSRF-TOKEN` header. In `./trace.sh dev`, Vite forwards `/api`, `/oauth2`, `/login/oauth2` and `/logout` to the backend and keeps the browser's host, so the callback is http://localhost:5173/login/oauth2/code/accounts. The backend tests sign in against a fake Accounts server: the code flow with PKCE, a token from another issuer refused, CSRF and sign-out.
+The backend signs in with the authorization code flow and PKCE as the confidential client `trace`; `trace.sh` reads the client secret from `~/.config/prep-auth/secrets.env`, which `accounts.sh` creates. Progress and attempts in `data/trace.db` are keyed by the account's id. The session cookie is `TRACE_SESSION` (path `/practice`), and every change needs the `TRACE_XSRF` cookie's value in an `X-XSRF-TOKEN` header; that cookie has path `/` so Hone's pages can sign out of Practice too. In `./trace.sh dev`, Vite forwards `/practice/api`, `/practice/oauth2`, `/practice/login/oauth2` and `/practice/logout` to the backend and keeps the browser's host, so the callback is http://localhost:5173/practice/login/oauth2/code/accounts. The backend tests sign in against a fake Accounts server: the code flow with PKCE, a token from another issuer refused, CSRF and sign-out.
 
 ## Using it
 

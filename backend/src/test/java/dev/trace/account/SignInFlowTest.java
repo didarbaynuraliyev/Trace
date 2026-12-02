@@ -2,9 +2,6 @@ package dev.trace.account;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -26,6 +23,8 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -34,6 +33,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 class SignInFlowTest {
     private static final FakeAccounts ACCOUNTS = FakeAccounts.start();
     private static final Path HOME = temporaryHome();
+    private static final String BASE = "/practice";
     private static final String PROGRESS = "/api/problems/two-sum/progress";
 
     @Autowired
@@ -60,6 +60,18 @@ class SignInFlowTest {
         }
     }
 
+    private static MockHttpServletRequestBuilder get(String path) {
+        return MockMvcRequestBuilders.get(BASE + path).contextPath(BASE);
+    }
+
+    private static MockHttpServletRequestBuilder post(String path) {
+        return MockMvcRequestBuilders.post(BASE + path).contextPath(BASE);
+    }
+
+    private static MockHttpServletRequestBuilder put(String path) {
+        return MockMvcRequestBuilders.put(BASE + path).contextPath(BASE);
+    }
+
     private static String param(MultiValueMap<String, String> query, String name) {
         return URLDecoder.decode(query.getFirst(name), UTF_8);
     }
@@ -80,7 +92,7 @@ class SignInFlowTest {
 
     private MockHttpSession signIn(String subject) throws Exception {
         MvcResult callback = finishSignIn(startSignIn(), subject);
-        assertThat(callback.getResponse().getRedirectedUrl()).isEqualTo("/");
+        assertThat(callback.getResponse().getRedirectedUrl()).isEqualTo(BASE + "/");
         return (MockHttpSession) callback.getRequest().getSession();
     }
 
@@ -102,7 +114,7 @@ class SignInFlowTest {
             assertThat(query.getFirst("client_id")).isEqualTo("trace");
             assertThat(query.getFirst("code_challenge_method")).isEqualTo("S256");
             assertThat(param(query, "scope")).isEqualTo("openid email");
-            assertThat(param(query, "redirect_uri")).isEqualTo("http://localhost/login/oauth2/code/accounts");
+            assertThat(param(query, "redirect_uri")).isEqualTo("http://localhost/practice/login/oauth2/code/accounts");
         }
 
         @Test
@@ -121,7 +133,7 @@ class SignInFlowTest {
             try {
                 MvcResult callback = finishSignIn(startSignIn(), "ana");
 
-                assertThat(callback.getResponse().getRedirectedUrl()).isEqualTo(SecurityConfig.SIGN_IN_FAILED);
+                assertThat(callback.getResponse().getRedirectedUrl()).isEqualTo(BASE + SecurityConfig.SIGN_IN_FAILED);
                 mvc.perform(get("/api/me").session((MockHttpSession) callback.getRequest().getSession()))
                         .andExpect(jsonPath("$.signedIn").value(false));
             } finally {
@@ -139,7 +151,7 @@ class SignInFlowTest {
                     .andReturn().getResponse().getRedirectedUrl();
 
             assertThat(location).startsWith(ACCOUNTS.issuer() + "/protocol/openid-connect/logout?");
-            assertThat(location).contains("id_token_hint=", "post_logout_redirect_uri=http://localhost/");
+            assertThat(location).contains("id_token_hint=", "post_logout_redirect_uri=http://localhost/practice/");
         }
     }
 
@@ -166,6 +178,13 @@ class SignInFlowTest {
             mvc.perform(put(PROGRESS).cookie(csrf).header("X-XSRF-TOKEN", csrf.getValue())
                             .contentType(MediaType.APPLICATION_JSON).content("{\"notes\":\"x\"}"))
                     .andExpect(status().isUnauthorized());
+        }
+
+        @Test
+        void sharesTheCsrfCookieWithHonePages() throws Exception {
+            Cookie csrf = mvc.perform(get("/api/me")).andReturn().getResponse().getCookie(SecurityConfig.CSRF_COOKIE);
+
+            assertThat(csrf.getPath()).isEqualTo("/");
         }
 
         @Test

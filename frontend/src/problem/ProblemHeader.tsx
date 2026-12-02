@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom';
 import type { ProblemDetail, Progress } from '../api/types';
-import { AccountButton } from '../components/AccountButton';
-import { HoneLink, Logo } from '../components/Brand';
 import { Icon } from '../components/Icon';
 import { DifficultyBadge } from '../components/ui';
 import { formatDuration, formatHours } from '../lib/format';
@@ -12,9 +10,8 @@ const TARGET_MINUTES = { easy: 15, medium: 25, hard: 40 };
 export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDetail; progress: Progress | null; timer: TimerState }) {
   return (
     <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel px-3 sm:gap-3">
-      <Logo compact />
-      <Link to="/" className="hidden text-[13px] text-fg-3 hover:text-fg sm:inline">
-        Roadmap
+      <Link to="/" className="hidden shrink-0 text-[13px] text-fg-3 hover:text-fg sm:inline">
+        All problems
       </Link>
       <span className="hidden text-fg-3 sm:inline" aria-hidden="true">
         /
@@ -30,8 +27,6 @@ export function ProblemHeader({ problem, progress, timer }: { problem: ProblemDe
       <div className="flex-1" />
       <Neighbor to={problem.previous} icon="prev" label="Previous problem" />
       <Neighbor to={problem.next} icon="next" label="Next problem" />
-      <HoneLink className="max-sm:hidden" />
-      <AccountButton />
     </header>
   );
 }

@@ -40,6 +40,7 @@ public class SecurityConfig {
     private static CookieCsrfTokenRepository csrfCookie() {
         CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
         repository.setCookieName(CSRF_COOKIE);
+        repository.setCookiePath("/");
         repository.setCookieCustomizer(cookie -> cookie.sameSite("Lax"));
         return repository;
     }

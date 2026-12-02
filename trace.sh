@@ -47,7 +47,7 @@ start() {
     echo "Code or content changed since the last build."
     build
   fi
-  echo "Trace is starting at http://127.0.0.1:${PORT}"
+  echo "Trace is starting at http://127.0.0.1:${PORT}/practice/ (in Hone: http://localhost:5190/practice/)"
   TRACE_CLIENT_SECRET="$(client_secret)" TRACE_PORT="$PORT" TRACE_HOME="$PWD" exec "$(java_bin)" -jar backend/build/libs/trace.jar
 }
 
@@ -90,9 +90,9 @@ case "${1:-start}" in
     cat <<'USAGE'
 Usage: ./trace.sh [command]
 
-  start          build if needed, then run Trace on http://127.0.0.1:8080 (default)
+  start          build if needed, then run Trace on http://127.0.0.1:8080/practice/ (default)
   build          rebuild the runner, server and web app (run after adding problems)
-  dev            server + Vite dev server with hot reload on http://localhost:5173
+  dev            server + Vite dev server with hot reload on http://localhost:5173/practice/
   docker         build the sandbox image so code runs inside Docker instead of the local JDK
   verify [slug]  check problem content: reference solutions, tests and animations
   test           run all unit tests

@@ -91,6 +91,9 @@
   --radius-lg: 6px;
   --radius-xl: 6px;
   --radius-2xl: 6px;
+  --text-letter: 0.82rem;
+  --text-nav: 0.92rem;
+  --text-wordmark: 1.22rem;
   --shadow-pop: var(--shadow-pop);
   --shadow-dock: var(--shadow-dock);
 }

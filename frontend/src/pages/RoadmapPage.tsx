@@ -1,9 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Category, ProblemSummary, Roadmap, Stats } from '../api/types';
-import { AccountButton } from '../components/AccountButton';
-import { HoneLink, Logo } from '../components/Brand';
+import { PrepBar } from '../components/PrepBar';
 import { DifficultyBadge, ErrorBox, Spinner, StatusIcon } from '../components/ui';
 import { formatHours } from '../lib/format';
 import { readStored, writeStored } from '../lib/storage';
@@ -12,19 +11,13 @@ import { useAsync } from '../lib/useAsync';
 export function RoadmapPage() {
   const roadmap = useAsync(() => api.roadmap(), []);
   const system = useAsync(() => api.system(), []);
+  useEffect(() => {
+    document.title = 'Practice | Hone';
+  }, []);
 
   return (
     <div className="min-h-full">
-      <header className="sticky top-0 z-20 border-b border-line bg-bg">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Logo />
-          <div className="flex items-center gap-3">
-            {system.data && <span className="hidden text-xs text-fg-3 sm:inline">Runner: {system.data.runner}</span>}
-            <HoneLink />
-            <AccountButton />
-          </div>
-        </div>
-      </header>
+      <PrepBar />
       <main className="mx-auto max-w-6xl px-4 pb-20">
         {roadmap.loading && !roadmap.data && (
           <div className="flex justify-center py-24">
@@ -36,13 +29,17 @@ export function RoadmapPage() {
             <ErrorBox message={roadmap.error} onRetry={roadmap.reload} />
           </div>
         )}
-        {roadmap.data && <RoadmapContent roadmap={roadmap.data} />}
+        {roadmap.data && <RoadmapContent roadmap={roadmap.data} runner={system.data?.runner} />}
       </main>
     </div>
   );
 }
 
-function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
+function RoadmapContent({ roadmap, runner }: { roadmap: Roadmap; runner: string | undefined }) {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
   const [query, setQuery] = useState('');
   const [hideUpcoming, setHideUpcoming] = useState(() => readStored('trace.hideUpcoming') === 'true');
   const next = roadmap.categories
@@ -69,7 +66,7 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
   return (
     <>
       <section className="mt-8 grid overflow-hidden rounded-lg border border-line bg-panel lg:grid-cols-[5fr_7fr]">
-        <Today stats={roadmap.stats} next={next?.problem} topic={next?.topic} />
+        <Today stats={roadmap.stats} next={next?.problem} topic={next?.topic} runner={runner} />
         <ProgressMap categories={roadmap.categories} stats={roadmap.stats} />
       </section>
       <div className="mt-12 mb-6 flex flex-wrap items-center gap-3">
@@ -102,7 +99,7 @@ function RoadmapContent({ roadmap }: { roadmap: Roadmap }) {
   );
 }
 
-function Today({ stats, next, topic }: { stats: Stats; next: ProblemSummary | undefined; topic: string | undefined }) {
+function Today({ stats, next, topic, runner }: { stats: Stats; next: ProblemSummary | undefined; topic: string | undefined; runner: string | undefined }) {
   return (
     <div className="grid content-start gap-4 border-line p-6 max-lg:border-b lg:border-r">
       <h1 className="text-[2.1rem] leading-none font-semibold tracking-[-0.02em]">NeetCode 150 and beyond</h1>
@@ -123,6 +120,7 @@ function Today({ stats, next, topic }: { stats: Stats; next: ProblemSummary | un
       ) : (
         <p className="text-sm text-fg-2">Every available problem is solved.</p>
       )}
+      {runner && <p className="text-xs text-fg-3">Runner: {runner}</p>}
     </div>
   );
 }

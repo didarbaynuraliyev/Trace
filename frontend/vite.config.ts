@@ -5,11 +5,13 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 const backend = `http://127.0.0.1:${process.env.TRACE_PORT ?? '8080'}`;
+const base = '/practice';
 const backendPaths = Object.fromEntries(
-  ['/api', '/oauth2', '/login/oauth2', '/logout'].map((path) => [path, { target: backend, changeOrigin: false }]),
+  ['/api', '/oauth2', '/login/oauth2', '/logout'].map((path) => [base + path, { target: backend, changeOrigin: false }]),
 );
 
 export default defineConfig({
+  base: `${base}/`,
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { '@viz': fileURLToPath(new URL('./src/viz/index.ts', import.meta.url)) },
