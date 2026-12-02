@@ -15,7 +15,7 @@ export function PrepBar() {
         <HoneMark />
         <span className="max-md:sr-only">Hone</span>
       </a>
-      <nav aria-label="Hone" className="flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-md border border-line p-0.5">
+      <nav aria-label="Hone" className="flex min-w-0 shrink-0 items-center gap-0.5 overflow-x-auto max-md:shrink rounded-md border border-line p-0.5">
         <a href={`${HONE_URL}/`} className={TAB}>
           Lessons
         </a>
