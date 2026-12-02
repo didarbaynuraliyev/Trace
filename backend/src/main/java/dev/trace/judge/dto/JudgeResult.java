@@ -26,7 +26,9 @@ public record JudgeResult(
             Double timeMs,
             String stdout,
             String error,
-            Integer errorLine) {
+            Integer errorLine,
+            String errorFile,
+            String group) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

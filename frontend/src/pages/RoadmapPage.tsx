@@ -416,6 +416,7 @@ function ProblemRow({ problem }: { problem: ProblemSummary }) {
         )}
         <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-3 sm:hidden">
           {problem.available ? <DifficultyBadge difficulty={problem.difficulty} /> : 'soon'}
+          {problem.kind === 'project' && <span>Project</span>}
           {when && <span>{when}</span>}
         </span>
       </td>
@@ -426,7 +427,9 @@ function ProblemRow({ problem }: { problem: ProblemSummary }) {
           <span className="rounded-sm border border-line px-1.5 text-xs text-fg-3">soon</span>
         )}
       </td>
-      <td className="py-2.5 pr-3 text-sm tabular-nums text-fg-3 max-md:hidden">{problem.approaches > 1 ? `${problem.approaches} approaches` : ''}</td>
+      <td className="py-2.5 pr-3 text-sm tabular-nums text-fg-3 max-md:hidden">
+        {problem.kind === 'project' ? 'Project' : problem.approaches > 1 ? `${problem.approaches} approaches` : ''}
+      </td>
       <td className="py-2.5 text-right text-sm text-fg-3 max-md:hidden">{when}</td>
     </tr>
   );

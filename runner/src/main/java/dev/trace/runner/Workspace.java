@@ -1,5 +1,6 @@
 package dev.trace.runner;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -36,8 +37,24 @@ final class Workspace {
         Path src = Files.createDirectories(work.resolve("src"));
         Path out = Files.createDirectories(work.resolve("out"));
         List<Path> files = copySources(sources, src, support);
-        List<Map<String, Object>> errors = javac(files, out);
+        List<Map<String, Object>> errors = javac(files, out, out.toString(), IMPORTS.length());
         return new Compiled(out, errors, errors.isEmpty() ? classNames(out) : Set.of());
+    }
+
+    static Compiled compileProject(List<Path> folders, Path work) throws IOException {
+        Path out = Files.createDirectories(work.resolve("out"));
+        List<Path> files = new ArrayList<>();
+        for (Path folder : folders) files.addAll(javaFiles(folder));
+        String classpath = out + File.pathSeparator + System.getProperty("java.class.path");
+        List<Map<String, Object>> errors = javac(files, out, classpath, 0);
+        return new Compiled(out, errors, errors.isEmpty() ? classNames(out) : Set.of());
+    }
+
+    static List<Path> javaFiles(Path folder) throws IOException {
+        if (!Files.isDirectory(folder)) return List.of();
+        try (Stream<Path> listing = Files.list(folder)) {
+            return listing.filter(f -> f.toString().endsWith(".java")).sorted().toList();
+        }
     }
 
     private static List<Path> copySources(Path sources, Path src, List<String> support) throws IOException {
@@ -62,24 +79,25 @@ final class Workspace {
         }
     }
 
-    private static List<Map<String, Object>> javac(List<Path> files, Path out) throws IOException {
+    private static List<Map<String, Object>> javac(List<Path> files, Path out, String classpath, int shift)
+            throws IOException {
         JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
         DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
         try (StandardJavaFileManager fm = compiler.getStandardFileManager(diagnostics, Locale.ENGLISH, StandardCharsets.UTF_8)) {
             List<String> options = List.of("-g", "-d", out.toString(), "--release", "21", "-proc:none",
-                    "-nowarn", "-encoding", "UTF-8", "-cp", out.toString());
+                    "-nowarn", "-encoding", "UTF-8", "-cp", classpath);
             compiler.getTask(null, fm, diagnostics, options, null, fm.getJavaFileObjectsFromPaths(files)).call();
         }
         return diagnostics.getDiagnostics().stream()
                 .filter(d -> d.getKind() == Diagnostic.Kind.ERROR)
-                .map(Workspace::describe)
+                .map(d -> describe(d, shift))
                 .toList();
     }
 
-    private static Map<String, Object> describe(Diagnostic<? extends JavaFileObject> d) {
+    private static Map<String, Object> describe(Diagnostic<? extends JavaFileObject> d, int shift) {
         long line = d.getLineNumber();
         long column = d.getColumnNumber();
-        if (line == 1) column = Math.max(1, column - IMPORTS.length());
+        if (line == 1) column = Math.max(1, column - shift);
         Map<String, Object> e = new LinkedHashMap<>();
         e.put("file", d.getSource() == null ? null : Path.of(d.getSource().toUri()).getFileName().toString());
         e.put("line", line);

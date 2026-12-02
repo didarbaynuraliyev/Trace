@@ -12,6 +12,8 @@ import { parseDraft, type DraftInput } from '../problem/InputFields';
 import { MyTraceView } from '../problem/MyTraceView';
 import { NotesTab } from '../problem/NotesTab';
 import { ProblemHeader } from '../problem/ProblemHeader';
+import { ProjectEditor, type FileReveal } from '../problem/ProjectEditor';
+import { ProjectResultView } from '../problem/ProjectResultView';
 import { ResultView } from '../problem/ResultView';
 import { SolutionTab } from '../problem/SolutionTab';
 import { SubmissionsTab } from '../problem/SubmissionsTab';
@@ -67,7 +69,9 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
   const requested = params.get('tab') as LeftTab | null;
   const leftTab: LeftTab = requested && LEFT_TABS.includes(requested) ? requested : 'description';
   const setLeftTab = (tab: LeftTab) => setParams(tab === 'description' ? {} : { tab }, { replace: true });
-  const [consoleTab, setConsoleTab] = useState<ConsoleTab>('testcases');
+  const isProject = problem.kind === 'project';
+  const [consoleTab, setConsoleTab] = useState<ConsoleTab>(isProject ? 'result' : 'testcases');
+  const [fileReveal, setFileReveal] = useState<FileReveal | null>(null);
   const [cases, setCases] = useState<DraftInput[]>([]);
   const [caseError, setCaseError] = useState<string | null>(null);
   const [reveal, setReveal] = useState<{ line: number; nonce: number } | null>(null);
@@ -78,11 +82,17 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
   }, [session.trace]);
 
   const revealLine = useCallback((line: number) => setReveal({ line, nonce: Date.now() }), []);
+  const revealFile = useCallback((file: string, line: number) => setFileReveal({ file, line, nonce: Date.now() }), []);
 
   const run = useCallback(() => {
+    if (isProject) {
+      setConsoleTab('result');
+      void session.run([]);
+      return;
+    }
     const inputs: Record<string, Json>[] = [];
     for (const [i, draft] of cases.entries()) {
-      const parsed = parseDraft(draft, problem.signature.params);
+      const parsed = parseDraft(draft, problem.signature?.params ?? []);
       if (!parsed.value) {
         setCaseError(`Custom ${i + 1}: ${parsed.error}`);
         setConsoleTab('testcases');
@@ -93,7 +103,7 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
     setCaseError(null);
     setConsoleTab('result');
     void session.run(inputs);
-  }, [cases, problem.signature.params, session]);
+  }, [cases, problem.signature, session, isProject]);
 
   const submit = useCallback(() => {
     setConsoleTab('result');
@@ -109,7 +119,8 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
   }, [session.result]);
 
   const reset = () => {
-    if (window.confirm('Replace your code with the starter code? Your previous submissions stay in the Submissions tab.')) {
+    const what = isProject ? 'your files with the starter files' : 'your code with the starter code';
+    if (window.confirm(`Replace ${what}? Your previous submissions stay in the Submissions tab.`)) {
       session.resetCode();
     }
   };
@@ -121,13 +132,14 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
       tab={leftTab}
       onTab={setLeftTab}
       onLoadCode={(code) => session.setCode(code)}
+      isProject={isProject}
     />
   );
 
   const editor = (
     <section aria-label="Editor" className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-line bg-panel lg:min-h-0">
       <div className="flex h-12 shrink-0 items-center gap-2 border-b border-line px-3">
-        <span className="font-mono text-xs text-fg-2">Java 21</span>
+        <span className="font-mono text-xs text-fg-2">{isProject ? 'Java 21, JUnit 5' : 'Java 21'}</span>
         <span aria-live="polite" className="text-xs text-fg-3">
           {{ idle: '', saving: 'Saving…', saved: 'Saved', error: 'Not saved', 'signed-out': 'Sign in to save' }[session.saveState]}
         </span>
@@ -135,15 +147,38 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
         <Button variant="ghost" icon="reset" onClick={reset}>
           Reset
         </Button>
-        <Button icon="play" onClick={run} disabled={session.busy !== null} title="Run examples (⌘/Ctrl + ')">
+        <Button
+          icon="play"
+          onClick={run}
+          disabled={session.busy !== null}
+          title={isProject ? "Run the tests you can read (⌘/Ctrl + ')" : "Run examples (⌘/Ctrl + ')"}
+        >
           Run
         </Button>
-        <Button variant="success" icon="check" onClick={submit} disabled={session.busy !== null} title="Submit (⌘/Ctrl + Enter)">
+        <Button
+          variant="success"
+          icon="check"
+          onClick={submit}
+          disabled={session.busy !== null}
+          title={isProject ? 'Submit with the hidden tests too (⌘/Ctrl + Enter)' : 'Submit (⌘/Ctrl + Enter)'}
+        >
           Submit
         </Button>
       </div>
       <div className="min-h-0 flex-1">
-        <CodeEditor value={session.code ?? ''} onChange={session.setCode} markers={markers} onRun={run} onSubmit={submit} revealLine={reveal} />
+        {isProject ? (
+          <ProjectEditor
+            problem={problem}
+            code={session.code ?? ''}
+            onChange={session.setCode}
+            result={session.result}
+            onRun={run}
+            onSubmit={submit}
+            reveal={fileReveal}
+          />
+        ) : (
+          <CodeEditor value={session.code ?? ''} onChange={session.setCode} markers={markers} onRun={run} onSubmit={submit} revealLine={reveal} />
+        )}
       </div>
     </section>
   );
@@ -156,30 +191,46 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
           label="Console"
           active={consoleTab}
           onChange={setConsoleTab}
-          tabs={[
-            { id: 'testcases', label: 'Testcases', icon: 'code' },
-            { id: 'result', label: 'Result', icon: 'check' },
-            { id: 'visualize', label: 'Visualize my code', icon: 'spark' },
-          ]}
+          tabs={
+            isProject
+              ? [{ id: 'result', label: 'Tests', icon: 'check' }]
+              : [
+                  { id: 'testcases', label: 'Testcases', icon: 'code' },
+                  { id: 'result', label: 'Result', icon: 'check' },
+                  { id: 'visualize', label: 'Visualize my code', icon: 'spark' },
+                ]
+          }
         />
         <div className="ml-auto hidden pr-2 text-xs text-fg-3 xl:block">
           <Kbd>⌘ '</Kbd> runs, <Kbd>⌘ ↵</Kbd> submits
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-auto p-4">
-        <TabPanel id="testcases" idPrefix="console" active={consoleTab === 'testcases'}>
-          <TestcasesView problem={problem} cases={cases} onChange={setCases} error={caseError} />
-        </TabPanel>
+        {!isProject && (
+          <TabPanel id="testcases" idPrefix="console" active={consoleTab === 'testcases'}>
+            <TestcasesView problem={problem} cases={cases} onChange={setCases} error={caseError} />
+          </TabPanel>
+        )}
         <TabPanel id="result" idPrefix="console" active={consoleTab === 'result'}>
-          <ResultView
-            result={session.result}
-            busy={session.busy}
-            error={session.busy === null && consoleTab === 'result' ? session.actionError : null}
-            progress={progress}
-            onRevealLine={revealLine}
-          />
+          {isProject ? (
+            <ProjectResultView
+              result={session.result}
+              busy={session.busy}
+              error={session.busy === null && consoleTab === 'result' ? session.actionError : null}
+              progress={progress}
+              onReveal={revealFile}
+            />
+          ) : (
+            <ResultView
+              result={session.result}
+              busy={session.busy}
+              error={session.busy === null && consoleTab === 'result' ? session.actionError : null}
+              progress={progress}
+              onRevealLine={revealLine}
+            />
+          )}
         </TabPanel>
-        <TabPanel id="visualize" idPrefix="console" active={consoleTab === 'visualize'}>
+        {!isProject && <TabPanel id="visualize" idPrefix="console" active={consoleTab === 'visualize'}>
           <MyTraceView
             problem={problem}
             cases={cases}
@@ -189,7 +240,7 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
             onTrace={(input, label) => void session.traceMine(input, label)}
             onOpen={() => setTraceOpen(true)}
           />
-        </TabPanel>
+        </TabPanel>}
       </div>
     </section>
   );
@@ -231,12 +282,14 @@ function LeftPane({
   tab,
   onTab,
   onLoadCode,
+  isProject,
 }: {
   problem: ProblemDetail;
   session: Session;
   tab: LeftTab;
   onTab: (tab: LeftTab) => void;
   onLoadCode: (code: string) => void;
+  isProject: boolean;
 }) {
   const progress = session.progress.data!;
   const revealHints = (count: number) => void session.save({ hintsRevealed: count }).catch(() => undefined);
@@ -278,7 +331,7 @@ function LeftPane({
           <NotesTab progress={progress} save={session.save} />
         </TabPanel>
         <TabPanel id="submissions" idPrefix="left" active={tab === 'submissions'}>
-          <SubmissionsTab slug={problem.slug} version={session.attemptsVersion} onLoad={onLoadCode} />
+          <SubmissionsTab slug={problem.slug} version={session.attemptsVersion} onLoad={onLoadCode} isProject={isProject} />
         </TabPanel>
       </div>
     </section>

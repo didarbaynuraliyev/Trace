@@ -1,0 +1,13 @@
+{
+  "kind": "project",
+  "timeLimitMs": 5000,
+  "files": [
+    "CircuitBreaker.java",
+    "CircuitOpenException.java",
+    "Stage1OpeningTest.java",
+    "Stage2RecoveryTest.java",
+    "Stage3ConcurrencyTest.java",
+    "ManualClock.java",
+    "Calls.java"
+  ]
+}

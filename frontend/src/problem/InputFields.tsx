@@ -1,6 +1,8 @@
 import type { Json, Param } from '../api/types';
 import { formatJson } from '../lib/format';
 
+export const NO_PARAMS: Param[] = [];
+
 export type DraftInput = Record<string, string>;
 
 const MAX_INPUT_CHARS = 20_000;

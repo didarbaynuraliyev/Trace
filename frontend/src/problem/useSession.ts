@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '../api/account';
 import { api, ApiError } from '../api/client';
 import type { Json, JudgeResult, ProblemDetail, Progress, ProgressUpdate, TraceResult } from '../api/types';
+import { initialCode, readFiles, starterCode, starterFiles } from '../lib/projectFiles';
 import { useAsync } from '../lib/useAsync';
 import { useTimer } from './useTimer';
 
@@ -55,7 +56,7 @@ export function useSession(slug: string) {
   }, [slug]);
 
   useEffect(() => {
-    if (code === null && detail && state) setCodeState(state.code ?? detail.starterCode);
+    if (code === null && detail && state) setCodeState(initialCode(detail, state.code));
   }, [code, detail, state]);
 
   useEffect(() => {
@@ -97,20 +98,22 @@ export function useSession(slug: string) {
   const run = useCallback(
     async (customInputs: Record<string, Json>[]) => {
       if (code === null) return;
-      const r = await act('run', () => api.run(slug, code, customInputs));
+      const files = projectFiles(detail, code);
+      const r = await act('run', () => api.run(slug, code, customInputs, files));
       if (r) setResult(r);
     },
-    [act, code, slug],
+    [act, code, slug, detail],
   );
 
   const submit = useCallback(async () => {
     if (code === null) return;
-    const r = await act('submit', () => api.submit(slug, code));
+    const files = projectFiles(detail, code);
+    const r = await act('submit', () => api.submit(slug, code, files));
     if (!r) return;
     setResult(r);
     setAttemptsVersion((v) => v + 1);
     progress.reload();
-  }, [act, code, slug, progress]);
+  }, [act, code, slug, progress, detail]);
 
   const traceMine = useCallback(
     async (input: Record<string, Json>, label: string) => {
@@ -127,7 +130,7 @@ export function useSession(slug: string) {
     progress: { ...progress, data: state },
     code,
     setCode,
-    resetCode: () => detail && setCode(detail.starterCode),
+    resetCode: () => detail && setCode(starterCode(detail)),
     saveState,
     save,
     timer,
@@ -144,3 +147,7 @@ export function useSession(slug: string) {
 }
 
 export type Session = ReturnType<typeof useSession>;
+
+function projectFiles(problem: ProblemDetail | null, code: string): Record<string, string> | undefined {
+  return problem?.kind === 'project' ? readFiles(code, starterFiles(problem)) : undefined;
+}

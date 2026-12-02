@@ -14,9 +14,14 @@ public record ProblemContent(
         List<Hint> hints,
         String referenceCode,
         List<ApproachContent> approaches,
-        Path directory) {
+        Path directory,
+        ProjectContent project) {
 
     public Path referenceFile() {
         return directory.resolve("Solution.java");
+    }
+
+    public boolean isProject() {
+        return project != null;
     }
 }

@@ -1,4 +1,6 @@
 package dev.trace.judge.dto;
 
-public record SubmitRequest(String code) {
+import java.util.Map;
+
+public record SubmitRequest(String code, Map<String, String> files) {
 }

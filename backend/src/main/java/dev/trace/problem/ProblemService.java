@@ -2,6 +2,7 @@ package dev.trace.problem;
 
 import dev.trace.content.ContentRepository;
 import dev.trace.content.ProblemContent;
+import dev.trace.content.ProblemMeta;
 import dev.trace.content.RoadmapFile;
 import dev.trace.problem.dto.CategoryResponse;
 import dev.trace.problem.dto.ProblemDetailResponse;
@@ -31,7 +32,8 @@ public class ProblemService {
             List<ProblemSummaryResponse> problems = new ArrayList<>();
             for (RoadmapFile.Entry entry : category.problems()) {
                 number++;
-                problems.add(ProblemMapper.toSummary(number, entry, content.approachCount(entry.slug()), progress.get(entry.slug())));
+                ProblemMeta meta = content.meta(entry.slug()).orElse(null);
+                problems.add(ProblemMapper.toSummary(number, entry, meta, progress.get(entry.slug())));
             }
             categories.add(ProblemMapper.toCategory(category, problems));
         }
@@ -45,7 +47,8 @@ public class ProblemService {
                 .filter(e -> content.isAvailable(e.slug()))
                 .toList();
         int index = available.stream().map(RoadmapFile.Entry::slug).toList().indexOf(slug);
-        return ProblemMapper.toDetail(problem, starters.generate(problem.meta()),
+        String starter = problem.isProject() ? "" : starters.generate(problem.meta());
+        return ProblemMapper.toDetail(problem, starter,
                 ProblemMapper.toNeighbor(index > 0 ? available.get(index - 1) : null),
                 ProblemMapper.toNeighbor(index + 1 < available.size() ? available.get(index + 1) : null));
     }

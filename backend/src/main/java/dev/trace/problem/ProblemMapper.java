@@ -5,6 +5,7 @@ import dev.trace.content.Hint;
 import dev.trace.content.ProblemContent;
 import dev.trace.content.ProblemMeta;
 import dev.trace.content.RoadmapFile;
+import dev.trace.content.SourceFile;
 import dev.trace.content.TestsFile;
 import dev.trace.problem.dto.CategoryResponse;
 import dev.trace.problem.dto.ProblemDetailResponse;
@@ -23,13 +24,18 @@ public final class ProblemMapper {
     private ProblemMapper() {
     }
 
-    public static ProblemSummaryResponse toSummary(int number, RoadmapFile.Entry entry, int approaches, ProgressRecord progress) {
+    public static ProblemSummaryResponse toSummary(int number, RoadmapFile.Entry entry, ProblemMeta meta, ProgressRecord progress) {
         String status = progress == null ? ProgressRecord.NEW : progress.status();
         boolean clean = progress != null && progress.solvedClean();
         String updatedAt = progress == null ? null : progress.updatedAt();
         String solvedAt = progress == null ? null : progress.firstSolvedAt();
+        int approaches = meta == null ? 0 : meta.approachCount();
         return new ProblemSummaryResponse(number, entry.slug(), entry.title(), entry.difficulty(), approaches > 0, approaches,
-                status, clean, updatedAt, solvedAt);
+                status, clean, updatedAt, solvedAt, kind(meta));
+    }
+
+    private static String kind(ProblemMeta meta) {
+        return meta == null ? ProblemMeta.FUNCTION : Objects.requireNonNullElse(meta.kind(), ProblemMeta.FUNCTION);
     }
 
     public static CategoryResponse toCategory(RoadmapFile.Category category, List<ProblemSummaryResponse> problems) {
@@ -45,14 +51,28 @@ public final class ProblemMapper {
                 examples(p.tests()), meta.pattern(), complexity(meta.complexity()), signature(meta),
                 starterCode, p.hints().stream().map(ProblemMapper::hint).toList(),
                 solution(p), previous, next,
-                Objects.requireNonNullElse(meta.kind(), "function"));
+                kind(meta), files(p));
+    }
+
+    private static List<ProblemDetailResponse.SourceFileView> files(ProblemContent p) {
+        if (!p.isProject()) return List.of();
+        return java.util.stream.Stream.concat(
+                p.project().starter().stream().map(f -> view(f, true)),
+                p.project().tests().stream().map(f -> view(f, false))).toList();
+    }
+
+    private static ProblemDetailResponse.SourceFileView view(SourceFile file, boolean editable) {
+        return new ProblemDetailResponse.SourceFileView(file.name(), file.content(), editable);
     }
 
     private static ProblemDetailResponse.Solution solution(ProblemContent p) {
         ProblemMeta.Best best = p.meta().best();
         List<ProblemDetailResponse.Approach> approaches = p.approaches().stream().map(ProblemMapper::approach).toList();
+        List<ProblemDetailResponse.SourceFileView> files = p.isProject()
+                ? p.project().solution().stream().map(f -> view(f, false)).toList()
+                : List.of();
         return new ProblemDetailResponse.Solution(p.solution(), p.referenceCode(),
-                best == null ? null : best.title(), best == null ? null : best.why(), approaches);
+                best == null ? null : best.title(), best == null ? null : best.why(), approaches, files);
     }
 
     private static ProblemDetailResponse.Approach approach(ApproachContent a) {
@@ -78,6 +98,7 @@ public final class ProblemMapper {
     private static ProblemDetailResponse.Signature signature(ProblemMeta meta) {
         if (meta.isDesign()) return DESIGN_SIGNATURE;
         ProblemMeta.Signature s = meta.signature();
+        if (s == null) return null;
         List<ProblemDetailResponse.Param> params = java.util.stream.Stream
                 .concat(s.params().stream(), Objects.requireNonNullElse(meta.extraInputs(), List.<ProblemMeta.Param>of()).stream())
                 .map(p -> new ProblemDetailResponse.Param(p.name(), p.type()))

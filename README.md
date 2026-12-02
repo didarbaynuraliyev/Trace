@@ -20,6 +20,10 @@ Run *your* solution under the Java debugger and replay it line by line: arrays w
 
 **Submit** runs the examples, the hidden tests and generated stress tests, so an O(n²) answer to an O(n) problem fails with Time Limit Exceeded. Solving without opening hints or the solution counts as a clean solve.
 
+### Pair programming and bug squash
+
+Four multi-file exercises judged by JUnit 5 tests: build a load balancer, a circuit breaker or a money-transfer core stage by stage, or find the bugs in a pricing library whose tests are red. Files open in tabs, the tests are readable, and each failure links to the line it happened on.
+
 ### Hints that show, not tell
 
 Hints open one at a time, from a gentle nudge to the full approach. The visual hint animates the key idea on an example.
@@ -106,7 +110,7 @@ The backend signs in with the authorization code flow and PKCE as the confidenti
 
 ## Content
 
-All 151 problems have full content: statement, examples, hidden tests, a reference solution, three graduated hints, a write-up and an animation. Each problem is a folder in `content/problems/<slug>/`.
+All 151 algorithm problems have full content: statement, examples, hidden tests, a reference solution, three graduated hints, a write-up and an animation. The four project exercises have starter files, read-only and hidden JUnit tests, a reference version of every file, hints and a write-up. Each problem is a folder in `content/problems/<slug>/`.
 
 Many problems also have stress tests built so the usual slower approach (O(n²) instead of O(n), plain recursion instead of DP) runs out of time. To make that possible, some limits are larger than in the usual interview versions; every statement lists its own constraints. Design problems (Min Stack, LRU Cache, Trie, …) are judged as a sequence of calls, and problems with several valid answers (Course Schedule II, Alien Dictionary) use a custom checker. See [content/CONTENT_GUIDE.md](content/CONTENT_GUIDE.md) for the format, the visualization API, and the checks every problem must pass. Statements, examples, hints and solutions are written for this project.
 
@@ -114,7 +118,7 @@ Many problems also have stress tests built so the usual slower approach (O(n²) 
 
 ```
 content/     roadmap.json, CONTENT_GUIDE.md, problems/<slug>/
-runner/      judge + JDI tracer (Java 21, no dependencies besides SLF4J), Dockerfile
+runner/      judge + JDI tracer (Java 21; SLF4J, plus the JUnit 5 launcher for project exercises), Dockerfile
 backend/     Spring Boot API
 frontend/    React app, visualization engine (src/viz), content tests
 trace.sh     build and run helper

@@ -22,6 +22,7 @@ interface ApproachMeta {
   verdict?: string;
 }
 interface Meta {
+  kind?: string;
   compare?: string;
   approaches?: ApproachMeta[];
   best?: { title?: string; why?: string };
@@ -42,6 +43,11 @@ const texts = import.meta.glob<string>(
   { eager: true, query: '?raw', import: 'default' },
 );
 
+const projectSources = import.meta.glob<string>(
+  ['../../../content/problems/*/starter/*.java', '../../../content/problems/*/tests/*.java', '../../../content/problems/*/solution/*.java', '../../../content/problems/*/hidden/*.java'],
+  { eager: true, query: '?raw', import: 'default' },
+);
+
 const approachTraces = import.meta.glob<{ default: TraceFn<unknown> }>('../../../content/problems/*/approaches/*/trace.ts', {
   eager: true,
 });
@@ -55,6 +61,10 @@ const only = process.env.SLUG;
 
 for (const slug of slugs.filter((s) => !only || s === only)) {
   const dir = `${root}${slug}/`;
+  if (metas[dir + 'meta.json']?.kind === 'project') {
+    describeProject(slug, dir);
+    continue;
+  }
   describe(slug, () => {
     it('has every content file', () => {
       for (const file of ['trace.ts', 'tests.json', 'hints.json', 'Solution.java', 'problem.md', 'solution.md']) {
@@ -116,6 +126,36 @@ describe('approach folders', () => {
     }
   });
 });
+
+function describeProject(slug: string, dir: string) {
+  const names = (folder: string) =>
+    Object.keys(projectSources)
+      .filter((path) => path.startsWith(`${dir}${folder}/`))
+      .map((path) => path.slice(`${dir}${folder}/`.length))
+      .sort();
+
+  describe(slug, () => {
+    it('has every project file', () => {
+      for (const file of ['hints.json', 'problem.md', 'solution.md']) {
+        const present = file === 'hints.json' ? dir + file in hints : dir + file in texts;
+        expect(present, `${slug}/${file} is missing`).toBe(true);
+      }
+      expect(names('starter').length, `${slug}/starter is empty`).toBeGreaterThan(0);
+      expect(names('tests').some((n) => n.endsWith('Test.java')), `${slug}/tests has no test class`).toBe(true);
+      expect(names('solution'), `${slug}/solution must hold the starter files`).toEqual(names('starter'));
+    });
+
+    it('keeps file names unique across starter, tests and hidden', () => {
+      const all = [...names('starter'), ...names('tests'), ...names('hidden')];
+      expect(new Set(all).size).toBe(all.length);
+    });
+
+    it('has no trace or tests.json, which only function problems use', () => {
+      expect(dir + 'trace.ts' in traces).toBe(false);
+      expect(dir + 'tests.json' in tests).toBe(false);
+    });
+  });
+}
 
 function describeApproaches(slug: string, dir: string, meta: Meta, file: TestsFile) {
   const approaches = meta.approaches ?? [];

@@ -3,12 +3,14 @@ package dev.trace.judge;
 import dev.trace.common.RunnerFailureException;
 import dev.trace.config.TraceProperties;
 import dev.trace.content.ProblemContent;
+import dev.trace.content.ProjectContent;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -39,6 +41,30 @@ public class JobWorkspace {
             return job;
         } catch (IOException e) {
             throw new RunnerFailureException("Cannot prepare the job directory", e);
+        }
+    }
+
+    public Path createProject(ProblemContent problem, Map<String, String> files, Map<String, Object> spec, boolean hidden) {
+        try {
+            Path job = Files.createDirectories(properties.jobsDir().resolve(UUID.randomUUID().toString()));
+            Path user = Files.createDirectories(job.resolve("user"));
+            for (Map.Entry<String, String> file : files.entrySet()) Files.writeString(user.resolve(file.getKey()), file.getValue());
+            copySources(problem.directory().resolve(ProjectContent.TESTS), job.resolve("tests"));
+            if (hidden) copySources(problem.directory().resolve(ProjectContent.HIDDEN), job.resolve("hidden"));
+            Files.writeString(job.resolve("job.json"), mapper.writeValueAsString(spec));
+            return job;
+        } catch (IOException e) {
+            throw new RunnerFailureException("Cannot prepare the job directory", e);
+        }
+    }
+
+    private static void copySources(Path from, Path to) throws IOException {
+        Files.createDirectories(to);
+        if (!Files.isDirectory(from)) return;
+        try (Stream<Path> files = Files.list(from)) {
+            for (Path file : files.filter(f -> f.getFileName().toString().endsWith(".java")).toList()) {
+                Files.copy(file, to.resolve(file.getFileName().toString()));
+            }
         }
     }
 

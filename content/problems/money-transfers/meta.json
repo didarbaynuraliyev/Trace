@@ -1,0 +1,14 @@
+{
+  "kind": "project",
+  "timeLimitMs": 5000,
+  "files": [
+    "Bank.java",
+    "InsufficientFundsException.java",
+    "UnknownAccountException.java",
+    "Stage1AccountsTest.java",
+    "Stage2ContentionTest.java",
+    "Stage3DeadlockTest.java",
+    "Stage4TotalTest.java",
+    "Workers.java"
+  ]
+}

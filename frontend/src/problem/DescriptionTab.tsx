@@ -21,7 +21,7 @@ export function DescriptionTab({ problem, progress }: { problem: ProblemDetail; 
 
       <Markdown>{problem.statement}</Markdown>
 
-      <section aria-label="Examples" className="flex flex-col gap-3">
+      {problem.examples.length > 0 && <section aria-label="Examples" className="flex flex-col gap-3">
         {problem.examples.map((example, index) => (
           <div key={index} className="rounded-xl border border-line bg-panel p-3.5">
             <h3 className="mb-2 text-xs font-semibold">Example {index + 1}</h3>
@@ -39,7 +39,7 @@ export function DescriptionTab({ problem, progress }: { problem: ProblemDetail; 
             {example.explanation && <p className="mt-1.5 text-xs text-fg-2">{example.explanation}</p>}
           </div>
         ))}
-      </section>
+      </section>}
     </article>
   );
 }

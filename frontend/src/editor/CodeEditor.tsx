@@ -25,6 +25,9 @@ export function CodeEditor({
   onRun,
   onSubmit,
   revealLine,
+  path,
+  readOnly = false,
+  label = 'Java code editor',
 }: {
   value: string;
   onChange: (code: string) => void;
@@ -32,6 +35,9 @@ export function CodeEditor({
   onRun: () => void;
   onSubmit: () => void;
   revealLine: { line: number; nonce: number } | null;
+  path?: string;
+  readOnly?: boolean;
+  label?: string;
 }) {
   const [themeName] = useState(applyEditorTheme);
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
@@ -49,7 +55,7 @@ export function CodeEditor({
       startColumn: m.column ?? 1,
       endColumn: m.column ? m.column + 1 : model.getLineMaxColumn(Math.min(m.line, model.getLineCount())),
     })));
-  }, [markers]);
+  }, [markers, path]);
 
   useEffect(() => {
     if (!revealLine || !editorRef.current) return;
@@ -69,7 +75,10 @@ export function CodeEditor({
       language="java"
       theme={themeName}
       value={value}
-      onChange={(v) => onChange(v ?? '')}
+      path={path}
+      onChange={(v) => {
+        if (!readOnly) onChange(v ?? '');
+      }}
       onMount={onMount}
       loading={<Spinner label="Loading editor" />}
       options={{
@@ -93,7 +102,9 @@ export function CodeEditor({
         cursorSmoothCaretAnimation: 'on',
         bracketPairColorization: { enabled: true },
         guides: { bracketPairs: false, indentation: true },
-        ariaLabel: 'Java code editor',
+        ariaLabel: label,
+        readOnly,
+        domReadOnly: readOnly,
       }}
     />
   );

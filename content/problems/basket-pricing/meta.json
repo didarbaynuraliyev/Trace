@@ -1,0 +1,17 @@
+{
+  "kind": "project",
+  "timeLimitMs": 5000,
+  "files": [
+    "Checkout.java",
+    "Basket.java",
+    "MultiBuy.java",
+    "Money.java",
+    "PriceList.java",
+    "Sku.java",
+    "UnknownSkuException.java",
+    "CheckoutTest.java",
+    "BasketTest.java",
+    "MultiBuyTest.java",
+    "MoneyTest.java"
+  ]
+}

@@ -43,7 +43,9 @@ final class Judge {
     }
 
     static Outcome run(Path job) throws Exception {
-        Judge judge = new Judge(job, Jobs.readSpec(job));
+        Map<String, Object> spec = Jobs.readSpec(job);
+        if (ProjectJudge.KIND.equals(spec.get("kind"))) return ProjectJudge.run(job, spec);
+        Judge judge = new Judge(job, spec);
         Map<String, Object> result = judge.judge();
         return new Outcome(result, judge.halt);
     }

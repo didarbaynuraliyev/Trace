@@ -22,6 +22,14 @@ public class JobSpecFactory {
         return spec;
     }
 
+    public Map<String, Object> project(ProblemContent problem, String mode) {
+        Map<String, Object> spec = new LinkedHashMap<>();
+        spec.put("kind", ProblemMeta.PROJECT);
+        spec.put("mode", mode);
+        spec.put("timeLimitMs", Objects.requireNonNullElse(problem.meta().timeLimitMs(), DEFAULT_TIME_LIMIT_MS));
+        return spec;
+    }
+
     public Map<String, Object> trace(ProblemContent problem, JsonNode input, int maxSteps) {
         Map<String, Object> spec = base(problem.meta());
         spec.put("input", input);

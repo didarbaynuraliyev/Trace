@@ -248,6 +248,17 @@
         { "slug": "reverse-integer", "title": "Reverse Integer", "difficulty": "medium" },
         { "slug": "sum-of-two-integers", "title": "Sum of Two Integers", "difficulty": "medium" }
       ]
+    },
+    {
+      "id": "pair-programming",
+      "title": "Pair programming and bug squash",
+      "summary": "Build a small service stage by stage against tests, or find and fix the bugs in a library whose tests are red.",
+      "problems": [
+        { "slug": "load-balancer", "title": "Load Balancer", "difficulty": "medium" },
+        { "slug": "circuit-breaker", "title": "Circuit Breaker", "difficulty": "medium" },
+        { "slug": "money-transfers", "title": "Money Transfers", "difficulty": "hard" },
+        { "slug": "basket-pricing", "title": "Basket Pricing Bugs", "difficulty": "medium" }
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Json, ProblemDetail } from '../api/types';
 import { Button, Choice, CHOICE_GROUP, ErrorBox, Spinner } from '../components/ui';
 import { formatJson } from '../lib/format';
-import { parseDraft, type DraftInput } from './InputFields';
+import { parseDraft, type DraftInput, NO_PARAMS } from './InputFields';
 import type { Busy, TraceRun } from './useSession';
 
 export function MyTraceView({
@@ -25,7 +25,7 @@ export function MyTraceView({
   const [choice, setChoice] = useState(0);
   const options = [
     ...problem.examples.map((e, i) => ({ label: `Example ${i + 1}`, parsed: { value: e.input, error: null as string | null } })),
-    ...cases.map((c, i) => ({ label: `Custom ${i + 1}`, parsed: parseDraft(c, problem.signature.params) })),
+    ...cases.map((c, i) => ({ label: `Custom ${i + 1}`, parsed: parseDraft(c, (problem.signature?.params ?? NO_PARAMS)) })),
   ];
   const selected = options[Math.min(choice, options.length - 1)];
 

@@ -23,9 +23,12 @@ public record ProblemMeta(
         String distinctFrom,
         List<Param> extraInputs,
         List<Approach> approaches,
-        Best best) {
+        Best best,
+        List<String> files) {
 
     public static final String DESIGN = "design";
+    public static final String PROJECT = "project";
+    public static final String FUNCTION = "function";
 
     public record Complexity(String time, String space) {
     }
@@ -54,5 +57,13 @@ public record ProblemMeta(
 
     public boolean isDesign() {
         return DESIGN.equals(kind);
+    }
+
+    public boolean isProject() {
+        return PROJECT.equals(kind);
+    }
+
+    public int approachCount() {
+        return approaches == null ? 1 : approaches.size() + 1;
     }
 }

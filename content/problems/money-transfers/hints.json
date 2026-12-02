@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Stage 1: check everything before you change anything",
+    "body": "Look up both accounts, check the amount, the balance and the overflow, and only then change the two balances. If the receiver is unknown and you have already taken the money from the sender, the money is gone. `Math.addExact` throws on overflow before anything is written."
+  },
+  {
+    "title": "Stages 2 and 3: lock both accounts, always in the same order",
+    "body": "A transfer reads and writes two balances, so it needs both accounts locked. Locking `from` and then `to` deadlocks as soon as one thread moves money a→b while another moves b→a: each holds one lock and waits for the other. Pick a global order, such as the account id, and always take the smaller lock first."
+  },
+  {
+    "title": "Stage 4: transfers share, the total excludes",
+    "body": "Per-account locks can't give you a snapshot: by the time you reach the last account, the first one has changed. A `ReentrantReadWriteLock` fits: every transfer takes the read lock (so transfers still run in parallel), and `total()` takes the write lock, which waits for transfers in progress and holds new ones back while it adds up."
+  }
+]

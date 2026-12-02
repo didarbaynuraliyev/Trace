@@ -20,6 +20,7 @@ final class Verify {
 
     static int run(Path problem, boolean fill) throws Exception {
         Map<String, Object> meta = Json.parseObject(Files.readString(problem.resolve("meta.json")));
+        if (ProjectJudge.KIND.equals(meta.get("kind"))) return ProjectVerify.run(problem, meta);
         Map<String, Object> testsJson = Json.parseObject(Files.readString(problem.resolve("tests.json")));
         Path job = stage(problem, JobSpecs.of(meta, JobSpecs.labelled(testsJson), "verify", true));
         Map<String, Object> result = Judge.run(job).result();

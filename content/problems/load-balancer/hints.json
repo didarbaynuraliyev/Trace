@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Stages 1 and 2: one index is enough",
+    "body": "Copy the list, keep the index of the next backend, and move it forward modulo the size. For health, keep a set or an array of flags; `next()` walks forward past backends that are down, and gives up after one full lap. A health change that really changes something sets the index back to 0."
+  },
+  {
+    "title": "Stage 3: give every backend a running score",
+    "body": "Keep a `current` number per backend, starting at 0. On every `next()`, add each healthy backend's weight to its `current`, pick the backend with the highest `current` (the earliest in the list on a tie), then subtract the total weight of the healthy backends from the winner. Try it by hand for `a=5, b=1, c=1`: you get `a, a, b, a, c, a, a` and all scores are back at 0. Resetting the scores to 0 is how a health change starts the rotation over."
+  },
+  {
+    "title": "Stage 4: what does the read-modify-write touch?",
+    "body": "`next()` reads and writes every score, so two threads inside it at once lose updates. Atomic counters per backend don't help, because the choice depends on all of them together. Make `next()`, `markDown` and `markUp` share one lock: the work inside is one short loop over a handful of backends, so the lock is held only briefly."
+  }
+]

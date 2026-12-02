@@ -10,5 +10,6 @@ public record ProblemSummaryResponse(
         String status,
         boolean solvedClean,
         String updatedAt,
-        String solvedAt) {
+        String solvedAt,
+        String kind) {
 }

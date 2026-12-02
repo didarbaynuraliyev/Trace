@@ -1,6 +1,6 @@
 # Writing a problem
 
-Every problem lives in `content/problems/<slug>/`, where `<slug>` matches `content/roadmap.json`. A problem shows up in the app as soon as `meta.json` and `Solution.java` exist, so add all files before you consider it done.
+Every problem lives in `content/problems/<slug>/`, where `<slug>` matches `content/roadmap.json`. A problem shows up in the app as soon as `meta.json` and `Solution.java` exist (or `meta.json` and `starter/` for a project exercise), so add all files before you consider it done.
 
 `content/problems/two-sum/` is the reference example. Copy its shape.
 
@@ -238,6 +238,32 @@ Marks have fixed meanings so every problem reads the same way:
 | `done` | Already processed and no longer relevant. |
 | `bad` | A violation: a duplicate, an invalid window, a failed check. |
 | `muted` | Outside the current search space. |
+
+## Project exercises (pair programming and bug squash)
+
+A project exercise is a small multi-file Java codebase judged by JUnit 5 tests instead of input/output pairs. The user edits several files in tabs, reads the tests, and Run and Submit report each test by name, grouped by test class. `content/problems/load-balancer/` (staged build) and `content/problems/basket-pricing/` (bug squash) are the examples.
+
+```
+content/problems/<slug>/
+├── meta.json        { "kind": "project", "timeLimitMs": 5000, "files": [tab order] }
+├── problem.md       the task and, for staged exercises, one section per stage
+├── starter/         the files the user edits: stubs that throw, or buggy code
+├── solution/        the same file names, finished or fixed: shown in "Solution"
+├── tests/           read-only tests shown in the editor; Run runs them
+├── hidden/          more tests that only Submit runs
+├── hints.json       three hints, no visual
+└── solution.md      how the reference works, and what to say in the round
+```
+
+- Files use the default package. File names must be unique across `starter/`, `tests/` and `hidden/`.
+- Every `*Test.java` in `tests/` and `hidden/` is a test class. Other files there are helpers, such as a manual clock, and are shown read-only.
+- Give each test class and test a `@DisplayName`. Classes are run in display-name order, so a staged exercise names them `Stage 1: …`, `Stage 2: …`. Tests run in the order they are written.
+- `timeLimitMs` applies to each test. The whole run also stops after 20 seconds.
+- A failure points at a line: in the user's file if the stack passes through it, otherwise at the assertion in a visible test. Hidden tests never point into their own source.
+- Hidden tests must only check rules that `problem.md` states.
+- No `tests.json`, `Solution.java` or `trace.ts`.
+
+`verify` checks that the reference passes every test, visible and hidden, that the starter compiles and fails at least one test, and that `starter/` and `solution/` hold the same files. For a concurrency stage, also judge a deliberately unsafe version (the reference without its locks) a few times with `runner.jar judge` and make sure the stage catches it every time.
 
 ## Checking your work
 

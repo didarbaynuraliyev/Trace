@@ -13,9 +13,10 @@ repositories {
 dependencies {
     implementation("org.slf4j:slf4j-api:2.0.17")
     runtimeOnly("org.slf4j:slf4j-simple:2.0.17")
-    testImplementation(platform("org.junit:junit-bom:5.13.4"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation(platform("org.junit:junit-bom:5.13.4"))
+    implementation("org.junit.jupiter:junit-jupiter")
+    implementation("org.junit.jupiter:junit-jupiter-engine")
+    implementation("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.test {

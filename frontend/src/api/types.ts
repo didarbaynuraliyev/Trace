@@ -1,6 +1,7 @@
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type ProgressStatus = 'new' | 'attempted' | 'solved';
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
+export type ProblemKind = 'function' | 'roundtrip' | 'design' | 'project';
 
 export interface ProblemSummary {
   number: number;
@@ -13,6 +14,7 @@ export interface ProblemSummary {
   solvedClean: boolean;
   updatedAt: string | null;
   solvedAt: string | null;
+  kind: ProblemKind;
 }
 
 export interface Category {
@@ -81,7 +83,7 @@ export interface ProblemDetail {
   examples: Example[];
   pattern: string | null;
   complexity: { time: string; space: string } | null;
-  signature: { method: string; params: Param[]; returns: string };
+  signature: { method: string; params: Param[]; returns: string } | null;
   starterCode: string;
   hints: HintView[];
   solution: {
@@ -90,10 +92,18 @@ export interface ProblemDetail {
     bestTitle: string | null;
     bestWhy: string | null;
     approaches: Approach[];
+    files: SourceFile[];
   };
   previous: Neighbor | null;
   next: Neighbor | null;
-  kind: 'function' | 'roundtrip' | 'design';
+  kind: ProblemKind;
+  files: SourceFile[];
+}
+
+export interface SourceFile {
+  name: string;
+  content: string;
+  editable: boolean;
 }
 
 export interface Progress {
@@ -139,7 +149,7 @@ export type JudgeStatus =
 export interface TestResult {
   label: string;
   hidden: boolean;
-  status: 'passed' | JudgeStatus;
+  status: 'passed' | 'skipped' | JudgeStatus;
   input: Record<string, Json>;
   expected: Json;
   actual: Json;
@@ -147,6 +157,8 @@ export interface TestResult {
   stdout: string | null;
   error: string | null;
   errorLine: number | null;
+  errorFile?: string | null;
+  group?: string | null;
 }
 
 export interface CompileError {

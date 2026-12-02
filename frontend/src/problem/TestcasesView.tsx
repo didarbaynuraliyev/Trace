@@ -1,6 +1,6 @@
 import type { ProblemDetail } from '../api/types';
 import { Button, IconButton } from '../components/ui';
-import { draftFrom, InputFields, InputView, type DraftInput } from './InputFields';
+import { draftFrom, InputFields, InputView, type DraftInput, NO_PARAMS } from './InputFields';
 
 export const MAX_CUSTOM_CASES = 5;
 
@@ -34,7 +34,7 @@ export function TestcasesView({
             <IconButton icon="trash" label={`Remove custom case ${i + 1}`} onClick={() => onChange(cases.filter((_, j) => j !== i))} />
           </header>
           <InputFields
-            params={problem.signature.params}
+            params={(problem.signature?.params ?? NO_PARAMS)}
             draft={draft}
             onChange={(next) => onChange(cases.map((c, j) => (j === i ? next : c)))}
             idPrefix={`case-${i}`}

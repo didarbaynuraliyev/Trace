@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import type { Approach, Json, ProblemDetail } from '../api/types';
 import { Icon } from '../components/Icon';
+import { CodeView } from '../components/CodeView';
 import { Markdown } from '../components/Markdown';
 import { Button, Choice, CHOICE_GROUP } from '../components/ui';
-import { draftFrom, InputFields, parseDraft, type DraftInput } from './InputFields';
+import { draftFrom, InputFields, parseDraft, type DraftInput, NO_PARAMS } from './InputFields';
 import { ReferencePlayer } from './ReferencePlayer';
 
 const BEST = 'best';
@@ -32,9 +33,11 @@ export function SolutionTab({
       <div className="rounded-xl border border-dashed border-line-strong p-6 text-center">
         <h3 className="font-semibold">Full solution</h3>
         <p className="mx-auto mt-2 max-w-sm text-xs text-fg-2">
-          {problem.solution.approaches.length > 0
-            ? `${problem.solution.approaches.length + 1} approaches ranked from simplest to best, each with an animated walkthrough, its Java code and the reasoning.`
-            : 'An animated walkthrough of the optimal approach, the Java code, and the reasoning behind it.'}{' '}
+          {problem.kind === 'project'
+            ? 'A reference version of every file you edit, and the reasoning behind each change.'
+            : problem.solution.approaches.length > 0
+              ? `${problem.solution.approaches.length + 1} approaches ranked from simplest to best, each with an animated walkthrough, its Java code and the reasoning.`
+              : 'An animated walkthrough of the optimal approach, the Java code, and the reasoning behind it.'}{' '}
           Once you open it, a later Accepted no longer counts as a clean solve.
         </p>
         <Button variant="primary" className="mt-4" icon="eye" onClick={onView}>
@@ -43,7 +46,33 @@ export function SolutionTab({
       </div>
     );
   }
+  if (problem.kind === 'project') return <ProjectSolution problem={problem} />;
   return problem.solution.approaches.length > 0 ? <Approaches problem={problem} /> : <SingleSolution problem={problem} />;
+}
+
+function ProjectSolution({ problem }: { problem: ProblemDetail }) {
+  const files = problem.solution.files;
+  const [selected, setSelected] = useState(files[0]?.name ?? '');
+  const file = files.find((f) => f.name === selected) ?? files[0];
+  return (
+    <div className="flex flex-col gap-5">
+      <Markdown>{problem.solution.explanation}</Markdown>
+      {file && (
+        <section aria-label="Reference files" className="flex flex-col gap-2">
+          <div role="group" aria-label="Reference file" className={CHOICE_GROUP}>
+            {files.map((f) => (
+              <Choice key={f.name} active={f.name === file.name} onClick={() => setSelected(f.name)}>
+                {f.name}
+              </Choice>
+            ))}
+          </div>
+          <div className="h-[28rem]">
+            <CodeView code={file.content} label={`Reference ${file.name}`} />
+          </div>
+        </section>
+      )}
+    </div>
+  );
 }
 
 function SingleSolution({ problem }: { problem: ProblemDetail }) {
@@ -209,7 +238,7 @@ function ComplexityChips({ time, space }: { time: string; space: string }) {
 function Walkthrough({ problem, approach, code, title }: { problem: ProblemDetail; approach?: string; code: string; title: string }) {
   const [choice, setChoice] = useState<number | 'custom'>(0);
   const [draft, setDraft] = useState<DraftInput>(() => draftFrom(problem.examples[0]?.input ?? {}));
-  const custom = useMemo(() => parseDraft(draft, problem.signature.params), [draft, problem.signature.params]);
+  const custom = useMemo(() => parseDraft(draft, (problem.signature?.params ?? NO_PARAMS)), [draft, (problem.signature?.params ?? NO_PARAMS)]);
   const input: Record<string, Json> | null = choice === 'custom' ? custom.value : (problem.examples[choice]?.input ?? null);
 
   return (
@@ -226,7 +255,7 @@ function Walkthrough({ problem, approach, code, title }: { problem: ProblemDetai
       </div>
       {choice === 'custom' && (
         <div className="rounded-xl border border-line bg-panel p-3">
-          <InputFields params={problem.signature.params} draft={draft} onChange={setDraft} idPrefix="solution-input" />
+          <InputFields params={(problem.signature?.params ?? NO_PARAMS)} draft={draft} onChange={setDraft} idPrefix="solution-input" />
           {custom.error && <p className="mt-2 text-xs text-bad">{custom.error}</p>}
         </div>
       )}

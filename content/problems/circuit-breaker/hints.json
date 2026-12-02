@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Store when it opened, not a state field",
+    "body": "Keep a failure count and the `Instant` until which the breaker is open (`null` while closed). Then `state()` is a calculation: no deadline means closed, a deadline in the future means open, a deadline that has passed means half-open. Nothing has to wake up and flip the state when time passes."
+  },
+  {
+    "title": "Mark the trial before you run it",
+    "body": "Split `call` into three steps: decide whether this call may run (and whether it is the trial), run the action without holding any lock, then record the outcome. A `trialRunning` flag set in the first step is what turns away the other callers until the trial reports back."
+  },
+  {
+    "title": "Lock the bookkeeping, not the action",
+    "body": "The count, the deadline and the trial flag change together, so guard all three with one lock: `synchronized` methods for admit, success and failure are enough. Never hold that lock while the action runs, or one slow call blocks every caller, including those that should be rejected at once."
+  }
+]

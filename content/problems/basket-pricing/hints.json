@@ -1,0 +1,14 @@
+[
+  {
+    "title": "One bug breaks half the suite",
+    "body": "Several Checkout and Basket tests fail together, and `prices a basket` even throws `UnknownSkuException` for a product that is plainly in the price list. The tests build a new `Sku(\"APPLE\")` each time. What does a `HashMap` need from a key class, besides `equals`, to find an equal key?"
+  },
+  {
+    "title": "Watch the integer arithmetic",
+    "body": "`percent / 100` is integer division. Dividing last instead of first fixes the zero, but `1999 * 10 / 100` still truncates 199.9 to 199. To round half up with whole numbers, add half the divisor before dividing. The same pattern applies to basis points out of 10,000."
+  },
+  {
+    "title": "Read what the tests can't see",
+    "body": "Two bugs pass every visible test. Compare each method with the rules: what can a caller do with the map `items()` returns? And look closely at the accumulator in `subtotal`: `sum += price * paid` compiles even when `sum` is an `int` and the right side is a `long`, because compound assignment casts silently."
+  }
+]

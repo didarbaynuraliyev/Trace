@@ -49,9 +49,10 @@ export const api = {
   updateProgress: (slug: string, update: ProgressUpdate) =>
     request<Progress>(`${slugPath(slug)}/progress`, { method: 'PUT', body: JSON.stringify(update) }),
   attempts: (slug: string) => request<Attempt[]>(`${slugPath(slug)}/attempts`),
-  run: (slug: string, code: string, customInputs: Record<string, Json>[]) =>
-    post<JudgeResult>(`${slugPath(slug)}/run`, { code, customInputs }),
-  submit: (slug: string, code: string) => post<JudgeResult>(`${slugPath(slug)}/submit`, { code }),
+  run: (slug: string, code: string, customInputs: Record<string, Json>[], files?: Record<string, string>) =>
+    post<JudgeResult>(`${slugPath(slug)}/run`, files ? { files } : { code, customInputs }),
+  submit: (slug: string, code: string, files?: Record<string, string>) =>
+    post<JudgeResult>(`${slugPath(slug)}/submit`, files ? { files } : { code }),
   trace: (slug: string, code: string, input: Record<string, Json>) =>
     post<TraceResult>(`${slugPath(slug)}/trace`, { code, input }),
 };

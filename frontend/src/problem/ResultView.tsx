@@ -72,7 +72,7 @@ export function ResultView({
   );
 }
 
-function AcceptedBanner({ progress }: { progress: Progress | null }) {
+export function AcceptedBanner({ progress }: { progress: Progress | null }) {
   return (
     <div className="flex items-center gap-3 rounded-md border border-found/50 bg-panel px-4 py-3">
       <Icon name="check" size={20} className="text-found" />

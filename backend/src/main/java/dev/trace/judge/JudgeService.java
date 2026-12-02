@@ -27,6 +27,7 @@ public class JudgeService {
     private static final int MAX_CODE_LENGTH = 100_000;
     private static final int MAX_CUSTOM_INPUTS = 5;
     private static final int MAX_TRACE_STEPS = 1500;
+    private static final String SUBMIT = "submit";
 
     private final ContentRepository content;
     private final JobSpecFactory specs;
@@ -34,10 +35,12 @@ public class JudgeService {
     private final JobExecutor executor;
     private final ProgressService progress;
     private final TraceProperties properties;
+    private final ProjectFileSet projectFiles;
 
     public JudgeResult run(String slug, RunRequest request) {
-        String code = validCode(request.code());
         ProblemContent problem = content.load(slug);
+        if (problem.isProject()) return project(problem, request.files(), "run");
+        String code = validCode(request.code());
         List<Map<String, Object>> tests = new ArrayList<>(specs.examples(problem));
         tests.addAll(specs.custom(customInputs(request.customInputs())));
         JudgeResult result = judge(problem, code, specs.judge(problem, "run", tests));
@@ -46,8 +49,9 @@ public class JudgeService {
     }
 
     public JudgeResult submit(String slug, SubmitRequest request) {
-        String code = validCode(request.code());
         ProblemContent problem = content.load(slug);
+        if (problem.isProject()) return project(problem, request.files(), "submit");
+        String code = validCode(request.code());
         List<Map<String, Object>> tests = new ArrayList<>(specs.examples(problem));
         tests.addAll(specs.hidden(problem));
         JudgeResult result = judge(problem, code, specs.judge(problem, "submit", tests));
@@ -56,9 +60,10 @@ public class JudgeService {
     }
 
     public TraceResult trace(String slug, TraceRequest request) {
+        ProblemContent problem = content.load(slug);
+        if (problem.isProject()) throw new BadRequestException("Step-through tracing is not available for projects");
         String code = validCode(request.code());
         if (request.input() == null || !request.input().isObject()) throw new BadRequestException("Choose an input to trace");
-        ProblemContent problem = content.load(slug);
         Map<String, Object> spec = specs.trace(problem, request.input(), MAX_TRACE_STEPS);
         return execute(problem, code, spec, "trace", properties.runner().traceTimeout(), TraceResult.class);
     }
@@ -71,9 +76,24 @@ public class JudgeService {
         return execute(problem, code, spec, "judge", properties.runner().judgeTimeout(), JudgeResult.class);
     }
 
+    private JudgeResult project(ProblemContent problem, Map<String, String> files, String mode) {
+        Map<String, String> valid = projectFiles.validated(problem, files);
+        boolean submit = SUBMIT.equals(mode);
+        Path job = workspace.createProject(problem, valid, specs.project(problem, mode), submit);
+        JudgeResult result = execute(job, "judge", properties.runner().judgeTimeout(), JudgeResult.class);
+        String slug = problem.entry().slug();
+        String code = projectFiles.asCode(valid);
+        if (!submit) progress.recordRun(slug, code);
+        else if (result.tests() != null) progress.recordSubmission(slug, code, JudgeMapper.toOutcome(result));
+        return result;
+    }
+
     private <T> T execute(ProblemContent problem, String code, Map<String, Object> spec, String command,
                           Duration timeout, Class<T> type) {
-        Path job = workspace.create(problem, code, spec);
+        return execute(workspace.create(problem, code, spec), command, timeout, type);
+    }
+
+    private <T> T execute(Path job, String command, Duration timeout, Class<T> type) {
         try {
             executor.execute(command, job, timeout);
             return workspace.result(job, type);

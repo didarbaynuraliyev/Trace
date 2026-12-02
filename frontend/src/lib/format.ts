@@ -38,6 +38,13 @@ export const STATUS_LABEL: Record<string, string> = {
   signature_error: 'Signature Mismatch',
   invalid_input: 'Invalid Input',
   internal_error: 'Runner Error',
+  skipped: 'Skipped',
+};
+
+export const PROJECT_STATUS_LABEL: Record<string, string> = {
+  ...STATUS_LABEL,
+  wrong_answer: 'Tests Failed',
+  runtime_error: 'Exception Thrown',
 };
 
 export function isGood(status: string): boolean {

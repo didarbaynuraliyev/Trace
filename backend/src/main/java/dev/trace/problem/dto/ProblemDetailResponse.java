@@ -20,7 +20,8 @@ public record ProblemDetailResponse(
         Solution solution,
         Neighbor previous,
         Neighbor next,
-        String kind) {
+        String kind,
+        List<SourceFileView> files) {
 
     public record Example(JsonNode input, JsonNode expected, String explanation) {
     }
@@ -40,7 +41,11 @@ public record ProblemDetailResponse(
     public record VisualHint(int example, String until, String caption) {
     }
 
-    public record Solution(String explanation, String code, String bestTitle, String bestWhy, List<Approach> approaches) {
+    public record Solution(String explanation, String code, String bestTitle, String bestWhy, List<Approach> approaches,
+                           List<SourceFileView> files) {
+    }
+
+    public record SourceFileView(String name, String content, boolean editable) {
     }
 
     public record Approach(String id, String title, String time, String space, boolean tle, boolean oom, String verdict,
