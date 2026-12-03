@@ -46,24 +46,16 @@ public class ProgressService {
     }
 
     public ProgressResponse update(String slug, ProgressUpdateRequest request) {
-        ProgressRecord current = find(account.requireId(), checked(slug));
-        ProgressRecord updated = current
-                .withCode(limited(request.code(), current.code()))
-                .withNotes(limited(request.notes(), current.notes()))
-                .withHintsRevealed(Math.max(current.hintsRevealed(), orZero(request.hintsRevealed())))
-                .withSolutionViewed(current.solutionViewed() || Boolean.TRUE.equals(request.solutionViewed()))
-                .withTimeSpentSec(current.timeSpentSec() + Math.clamp(orZero(request.addSeconds()), 0, MAX_SECONDS_PER_UPDATE))
-                .withUpdatedAt(now());
-        progress.save(updated);
-        return ProgressMapper.toResponse(updated);
+        String user = account.requireId();
+        String problem = checked(slug);
+        progress.edit(new ProgressEdit(user, problem, limited(request.code()), limited(request.notes()),
+                Math.max(0, orZero(request.hintsRevealed())), Boolean.TRUE.equals(request.solutionViewed()),
+                Math.clamp(orZero(request.addSeconds()), 0, MAX_SECONDS_PER_UPDATE), now()));
+        return ProgressMapper.toResponse(find(user, problem));
     }
 
     public void recordRun(String slug, String code) {
-        account.id().ifPresent(user -> {
-            ProgressRecord current = find(user, checked(slug));
-            String status = current.isSolved() ? ProgressRecord.SOLVED : ProgressRecord.ATTEMPTED;
-            progress.save(current.withStatus(status).withCode(code).withUpdatedAt(now()));
-        });
+        account.id().ifPresent(user -> progress.recordRun(user, checked(slug), code, now()));
     }
 
     public ProgressResponse recordSubmission(String slug, String code, SubmissionOutcome outcome) {
@@ -77,17 +69,9 @@ public class ProgressService {
         String timestamp = now();
         attempts.insert(new AttemptRecord(0, user, slug, outcome.status(), outcome.passed(), outcome.total(),
                 outcome.runtimeMs(), code, timestamp));
-        ProgressRecord current = find(user, slug);
-        boolean firstSolve = outcome.accepted() && !current.isSolved();
-        boolean clean = firstSolve && current.hintsRevealed() == 0 && !current.solutionViewed();
-        ProgressRecord updated = current
-                .withStatus(outcome.accepted() || current.isSolved() ? ProgressRecord.SOLVED : ProgressRecord.ATTEMPTED)
-                .withSolvedClean(current.solvedClean() || clean)
-                .withFirstSolvedAt(firstSolve ? timestamp : current.firstSolvedAt())
-                .withCode(code)
-                .withUpdatedAt(timestamp);
-        progress.save(updated);
-        return ProgressMapper.toResponse(updated);
+        String status = outcome.accepted() ? ProgressRecord.SOLVED : ProgressRecord.ATTEMPTED;
+        progress.recordSubmission(user, slug, status, code, timestamp);
+        return ProgressMapper.toResponse(find(user, slug));
     }
 
     private ProgressRecord find(String user, String slug) {
@@ -99,8 +83,8 @@ public class ProgressService {
         return slug;
     }
 
-    private static String limited(String value, String fallback) {
-        if (value == null) return fallback;
+    private static String limited(String value) {
+        if (value == null) return null;
         if (value.length() > MAX_TEXT) throw new BadRequestException("Text is too long");
         return value;
     }

@@ -2,65 +2,114 @@ package dev.trace.progress;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
 
+import com.zaxxer.hikari.HikariDataSource;
 import dev.trace.account.Account;
 import dev.trace.account.CurrentAccount;
 import dev.trace.common.BadRequestException;
 import dev.trace.common.SignInRequiredException;
+import dev.trace.config.DataSourceConfig;
+import dev.trace.config.RunnerMode;
+import dev.trace.config.TraceProperties;
 import dev.trace.progress.dto.ProgressResponse;
 import dev.trace.progress.dto.ProgressUpdateRequest;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.junit.jupiter.api.io.TempDir;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 
-@ExtendWith(MockitoExtension.class)
 class ProgressServiceTest {
-    private static final Clock CLOCK = Clock.fixed(Instant.parse("2026-10-28T10:00:00Z"), ZoneOffset.UTC);
-    private static final String USER = "user-1";
-    private static final CurrentAccount SIGNED_IN = () -> Optional.of(new Account(USER, "ana@example.com"));
+    private static final Instant NOW = Instant.parse("2026-10-28T10:00:00Z");
+    private static final String FIRST_SOLVE = "2026-10-28T10:00Z";
+    private static final String SLUG = "two-sum";
+    private static final CurrentAccount SIGNED_IN = () -> Optional.of(new Account("user-1", "ana@example.com"));
+    private static final CurrentAccount OTHER = () -> Optional.of(new Account("user-2", "ben@example.com"));
     private static final CurrentAccount SIGNED_OUT = Optional::empty;
+    private static final SubmissionOutcome ACCEPTED = new SubmissionOutcome("accepted", 5, 5, 1.0);
+    private static final SubmissionOutcome WRONG = new SubmissionOutcome("wrong_answer", 3, 5, 1.0);
 
-    @Mock
-    private ProgressRepository progressRepository;
-    @Mock
-    private AttemptRepository attemptRepository;
+    @TempDir
+    private Path home;
 
+    private HikariDataSource dataSource;
+    private JdbcClient jdbc;
     private ProgressService service;
     private ProgressService signedOut;
 
     @BeforeEach
-    void setUp() {
-        service = new ProgressService(progressRepository, attemptRepository, SIGNED_IN, CLOCK);
-        signedOut = new ProgressService(progressRepository, attemptRepository, SIGNED_OUT, CLOCK);
+    void setUp() throws IOException {
+        TraceProperties properties = new TraceProperties(home.toString(), new TraceProperties.Runner(
+                RunnerMode.DOCKER, "trace-runner", Duration.ofSeconds(30), Duration.ofSeconds(45), 2, 20));
+        dataSource = (HikariDataSource) new DataSourceConfig().dataSource(properties);
+        new ResourceDatabasePopulator(new ClassPathResource("schema.sql")).execute(dataSource);
+        jdbc = JdbcClient.create(dataSource);
+        service = serviceFor(SIGNED_IN, NOW);
+        signedOut = serviceFor(SIGNED_OUT, NOW);
+    }
+
+    @AfterEach
+    void tearDown() {
+        dataSource.close();
+    }
+
+    private ProgressService serviceFor(CurrentAccount account, Instant now) {
+        return new ProgressService(new ProgressRepository(jdbc), new AttemptRepository(jdbc), account,
+                Clock.fixed(now, ZoneOffset.UTC));
+    }
+
+    private int rows(String table) {
+        return jdbc.sql("SELECT COUNT(*) FROM " + table).query(Integer.class).single();
+    }
+
+    private static ProgressUpdateRequest code(String code) {
+        return new ProgressUpdateRequest(code, null, null, null, null);
+    }
+
+    private static ProgressUpdateRequest seconds(int seconds) {
+        return new ProgressUpdateRequest(null, null, null, null, seconds);
+    }
+
+    private static void runTogether(List<Callable<Object>> work) throws Exception {
+        ExecutorService pool = Executors.newFixedThreadPool(8);
+        try {
+            for (Future<Object> done : pool.invokeAll(work)) done.get();
+        } finally {
+            pool.shutdownNow();
+        }
     }
 
     @Nested
     class Get {
         @Test
         void readsTheSignedInAccountsProgress() {
-            when(progressRepository.find(USER, "two-sum")).thenReturn(Optional.of(ProgressRecord.empty(USER, "two-sum").withNotes("mine")));
+            service.update(SLUG, new ProgressUpdateRequest(null, "mine", null, null, null));
 
-            assertThat(service.get("two-sum").notes()).isEqualTo("mine");
+            assertThat(service.get(SLUG).notes()).isEqualTo("mine");
         }
 
         @Test
         void showsEmptyProgressWhenSignedOut() {
-            ProgressResponse r = signedOut.get("two-sum");
+            ProgressResponse r = signedOut.get(SLUG);
 
             assertThat(r.status()).isEqualTo(ProgressRecord.NEW);
-            verifyNoInteractions(progressRepository);
+            assertThat(rows("progress")).isZero();
         }
     }
 
@@ -68,15 +117,17 @@ class ProgressServiceTest {
     class All {
         @Test
         void readsOnlyTheSignedInAccountsProgress() {
-            when(progressRepository.findAll(USER)).thenReturn(List.of(ProgressRecord.empty(USER, "two-sum")));
+            service.update(SLUG, code("mine"));
+            serviceFor(OTHER, NOW).update("3sum", code("theirs"));
 
-            assertThat(service.all()).containsOnlyKeys("two-sum");
+            assertThat(service.all()).containsOnlyKeys(SLUG);
         }
 
         @Test
         void isEmptyWhenSignedOut() {
+            service.update(SLUG, code("mine"));
+
             assertThat(signedOut.all()).isEmpty();
-            verifyNoInteractions(progressRepository);
         }
     }
 
@@ -84,16 +135,17 @@ class ProgressServiceTest {
     class Attempts {
         @Test
         void readsOnlyTheSignedInAccountsAttempts() {
-            when(attemptRepository.findLatest(USER, "two-sum", 20)).thenReturn(List.of());
+            service.recordSubmission(SLUG, "code", ACCEPTED);
 
-            assertThat(service.attempts("two-sum")).isEmpty();
-            verify(attemptRepository).findLatest(USER, "two-sum", 20);
+            assertThat(service.attempts(SLUG)).hasSize(1);
+            assertThat(serviceFor(OTHER, NOW).attempts(SLUG)).isEmpty();
         }
 
         @Test
         void isEmptyWhenSignedOut() {
-            assertThat(signedOut.attempts("two-sum")).isEmpty();
-            verifyNoInteractions(attemptRepository);
+            service.recordSubmission(SLUG, "code", ACCEPTED);
+
+            assertThat(signedOut.attempts(SLUG)).isEmpty();
         }
     }
 
@@ -101,10 +153,9 @@ class ProgressServiceTest {
     class Update {
         @Test
         void neverLowersHintsAndAccumulatesTime() {
-            ProgressRecord stored = ProgressRecord.empty(USER, "two-sum").withHintsRevealed(2).withTimeSpentSec(30);
-            when(progressRepository.find(USER, "two-sum")).thenReturn(Optional.of(stored));
+            service.update(SLUG, new ProgressUpdateRequest(null, null, 2, null, 30));
 
-            ProgressResponse r = service.update("two-sum", new ProgressUpdateRequest(null, "note", 1, null, 45));
+            ProgressResponse r = service.update(SLUG, new ProgressUpdateRequest(null, "note", 1, null, 45));
 
             assertThat(r.hintsRevealed()).isEqualTo(2);
             assertThat(r.timeSpentSec()).isEqualTo(75);
@@ -112,36 +163,71 @@ class ProgressServiceTest {
         }
 
         @Test
+        void keepsWhatItWasNotGiven() {
+            service.update(SLUG, new ProgressUpdateRequest("code", "note", null, true, null));
+
+            ProgressResponse r = service.update(SLUG, seconds(5));
+
+            assertThat(r.code()).isEqualTo("code");
+            assertThat(r.notes()).isEqualTo("note");
+            assertThat(r.solutionViewed()).isTrue();
+        }
+
+        @Test
         void capsTimeAddedInOneUpdate() {
-            when(progressRepository.find(USER, "two-sum")).thenReturn(Optional.empty());
+            assertThat(service.update(SLUG, seconds(99_999)).timeSpentSec()).isEqualTo(600);
+        }
 
-            ProgressResponse r = service.update("two-sum", new ProgressUpdateRequest(null, null, null, null, 99_999));
+        @Test
+        void neverStoresNegativeCounts() {
+            ProgressResponse r = service.update(SLUG, new ProgressUpdateRequest(null, null, -3, null, -50));
 
-            assertThat(r.timeSpentSec()).isEqualTo(600);
+            assertThat(r.hintsRevealed()).isZero();
+            assertThat(r.timeSpentSec()).isZero();
         }
 
         @Test
         void savesUnderTheSignedInAccount() {
-            when(progressRepository.find(USER, "two-sum")).thenReturn(Optional.empty());
+            service.update(SLUG, code("mine"));
 
-            service.update("two-sum", new ProgressUpdateRequest("code", null, null, null, null));
+            assertThat(serviceFor(OTHER, NOW).get(SLUG).code()).isNull();
+        }
 
-            ArgumentCaptor<ProgressRecord> saved = ArgumentCaptor.forClass(ProgressRecord.class);
-            verify(progressRepository).save(saved.capture());
-            assertThat(saved.getValue().userId()).isEqualTo(USER);
+        @Test
+        void neverUndoesASolve() {
+            service.recordSubmission(SLUG, "solved code", ACCEPTED);
+
+            ProgressResponse r = service.update(SLUG, code("older code"));
+
+            assertThat(r.status()).isEqualTo(ProgressRecord.SOLVED);
+            assertThat(r.firstSolvedAt()).isEqualTo(FIRST_SOLVE);
+            assertThat(r.solvedClean()).isTrue();
+        }
+
+        @Test
+        void losesNothingWhenSavesRaceASubmit() throws Exception {
+            List<Callable<Object>> work = new ArrayList<>();
+            for (int i = 0; i < 200; i++) work.add(() -> service.update(SLUG, new ProgressUpdateRequest("typing", null, 0, null, 1)));
+            work.add(100, () -> service.recordSubmission(SLUG, "solved code", ACCEPTED));
+
+            runTogether(work);
+
+            ProgressResponse r = service.get(SLUG);
+            assertThat(r.status()).isEqualTo(ProgressRecord.SOLVED);
+            assertThat(r.firstSolvedAt()).isEqualTo(FIRST_SOLVE);
+            assertThat(r.solvedClean()).isTrue();
+            assertThat(r.timeSpentSec()).isEqualTo(200);
         }
 
         @Test
         void needsSignInToSave() {
-            assertThatThrownBy(() -> signedOut.update("two-sum", new ProgressUpdateRequest("code", null, null, null, null)))
-                    .isInstanceOf(SignInRequiredException.class);
-            verifyNoInteractions(progressRepository);
+            assertThatThrownBy(() -> signedOut.update(SLUG, code("code"))).isInstanceOf(SignInRequiredException.class);
+            assertThat(rows("progress")).isZero();
         }
 
         @Test
         void rejectsMalformedSlug() {
-            assertThatThrownBy(() -> service.update("../etc", new ProgressUpdateRequest(null, null, null, null, null)))
-                    .isInstanceOf(BadRequestException.class);
+            assertThatThrownBy(() -> service.update("../etc", seconds(1))).isInstanceOf(BadRequestException.class);
         }
     }
 
@@ -149,47 +235,68 @@ class ProgressServiceTest {
     class RecordSubmission {
         @Test
         void firstAcceptedWithoutHelpCountsAsClean() {
-            when(progressRepository.find(USER, "two-sum")).thenReturn(Optional.empty());
-
-            ProgressResponse r = service.recordSubmission("two-sum", "code", new SubmissionOutcome("accepted", 5, 5, 1.0));
+            ProgressResponse r = service.recordSubmission(SLUG, "code", ACCEPTED);
 
             assertThat(r.status()).isEqualTo(ProgressRecord.SOLVED);
             assertThat(r.solvedClean()).isTrue();
-            assertThat(r.firstSolvedAt()).isEqualTo("2026-10-28T10:00Z");
-            ArgumentCaptor<AttemptRecord> attempt = ArgumentCaptor.forClass(AttemptRecord.class);
-            verify(attemptRepository).insert(attempt.capture());
-            assertThat(attempt.getValue().userId()).isEqualTo(USER);
+            assertThat(r.firstSolvedAt()).isEqualTo(FIRST_SOLVE);
+            assertThat(r.code()).isEqualTo("code");
+            assertThat(service.attempts(SLUG)).singleElement().satisfies(a -> assertThat(a.status()).isEqualTo("accepted"));
         }
 
         @Test
         void acceptedAfterViewingSolutionIsNotClean() {
-            ProgressRecord stored = ProgressRecord.empty(USER, "two-sum").withSolutionViewed(true);
-            when(progressRepository.find(USER, "two-sum")).thenReturn(Optional.of(stored));
+            service.update(SLUG, new ProgressUpdateRequest(null, null, null, true, null));
 
-            ProgressResponse r = service.recordSubmission("two-sum", "code", new SubmissionOutcome("accepted", 5, 5, 1.0));
+            ProgressResponse r = service.recordSubmission(SLUG, "code", ACCEPTED);
 
             assertThat(r.status()).isEqualTo(ProgressRecord.SOLVED);
             assertThat(r.solvedClean()).isFalse();
         }
 
         @Test
+        void acceptedAfterAHintIsNotClean() {
+            service.update(SLUG, new ProgressUpdateRequest(null, null, 1, null, null));
+
+            assertThat(service.recordSubmission(SLUG, "code", ACCEPTED).solvedClean()).isFalse();
+        }
+
+        @Test
+        void failedFirstSubmissionMarksAttempted() {
+            ProgressResponse r = service.recordSubmission(SLUG, "code", WRONG);
+
+            assertThat(r.status()).isEqualTo(ProgressRecord.ATTEMPTED);
+            assertThat(r.firstSolvedAt()).isNull();
+            assertThat(r.solvedClean()).isFalse();
+        }
+
+        @Test
         void failedSubmissionNeverUnsolvesAProblem() {
-            ProgressRecord stored = ProgressRecord.empty(USER, "two-sum").withStatus(ProgressRecord.SOLVED);
-            when(progressRepository.find(USER, "two-sum")).thenReturn(Optional.of(stored));
+            service.recordSubmission(SLUG, "code", ACCEPTED);
 
-            service.recordSubmission("two-sum", "code", new SubmissionOutcome("wrong_answer", 3, 5, 1.0));
+            ProgressResponse r = service.recordSubmission(SLUG, "broken code", WRONG);
 
-            ArgumentCaptor<ProgressRecord> saved = ArgumentCaptor.forClass(ProgressRecord.class);
-            verify(progressRepository).save(saved.capture());
-            assertThat(saved.getValue().status()).isEqualTo(ProgressRecord.SOLVED);
+            assertThat(r.status()).isEqualTo(ProgressRecord.SOLVED);
+            assertThat(r.firstSolvedAt()).isEqualTo(FIRST_SOLVE);
+            assertThat(r.solvedClean()).isTrue();
+        }
+
+        @Test
+        void keepsTheTimeOfTheFirstSolve() {
+            service.recordSubmission(SLUG, "code", ACCEPTED);
+
+            ProgressResponse r = serviceFor(SIGNED_IN, NOW.plusSeconds(3600)).recordSubmission(SLUG, "code", ACCEPTED);
+
+            assertThat(r.firstSolvedAt()).isEqualTo(FIRST_SOLVE);
         }
 
         @Test
         void isNotSavedWhenSignedOut() {
-            ProgressResponse r = signedOut.recordSubmission("two-sum", "code", new SubmissionOutcome("accepted", 5, 5, 1.0));
+            ProgressResponse r = signedOut.recordSubmission(SLUG, "code", ACCEPTED);
 
             assertThat(r.status()).isEqualTo(ProgressRecord.NEW);
-            verifyNoInteractions(progressRepository, attemptRepository);
+            assertThat(rows("progress")).isZero();
+            assertThat(rows("attempts")).isZero();
         }
     }
 
@@ -197,21 +304,30 @@ class ProgressServiceTest {
     class RecordRun {
         @Test
         void marksNewProblemAsAttempted() {
-            when(progressRepository.find(USER, "two-sum")).thenReturn(Optional.empty());
+            service.recordRun(SLUG, "code");
 
-            service.recordRun("two-sum", "code");
+            ProgressResponse r = service.get(SLUG);
+            assertThat(r.status()).isEqualTo(ProgressRecord.ATTEMPTED);
+            assertThat(r.code()).isEqualTo("code");
+        }
 
-            ArgumentCaptor<ProgressRecord> saved = ArgumentCaptor.forClass(ProgressRecord.class);
-            verify(progressRepository).save(saved.capture());
-            assertThat(saved.getValue().status()).isEqualTo(ProgressRecord.ATTEMPTED);
-            assertThat(saved.getValue().code()).isEqualTo("code");
+        @Test
+        void keepsASolvedProblemSolved() {
+            service.recordSubmission(SLUG, "code", ACCEPTED);
+
+            service.recordRun(SLUG, "new idea");
+
+            ProgressResponse r = service.get(SLUG);
+            assertThat(r.status()).isEqualTo(ProgressRecord.SOLVED);
+            assertThat(r.firstSolvedAt()).isEqualTo(FIRST_SOLVE);
+            assertThat(r.code()).isEqualTo("new idea");
         }
 
         @Test
         void isNotSavedWhenSignedOut() {
-            signedOut.recordRun("two-sum", "code");
+            signedOut.recordRun(SLUG, "code");
 
-            verifyNoInteractions(progressRepository);
+            assertThat(rows("progress")).isZero();
         }
     }
 }

@@ -1,8 +1,5 @@
 package dev.trace.progress;
 
-import lombok.With;
-
-@With
 public record ProgressRecord(
         String userId,
         String slug,
@@ -22,9 +19,5 @@ public record ProgressRecord(
 
     public static ProgressRecord empty(String userId, String slug) {
         return new ProgressRecord(userId, slug, NEW, null, null, 0, false, false, 0, null, null);
-    }
-
-    public boolean isSolved() {
-        return SOLVED.equals(status);
     }
 }
