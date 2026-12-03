@@ -55,24 +55,24 @@ The Practice page and every problem page fit a phone screen: the panels stack in
        ▼                ▼                     ▼
 ┌─────────────┐  ┌───────────────────┐  ┌─────────────────┐
 │ content/    │  │ runner.jar        │  │ SQLite          │
-│ roadmap +   │  │ local JDK or      │  │ data/trace.db   │
-│ problems    │  │ Docker sandbox    │  │                 │
+│ roadmap +   │  │ in the Docker     │  │ data/trace.db   │
+│ problems    │  │ sandbox           │  │                 │
 └─────────────┘  └───────────────────┘  └─────────────────┘
 ```
 
 - **runner/** is a dependency-free Java 21 program. `judge` compiles your `Solution` and the reference solution side by side, runs examples, hidden tests and generated stress tests, and compares the answers using the problem's comparison mode. Stress-test time limits are 10× the reference solution's time, so an O(n²) answer to an O(n) problem fails with Time Limit Exceeded. `trace` runs your code under the Java Debug Interface and records the call stack, locals and heap at every executed line.
-- **backend/** (Spring Boot 4) serves the content, writes a job directory per request, and runs the runner either as a local JDK process or inside the `trace-runner` Docker image (no network, capped memory and CPU). Progress, notes, hints used and submissions live in SQLite.
+- **backend/** (Spring Boot 4) serves the content, writes a job directory per request, and runs the runner inside the `trace-runner` Docker image. The sandbox has no network, runs as a non-root user, caps memory, CPU, processes and file size, sees the job directory read-only, and is killed when the job runs out of time. Each account (or address, when signed out) can run one job at a time and 20 a minute. Progress, notes, hints used and submissions live in SQLite.
 - **frontend/** (React, Vite, Tailwind, Monaco) has two kinds of animation:
   - hand-written traces of each reference solution (`content/problems/<slug>/trace.ts`), used by visual hints and the solution walkthrough;
   - an automatic visualizer that turns the JDI trace of *your* code into the same scene: arrays with index pointers, maps, sets, stacks and queues, linked lists with their arrows, trees, graphs, and the call stack.
 
 ## Run it
 
-Requirements: JDK 21 (newer works too), Node 20.19+, and optionally Docker.
+Requirements: JDK 21 (newer works too), Node 20.19+, and Docker for running submitted code.
 
 ```bash
-./trace.sh            # first run builds everything, then serves http://127.0.0.1:8080/practice/
-./trace.sh docker     # optional: build the sandbox image; Trace switches to Docker automatically
+./trace.sh            # first run builds everything, including the sandbox image, then serves http://127.0.0.1:8080/practice/
+./trace.sh docker     # rebuild only the sandbox image
 ```
 
 | Command | What it does |
@@ -84,7 +84,7 @@ Requirements: JDK 21 (newer works too), Node 20.19+, and optionally Docker.
 | `java -jar runner/build/libs/runner.jar check content/problems/<slug> My.java` | Judge any solution file against a problem's full test set from the command line. |
 | `./trace.sh test` | Runner, backend and frontend unit tests. |
 
-The server only listens on 127.0.0.1. Without the Docker image, submitted code runs as a normal process on your machine, which is fine for your own code. Build the image before exposing Trace anywhere else.
+The server only listens on 127.0.0.1. Submitted code runs only in the Docker sandbox: when Docker or the image is missing, Run and Submit answer "Running code is not available right now" and the terminal says what to do. Trace never falls back to running code outside the sandbox on its own. To run code without Docker on your own computer, start Trace with `TRACE_RUNNER=local ./trace.sh`; that runs submitted code as a normal process, so never use it where other people can reach Trace.
 
 Trace lives in the `Prep` folder next to Hone and Accounts; `../start.sh` starts all three.
 

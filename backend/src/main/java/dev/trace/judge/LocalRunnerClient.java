@@ -23,12 +23,10 @@ public class LocalRunnerClient implements RunnerClient {
     }
 
     @Override
-    public void execute(String command, Path job, Duration timeout) {
+    public String execute(String command, Path job, Duration timeout) {
         Path java = Path.of(System.getProperty("java.home"), "bin", "java");
         ProcessBuilder builder = new ProcessBuilder(java.toString(), "-Xmx1g", "-XX:+UseG1GC", "-XX:ActiveProcessorCount=2",
-                "-jar", properties.runnerJar().toString(), command, job.toString())
-                .redirectErrorStream(true)
-                .redirectOutput(job.resolve("runner.log").toFile());
-        Processes.run(builder, timeout);
+                "-jar", properties.runnerJar().toString(), command, job.toString());
+        return Processes.run(builder, timeout, () -> { }).output();
     }
 }

@@ -95,8 +95,8 @@ public class JudgeService {
 
     private <T> T execute(Path job, String command, Duration timeout, Class<T> type) {
         try {
-            executor.execute(command, job, timeout);
-            return workspace.result(job, type);
+            String output = executor.execute(command, job, timeout);
+            return workspace.result(job, type, output);
         } finally {
             workspace.delete(job);
         }

@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.io.TempDir;
 
 class JudgeTest {
@@ -70,6 +71,48 @@ class JudgeTest {
         void reportsWrongOperationResults() throws Exception {
             String broken = MIN_STACK.replace("return stack.peek()[1];", "return stack.peek()[0];");
             assertEquals("wrong_answer", judge(broken, MIN_STACK, spec(SPEC)).get("status"));
+        }
+    }
+
+    @Nested
+    class ReturnedValues {
+        private static final String SPEC = """
+                {"signature": {"method": "values", "params": [{"name": "n", "type": "int"}], "returns": "List<Integer>"},
+                 "timeLimitMs": 300, "tests": [{"input": {"n": 1}}]}
+                """;
+        private static final String REFERENCE = "class Solution { public List<Integer> values(int n) { return List.of(n); } }";
+
+        private static String returning(String body) {
+            return """
+                    class Solution {
+                        public List<Integer> values(int n) {
+                            return new AbstractList<Integer>() {
+                                public Integer get(int i) { %1$s return 0; }
+                                public int size() { return 1; }
+                                public Iterator<Integer> iterator() {
+                                    return new Iterator<Integer>() {
+                                        public boolean hasNext() { %1$s return true; }
+                                        public Integer next() { return 0; }
+                                    };
+                                }
+                            };
+                        }
+                    }
+                    """.formatted(body);
+        }
+
+        @Test
+        @Timeout(20)
+        void aValueThatNeverFinishesReadingHitsTheTimeLimit() throws Exception {
+            String user = returning("try { Thread.sleep(Long.MAX_VALUE); } catch (InterruptedException e) { }");
+            assertEquals("time_limit", judge(user, REFERENCE, spec(SPEC)).get("status"));
+        }
+
+        @Test
+        @Timeout(20)
+        void aValueThatFailsWhileBeingReadIsARuntimeError() throws Exception {
+            String user = returning("if (n > 0) throw new IllegalStateException(\"broken\");");
+            assertEquals("runtime_error", judge(user, REFERENCE, spec(SPEC)).get("status"));
         }
     }
 

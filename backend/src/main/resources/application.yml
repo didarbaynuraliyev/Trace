@@ -24,7 +24,7 @@ spring:
 trace:
   home: ${TRACE_HOME:.}
   runner:
-    mode: ${TRACE_RUNNER:auto}
+    mode: ${TRACE_RUNNER:docker}
   accounts:
     issuer: ${ACCOUNTS_ISSUER:http://localhost:8180/realms/prep}
     client-id: trace

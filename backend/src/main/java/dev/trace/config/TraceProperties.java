@@ -9,11 +9,12 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 public record TraceProperties(@DefaultValue(".") String home, @DefaultValue Runner runner) {
 
     public record Runner(
-            @DefaultValue("auto") String mode,
+            @DefaultValue("docker") RunnerMode mode,
             @DefaultValue("trace-runner") String image,
             @DefaultValue("30s") Duration judgeTimeout,
             @DefaultValue("45s") Duration traceTimeout,
-            @DefaultValue("2") int maxParallel) {
+            @DefaultValue("2") int maxParallel,
+            @DefaultValue("20") int runsPerMinute) {
     }
 
     public Path root() {

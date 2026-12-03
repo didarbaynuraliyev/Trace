@@ -25,6 +25,11 @@ public class GlobalExceptionHandler {
         return error(HttpStatus.BAD_REQUEST, "bad_request", e.getMessage());
     }
 
+    @ExceptionHandler(TooManyRunsException.class)
+    public ResponseEntity<ApiError> tooManyRuns(TooManyRunsException e) {
+        return error(HttpStatus.TOO_MANY_REQUESTS, "too_many_runs", e.getMessage());
+    }
+
     @ExceptionHandler(RunnerFailureException.class)
     public ResponseEntity<ApiError> runnerFailure(RunnerFailureException e) {
         log.error("Runner failed", e);

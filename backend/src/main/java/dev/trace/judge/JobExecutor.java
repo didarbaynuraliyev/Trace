@@ -1,63 +1,66 @@
 package dev.trace.judge;
 
 import dev.trace.common.RunnerFailureException;
+import dev.trace.config.RunnerMode;
 import dev.trace.config.TraceProperties;
 import java.nio.file.Path;
 import java.time.Duration;
-import java.time.Instant;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
 public class JobExecutor {
-    private static final Duration SELECTION_CACHE = Duration.ofSeconds(30);
+    static final String UNAVAILABLE = "Running code is not available right now. Try again in a few minutes.";
 
-    private final TraceProperties properties;
-    private final LocalRunnerClient local;
+    private final RunnerMode mode;
+    private final RunnerClient runner;
     private final DockerRunnerClient docker;
     private final Semaphore slots;
-    private volatile RunnerClient selected;
-    private volatile Instant selectedAt = Instant.EPOCH;
 
     public JobExecutor(TraceProperties properties, LocalRunnerClient local, DockerRunnerClient docker) {
-        this.properties = properties;
-        this.local = local;
+        this.mode = properties.runner().mode();
+        this.runner = mode == RunnerMode.LOCAL ? local : docker;
         this.docker = docker;
         this.slots = new Semaphore(Math.max(1, properties.runner().maxParallel()));
     }
 
-    public void execute(String command, Path job, Duration timeout) {
-        RunnerClient runner = runner();
+    @EventListener(ApplicationReadyEvent.class)
+    public void checkRunner() {
+        if (mode == RunnerMode.LOCAL) {
+            log.warn("TRACE_RUNNER=local: submitted code runs on this computer without a sandbox. Use it only for your own code.");
+            return;
+        }
+        docker.removeLeftovers();
+        if (docker.isAvailable()) log.info("Submitted code runs in the Docker sandbox");
+        else logUnavailable();
+    }
+
+    public String execute(String command, Path job, Duration timeout) {
+        RunnerClient available = runner();
         acquire(timeout);
         try {
-            runner.execute(command, job, timeout);
+            return available.execute(command, job, timeout);
         } finally {
             slots.release();
         }
     }
 
     public RunnerClient runner() {
-        RunnerClient runner = switch (properties.runner().mode()) {
-            case "local" -> local;
-            case "docker" -> docker;
-            default -> autoSelected();
-        };
         if (!runner.isAvailable()) {
-            throw new RunnerFailureException("The " + runner.name() + " runner is not available. Run ./trace.sh build first.");
+            logUnavailable();
+            throw new RunnerFailureException(UNAVAILABLE);
         }
         return runner;
     }
 
-    private RunnerClient autoSelected() {
-        if (selected == null || Instant.now().isAfter(selectedAt.plus(SELECTION_CACHE))) {
-            selected = docker.isAvailable() ? docker : local;
-            selectedAt = Instant.now();
-            log.info("Using the {} runner", selected.name());
-        }
-        return selected;
+    private void logUnavailable() {
+        if (mode == RunnerMode.LOCAL) log.error("The local runner is missing. Run ./trace.sh build.");
+        else log.error("The Docker sandbox is not available, so no code will run. Start Docker, then run ./trace.sh docker.");
     }
 
     private void acquire(Duration timeout) {

@@ -9,5 +9,5 @@ public interface RunnerClient {
 
     boolean isAvailable();
 
-    void execute(String command, Path job, Duration timeout);
+    String execute(String command, Path job, Duration timeout);
 }

@@ -1,10 +1,12 @@
 package dev.trace.config;
 
+import dev.trace.judge.RunLimitInterceptor;
 import java.time.Duration;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.CacheControl;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -15,6 +17,12 @@ public class WebConfig implements WebMvcConfigurer {
     private static final Duration HASHED_ASSET_LIFETIME = Duration.ofDays(365);
 
     private final TraceProperties properties;
+    private final RunLimitInterceptor runLimit;
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(runLimit).addPathPatterns(RunLimitInterceptor.PATHS);
+    }
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {

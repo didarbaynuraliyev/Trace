@@ -68,10 +68,12 @@ public class JobWorkspace {
         }
     }
 
-    public <T> T result(Path job, Class<T> type) {
+    public <T> T result(Path job, Class<T> type, String output) {
         Path file = job.resolve("result.json");
         try {
-            if (!Files.exists(file)) throw new RunnerFailureException("The runner produced no result. " + logTail(job));
+            if (!Files.exists(file) || Files.size(file) == 0) {
+                throw new RunnerFailureException("The runner produced no result. " + lastLines(output));
+            }
             return mapper.readValue(Files.readString(file), type);
         } catch (IOException e) {
             throw new RunnerFailureException("Cannot read the runner result", e);
@@ -86,10 +88,8 @@ public class JobWorkspace {
         }
     }
 
-    private static String logTail(Path job) throws IOException {
-        Path log = job.resolve("runner.log");
-        if (!Files.exists(log)) return "";
-        List<String> lines = Files.readAllLines(log);
+    static String lastLines(String output) {
+        List<String> lines = output.lines().toList();
         return String.join("\n", lines.subList(Math.max(0, lines.size() - LOG_TAIL_LINES), lines.size()));
     }
 }

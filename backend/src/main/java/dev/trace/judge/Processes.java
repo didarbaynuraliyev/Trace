@@ -7,32 +7,53 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 final class Processes {
+    static final int OUTPUT_LIMIT = 16_384;
+
+    record Finished(int exitCode, String output) {
+    }
+
     private Processes() {
     }
 
-    static int run(ProcessBuilder builder, Duration timeout) {
+    static Finished run(ProcessBuilder builder, Duration timeout, Runnable onTimeout) {
+        Process process = start(builder.redirectErrorStream(true));
+        OutputTail output = OutputTail.drain(process.getInputStream(), OUTPUT_LIMIT);
         try {
-            Process process = builder.start();
             if (!process.waitFor(timeout.toMillis(), TimeUnit.MILLISECONDS)) {
-                process.destroyForcibly();
+                stop(process, onTimeout);
                 throw new RunnerFailureException("The runner did not finish within " + timeout.toSeconds() + " seconds");
             }
-            return process.exitValue();
-        } catch (IOException e) {
-            throw new RunnerFailureException("Cannot start " + builder.command().get(0), e);
+            return new Finished(process.exitValue(), output.text());
         } catch (InterruptedException e) {
+            stop(process, onTimeout);
             Thread.currentThread().interrupt();
             throw new RunnerFailureException("Interrupted while waiting for the runner", e);
         }
     }
 
+    static Finished run(List<String> command, Duration timeout) {
+        return run(new ProcessBuilder(command), timeout, () -> { });
+    }
+
     static boolean succeeds(List<String> command, Duration timeout) {
         try {
-            ProcessBuilder builder = new ProcessBuilder(command).redirectErrorStream(true)
-                    .redirectOutput(ProcessBuilder.Redirect.DISCARD);
-            return run(builder, timeout) == 0;
+            return run(command, timeout).exitCode() == 0;
         } catch (RunnerFailureException e) {
             return false;
         }
+    }
+
+    private static Process start(ProcessBuilder builder) {
+        try {
+            return builder.start();
+        } catch (IOException e) {
+            throw new RunnerFailureException("Cannot start " + builder.command().get(0), e);
+        }
+    }
+
+    private static void stop(Process process, Runnable onTimeout) {
+        process.descendants().forEach(ProcessHandle::destroyForcibly);
+        process.destroyForcibly();
+        onTimeout.run();
     }
 }

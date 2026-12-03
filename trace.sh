@@ -29,9 +29,20 @@ frontend_deps() {
   fi
 }
 
+sandbox_image() {
+  if ! docker info >/dev/null 2>&1; then
+    echo "Docker is not running, so the sandbox image was not rebuilt and code will not run. Start Docker, then run ./trace.sh docker." >&2
+  elif docker build -q -t trace-runner runner >/dev/null; then
+    echo "Built the trace-runner sandbox image."
+  else
+    echo "Could not build the sandbox image, so code will not run. Run ./trace.sh docker to see why." >&2
+  fi
+}
+
 build() {
   echo "Building the runner and the server…"
   ./gradlew -q :runner:jar :backend:bootJar
+  sandbox_image
   echo "Building the web app…"
   frontend_deps
   (cd frontend && npm run build --silent)
@@ -62,7 +73,7 @@ dev() {
 docker_image() {
   ./gradlew -q :runner:jar
   docker build -t trace-runner runner
-  echo "Built the trace-runner image. Restart Trace and it will run code inside Docker."
+  echo "Built the trace-runner sandbox image."
 }
 
 verify() {
@@ -93,7 +104,7 @@ Usage: ./trace.sh [command]
   start          build if needed, then run Trace on http://127.0.0.1:8080/practice/ (default)
   build          rebuild the runner, server and web app (run after adding problems)
   dev            server + Vite dev server with hot reload on http://localhost:5173/practice/
-  docker         build the sandbox image so code runs inside Docker instead of the local JDK
+  docker         build the sandbox image that submitted code runs in (build does this too)
   verify [slug]  check problem content: reference solutions, tests and animations
   test           run all unit tests
 

@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Callable;
 
 final class Judge {
     private static final long REFERENCE_LIMIT_MS = 15_000;
@@ -105,17 +106,12 @@ final class Judge {
         } catch (InvalidInputException e) {
             return TestReport.invalid(test, input, e.getMessage(), full);
         }
-        Execution.Outcome out = Execution.run(prepared.call(), limitFor(test, expected.millis()));
-        return grade(test, input, expected.value(), finished(out, prepared));
+        Execution.Outcome out = Execution.run(asJson(prepared), limitFor(test, expected.millis()));
+        return grade(test, input, expected.value(), out);
     }
 
-    private static Execution.Outcome finished(Execution.Outcome out, Invoker.Prepared prepared) {
-        if (out.timedOut() || out.error() != null) return out;
-        try {
-            return new Execution.Outcome(prepared.finish().apply(out.value()), null, false, out.millis(), out.stdout());
-        } catch (RuntimeException e) {
-            return new Execution.Outcome(null, e, false, out.millis(), out.stdout());
-        }
+    private static Callable<Object> asJson(Invoker.Prepared prepared) {
+        return () -> Types.toJson(prepared.runNow());
     }
 
     private Expected expected(Map<String, Object> test, Map<String, Object> input) throws Exception {
@@ -123,7 +119,7 @@ final class Judge {
         if ("roundtrip".equals(spec.get("kind"))) return new Expected(firstArgument(input), 0, null);
         try {
             Invoker.Prepared prepared = Invoker.prepare(ref.cls(), spec, input, ref.loader());
-            Execution.Outcome out = finished(Execution.run(prepared.call(), REFERENCE_LIMIT_MS), prepared);
+            Execution.Outcome out = Execution.run(asJson(prepared), REFERENCE_LIMIT_MS);
             return referenceOutcome(test, input, out);
         } catch (InvalidInputException e) {
             return new Expected(null, 0, TestReport.invalid(test, input, e.getMessage(), full));
@@ -135,7 +131,7 @@ final class Judge {
             halt = true;
             throw new ReferenceException("Reference solution timed out on " + test.get("label"));
         }
-        if (out.error() == null) return new Expected(Types.toJson(out.value()), out.millis(), null);
+        if (out.error() == null) return new Expected(out.value(), out.millis(), null);
         String message = "This input breaks the problem constraints (reference solution threw "
                 + Results.describe(out.error()) + ")";
         return new Expected(null, 0, TestReport.invalid(test, input, message, full));
@@ -158,7 +154,7 @@ final class Judge {
         }
         if (out.error() instanceof WrongAnswerException) return TestReport.graded("wrong_answer", test, input, expected, null, out, full);
         if (out.error() != null) return TestReport.graded("runtime_error", test, input, expected, null, out, full);
-        Object actual = Types.toJson(out.value());
+        Object actual = out.value();
         String problem = verdict(input, expected, actual);
         TestReport report = TestReport.graded(problem == null ? "passed" : "wrong_answer", test, input, expected, actual, out, full);
         return problem == null || problem.isEmpty() ? report : report.note(problem);
