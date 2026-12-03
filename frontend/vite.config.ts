@@ -7,7 +7,7 @@ import { defineConfig } from 'vite';
 const backend = `http://127.0.0.1:${process.env.TRACE_PORT ?? '8080'}`;
 const base = '/practice';
 const backendPaths = Object.fromEntries(
-  ['/api', '/oauth2', '/login/oauth2', '/logout'].map((path) => [base + path, { target: backend, changeOrigin: false }]),
+  ['/api', '/oauth2', '/login/oauth2', '/logout'].map((path) => [base + path, { target: backend, changeOrigin: false, xfwd: true }]),
 );
 
 export default defineConfig({
