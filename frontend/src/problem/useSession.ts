@@ -4,12 +4,10 @@ import { api, ApiError } from '../api/client';
 import type { Json, JudgeResult, ProblemDetail, Progress, ProgressUpdate, TraceResult } from '../api/types';
 import { initialCode, readFiles, starterCode, starterFiles } from '../lib/projectFiles';
 import { useAsync } from '../lib/useAsync';
+import { useAutosave } from './useAutosave';
 import { useTimer } from './useTimer';
 
 export type Busy = null | 'run' | 'submit' | 'trace';
-export type SaveState = 'idle' | 'saving' | 'saved' | 'error' | 'signed-out';
-
-export const needsSignIn = (error: unknown) => error instanceof ApiError && error.status === 401;
 
 export interface TraceRun {
   result: TraceResult;
@@ -20,14 +18,14 @@ export interface TraceRun {
 export function useSession(slug: string) {
   const problem = useAsync(() => api.problem(slug), [slug]);
   const progress = useAsync(() => api.progress(slug), [slug]);
+  const { setData: setProgress, reload: reloadProgress } = progress;
   const [code, setCodeState] = useState<string | null>(null);
-  const [saveState, setSaveState] = useState<SaveState>('idle');
   const [busy, setBusy] = useState<Busy>(null);
+  const busyRef = useRef<Busy>(null);
   const [result, setResult] = useState<JudgeResult | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [trace, setTrace] = useState<TraceRun | null>(null);
   const [attemptsVersion, setAttemptsVersion] = useState(0);
-  const dirty = useRef(false);
   const signedOut = useAccount().status === 'signed-out';
 
   const detail: ProblemDetail | null = problem.data?.slug === slug ? problem.data : null;
@@ -36,59 +34,55 @@ export function useSession(slug: string) {
   const save = useCallback(
     (update: ProgressUpdate) => {
       if (signedOut) return Promise.reject(new ApiError('Sign in to save your progress', 401));
-      return api.updateProgress(slug, update).then((p) => {
-        progress.setData(p);
-        return p;
+      return api.updateProgress(slug, update).then((saved) => {
+        setProgress((current) => (current?.slug === saved.slug ? saved : current));
+        return saved;
       });
     },
-    [slug, progress, signedOut],
+    [slug, setProgress, signedOut],
   );
 
+  const saveCode = useCallback((next: string) => save({ code: next }), [save]);
+  const { state: saveState, edit: editCode, reset: resetAutosave } = useAutosave(saveCode, 900);
   const timer = useTimer(slug, (seconds) => void save({ addSeconds: seconds }).catch(() => undefined));
+  const startTimer = timer.start;
 
   useEffect(() => {
-    dirty.current = false;
+    resetAutosave();
     setCodeState(null);
     setResult(null);
     setTrace(null);
     setActionError(null);
-    setSaveState('idle');
-  }, [slug]);
+  }, [slug, resetAutosave]);
 
   useEffect(() => {
     if (code === null && detail && state) setCodeState(initialCode(detail, state.code));
   }, [code, detail, state]);
 
-  useEffect(() => {
-    if (!dirty.current || code === null) return;
-    setSaveState('saving');
-    const id = window.setTimeout(() => {
-      save({ code })
-        .then(() => setSaveState('saved'))
-        .catch((error: unknown) => setSaveState(needsSignIn(error) ? 'signed-out' : 'error'));
-    }, 900);
-    return () => window.clearTimeout(id);
-  }, [code, save]);
-
   const setCode = useCallback(
     (next: string) => {
-      dirty.current = true;
       setCodeState(next);
-      timer.start();
+      editCode(next);
+      startTimer();
     },
-    [timer],
+    [editCode, startTimer],
   );
 
   const act = useCallback(
     async <T,>(kind: Exclude<Busy, null>, action: () => Promise<T>): Promise<T | null> => {
+      if (busyRef.current) return null;
+      busyRef.current = kind;
       setBusy(kind);
       setActionError(null);
       try {
-        return await action();
+        const value = await action();
+        setActionError(null);
+        return value;
       } catch (e) {
         setActionError(e instanceof Error ? e.message : String(e));
         return null;
       } finally {
+        busyRef.current = null;
         setBusy(null);
       }
     },
@@ -112,8 +106,8 @@ export function useSession(slug: string) {
     if (!r) return;
     setResult(r);
     setAttemptsVersion((v) => v + 1);
-    progress.reload();
-  }, [act, code, slug, progress, detail]);
+    reloadProgress();
+  }, [act, code, slug, reloadProgress, detail]);
 
   const traceMine = useCallback(
     async (input: Record<string, Json>, label: string) => {

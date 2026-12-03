@@ -19,6 +19,7 @@ import { SolutionTab } from '../problem/SolutionTab';
 import { SubmissionsTab } from '../problem/SubmissionsTab';
 import { TestcasesView } from '../problem/TestcasesView';
 import { TraceModal } from '../problem/TraceModal';
+import { useRevealed } from '../problem/useRevealed';
 import { useSession, type Session } from '../problem/useSession';
 
 type LeftTab = 'description' | 'hints' | 'solution' | 'notes' | 'submissions';
@@ -85,6 +86,7 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
   const revealFile = useCallback((file: string, line: number) => setFileReveal({ file, line, nonce: Date.now() }), []);
 
   const run = useCallback(() => {
+    if (session.busy !== null) return;
     if (isProject) {
       setConsoleTab('result');
       void session.run([]);
@@ -106,6 +108,7 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
   }, [cases, problem.signature, session, isProject]);
 
   const submit = useCallback(() => {
+    if (session.busy !== null) return;
     setConsoleTab('result');
     void session.submit();
   }, [session]);
@@ -292,11 +295,10 @@ function LeftPane({
   isProject: boolean;
 }) {
   const progress = session.progress.data!;
-  const revealHints = (count: number) => void session.save({ hintsRevealed: count }).catch(() => undefined);
-  const viewSolution = () => void session.save({ solutionViewed: true }).catch(() => undefined);
+  const revealed = useRevealed(problem.slug, progress, session.save);
   const hintBadge = (
     <span className="rounded-sm border border-line px-1 text-xs tabular-nums text-fg-3">
-      {progress.hintsRevealed} of {problem.hints.length}
+      {revealed.hints} of {problem.hints.length}
     </span>
   );
 
@@ -322,10 +324,10 @@ function LeftPane({
           <DescriptionTab problem={problem} progress={progress} />
         </TabPanel>
         <TabPanel id="hints" idPrefix="left" active={tab === 'hints'}>
-          <HintsTab problem={problem} revealed={progress.hintsRevealed} onReveal={revealHints} />
+          <HintsTab problem={problem} revealed={revealed.hints} onReveal={revealed.revealHints} />
         </TabPanel>
         <TabPanel id="solution" idPrefix="left" active={tab === 'solution'}>
-          <SolutionTab problem={problem} viewed={progress.solutionViewed} onView={viewSolution} />
+          <SolutionTab problem={problem} viewed={revealed.solution} onView={revealed.viewSolution} />
         </TabPanel>
         <TabPanel id="notes" idPrefix="left" active={tab === 'notes'} className="h-full">
           <NotesTab progress={progress} save={session.save} />

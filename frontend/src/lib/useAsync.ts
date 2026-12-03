@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 
 export interface AsyncState<T> {
   data: T | null;
   error: string | null;
   loading: boolean;
   reload: () => void;
-  setData: (data: T) => void;
+  setData: Dispatch<SetStateAction<T | null>>;
 }
 
 export function useAsync<T>(load: () => Promise<T>, deps: unknown[]): AsyncState<T> {
@@ -29,5 +29,5 @@ export function useAsync<T>(load: () => Promise<T>, deps: unknown[]): AsyncState
   }, [...deps, version]);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
-  return { data, error, loading, reload, setData };
+  return useMemo(() => ({ data, error, loading, reload, setData }), [data, error, loading, reload]);
 }
