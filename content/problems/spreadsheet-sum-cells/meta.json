@@ -1,0 +1,98 @@
+{
+  "pattern": "Dependency graph: push each change downstream in topological order",
+  "complexity": {
+    "time": "O(1) read, O(F + D + cells) write",
+    "space": "O(cells + formula links)"
+  },
+  "kind": "design",
+  "design": {
+    "className": "Sheet",
+    "constructor": {
+      "params": [
+        {
+          "name": "rows",
+          "type": "int"
+        },
+        {
+          "name": "lastColumn",
+          "type": "char"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "method": "setValue",
+        "params": [
+          {
+            "name": "row",
+            "type": "int"
+          },
+          {
+            "name": "column",
+            "type": "char"
+          },
+          {
+            "name": "value",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "method": "getValue",
+        "params": [
+          {
+            "name": "row",
+            "type": "int"
+          },
+          {
+            "name": "column",
+            "type": "char"
+          }
+        ],
+        "returns": "int"
+      },
+      {
+        "method": "setSum",
+        "params": [
+          {
+            "name": "row",
+            "type": "int"
+          },
+          {
+            "name": "column",
+            "type": "char"
+          },
+          {
+            "name": "ranges",
+            "type": "String[]"
+          }
+        ],
+        "returns": "int"
+      }
+    ]
+  },
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Push changes downstream in topological order",
+    "why": "Every value is kept current, so getValue is O(1), and a write recomputes only the cells below it, each once, in an order where its sources are already up to date. Recomputing sums on every read walks every path through shared cells, which is exponential and times out. Memoizing until the next write is accepted with the same worst case, but each write throws away every cached sum, so reads keep re-adding cells that did not change."
+  },
+  "approaches": [
+    {
+      "id": "recompute-on-read",
+      "title": "Recompute every sum on every read",
+      "time": "O(paths) per read, exponential",
+      "space": "O(cells + formula links)",
+      "tle": true,
+      "verdict": "Nothing is remembered, so a cell reached along k paths is summed k times. When every cell lists the cell before it twice, a chain of 40 cells already means 2⁴⁰ ≈ 10¹² visits, and a full 26 × 26 sheet allows hundreds of levels."
+    },
+    {
+      "id": "memo-until-next-write",
+      "title": "Memoized evaluation, cleared on every write",
+      "time": "O(F) write, O(U) read after a write",
+      "space": "O(cells + formula links)",
+      "tle": false,
+      "verdict": "Accepted with the same worst case: each sum is worked out at most once between two writes. But every write invalidates all cached sums, even ones it cannot affect, so a read right after a write re-adds its whole upstream instead of nothing."
+    }
+  ]
+}

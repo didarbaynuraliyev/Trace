@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What makes recomputing slow?",
+    "body": "Working out a sum on every read is correct, but sums can read other sums. If `B1` lists `A1` twice, `C1` lists `B1` twice, and so on, each step doubles the work: the same cells are added again for every path that reaches them. Instead of answering at read time, could you keep every value correct at the moment something changes?"
+  },
+  {
+    "title": "Push the change, in the right order",
+    "body": "Each cell remembers which sums read it. Watch what happens after `A1` changes.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A depth-first walk from the changed cell lists every cell below it. Reversed, that list puts each cell after all the cells it reads, so each one can be recomputed exactly once, from sources that are already fresh."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Number the cells `(row - 1) · width + column`. For each cell keep `values`, `sources` (source cell → how many times it is covered) and `dependents` (the sums that read it).\n\n- `setValue`: remove the cell from its old sources' `dependents`, store the number, then refresh everything downstream.\n- `setSum`: detach the same way, expand each range into `sources` and `dependents`, compute the value, refresh downstream, return it.\n- Refresh: depth-first search over `dependents` from the cell, reverse the finish order (a topological order), skip the cell itself, and recompute each cell from its sources.\n- `getValue`: return `values[cell]`.\n\nReads are **O(1)**; a write costs the cells it covers plus the part of the graph below it."
+  }
+]

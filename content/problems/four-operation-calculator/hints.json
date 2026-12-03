@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Why not add as you read?",
+    "body": "In `8 + 2 * 5`, adding the 2 to the 8 the moment you read it is wrong, because the `*` that follows claims the 2 first. Which part of what you have read so far can still change, and which part is settled for good?"
+  },
+  {
+    "title": "Settled total, open term",
+    "body": "Watch what happens to `total` and `term` when the `*` is finally applied.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "total holds everything already settled: 8. The term after a + or - stays open, because a * or / right after it still applies to it. Here 2 becomes 2 * 5 = 10 while total does not move."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep `total`, `term`, the `number` being read and the `pending` operator in front of it, starting with `+`. When an operator (or the end) closes a number:\n\n- If `pending` is `+` or `-`: add `term` to `total`, then start a new `term` as `number` or `-number`.\n- If `pending` is `*` or `/`: set `term = term * number` or `term / number`. Java's `/` already truncates toward zero, and a negative `term` gives the same result as subtracting the truncated quotient.\n- Make the operator the new `pending` and reset `number`.\n\nAt the end, return `total + term`. Treating the end of the string as one more `+` keeps it to one loop. Target: **O(n)** time, **O(1)** extra space."
+  }
+]

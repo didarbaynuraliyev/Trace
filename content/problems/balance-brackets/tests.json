@@ -1,0 +1,93 @@
+{
+  "examples": [
+    {
+      "input": {"text": "((x)(y"},
+      "expected": "(x)y",
+      "explanation": "Only one `)` exists, so two of the three `(` can never be closed and two brackets must go. Keeping the first `(` with the `)` gives `(x)y`. Keeping the second one instead gives the same text."
+    },
+    {
+      "input": {"text": "x)(y))("},
+      "expected": "x(y)",
+      "explanation": "The first `)` comes before any `(`, the second `)` after `y` has nothing left to close, and the last `(` is never closed. Deleting those three leaves `x(y)`."
+    },
+    {
+      "input": {"text": "))(("},
+      "expected": "",
+      "explanation": "Both `)` come before every `(`, so no pair can be formed. All four brackets go and the answer is the empty string."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"text": "a"},
+      "expected": "a"
+    },
+    {
+      "input": {"text": "("},
+      "expected": ""
+    },
+    {
+      "input": {"text": ")"},
+      "expected": ""
+    },
+    {
+      "input": {"text": "()"},
+      "expected": "()"
+    },
+    {
+      "input": {"text": ")("},
+      "expected": ""
+    },
+    {
+      "input": {"text": "(a(b)c"},
+      "expected": "(ab)c"
+    },
+    {
+      "input": {"text": "abc(def"},
+      "expected": "abcdef"
+    },
+    {
+      "input": {"text": "(((((("},
+      "expected": ""
+    },
+    {
+      "input": {"text": "))))a"},
+      "expected": "a"
+    },
+    {
+      "input": {"text": "(()())"},
+      "expected": "(()())"
+    },
+    {
+      "input": {"text": "())(()"},
+      "expected": "()()"
+    },
+    {
+      "input": {"text": "x(y(z"},
+      "expected": "xyz"
+    },
+    {
+      "input": {"text": ")a("},
+      "expected": "a"
+    },
+    {
+      "input": {"text": "a(b(c)d)e)f(g"},
+      "expected": "a(b(c)d)efg"
+    },
+    {
+      "input": {"text": "(p)(q)(r)))((("},
+      "expected": "(p)(q)(r)"
+    },
+    {
+      "input": {"text": "((((m))))"},
+      "expected": "((((m))))"
+    },
+    {
+      "input": {"text": "k)(l)(m)(n"},
+      "expected": "k(l)(m)n"
+    },
+    {
+      "input": {"text": "hello"},
+      "expected": "hello"
+    }
+  ]
+}

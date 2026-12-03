@@ -1,0 +1,65 @@
+{
+  "examples": [
+    {
+      "input": {"start": [1, 3, 0, 5, 4], "end": [4, 7, 3, 9, 6], "fee": [5, 8, 4, 6, 3]},
+      "expected": 12,
+      "explanation": "Take [0, 3) for 4 and [3, 7) for 8. They only touch at time 3, so both fit, for 12. Every plan that uses [1, 4) earns at most 5 + 6 = 11."
+    },
+    {
+      "input": {"start": [0, 2, 4, 0], "end": [2, 4, 6, 6], "fee": [3, 3, 3, 10]},
+      "expected": 10,
+      "explanation": "The three short bookings fit back to back for 3 + 3 + 3 = 9, but the long booking [0, 6) alone pays 10, and it overlaps all three."
+    },
+    {
+      "input": {"start": [2, 6, 2], "end": [6, 9, 6], "fee": [7, 2, 9]},
+      "expected": 11,
+      "explanation": "The two requests for [2, 6) overlap each other, so only the one paying 9 can stay. [6, 9) starts exactly when it ends: 9 + 2 = 11."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"start": [0], "end": [1000000000], "fee": [1000000000]},
+      "expected": 1000000000
+    },
+    {
+      "input": {"start": [3, 3, 3], "end": [8, 8, 8], "fee": [4, 9, 2]},
+      "expected": 9
+    },
+    {
+      "input": {"start": [0, 10, 20], "end": [10, 20, 30], "fee": [1000000000, 1000000000, 1000000000]},
+      "expected": 3000000000
+    },
+    {
+      "input": {"start": [0, 10, 30, 50], "end": [100, 20, 40, 60], "fee": [50, 20, 20, 20]},
+      "expected": 60
+    },
+    {
+      "input": {"start": [0, 10, 30, 50], "end": [100, 20, 40, 60], "fee": [70, 20, 20, 20]},
+      "expected": 70
+    },
+    {
+      "input": {"start": [5, 0, 3, 1], "end": [9, 9, 9, 4], "fee": [4, 3, 7, 2]},
+      "expected": 7
+    },
+    {
+      "input": {"start": [2, 0, 5], "end": [8, 4, 10], "fee": [10, 6, 6]},
+      "expected": 12
+    },
+    {
+      "input": {"start": [0, 1], "end": [2, 10], "fee": [1, 100]},
+      "expected": 100
+    },
+    {
+      "input": {"start": [0, 1, 2, 3, 4, 5], "end": [2, 3, 4, 5, 6, 7], "fee": [5, 1, 5, 1, 5, 1]},
+      "expected": 15
+    },
+    {
+      "input": {"start": [0, 999999999], "end": [1000000000, 1000000000], "fee": [5, 6]},
+      "expected": 6
+    },
+    {
+      "input": {"start": [7, 0, 4, 2, 9, 6], "end": [9, 3, 7, 5, 12, 8], "fee": [3, 4, 6, 5, 2, 4]},
+      "expected": 15
+    }
+  ]
+}

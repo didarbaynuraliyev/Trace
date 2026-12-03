@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Let the subtrees report",
+    "body": "Values give no direction, so you will have to look everywhere. Imagine every node could ask each child: *\"what did you find below you?\"* What are the possible answers, and what should a node conclude when **both** children come back with something?"
+  },
+  {
+    "title": "Pass the find upward",
+    "body": "Watch the call on 8 after both of its children have answered.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The subtree of 8 holds 7, so the call on 8 hands 7 up to its parent. A call returns null, one of the targets, or, once the targets have met, the answer itself."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "One post-order recursion, `nearestShared(node)`:\n\n- If `node` is `null`, `p` or `q`, return `node`.\n- Recurse into the left and right subtrees.\n- If both calls return a node, `p` and `q` are on different sides: return `node`.\n- Otherwise return whichever call returned a node, or `null`.\n\n**O(n)** time and **O(h)** space for the call stack, with no extra maps or paths."
+  }
+]

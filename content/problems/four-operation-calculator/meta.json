@@ -1,0 +1,41 @@
+{
+  "pattern": "One pass: a running total and the term still being built",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+  },
+  "signature": {
+    "method": "evaluate",
+    "params": [
+      {
+        "name": "expression",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Running total + current term",
+    "why": "Only the newest term can still change, so everything before it goes straight into a running total: one pass, four variables, O(1) space. The stack of terms does the same work in O(n) time but holds every term until the end; evaluating one operator at a time copies and rescans the whole string per operator and times out."
+  },
+  "approaches": [
+    {
+      "id": "reduce-one-operator",
+      "title": "Evaluate one operator, rebuild the string",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Each of about 7·10⁴ operators in a 2·10⁵-character expression costs a scan from the left and a full copy of the string, roughly 10¹⁰ character steps."
+    },
+    {
+      "id": "stack-of-terms",
+      "title": "Stack of signed terms",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted in O(n) time, but it keeps every term on the stack until the end (about 7·10⁴ of them at the limit), although only the newest term is ever popped."
+    }
+  ]
+}

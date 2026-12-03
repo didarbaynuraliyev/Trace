@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Why greedy breaks",
+    "body": "Taking the best-paying request first fails when it blocks two smaller ones that pay more together. Taking the one that ends first fails when it pays almost nothing. Each request is a yes-or-no choice, so ask: if you only looked at the requests that end by some time, what is the best you could earn from them?"
+  },
+  {
+    "title": "Grow the answer one booking at a time",
+    "body": "Sort by end and watch how each booking is decided from answers that are already known.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Taking a booking means the plan before it may only use bookings that are over by its start. In end order those form a prefix, so a binary search finds it, and its best total is already in the table."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Sort the requests by `end`. Let `best[i]` be the most you can earn from the first `i` of them, with `best[0] = 0`.\n\n- For booking `i`, binary search the sorted ends for `fitting`, the number of bookings with `end ≤ start`.\n- `best[i] = max(best[i - 1], best[fitting] + fee)`: skip it, or take it after the best plan of those that fit.\n- Return `best[n]`, as a `long`.\n\nTarget: **O(n log n)** time and **O(n)** space."
+  }
+]

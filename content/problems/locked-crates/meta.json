@@ -1,0 +1,49 @@
+{
+  "pattern": "BFS with two flags: a crate is ready once you hold it and can open it",
+  "complexity": {
+    "time": "O(n + total keys + total inner crates)",
+    "space": "O(n)"
+  },
+  "signature": {
+    "method": "collect",
+    "params": [
+      {
+        "name": "locked",
+        "type": "boolean[]"
+      },
+      {
+        "name": "coins",
+        "type": "int[]"
+      },
+      {
+        "name": "keys",
+        "type": "int[][]"
+      },
+      {
+        "name": "inside",
+        "type": "int[][]"
+      },
+      {
+        "name": "start",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Queue + \"have crate\" and \"have key\" flags",
+    "why": "A crate is checked only at the two moments that can make it openable: when you get the crate and when you get its key. So every crate, key and inner crate is handled once, O(n + keys + inner crates) in total. Re-scanning every held crate until nothing changes opens as little as one crate per pass and needs about 10¹⁰ checks at n = 10⁵."
+  },
+  "approaches": [
+    {
+      "id": "repeated-passes",
+      "title": "Re-scan held crates until nothing opens",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "When each key lies in a crate the scan reaches only after the crate it opens, every pass opens a single crate: n passes over n crates, about 10¹⁰ checks at n = 10⁵."
+    }
+  ]
+}

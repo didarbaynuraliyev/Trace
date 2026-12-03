@@ -1,0 +1,19 @@
+[
+  {
+    "title": "What decides the order?",
+    "body": "Each node needs a column, and a column's values need to come out top to bottom, with ties in a row broken left to right. You could tag every node with its column and row and sort everything at the end, but that costs **O(n log n)**. Is there a way to *visit* the nodes in an order that already puts each column's values where they belong?"
+  },
+  {
+    "title": "Rows arrive in order",
+    "body": "Watch the first time a node lands in a column that already has a value.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "When 6 reaches column 0, the only value there is 8, from a higher row. A row-by-row walk always hands a column its values top to bottom, and left to right within a row, so appending is enough."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Breadth-first search where every queue entry carries its node's column:\n\n- Start with `(root, 0)`. A left child gets `column − 1`, a right child `column + 1`.\n- Append each polled value to a hash map entry `column → list`, and keep `leftmost`, the smallest column seen.\n- Columns have no gaps, so the answer is the lists for `leftmost`, `leftmost + 1`, … for as many columns as the map holds.\n\nReturn `[]` for an empty tree. **O(n)** time, **O(n)** space, and nothing is sorted."
+  }
+]

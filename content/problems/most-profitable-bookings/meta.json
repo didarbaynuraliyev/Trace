@@ -1,0 +1,49 @@
+{
+  "pattern": "Sort by end, DP over prefixes + binary search for the last booking that fits",
+  "complexity": {
+    "time": "O(n log n)",
+    "space": "O(n)"
+  },
+  "signature": {
+    "method": "maxFees",
+    "params": [
+      {
+        "name": "start",
+        "type": "int[]"
+      },
+      {
+        "name": "end",
+        "type": "int[]"
+      },
+      {
+        "name": "fee",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Sort by end, DP + binary search",
+    "why": "One loop decides every booking with a single binary search, so after the sort the whole DP is O(n log n) with plain loops and no recursion. Scanning every earlier booking for each one costs about 2·10¹⁰ checks at n = 2·10⁵ and times out. The top-down version by start is just as fast, but it needs a memo with a \"not solved yet\" marker and goes up to n + 1 calls deep."
+  },
+  "approaches": [
+    {
+      "id": "scan-earlier-bookings",
+      "title": "DP that scans every earlier booking",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "For each booking it checks every booking that ends earlier to find the best plan to extend: n·(n − 1)/2 ≈ 2·10¹⁰ checks at n = 2·10⁵, where a binary search needs about 18."
+    },
+    {
+      "id": "memo-by-start",
+      "title": "Top-down by start, memo + binary search",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted with the same O(n log n) time. But the first call recurses through every booking before any answer is stored, so it goes n + 1 calls deep, and the memo needs -1 as a \"not solved yet\" marker. The loop fills the same kind of table with no call stack."
+    }
+  ]
+}

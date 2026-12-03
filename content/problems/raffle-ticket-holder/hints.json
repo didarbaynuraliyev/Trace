@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Where does each block end?",
+    "body": "Counting tickets from person 0 on every call works, but it costs **O(n)** per call, and there can be 2·10⁵ calls over 2·10⁵ people. Writing down the owner of every single ticket makes each call instant, but there can be 2·10¹⁴ tickets. What could you store **once per person** that lets a call skip straight to the right block?"
+  },
+  {
+    "title": "Running totals mark the borders",
+    "body": "Watch the constructor store where each person's block ends.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Each block ends at the running total of the tickets so far. Those totals only grow, so the holder of a ticket is the first person whose total reaches it, and a sorted array can be searched in O(log n)."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- In the constructor, fill `lastTicket[i] = tickets[0] + … + tickets[i]` in one pass. Use `long`: the total can reach 2·10¹⁴.\n- `holder(ticket)`: binary search for the **first** index with `lastTicket[i] ≥ ticket`. With `lo = 0` and `hi = n − 1`: if `lastTicket[mid] < ticket`, set `lo = mid + 1`, otherwise `hi = mid`. Stop when `lo == hi`.\n\nTarget: **O(n)** setup, **O(log n)** per call, **O(n)** space."
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Do you need the letters a number hides?",
+    "body": "You could write the shortened form out in full and compare it with the word letter by letter. But a number says nothing about *which* letters it hides, only how many. And a number can be dozens of digits long. What do you actually need to remember while reading it?"
+  },
+  {
+    "title": "Read the number, then jump",
+    "body": "Watch one pointer in each string. Letters are compared, but a number is handled differently.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "The digits 1 and 0 form one number, 10. Those ten letters can be anything, so w jumps over all of them at once instead of looking at them."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Walk `shortened` with `s` and the word with `w`.\n\n- **Letter:** it must equal `word[w]` (and `w` must still be inside the word). Advance both.\n- **Digit:** if it is `0`, return `false`. Otherwise read all following digits into `run`, and return `false` as soon as `run` exceeds the letters left, `word.length - w`. That check also keeps `run` from overflowing. Then `w += run`.\n\nAt the end, return `w == word.length`. Target: **O(m)** time for a shortened form of length m, **O(1)** space."
+  }
+]

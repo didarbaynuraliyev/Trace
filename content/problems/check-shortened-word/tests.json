@@ -1,0 +1,113 @@
+{
+  "examples": [
+    {
+      "input": {"word": "strawberries", "shortened": "s10s"},
+      "expected": true,
+      "explanation": "`10` is one number: ten letters, `trawberrie`, between the two `s`. Together that is 1 + 10 + 1 = 12 letters, exactly the length of the word."
+    },
+    {
+      "input": {"word": "apple", "shortened": "a03e"},
+      "expected": false,
+      "explanation": "A number may not start with 0, so `03` is not a valid run length. Without the zero, `a3e` would describe `apple`."
+    },
+    {
+      "input": {"word": "melon", "shortened": "m2o2"},
+      "expected": false,
+      "explanation": "`m`, then 2 letters (`el`), then `o` all match. But only one letter, `n`, is left for the final run of 2."
+    }
+  ],
+  "hidden": [
+    {
+      "input": {"word": "a", "shortened": "1"},
+      "expected": true
+    },
+    {
+      "input": {"word": "a", "shortened": "a"},
+      "expected": true
+    },
+    {
+      "input": {"word": "a", "shortened": "2"},
+      "expected": false
+    },
+    {
+      "input": {"word": "a", "shortened": "b"},
+      "expected": false
+    },
+    {
+      "input": {"word": "ab", "shortened": "0ab"},
+      "expected": false
+    },
+    {
+      "input": {"word": "abcdefghij", "shortened": "a09"},
+      "expected": false
+    },
+    {
+      "input": {"word": "abcdefghijk", "shortened": "11"},
+      "expected": true
+    },
+    {
+      "input": {"word": "abcdefghijk", "shortened": "a9k"},
+      "expected": true
+    },
+    {
+      "input": {"word": "abc", "shortened": "99999999999999999999999999999999"},
+      "expected": false
+    },
+    {
+      "input": {"word": "abcde", "shortened": "a100000000000000000000000000000000000000000000004"},
+      "expected": false
+    },
+    {
+      "input": {"word": "hello", "shortened": "h4"},
+      "expected": true
+    },
+    {
+      "input": {"word": "hello", "shortened": "h5"},
+      "expected": false
+    },
+    {
+      "input": {"word": "hello", "shortened": "h3"},
+      "expected": false
+    },
+    {
+      "input": {"word": "hello", "shortened": "hello1"},
+      "expected": false
+    },
+    {
+      "input": {"word": "hello", "shortened": "h3x"},
+      "expected": false
+    },
+    {
+      "input": {"word": "hello", "shortened": "1e1l1"},
+      "expected": true
+    },
+    {
+      "input": {"word": "banana", "shortened": "6"},
+      "expected": true
+    },
+    {
+      "input": {"word": "pineapple", "shortened": "pi2a3e"},
+      "expected": true
+    },
+    {
+      "input": {"word": "aaaa", "shortened": "a2a"},
+      "expected": true
+    },
+    {
+      "input": {"word": "aaaa", "shortened": "1a1a"},
+      "expected": true
+    },
+    {
+      "input": {"word": "abc", "shortened": "a1b"},
+      "expected": false
+    },
+    {
+      "input": {"word": "zz", "shortened": "zzz"},
+      "expected": false
+    },
+    {
+      "input": {"word": "abcdefghijklmnopqrstuvwxy", "shortened": "25"},
+      "expected": true
+    }
+  ]
+}

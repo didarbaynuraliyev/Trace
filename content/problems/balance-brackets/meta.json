@@ -1,0 +1,41 @@
+{
+  "pattern": "Two counting passes: drop stray closers and the last surplus openers",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(1) extra"
+  },
+  "signature": {
+    "method": "balance",
+    "params": [
+      {
+        "name": "text",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  },
+  "compare": "custom",
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Count, then rebuild",
+    "why": "Only the number of unclosed '(' matters, not their positions, so two passes with a few counters do the job in O(n) time and O(1) extra space. The stack of positions is just as fast but stores up to n positions and n flags; deleting one stray bracket per pass rescans the text after every deletion and times out."
+  },
+  "approaches": [
+    {
+      "id": "delete-one-per-pass",
+      "title": "Delete one stray bracket per pass",
+      "time": "O(n²)",
+      "space": "O(n)",
+      "tle": true,
+      "verdict": "Every deletion starts a new scan from the left. A text of 2·10⁵ characters with about 5·10⁴ unclosed '(' needs 5·10⁴ full scans, roughly 10¹⁰ character reads."
+    },
+    {
+      "id": "stack-of-positions",
+      "title": "Stack of open positions",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted in O(n) time, but it keeps a flag for every character and up to 2·10⁵ positions on the stack only to learn how many '(' stay open, which a counter already tells."
+    }
+  ]
+}

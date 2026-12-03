@@ -1,0 +1,44 @@
+{
+  "pattern": "BFS with a column index: rows arrive top to bottom",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(n)"
+  },
+  "signature": {
+    "method": "columns",
+    "params": [
+      {
+        "name": "root",
+        "type": "TreeNode"
+      }
+    ],
+    "returns": "List<List<Integer>>"
+  },
+  "supportClasses": [
+    "TreeNode"
+  ],
+  "compare": "exact",
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "BFS with column index + leftmost column",
+    "why": "Breadth-first order already meets every column top to bottom and every row left to right, so appending each value to its column's list is the whole ordering job: O(n), with no comparisons between nodes. Columns are contiguous, so the leftmost column and the number of columns are enough to read them out in order. Recording (column, row, order) and sorting costs O(n log n) and needs a tie-break key; a sorted map of columns pays O(log w) per node for an order that one integer gives for free."
+  },
+  "approaches": [
+    {
+      "id": "dfs-then-sort",
+      "title": "DFS records, then sort by column and row",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, but it sorts all n records, about 1.7·10⁶ comparisons at n = 10⁵, to recover an order that a breadth-first walk produces directly. It also needs a third key so that nodes sharing a row and a column keep their left-to-right order."
+    },
+    {
+      "id": "sorted-column-map",
+      "title": "BFS into a sorted map of columns",
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted and short: the same breadth-first walk, but every node pays a red-black-tree lookup of about log₂ w comparisons to find its column, where w can reach 10⁵ on a long left-leaning path. A hash map plus the leftmost column does the same job in O(1) per node."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "When can a crate change?",
+    "body": "You could keep walking over the crates you hold and open whatever you can until a whole pass changes nothing. But a pass can open a single crate and then has to start over. A locked crate you hold only becomes openable at one moment. Which event is it, and what about a crate whose key you already have?"
+  },
+  {
+    "title": "Two conditions, checked when they change",
+    "body": "Watch what happens to a held, locked crate the moment its key turns up.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "A crate is ready when you hold it and it is open or you hold its key. Check that only when you get the crate or its key, and put it in a queue the moment both hold."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "Keep three flags per crate, `haveCrate`, `haveKey` and `queued`, and a queue of crates ready to open.\n\n- `offer(c)`: if you hold `c`, it isn't queued yet, and it is unlocked or you have its key, mark it queued and add it to the queue.\n- Mark every starting crate as held and offer it.\n- Pop a crate, add its coins. For each key inside, set `haveKey` and offer that crate; for each inner crate, set `haveCrate` and offer it.\n\nEvery crate, key and inner crate is handled once: **O(n + keys + inner crates)** time and **O(n)** space."
+  }
+]

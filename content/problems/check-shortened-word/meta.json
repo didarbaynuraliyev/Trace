@@ -1,0 +1,37 @@
+{
+  "pattern": "Two pointers: letters must match, numbers jump ahead",
+  "complexity": {
+    "time": "O(m)",
+    "space": "O(1)"
+  },
+  "signature": {
+    "method": "describes",
+    "params": [
+      {
+        "name": "word",
+        "type": "String"
+      },
+      {
+        "name": "shortened",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  },
+  "compare": "exact",
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Two pointers with early exit",
+    "why": "A number only says how many letters to skip, so the pointer in the word jumps instead of writing anything out: each character of the shortened form is read once, with O(1) memory. Comparing the run with the letters left after every digit also rejects huge numbers before they can overflow. Expanding into a wildcard pattern builds a string as long as the sum of the numbers and runs out of memory."
+  },
+  "approaches": [
+    {
+      "id": "expand-to-pattern",
+      "title": "Expand into a wildcard pattern",
+      "time": "O(m · n)",
+      "space": "O(m · n)",
+      "oom": true,
+      "verdict": "The pattern is as long as the sum of the numbers. About 6.5·10³ runs of 2·10⁵ + 1 wildcards each ask for more than 10⁹ characters before a single comparison, past the 1 GB the judge allows."
+    }
+  ]
+}

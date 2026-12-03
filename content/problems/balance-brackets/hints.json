@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Which brackets are hopeless?",
+    "body": "A `)` that arrives while nothing is open can never get a partner, whatever else you delete. Some `(` are hopeless too, but which ones? Do you need to know *where* they are, or is it enough to know *how many* there are?"
+  },
+  {
+    "title": "Count before you delete",
+    "body": "Watch the first pass. It deletes nothing and only keeps two counters.",
+    "visual": {
+      "example": 0,
+      "until": "insight",
+      "caption": "Three '(' but only one ')': two '(' can never be closed, so exactly two must go. Dropping the last ones is always safe, because a '(' further left has more ')' after it to close it."
+    }
+  },
+  {
+    "title": "The approach",
+    "body": "- **First pass:** count `openers`, and `unclosed`: add 1 for every `(`, and subtract 1 for a `)` only when `unclosed > 0`. A `)` met at 0 is stray.\n- `openersToKeep = openers - unclosed`.\n- **Second pass:** build the result. Keep a `(` while `openersToKeep > 0` (and decrement it), keep a `)` only when a kept `(` is open, and keep every letter.\n\nTarget: **O(n)** time and **O(1)** extra space besides the returned string."
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "pattern": "Post-order: each subtree reports what it found",
+  "complexity": {
+    "time": "O(n)",
+    "space": "O(h)"
+  },
+  "signature": {
+    "method": "nearestShared",
+    "params": [
+      {
+        "name": "root",
+        "type": "TreeNode"
+      },
+      {
+        "name": "p",
+        "type": "TreeNode"
+      },
+      {
+        "name": "q",
+        "type": "TreeNode"
+      }
+    ],
+    "returns": "TreeNode"
+  },
+  "supportClasses": [
+    "TreeNode"
+  ],
+  "nodeRefs": {
+    "p": "root",
+    "q": "root"
+  },
+  "output": "nodeValue",
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "One post-order walk",
+    "why": "A single walk where every call reports what it found below (nothing, one target, or the answer) settles the question in O(n) time with only the O(h) call stack. A parent map with an ancestor set also runs in O(n) but stores a parent for up to all 10⁵ nodes; comparing root-to-node paths walks the tree twice and keeps two paths."
+  },
+  "approaches": [
+    {
+      "id": "parent-map",
+      "title": "Parent map + set of p's ancestors",
+      "time": "O(n)",
+      "space": "O(n)",
+      "tle": false,
+      "verdict": "Accepted, and it needs no recursion, but it stores a parent link for every node it reaches, up to 10⁵ map entries, plus a set of p's ancestors that holds 10⁵ nodes on a chain. The post-order walk keeps only the call stack."
+    },
+    {
+      "id": "root-paths",
+      "title": "Compare the two root-to-node paths",
+      "time": "O(n)",
+      "space": "O(h)",
+      "tle": false,
+      "verdict": "Accepted with the same O(n) bound, but it searches the tree twice, once for each target, and keeps both paths in lists. One post-order walk finds the answer in a single pass."
+    }
+  ]
+}

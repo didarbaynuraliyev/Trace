@@ -1,0 +1,54 @@
+{
+  "pattern": "Prefix sums + binary search for the first total ≥ ticket",
+  "complexity": {
+    "time": "O(n) setup, O(log n) per holder",
+    "space": "O(n)"
+  },
+  "kind": "design",
+  "design": {
+    "className": "Raffle",
+    "constructor": {
+      "params": [
+        {
+          "name": "tickets",
+          "type": "int[]"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "method": "holder",
+        "params": [
+          {
+            "name": "ticket",
+            "type": "long"
+          }
+        ],
+        "returns": "int"
+      }
+    ]
+  },
+  "timeLimitMs": 2000,
+  "best": {
+    "title": "Prefix sums + binary search",
+    "why": "One pass stores each person's last ticket number, a sorted array of n longs, and every holder call binary searches it in about 18 steps at n = 2·10⁵. Scanning the people on every call costs O(n) per call and times out, and writing an owner for every ticket needs one array cell per ticket, up to 2·10¹⁴ of them, so it runs out of memory."
+  },
+  "approaches": [
+    {
+      "id": "linear-scan",
+      "title": "Add up the tickets on every call",
+      "time": "O(1) setup, O(n) per holder",
+      "space": "O(1) extra",
+      "tle": true,
+      "verdict": "Each call walks the people from the start until the running total reaches the ticket. With 2·10⁵ people and 2·10⁵ draws from the second half of the list, that is about 3·10¹⁰ additions, several seconds against the reference's few milliseconds."
+    },
+    {
+      "id": "expand-tickets",
+      "title": "Write the owner of every ticket",
+      "time": "O(total) setup, O(1) per holder",
+      "space": "O(total)",
+      "oom": true,
+      "verdict": "holder is a single array read, but the array has one cell per ticket. One person with 10⁹ tickets already needs 4 GB against the judge's 1 GB, and totals above 2³¹ − 1, up to 2·10¹⁴ here, can't even be indexed by a Java array."
+    }
+  ]
+}
