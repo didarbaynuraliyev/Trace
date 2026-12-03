@@ -1,5 +1,6 @@
 package dev.trace.config;
 
+import dev.trace.account.SessionCheckInterceptor;
 import dev.trace.judge.RunLimitInterceptor;
 import java.time.Duration;
 import lombok.RequiredArgsConstructor;
@@ -17,10 +18,12 @@ public class WebConfig implements WebMvcConfigurer {
     private static final Duration HASHED_ASSET_LIFETIME = Duration.ofDays(365);
 
     private final TraceProperties properties;
+    private final SessionCheckInterceptor sessionCheck;
     private final RunLimitInterceptor runLimit;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(sessionCheck).addPathPatterns(SessionCheckInterceptor.PATHS);
         registry.addInterceptor(runLimit).addPathPatterns(RunLimitInterceptor.PATHS);
     }
 

@@ -5,11 +5,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import dev.trace.TestHome;
 import jakarta.servlet.http.Cookie;
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.net.URLDecoder;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Nested;
@@ -32,7 +30,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 @AutoConfigureMockMvc
 class SignInFlowTest {
     private static final FakeAccounts ACCOUNTS = FakeAccounts.start();
-    private static final Path HOME = temporaryHome();
+    private static final Path HOME = TestHome.withNoProblems();
     private static final String BASE = "/practice";
     private static final String PROGRESS = "/api/problems/two-sum/progress";
 
@@ -50,14 +48,6 @@ class SignInFlowTest {
     @AfterAll
     static void stop() {
         ACCOUNTS.close();
-    }
-
-    private static Path temporaryHome() {
-        try {
-            return Files.createTempDirectory("trace-test");
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
     }
 
     private static MockHttpServletRequestBuilder get(String path) {
@@ -193,6 +183,57 @@ class SignInFlowTest {
 
             mvc.perform(put(PROGRESS).session(ana).contentType(MediaType.APPLICATION_JSON).content("{\"notes\":\"x\"}"))
                     .andExpect(status().isForbidden());
+        }
+    }
+
+    @Nested
+    class LostSession {
+        private static final String SUBMIT = "/api/problems/two-sum/submit";
+        private static final String CODE = "{\"code\":\"class Solution {}\"}";
+
+        private Cookie visitorCsrf() throws Exception {
+            return mvc.perform(get("/api/me")).andReturn().getResponse().getCookie(SecurityConfig.CSRF_COOKIE);
+        }
+
+        private MockHttpServletRequestBuilder write(MockHttpServletRequestBuilder request, Cookie csrf) {
+            return request.cookie(csrf).header("X-XSRF-TOKEN", csrf.getValue()).contentType(MediaType.APPLICATION_JSON);
+        }
+
+        @Test
+        void refusesToSaveForAnAccountWhoseSessionEnded() throws Exception {
+            Cookie csrf = visitorCsrf();
+
+            mvc.perform(write(put(PROGRESS), csrf).header(SessionCheck.HEADER, "ana").content(CODE))
+                    .andExpect(status().isUnauthorized())
+                    .andExpect(jsonPath("$.error").value("session_ended"))
+                    .andExpect(jsonPath("$.message").value("Your session ended. Sign in again to save this."));
+        }
+
+        @Test
+        void refusesASubmitWhoseResultCouldNotBeSaved() throws Exception {
+            Cookie csrf = visitorCsrf();
+
+            mvc.perform(write(post(SUBMIT), csrf).header(SessionCheck.HEADER, "ana").content(CODE))
+                    .andExpect(status().isUnauthorized())
+                    .andExpect(jsonPath("$.error").value("session_ended"));
+        }
+
+        @Test
+        void stillLetsSignedOutVisitorsSubmit() throws Exception {
+            Cookie csrf = visitorCsrf();
+
+            mvc.perform(write(post(SUBMIT), csrf).content(CODE))
+                    .andExpect(status().isNotFound())
+                    .andExpect(jsonPath("$.message").value("Problem two-sum is not available yet"));
+        }
+
+        @Test
+        void savesForTheAccountThatIsSignedIn() throws Exception {
+            MockHttpSession ana = signIn("ana");
+            Cookie csrf = csrfCookie(ana);
+
+            mvc.perform(write(put(PROGRESS), csrf).session(ana).header(SessionCheck.HEADER, "ana").content("{\"notes\":\"x\"}"))
+                    .andExpect(status().isOk());
         }
     }
 }

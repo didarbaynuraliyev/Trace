@@ -9,8 +9,10 @@ import type {
   SystemInfo,
   TraceResult,
 } from './types';
-import { csrfToken, setAccountState } from './account';
+import { accountState, csrfToken, setAccountState } from './account';
 import { BASE } from './paths';
+
+export const ACCOUNT_HEADER = 'X-Trace-Account';
 
 export class ApiError extends Error {
   constructor(
@@ -27,7 +29,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`${BASE}/api${path}`, {
       ...init,
-      headers: { 'Content-Type': 'application/json', ...(changes ? { 'X-XSRF-TOKEN': csrfToken() } : {}), ...init?.headers },
+      headers: { 'Content-Type': 'application/json', ...(changes ? writeHeaders() : {}), ...init?.headers },
     });
   } catch {
     throw new ApiError('Practice did not answer. Check that Trace is still running in the terminal, then try again.', 0);
@@ -36,6 +38,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (response.status === 401) setAccountState({ status: 'signed-out' });
   if (!response.ok) throw new ApiError(body?.message ?? `Request failed (${response.status})`, response.status);
   return body as T;
+}
+
+function writeHeaders(): Record<string, string> {
+  const account = accountState();
+  const claim: Record<string, string> = account.status === 'signed-in' ? { [ACCOUNT_HEADER]: account.account.id } : {};
+  return { 'X-XSRF-TOKEN': csrfToken(), ...claim };
 }
 
 const post = <T>(path: string, body: unknown) => request<T>(path, { method: 'POST', body: JSON.stringify(body) });

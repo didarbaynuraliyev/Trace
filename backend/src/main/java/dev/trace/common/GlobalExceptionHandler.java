@@ -20,6 +20,11 @@ public class GlobalExceptionHandler {
         return error(HttpStatus.UNAUTHORIZED, "sign_in_required", e.getMessage());
     }
 
+    @ExceptionHandler(SessionEndedException.class)
+    public ResponseEntity<ApiError> sessionEnded(SessionEndedException e) {
+        return error(HttpStatus.UNAUTHORIZED, "session_ended", e.getMessage());
+    }
+
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ApiError> badRequest(BadRequestException e) {
         return error(HttpStatus.BAD_REQUEST, "bad_request", e.getMessage());
