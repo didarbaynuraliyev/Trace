@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PORT="${TRACE_PORT:-8080}"
+PORT="${TRACE_PORT:-8081}"
 SECRETS="$HOME/.config/prep-auth/secrets.env"
 
 client_secret() {
@@ -101,7 +101,7 @@ case "${1:-start}" in
     cat <<'USAGE'
 Usage: ./trace.sh [command]
 
-  start          build if needed, then run Trace on http://127.0.0.1:8080/practice/ (default)
+  start          build if needed, then run Trace on http://127.0.0.1:8081/practice/ (default)
   build          rebuild the runner, server and web app (run after adding problems)
   dev            server + Vite dev server with hot reload on http://localhost:5173/practice/
   docker         build the sandbox image that submitted code runs in (build does this too)

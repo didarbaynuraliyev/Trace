@@ -71,7 +71,7 @@ The Practice page and every problem page fit a phone screen: the panels stack in
 Requirements: JDK 21 (newer works too), Node 20.19+, and Docker for running submitted code.
 
 ```bash
-./trace.sh            # first run builds everything, including the sandbox image, then serves http://127.0.0.1:8080/practice/
+./trace.sh            # first run builds everything, including the sandbox image, then serves http://127.0.0.1:8081/practice/
 ./trace.sh docker     # rebuild only the sandbox image
 ```
 
@@ -90,7 +90,7 @@ Trace lives in the `Prep` folder next to Hone and Accounts; `../start.sh` starts
 
 ### Inside Hone
 
-People open Trace as the **Practice** tab of Hone, at http://localhost:5190/practice/. Hone's dev server forwards everything under `/practice` to this server, so both run on one address with one top bar: Hone, then Today, Lessons, Practice and Review, Search and Account. Today, Lessons, Review and Search are Hone's pages; the bar links there on http://localhost:5190. Everything Trace serves sits under `/practice`: the server's context path, Vite's `base`, the router's `basename` and the API at `/practice/api`. Trace's own address, http://127.0.0.1:8080/practice/, still works on its own.
+People open Trace as the **Practice** tab of Hone, at http://localhost:5190/practice/. Hone's dev server forwards everything under `/practice` to this server, so both run on one address with one top bar: Hone, then Today, Lessons, Practice and Review, Search and Account. Today, Lessons, Review and Search are Hone's pages; the bar links there on http://localhost:5190. Everything Trace serves sits under `/practice`: the server's context path, Vite's `base`, the router's `basename` and the API at `/practice/api`. Trace's own address, http://127.0.0.1:8081/practice/, still works on its own.
 
 ### Signing in
 

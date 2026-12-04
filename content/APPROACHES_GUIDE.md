@@ -38,7 +38,7 @@ Read this whole file before writing anything. Then read `content/CONTENT_GUIDE.m
 - `runner/` is a Java 21 judge packaged as `runner/build/libs/runner.jar`.
 - `backend/` is Spring Boot. It reads `content/` and serves the API.
 - `frontend/` is React. Animations come from each `trace.ts`, loaded by the problem's slug.
-- Start the app with `./trace.sh` (http://127.0.0.1:8080). It rebuilds automatically when sources are newer than the build. For hot reload while writing animations, use `./trace.sh dev` (http://localhost:5173).
+- Start the app with `./trace.sh` (http://127.0.0.1:8081). It rebuilds automatically when sources are newer than the build. For hot reload while writing animations, use `./trace.sh dev` (http://localhost:5173).
 - Tooling: Java 21 (`/usr/libexec/java_home -v 21`) and Node 20. After cloning, run `./trace.sh build` once so `runner/build/libs/runner.jar` exists.
 
 ---
