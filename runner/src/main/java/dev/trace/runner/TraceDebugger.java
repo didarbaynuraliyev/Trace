@@ -14,6 +14,8 @@ final class TraceDebugger {
 
     static Map<String, Object> run(Path job) throws Exception {
         Map<String, Object> spec = Jobs.readSpec(job);
+        Language language = Language.of(spec.get("language"));
+        if (language != Language.JAVA) throw new UnsupportedLanguageException("Visualize my code works for Java only, not " + language.title());
         Workspace.Compiled build = Workspace.compile(job.resolve("user"), job.resolve("work/user"),
                 Jobs.strings(spec.get("supportClasses")));
         if (!build.ok()) return Results.compileError(build.errors());

@@ -3,7 +3,6 @@ package dev.trace.runner;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -18,19 +17,20 @@ final class Verify {
     private Verify() {
     }
 
-    static int run(Path problem, boolean fill) throws Exception {
+    static int run(Path problem, boolean fill, Language language) throws Exception {
         Map<String, Object> meta = Json.parseObject(Files.readString(problem.resolve("meta.json")));
-        if (ProjectJudge.KIND.equals(meta.get("kind"))) return ProjectVerify.run(problem, meta);
+        if (ProjectJudge.KIND.equals(meta.get("kind"))) return ProjectVerify.run(problem, meta, language);
         Map<String, Object> testsJson = Json.parseObject(Files.readString(problem.resolve("tests.json")));
-        Path job = stage(problem, JobSpecs.of(meta, JobSpecs.labelled(testsJson), "verify", true));
+        Path job = stage(problem, JobSpecs.of(meta, JobSpecs.labelled(testsJson), "verify", true), language,
+                language.reference(problem));
         Map<String, Object> result = Judge.run(job).result();
-        boolean ok = report(problem.getFileName().toString(), result);
-        if (ok && fill) fill(problem, testsJson, Jobs.maps(result.get("tests")));
-        return ok && approaches(problem, meta) ? 0 : 1;
+        boolean ok = report(label(problem, language), result);
+        if (ok && fill && language == Language.JAVA) fill(problem, testsJson, Jobs.maps(result.get("tests")));
+        return ok && approaches(problem, meta, language) ? 0 : 1;
     }
 
     static int check(Path problem, Path solution) throws Exception {
-        Map<String, Object> result = judgeAgainst(problem, solution);
+        Map<String, Object> result = judgeAgainst(problem, solution, Language.ofFile(solution));
         for (Map<String, Object> t : Jobs.maps(result.get("tests"))) {
             log.info("{}: {} {} ms", t.get("label"), t.get("status"), t.get("timeMs"));
         }
@@ -39,11 +39,15 @@ final class Verify {
         return "accepted".equals(result.get("status")) ? 0 : 1;
     }
 
-    private static Map<String, Object> judgeAgainst(Path problem, Path solution) throws Exception {
+    static String label(Path problem, Language language) {
+        String name = problem.getFileName().toString();
+        return language == Language.JAVA ? name : name + " [" + language.id() + "]";
+    }
+
+    private static Map<String, Object> judgeAgainst(Path problem, Path solution, Language language) throws Exception {
         Map<String, Object> meta = Json.parseObject(Files.readString(problem.resolve("meta.json")));
         Map<String, Object> testsJson = Json.parseObject(Files.readString(problem.resolve("tests.json")));
-        Path job = stage(problem, JobSpecs.of(meta, JobSpecs.labelled(testsJson), "submit", false));
-        Files.copy(solution, job.resolve("user/Solution.java"), StandardCopyOption.REPLACE_EXISTING);
+        Path job = stage(problem, JobSpecs.of(meta, JobSpecs.labelled(testsJson), "submit", false), language, solution);
         return judgeLikeTheApp(job);
     }
 
@@ -64,20 +68,22 @@ final class Verify {
         return Json.parseObject(Files.readString(result));
     }
 
-    private static boolean approaches(Path problem, Map<String, Object> meta) throws Exception {
+    private static boolean approaches(Path problem, Map<String, Object> meta, Language language) throws Exception {
         boolean ok = true;
         for (Map<String, Object> approach : Jobs.maps(meta.get("approaches"))) {
-            ok &= approach(problem, approach);
+            ok &= approach(problem, approach, language);
         }
         return ok;
     }
 
-    private static boolean approach(Path problem, Map<String, Object> approach) throws Exception {
+    private static boolean approach(Path problem, Map<String, Object> approach, Language language) throws Exception {
         String id = Jobs.text(approach.get("id"), "");
-        String name = problem.getFileName() + "/" + id;
-        Path solution = problem.resolve("approaches").resolve(id).resolve("Solution.java");
-        if (!id.matches("[a-z0-9-]+") || !Files.isRegularFile(solution)) {
-            log.error("{}: approaches/{}/Solution.java is missing", problem.getFileName(), id);
+        String name = label(problem, language) + "/" + id;
+        Path solution = problem.resolve("approaches").resolve(id).resolve(language.userFile());
+        boolean valid = id.matches("[a-z0-9-]+");
+        if (language != Language.JAVA && valid && !Files.exists(solution)) return true;
+        if (!valid || !Files.isRegularFile(solution)) {
+            log.error("{}: approaches/{}/{} is missing", problem.getFileName(), id, language.userFile());
             return false;
         }
         Claim claim = Claim.of(approach);
@@ -85,8 +91,8 @@ final class Verify {
             log.error("{}: \"tle\" and \"oom\" can't both be true", name);
             return false;
         }
-        Map<String, Object> result = judgeAgainst(problem, solution);
-        boolean ok = claim.holds(result);
+        Map<String, Object> result = judgeAgainst(problem, solution, language);
+        boolean ok = claim.holds(result, language);
         if (ok) log.info("{}: {}, as its verdict says", name, claim.outcome);
         else log.error("{}: expected {}, got {} {}", name, claim.expected, result.get("status"), lastError(result));
         return ok;
@@ -99,21 +105,21 @@ final class Verify {
     }
 
     private enum Claim {
-        ACCEPTED("accepted", "accepted", null, null),
-        TIME_LIMIT("correct but times out on large input", "a time-out after correct answers", "time_limit", null),
+        ACCEPTED("accepted", "accepted", null, false),
+        TIME_LIMIT("correct but times out on large input", "a time-out after correct answers", "time_limit", false),
         OUT_OF_MEMORY("correct but runs out of memory on large input", "an out-of-memory error after correct answers",
-                "runtime_error", "OutOfMemoryError");
+                "runtime_error", true);
 
         private final String outcome;
         private final String expected;
         private final String failure;
-        private final String errorText;
+        private final boolean memory;
 
-        Claim(String outcome, String expected, String failure, String errorText) {
+        Claim(String outcome, String expected, String failure, boolean memory) {
             this.outcome = outcome;
             this.expected = expected;
             this.failure = failure;
-            this.errorText = errorText;
+            this.memory = memory;
         }
 
         static Claim of(Map<String, Object> approach) {
@@ -123,7 +129,7 @@ final class Verify {
             return tle ? TIME_LIMIT : oom ? OUT_OF_MEMORY : ACCEPTED;
         }
 
-        boolean holds(Map<String, Object> result) {
+        boolean holds(Map<String, Object> result, Language language) {
             if (failure == null) return "accepted".equals(result.get("status"));
             List<Map<String, Object>> tests = Jobs.maps(result.get("tests"));
             if (!failure.equals(result.get("status")) || tests.isEmpty()) return false;
@@ -131,13 +137,15 @@ final class Verify {
             boolean earlierPassed = tests.subList(0, tests.size() - 1).stream().allMatch(t -> "passed".equals(t.get("status")));
             return earlierPassed && failure.equals(last.get("status"))
                     && !Jobs.text(last.get("label"), "").startsWith("Example")
-                    && (errorText == null || Jobs.text(last.get("error"), "").contains(errorText));
+                    && (!memory || Jobs.text(last.get("error"), "").contains(language.memoryError()));
         }
     }
 
-    private static Path stage(Path problem, Map<String, Object> spec) throws IOException {
+    private static Path stage(Path problem, Map<String, Object> spec, Language language, Path solution) throws IOException {
+        if (!Files.isRegularFile(solution)) throw new RunnerException(problem.getFileName() + " has no " + solution.getFileName());
         Path job = Files.createTempDirectory("trace-verify-");
-        copy(problem.resolve("Solution.java"), job.resolve("user/Solution.java"));
+        if (language != Language.JAVA) spec.put("language", language.id());
+        copy(solution, job.resolve("user").resolve(language.userFile()));
         copy(problem.resolve("Solution.java"), job.resolve("ref/Solution.java"));
         for (String helper : List.of("Generator.java", "Checker.java")) {
             if (Files.exists(problem.resolve(helper))) copy(problem.resolve(helper), job.resolve("ref/" + helper));

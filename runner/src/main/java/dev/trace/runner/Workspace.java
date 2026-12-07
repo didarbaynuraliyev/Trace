@@ -51,9 +51,13 @@ final class Workspace {
     }
 
     static List<Path> javaFiles(Path folder) throws IOException {
+        return files(folder, ".java");
+    }
+
+    static List<Path> files(Path folder, String extension) throws IOException {
         if (!Files.isDirectory(folder)) return List.of();
         try (Stream<Path> listing = Files.list(folder)) {
-            return listing.filter(f -> f.toString().endsWith(".java")).sorted().toList();
+            return listing.filter(f -> f.toString().endsWith(extension)).sorted().toList();
         }
     }
 

@@ -24,7 +24,6 @@ final class ProjectJudge {
     private static final long RUN_LIMIT_MS = 20_000;
     private static final long STACK_BYTES = 256L << 20;
     private static final long DEFAULT_LIMIT_MS = 2000;
-    private static final List<String> PASSING = List.of("passed", "skipped");
 
     private final Path job;
     private final String mode;
@@ -125,10 +124,6 @@ final class ProjectJudge {
     }
 
     private Map<String, Object> summary(ProjectListener listener) {
-        List<Map<String, Object>> reports = listener.reports();
-        String status = reports.stream().map(r -> Jobs.text(r.get("status"), ""))
-                .filter(s -> !PASSING.contains(s)).findFirst().orElse("accepted");
-        int total = (int) Math.max(listener.total(), reports.size());
-        return Results.summary(mode, status, reports, total);
+        return ProjectReports.summary(mode, listener.reports(), listener.total());
     }
 }

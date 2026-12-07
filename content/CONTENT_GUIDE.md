@@ -11,6 +11,7 @@ content/problems/<slug>/
 ├── tests.json       examples (shown to the user) and hidden tests
 ├── Solution.java    reference solution: the oracle for expected outputs and the code shown in "Solution"
 ├── Generator.java   optional: large random inputs that separate good from bad complexity
+├── solution.py      optional: the Python version (see "Other languages" below)
 ├── hints.json       exactly three graduated hints, the second one visual
 ├── solution.md      write-up: intuition, brute force, optimal, complexity, pitfalls
 └── trace.ts         step-by-step animation of Solution.java
@@ -241,7 +242,7 @@ Marks have fixed meanings so every problem reads the same way:
 
 ## Project exercises (pair programming and bug squash)
 
-A project exercise is a small multi-file Java codebase judged by JUnit 5 tests instead of input/output pairs. The user edits several files in tabs, reads the tests, and Run and Submit report each test by name, grouped by test class. `content/problems/load-balancer/` (staged build) and `content/problems/basket-pricing/` (bug squash) are the examples.
+A project exercise is a small multi-file Java codebase judged by JUnit 5 tests instead of input/output pairs (Python versions are pytest projects, see "Other languages"). The user edits several files in tabs, reads the tests, and Run and Submit report each test by name, grouped by test class. `content/problems/load-balancer/` (staged build) and `content/problems/basket-pricing/` (bug squash) are the examples.
 
 ```
 content/problems/<slug>/
@@ -265,6 +266,83 @@ content/problems/<slug>/
 
 `verify` checks that the reference passes every test, visible and hidden, that the starter compiles and fails at least one test, and that `starter/` and `solution/` hold the same files. For a concurrency stage, also judge a deliberately unsafe version (the reference without its locks) a few times with `runner.jar judge` and make sure the stage catches it every time.
 
+## Other languages
+
+Practice judges Java, and Python for the problems that have a Python version. C# and TypeScript will follow the same rules. A problem is available in a language when its reference file for that language exists; Java is always available.
+
+### What stays in Java
+
+`Solution.java` stays the **oracle** for every language. Expected outputs, stress tests (`Generator.java`), custom checks (`Checker.java`), `tests.json` and `trace.ts` don't change. The judge runs the Java reference for the expected answer and calls the user's Python code through a small harness in the same sandbox, so a language version only adds files:
+
+```
+content/problems/<slug>/
+├── solution.py                       Python reference: shown as the Python "Solution" and judged like a submission
+└── approaches/<id>/solution.py       optional: Python version of an approach
+```
+
+`approaches/<id>/solution.py` is optional per approach. `verify` judges each one that exists against its `tle` / `oom` claim, exactly as for Java; in Python an out-of-memory failure is a `MemoryError`. The explanations stay shared, so a Python approach must use the same algorithm as its `Solution.java`.
+
+### Naming
+
+- The class is `Solution` (or the `className` / design class name from `meta.json`, unchanged).
+- Methods are instance methods named in snake_case: insert `_` between a lower-case letter or digit and an upper-case letter, and before the last capital of an acronym that is followed by lower case, then lower-case everything. `containsDuplicate` → `contains_duplicate`, `isValidBST` → `is_valid_bst`, `topKFrequent` → `top_k_frequent`, `evalRPN` → `eval_rpn`, `combinationSum2` → `combination_sum2`, `getMin` → `get_min`.
+- Parameters follow the same rule; a Python keyword gets a trailing `_` (`from` → `from_`). The judge passes arguments by position, so only the order matters.
+- Design problems: the constructor is `__init__`, and every operation in a test's `ops` is called by its snake_case name.
+- Node classes keep their Java names and fields: `ListNode(val, next)`, `TreeNode(val, left, right)`, `Node(val, next, random)` for `RandomNode` and `Node(val, neighbors)` for `GraphNode`. The judge provides them before the user's file runs, so don't define them.
+
+### Types
+
+| Java | Python |
+|---|---|
+| `int`, `long`, `Integer`, `Long` | `int` |
+| `double`, `Double` | `float` |
+| `boolean`, `Boolean` | `bool` |
+| `char`, `Character`, `String` | `str` (a `char` is a one-letter string) |
+| `T[]`, `List<T>` | `list[T]`, e.g. `int[][]` → `list[list[int]]`, `char[][]` → `list[list[str]]`, `List<List<String>>` → `list[list[str]]` |
+| `ListNode`, `TreeNode`, `Node` | `ListNode \| None`, `TreeNode \| None`, `Node \| None` |
+| `ListNode[]` | `list[ListNode \| None]` |
+| `void` | `None` |
+
+Answers are compared the same way as Java answers: a tuple or set returned for a list compares as a list, an `int` and a `float` compare with the 1e-5 tolerance, and a `None` node answer is reported as `[]`. Python ints never overflow, so a problem that depends on 32-bit wrap-around must state the rule and the Python reference must apply it.
+
+### Writing solution.py
+
+```python
+class Solution:
+    def two_sum(self, nums: list[int], target: int) -> list[int]:
+        seen = {}
+        for i, num in enumerate(nums):
+            need = target - num
+            if need in seen:
+                return [seen[need], i]
+            seen[num] = i
+        return []
+```
+
+- The same algorithm as `Solution.java`, written as idiomatic Python: clear names, no comments, no printing.
+- Import what you use (`from collections import Counter`). The judge also pre-imports `List Dict Set Tuple Optional`, the modules `collections heapq bisect math itertools functools`, and `deque defaultdict Counter lru_cache cache`, the way Java gets `java.util.*`, but the reference should read correctly on its own.
+- The sandbox runs Python 3.14 with the standard library only. Recursion is not limited to 1,000 frames: the code runs on a 256 MB stack, like Java's.
+- Python gets 3× the Java time: `timeLimitMs` and the stress-test limits are multiplied by the factor in the runner's `Language` enum (calibrated on the `lookups-and-counting` group: the Python references need at most 35 ms of their 3 s stress limit, and the O(n²) brute forces still time out).
+
+### Project exercises in Python
+
+A Python project lives in `python/` next to the Java one: `python/starter/`, `python/solution/`, `python/tests/` and `python/hidden/`, plus an optional `python/problem.md` when the statement names Java files, types or methods. `content/problems/load-balancer/python/` is the example.
+
+- Tests are pytest. Every `test_*.py` in `tests/` and `hidden/` is a test file; other `.py` files there are helpers (shown read-only). User files, tests and helpers import each other by module name.
+- A test class `TestSomething` is a group: its docstring is the group title (`"""Stage 1: round robin"""`), and groups run in title order. A test's docstring is its label; without one, the label is the function name without `test_` and with spaces for underscores. Tests run in the order they are written.
+- An `assert`, `pytest.raises` or `pytest.fail` failure is a wrong answer, a test over `timeLimitMs` × 3 is a time-out, and any other exception is a runtime error. The whole run stops after 20 seconds.
+- Only files named like `name.py` are copied into the sandbox, so keep fixtures inside the test files (no `conftest.py`).
+- **Concurrency.** Python's global interpreter lock hides most races: `x += 1` on a list item or a field can't be interrupted, so an unsafe version often passes plain thread tests. Make the threads switch *inside* the critical section, for example with objects whose attribute reads sometimes call `time.sleep(0)` (see `load-balancer/python/tests/test_stage4_concurrency.py`), then judge the solution without its lock several times and make sure the stage catches it every time.
+
+### Checking a language version
+
+```bash
+./trace.sh verify <slug>                      # Java on this machine, Python inside the trace-runner-python image
+./trace.sh check <slug> /tmp/slow_solution.py # judge one Python file in the sandbox; expect time_limit on a stress test
+```
+
+The Python half needs Docker; `./trace.sh docker` builds every sandbox image.
+
 ## Checking your work
 
 From the repository root:
@@ -275,7 +353,7 @@ cd frontend && SLUG=<slug> npx vitest run                                     # 
 cd frontend && npx tsc --noEmit                                               # trace types
 ```
 
-All three must pass.
+All three must pass. `./trace.sh verify <slug>` runs the first two for Java, and verifies every other language version of the problem inside that language's sandbox image (this part needs Docker).
 
 To prove a Generator really separates complexities, write a deliberately slow solution somewhere outside the repository and judge it against the problem's full test set (examples, hidden tests and stress tests) with the real reference:
 

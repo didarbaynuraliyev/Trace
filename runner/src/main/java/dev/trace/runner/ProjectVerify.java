@@ -19,21 +19,22 @@ final class ProjectVerify {
     private ProjectVerify() {
     }
 
-    static int run(Path problem, Map<String, Object> meta) throws Exception {
-        String name = problem.getFileName().toString();
-        if (!filesMatch(problem, name)) return 1;
-        boolean solved = solutionPasses(name, judge(problem, meta, SOLUTION));
-        boolean open = starterFails(name, judge(problem, meta, STARTER));
+    static int run(Path problem, Map<String, Object> meta, Language language) throws Exception {
+        String name = Verify.label(problem, language);
+        Path root = language.projectRoot(problem);
+        if (!filesMatch(root, name, language.extension())) return 1;
+        boolean solved = solutionPasses(name, judge(root, meta, SOLUTION, language));
+        boolean open = starterFails(name, judge(root, meta, STARTER, language));
         return solved && open ? 0 : 1;
     }
 
-    private static boolean filesMatch(Path problem, String name) throws IOException {
-        Set<String> starter = names(problem.resolve(STARTER));
-        Set<String> tests = names(problem.resolve(ProjectFiles.TESTS));
-        Set<String> hidden = names(problem.resolve(ProjectFiles.HIDDEN));
-        boolean ok = !starter.isEmpty() && starter.equals(names(problem.resolve(SOLUTION)));
-        if (!ok) log.error("{}: starter/ and solution/ must hold the same files, got {} and {}", name, starter,
-                names(problem.resolve(SOLUTION)));
+    private static boolean filesMatch(Path root, String name, String extension) throws IOException {
+        Set<String> starter = names(root.resolve(STARTER), extension);
+        Set<String> tests = names(root.resolve(ProjectFiles.TESTS), extension);
+        Set<String> hidden = names(root.resolve(ProjectFiles.HIDDEN), extension);
+        Set<String> solution = names(root.resolve(SOLUTION), extension);
+        boolean ok = !starter.isEmpty() && starter.equals(solution);
+        if (!ok) log.error("{}: starter/ and solution/ must hold the same files, got {} and {}", name, starter, solution);
         Set<String> all = new HashSet<>();
         int count = 0;
         for (Set<String> folder : List.of(starter, tests, hidden)) {
@@ -45,13 +46,16 @@ final class ProjectVerify {
         return ok && unique;
     }
 
-    private static Map<String, Object> judge(Path problem, Map<String, Object> meta, String source) throws Exception {
+    private static Map<String, Object> judge(Path root, Map<String, Object> meta, String source, Language language)
+            throws Exception {
         Path job = Files.createTempDirectory("trace-verify-");
-        copyFolder(problem.resolve(source), job.resolve(ProjectFiles.USER));
-        copyFolder(problem.resolve(ProjectFiles.TESTS), job.resolve(ProjectFiles.TESTS));
-        copyFolder(problem.resolve(ProjectFiles.HIDDEN), job.resolve(ProjectFiles.HIDDEN));
+        String extension = language.extension();
+        copyFolder(root.resolve(source), job.resolve(ProjectFiles.USER), extension);
+        copyFolder(root.resolve(ProjectFiles.TESTS), job.resolve(ProjectFiles.TESTS), extension);
+        copyFolder(root.resolve(ProjectFiles.HIDDEN), job.resolve(ProjectFiles.HIDDEN), extension);
         Map<String, Object> spec = new LinkedHashMap<>();
         spec.put("kind", ProjectJudge.KIND);
+        if (language != Language.JAVA) spec.put("language", language.id());
         spec.put("mode", "verify");
         if (meta.containsKey("timeLimitMs")) spec.put("timeLimitMs", meta.get("timeLimitMs"));
         Jobs.write(job.resolve("job.json"), spec);
@@ -80,14 +84,14 @@ final class ProjectVerify {
         return ok;
     }
 
-    private static void copyFolder(Path from, Path to) throws IOException {
+    private static void copyFolder(Path from, Path to, String extension) throws IOException {
         Files.createDirectories(to);
-        for (Path file : Workspace.javaFiles(from)) Files.copy(file, to.resolve(file.getFileName().toString()));
+        for (Path file : Workspace.files(from, extension)) Files.copy(file, to.resolve(file.getFileName().toString()));
     }
 
-    private static Set<String> names(Path folder) throws IOException {
+    private static Set<String> names(Path folder, String extension) throws IOException {
         Set<String> names = new HashSet<>();
-        for (Path file : Workspace.javaFiles(folder)) names.add(file.getFileName().toString());
+        for (Path file : Workspace.files(folder, extension)) names.add(file.getFileName().toString());
         return names;
     }
 }

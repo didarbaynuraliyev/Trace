@@ -8,6 +8,7 @@ import java.util.concurrent.TimeoutException;
 
 final class ProjectReports {
     private static final int CAUSE_DEPTH = 8;
+    private static final List<String> PASSING = List.of("passed", "skipped");
 
     private ProjectReports() {
     }
@@ -19,6 +20,13 @@ final class ProjectReports {
         r.put("hidden", hidden);
         r.put("status", status);
         return r;
+    }
+
+    static Map<String, Object> summary(String mode, List<Map<String, Object>> reports, long planned) {
+        String status = reports.stream().map(r -> Jobs.text(r.get("status"), ""))
+                .filter(s -> !PASSING.contains(s)).findFirst().orElse("accepted");
+        int total = (int) Math.max(planned, reports.size());
+        return Results.summary(mode, status, reports, total);
     }
 
     static Map<String, Object> failed(Map<String, Object> report, Throwable error, long limitMs, ProjectFiles files) {

@@ -16,27 +16,29 @@ final class Judge {
 
     private final Path job;
     private final Map<String, Object> spec;
+    private final Language language;
     private final String mode;
     private final String compare;
     private final long timeLimit;
     private final boolean full;
     private Loaded ref;
-    private Loaded user;
+    private Submission submission;
     private Method checker;
     private boolean halt;
 
     record Outcome(Map<String, Object> result, boolean halt) {
     }
 
-    private record Loaded(Class<?> cls, ClassLoader loader) {
+    record Loaded(Class<?> cls, ClassLoader loader) {
     }
 
     private record Expected(Object value, double millis, TestReport problem) {
     }
 
-    private Judge(Path job, Map<String, Object> spec) {
+    private Judge(Path job, Map<String, Object> spec, Language language) {
         this.job = job;
         this.spec = spec;
+        this.language = language;
         this.mode = Jobs.text(spec.get("mode"), "run");
         this.compare = Jobs.text(spec.get("compare"), "exact");
         this.timeLimit = Jobs.number(spec.get("timeLimitMs"), 2000);
@@ -45,8 +47,11 @@ final class Judge {
 
     static Outcome run(Path job) throws Exception {
         Map<String, Object> spec = Jobs.readSpec(job);
-        if (ProjectJudge.KIND.equals(spec.get("kind"))) return ProjectJudge.run(job, spec);
-        Judge judge = new Judge(job, spec);
+        Language language = Language.of(spec.get("language"));
+        if (ProjectJudge.KIND.equals(spec.get("kind"))) {
+            return language == Language.JAVA ? ProjectJudge.run(job, spec) : HarnessProjectJudge.run(job, spec, language);
+        }
+        Judge judge = new Judge(job, spec, language);
         Map<String, Object> result = judge.judge();
         return new Outcome(result, judge.halt);
     }
@@ -55,16 +60,34 @@ final class Judge {
         List<String> support = Jobs.strings(spec.get("supportClasses"));
         Workspace.Compiled refBuild = Workspace.compile(job.resolve("ref"), job.resolve("work/ref"), support);
         if (!refBuild.ok()) throw new ReferenceException("Reference solution does not compile: " + Json.write(refBuild.errors()));
+        Submission.Opened opened = language == Language.JAVA ? openJava(refBuild, support) : openHarness(refBuild);
+        if (opened.failure() != null) return opened.failure();
+        try (Submission open = opened.submission()) {
+            submission = open;
+            return runTests(tests());
+        }
+    }
+
+    private Submission.Opened openJava(Workspace.Compiled refBuild, List<String> support) throws Exception {
         Workspace.Compiled userBuild = Workspace.compile(job.resolve("user"), job.resolve("work/user"), support);
-        if (!userBuild.ok()) return Results.compileError(userBuild.errors());
+        if (!userBuild.ok()) return Submission.Opened.failed(Results.compileError(userBuild.errors()));
         try {
             ref = load(refBuild);
-            user = load(userBuild);
+            Loaded user = load(userBuild);
             Invoker.validate(user.cls(), spec);
+            return Submission.Opened.ready(new JavaSubmission(user.cls(), user.loader(), spec));
         } catch (SignatureException e) {
-            return Results.failure("signature_error", e.getMessage());
+            return Submission.Opened.failed(Results.failure("signature_error", e.getMessage()));
         }
-        return runTests(tests());
+    }
+
+    private Submission.Opened openHarness(Workspace.Compiled refBuild) throws Exception {
+        try {
+            ref = load(refBuild);
+        } catch (SignatureException e) {
+            return Submission.Opened.failed(Results.failure("signature_error", e.getMessage()));
+        }
+        return HarnessSubmission.open(language, job, spec, ref);
     }
 
     private Loaded load(Workspace.Compiled build) throws Exception {
@@ -100,13 +123,12 @@ final class Judge {
         Map<String, Object> input = Jobs.map(test.get("input"));
         Expected expected = expected(test, input);
         if (expected.problem() != null) return expected.problem();
-        Invoker.Prepared prepared;
+        Execution.Outcome out;
         try {
-            prepared = Invoker.prepare(user.cls(), spec, input, user.loader());
+            out = submission.run(input, limitFor(test, expected.millis()));
         } catch (InvalidInputException e) {
             return TestReport.invalid(test, input, e.getMessage(), full);
         }
-        Execution.Outcome out = Execution.run(asJson(prepared), limitFor(test, expected.millis()));
         return grade(test, input, expected.value(), out);
     }
 
@@ -142,8 +164,8 @@ final class Judge {
     }
 
     private long limitFor(Map<String, Object> test, double referenceMillis) {
-        if (!Boolean.TRUE.equals(test.get("generated"))) return timeLimit;
-        return Math.max(STRESS_FLOOR_MS, (long) (referenceMillis * 10) + 500);
+        if (!Boolean.TRUE.equals(test.get("generated"))) return language.scale(timeLimit);
+        return language.scale(Math.max(STRESS_FLOOR_MS, (long) (referenceMillis * 10) + 500));
     }
 
     private TestReport grade(Map<String, Object> test, Map<String, Object> input, Object expected, Execution.Outcome out)
