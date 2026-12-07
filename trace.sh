@@ -4,8 +4,7 @@ cd "$(dirname "$0")"
 
 PORT="${TRACE_PORT:-8081}"
 SECRETS="$HOME/.config/prep-auth/secrets.env"
-LANGUAGES=(python)
-LANGUAGES+=(typescript)
+LANGUAGES=(python csharp typescript)
 JVM_FLAGS=(-Xmx1g -XX:+UseG1GC -XX:ActiveProcessorCount=2 -XX:-UsePerfData)
 
 client_secret() {
@@ -178,6 +177,7 @@ check() {
   ./gradlew -q :runner:jar
   case "$file" in
     *.py) lang=python ;;
+    *.cs) lang=csharp ;;
     *.ts) lang=typescript ;;
     *.java) "$(java_bin)" -jar runner/build/libs/runner.jar check "content/problems/$slug" "$file"; return ;;
   esac
@@ -205,7 +205,7 @@ Usage: ./trace.sh [command]
   docker         build the sandbox images that submitted code runs in, one per language (build does this too)
   verify [slug]  check problem content: reference solutions in every language, tests and animations
   check <slug> <file>
-                 judge one solution file (.java, .py or .ts) against a problem's full test set
+                 judge one solution file (.java, .py, .cs or .ts) against a problem's full test set
   test           run all unit tests
 
 Set TRACE_PORT to use another port.

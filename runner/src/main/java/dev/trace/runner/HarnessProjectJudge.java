@@ -74,11 +74,11 @@ final class HarnessProjectJudge {
         return new Run(finished, code, (System.nanoTime() - start) / 1e6);
     }
 
-    private Map<String, Object> unfinished(Run run, Events seen) {
+    private Map<String, Object> unfinished(Run run, Events seen) throws IOException {
         Map<String, Object> running = seen.running();
         if (running == null || seen.done() && run.finished()) return null;
         String status = run.finished() ? "runtime_error" : "time_limit";
-        String error = run.finished() ? HarnessSubmission.stopped(language, run.exitCode())
+        String error = run.finished() ? HarnessSubmission.stopped(language, run.exitCode(), logTail())
                 : "The whole run took longer than " + RUN_LIMIT_MS / 1000 + " s, so it was stopped here";
         Map<String, Object> report = ProjectReports.report(Jobs.text(running.get("label"), "Test"),
                 Jobs.text(running.get("group"), ""), Boolean.TRUE.equals(running.get("hidden")), status);
@@ -88,11 +88,15 @@ final class HarnessProjectJudge {
     }
 
     private String stoppedEarly(Run run) throws IOException {
-        Path file = job.resolve("work/projects.log");
-        String text = Files.exists(file) ? Files.readString(file) : "";
-        String tail = text.length() > LOG_TAIL ? text.substring(text.length() - LOG_TAIL) : text;
+        String tail = logTail();
         log.warn("The {} test run stopped early with exit code {}: {}", language.title(), run.exitCode(), tail);
         return "The " + language.title() + " test run stopped early (exit code " + run.exitCode() + ")";
+    }
+
+    private String logTail() throws IOException {
+        Path file = job.resolve("work/projects.log");
+        String text = Files.exists(file) ? Files.readString(file) : "";
+        return text.length() > LOG_TAIL ? text.substring(text.length() - LOG_TAIL) : text;
     }
 
     private static Events read(Path file) throws IOException {

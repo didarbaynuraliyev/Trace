@@ -10,6 +10,7 @@ final class HarnessSubmission implements Submission {
     private static final Logger log = LoggerFactory.getLogger(HarnessSubmission.class);
     private static final long LOAD_LIMIT_MS = 10_000;
     private static final long GRACE_MS = 2_000;
+    private static final String STACK_OVERFLOW = "Stack overflow.";
 
     private final Harness harness;
     private final Language language;
@@ -72,7 +73,7 @@ final class HarnessSubmission implements Submission {
     private Execution.Outcome outcome(Harness.Reply reply) {
         if (reply.timedOut()) return new Execution.Outcome(null, null, true, reply.millis(), "");
         if (reply.ended()) {
-            UserCodeException crash = new UserCodeException(stopped(language, reply.exitCode()), null);
+            UserCodeException crash = new UserCodeException(stopped(language, reply.exitCode(), harness.errors()), null);
             return new Execution.Outcome(null, crash, false, reply.millis(), "");
         }
         Map<String, Object> message = reply.message();
@@ -88,6 +89,11 @@ final class HarnessSubmission implements Submission {
         if (!message.containsKey("error")) return null;
         Integer line = message.get("line") instanceof Long l ? (int) (long) l : null;
         return new UserCodeException(Jobs.text(message.get("error"), ""), line);
+    }
+
+    static String stopped(Language language, int exitCode, String errors) {
+        if (errors.contains(STACK_OVERFLOW)) return "The " + language.title() + " process crashed because recursion went too deep";
+        return stopped(language, exitCode);
     }
 
     static String stopped(Language language, int exitCode) {

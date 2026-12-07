@@ -268,7 +268,7 @@ content/problems/<slug>/
 
 ## Other languages
 
-Practice judges Java, and Python or TypeScript for the problems that have a version in that language. C# will follow the same rules. A problem is available in a language when its reference file for that language exists; Java is always available.
+Practice judges Java, and Python, C# or TypeScript for the problems that have a version in that language. A problem is available in a language when its reference file for that language exists; Java is always available.
 
 ### What stays in Java
 
@@ -334,6 +334,61 @@ A Python project lives in `python/` next to the Java one: `python/starter/`, `py
 - Only files named like `name.py` are copied into the sandbox, so keep fixtures inside the test files (no `conftest.py`).
 - **Concurrency.** Python's global interpreter lock hides most races: `x += 1` on a list item or a field can't be interrupted, so an unsafe version often passes plain thread tests. Make the threads switch *inside* the critical section, for example with objects whose attribute reads sometimes call `time.sleep(0)` (see `load-balancer/python/tests/test_stage4_concurrency.py`), then judge the solution without its lock several times and make sure the stage catches it every time.
 
+### C# versions
+
+A C# version follows the same rules as Python with its own files: `Solution.cs` next to `Solution.java`, `approaches/<id>/Solution.cs` (optional per approach, same algorithm as the Java one, judged against the same `tle` / `oom` claim; in C# an out-of-memory failure is an `OutOfMemoryException`), and a project in `csharp/`.
+
+**Naming.** The class is `public class Solution` (or the `className` / design class name, unchanged). Methods are the Java names with the first letter upper-cased and nothing else changed: `twoSum` → `TwoSum`, `isValidBST` → `IsValidBST`, `evalRPN` → `EvalRPN`, `getMin` → `GetMin`. Design operations are called by the same rule, and the constructor is the class constructor. Parameters keep their Java names; a C# keyword gets `@` (`string` → `@string`). The judge passes arguments by position. Instance and static methods both work.
+
+**Types.**
+
+| Java | C# |
+|---|---|
+| `int`, `Integer` / `long`, `Long` | `int` / `long` |
+| `double`, `Double` | `double` |
+| `boolean`, `Boolean` | `bool` |
+| `char`, `Character` / `String` | `char` / `string` |
+| `T[]` | `T[]`, e.g. `char[][]`, `string[]` |
+| `List<T>` | `IList<T>`, e.g. `List<List<String>>` → `IList<IList<string>>` |
+| `ListNode`, `TreeNode`, `Node` | the same names |
+| `void` / `Object` | `void` / `object` |
+
+The judge builds each argument for the parameter type the method actually declares, so `List<int>`, `IEnumerable<int>` or `int[]` all accept a JSON array. Any array or `IEnumerable` answer is read as a list, a `char` as a one-letter string, a `null` node answer as `[]`, and numbers compare with the usual 1e-5 tolerance. `int` arithmetic wraps on overflow exactly like Java's (C# is unchecked by default), so 32-bit problems need no special rule.
+
+**What the judge provides.** Starter code has no `using` lines: the judge adds global usings for `System`, `System.Collections.Generic`, `System.Linq`, `System.Text`, `System.Threading` and `System.Threading.Tasks`. Anything else needs a `using` in the file (`using System.Numerics;`). The node classes come from the judge with public lower-case fields, as the starter comment shows: `ListNode(val, next)`, `TreeNode(val, left, right)`, `Node(val, next, random)` for `RandomNode` and `Node(val, neighbors)` with `IList<Node> neighbors` for `GraphNode`; every constructor parameter after `val` is optional. A file that declares its own `ListNode` (or `TreeNode`, `Node`) uses that one instead.
+
+**Runtime.** .NET 10 and C# 14. The code is compiled in memory with optimizations on; when it throws, the judge re-runs that one test on an unoptimized build so the reported line is exact. Each test runs on a thread with a 256 MB stack, so recursion 100,000 levels deep is fine; endless recursion is reported as recursion that went too deep. The heap is capped at 1 GB. String comparison and sorting are ordinal, like Java's `compareTo`, because the sandbox runs without culture data.
+
+**Time.** C# gets 1.5× the Java time (the factor in the runner's `Language` enum). Calibrated on the `lookups-and-counting` group: on the stress inputs the C# references took 3–13 ms, 0.25–0.95× what the Java reference took, against a 1.5 s stress limit, while the O(n²) brute forces need 2.5 s on the cheapest stress input and 10–67 s on each problem's largest, so they still time out.
+
+**Writing Solution.cs.** The same algorithm as `Solution.java`, as idiomatic C#: clear names, collection expressions where they read well, no comments, no printing. Keep the starter's brace style (opening brace on the same line) so the reference reads like the code the user starts from.
+
+```csharp
+public class Solution {
+    public int[] TwoSum(int[] nums, int target) {
+        var seen = new Dictionary<int, int>();
+        for (int i = 0; i < nums.Length; i++) {
+            int need = target - nums[i];
+            if (seen.TryGetValue(need, out int j)) {
+                return [j, i];
+            }
+            seen[nums[i]] = i;
+        }
+        return [];
+    }
+}
+```
+
+### Project exercises in C#
+
+A C# project lives in `csharp/`: `csharp/starter/`, `csharp/solution/`, `csharp/tests/` and `csharp/hidden/`, plus `csharp/problem.md`, `csharp/solution.md` and `csharp/hints.json` when the shared ones name Java types or methods. `content/problems/load-balancer/csharp/` is the example.
+
+- Only files named like `Name.cs` are copied into the sandbox; there is no `.csproj`. The judge compiles every file into one assembly with the global usings above, so files see each other's public types. Test files add `using Xunit;` (and `using System.ComponentModel;` for group titles).
+- Tests are xUnit: `[Fact]`, and `[Theory]` with `[InlineData]` or `[MemberData]`; each theory row is its own test. Only classes in `tests/` and `hidden/` are run. A test class is a group: `[DisplayName("Stage 1: round robin")]` from `System.ComponentModel` gives its title (otherwise the class name), and groups run in title order. A test's label is `[Fact(DisplayName = "…")]`; without one it is the method name split into lower-case words (`HandsOutInListOrder` → "hands out in list order"), and theory rows add their arguments. Tests run in the order they are written. xUnit builds a new instance of the class for every test, so fields set up in the constructor or field initialisers are fresh each time.
+- An xUnit assertion failure (`Assert.Equal`, `Assert.Throws`, …) is a wrong answer, a test over `timeLimitMs` × 1.5 is a time-out (that test is abandoned and the rest still run), and any other exception is a runtime error pointing at the user's file when the stack passes through it. The whole run stops after 20 seconds.
+- Compare dictionaries as `SortedDictionary` on both sides so a failure message lists them in the same order (see `Picks.Shares` in the load balancer tests).
+- **Concurrency.** .NET threads really run in parallel, so an unsafe version fails plain thread tests without tricks. Start the callers together (a `Barrier`) on `TaskCreationOptions.LongRunning` tasks and wait with `Task.WaitAll`, so an exception inside a caller fails the test instead of crashing the run. Then judge the solution without its lock several times and make sure the stage catches it every time.
+
 ### TypeScript
 
 TypeScript follows the same model: `solution.ts` next to `Solution.java`, `approaches/<id>/solution.ts` per approach, and a project port in `typescript/`. Out-of-memory failures report `JavaScript heap out of memory`.
@@ -388,8 +443,9 @@ A TypeScript project lives in `typescript/`: `typescript/starter/`, `typescript/
 ### Checking a language version
 
 ```bash
-./trace.sh verify <slug>                      # Java on this machine, Python and TypeScript inside their sandbox images
+./trace.sh verify <slug>                      # Java on this machine, Python, C# and TypeScript inside their trace-runner-<language> images
 ./trace.sh check <slug> /tmp/slow_solution.py # judge one Python file in the sandbox; expect time_limit on a stress test
+./trace.sh check <slug> /tmp/SlowSolution.cs  # the same for a C# file, in trace-runner-csharp
 ./trace.sh check <slug> /tmp/slow-solution.ts # the same for a TypeScript file, in trace-runner-typescript
 ```
 

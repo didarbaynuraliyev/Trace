@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Stages 1 and 2: one index is enough",
+    "body": "Copy the backends into an array, keep the position of the next one, and move it forward modulo the length. For health, keep a `bool[]` of flags; `Next()` walks forward past backends that are down and gives up after one full lap. A health change that really changes something sets the position back to 0."
+  },
+  {
+    "title": "Stage 3: give every backend a running score",
+    "body": "Keep a `long` score per backend, starting at 0. On every `Next()`, add each healthy backend's `Weight` to its score, pick the backend with the highest score (the earliest in the list on a tie), then subtract the total weight of the healthy backends from the winner. Try it by hand for `a=5, b=1, c=1`: you get `a, a, b, a, c, a, a` and all scores are back at 0. Clearing the scores with `Array.Clear` is how a health change starts the rotation over."
+  },
+  {
+    "title": "Stage 4: what does the read-modify-write touch?",
+    "body": "`Next()` reads and writes every score, so two threads inside it at once lose updates. `Interlocked` on each score doesn't help, because the choice depends on all of them together. Give the balancer one private lock object and wrap the bodies of `Next()`, `MarkDown` and `MarkUp` in `lock` blocks on it: the work inside is one short loop over a handful of backends, so the lock is held only briefly."
+  }
+]

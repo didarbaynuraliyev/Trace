@@ -5,6 +5,7 @@ import java.util.Arrays;
 
 enum Language {
     JAVA("java", "Java", "Solution.java", ".java", "", 1.0, "OutOfMemoryError"),
+    CSHARP("csharp", "C#", "Solution.cs", ".cs", "csharp", 1.5, "OutOfMemoryException"),
     PYTHON("python", "Python", "solution.py", ".py", "python", 3.0, "MemoryError"),
     TYPESCRIPT("typescript", "TypeScript", "solution.ts", ".ts", "typescript", 1.5, "JavaScript heap out of memory");
 
@@ -73,6 +74,7 @@ enum Language {
 
     Toolchain toolchain() {
         if (this == PYTHON) return PythonToolchain.INSTANCE;
+        if (this == CSHARP) return CSharpToolchain.INSTANCE;
         if (this == TYPESCRIPT) return TypeScriptToolchain.INSTANCE;
         throw new UnsupportedLanguageException(title + " code runs inside the runner itself");
     }

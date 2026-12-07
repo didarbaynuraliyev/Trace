@@ -25,6 +25,11 @@ class LanguageTest {
         }
 
         @Test
+        void readsCSharp() {
+            assertEquals(Language.CSHARP, Language.of("csharp"));
+        }
+
+        @Test
         void rejectsALanguageThisRunnerCannotJudge() {
             assertThrows(UnsupportedLanguageException.class, () -> Language.of("cobol"));
         }
@@ -37,6 +42,11 @@ class LanguageTest {
             assertEquals(Language.JAVA, Language.ofFile(Path.of("/tmp/SlowSolution.java")));
             assertEquals(Language.PYTHON, Language.ofFile(Path.of("/tmp/slow_solution.py")));
             assertEquals(Language.TYPESCRIPT, Language.ofFile(Path.of("/tmp/slow-solution.ts")));
+        }
+
+        @Test
+        void picksCSharpFromItsExtension() {
+            assertEquals(Language.CSHARP, Language.ofFile(Path.of("/tmp/SlowSolution.cs")));
         }
 
         @Test
@@ -63,6 +73,12 @@ class LanguageTest {
             assertTrue(Language.TYPESCRIPT.scale(2000) > 2000);
             assertTrue(Language.TYPESCRIPT.scale(2000) < Language.PYTHON.scale(2000));
         }
+
+        @Test
+        void givesCSharpMoreTimeThanJavaAndLessThanPython() {
+            assertTrue(Language.CSHARP.scale(2000) > 2000);
+            assertTrue(Language.CSHARP.scale(2000) < Language.PYTHON.scale(2000));
+        }
     }
 
     @Nested
@@ -80,6 +96,13 @@ class LanguageTest {
             assertEquals(problem, Language.JAVA.projectRoot(problem));
             assertEquals(problem.resolve("python"), Language.PYTHON.projectRoot(problem));
             assertEquals(problem.resolve("typescript"), Language.TYPESCRIPT.projectRoot(problem));
+        }
+
+        @Test
+        void keepsCSharpFilesInTheirOwnFolder() {
+            Path problem = Path.of("content/problems/load-balancer");
+            assertEquals("Solution.cs", Language.CSHARP.userFile());
+            assertEquals(problem.resolve("csharp"), Language.CSHARP.projectRoot(problem));
         }
     }
 }
