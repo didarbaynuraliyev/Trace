@@ -3,6 +3,7 @@ package dev.trace.progress;
 public record ProgressRecord(
         String userId,
         String slug,
+        String language,
         String status,
         String code,
         String notes,
@@ -17,7 +18,7 @@ public record ProgressRecord(
     public static final String ATTEMPTED = "attempted";
     public static final String SOLVED = "solved";
 
-    public static ProgressRecord empty(String userId, String slug) {
-        return new ProgressRecord(userId, slug, NEW, null, null, 0, false, false, 0, null, null);
+    public static ProgressRecord empty(String userId, String slug, String language) {
+        return new ProgressRecord(userId, slug, language, NEW, null, null, 0, false, false, 0, null, null);
     }
 }

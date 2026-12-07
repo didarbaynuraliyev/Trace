@@ -1,4 +1,6 @@
 package dev.trace.judge.dto;
 
-public record SystemInfoResponse(String runner, String javaVersion) {
+import java.util.List;
+
+public record SystemInfoResponse(String runner, String javaVersion, List<String> languages) {
 }

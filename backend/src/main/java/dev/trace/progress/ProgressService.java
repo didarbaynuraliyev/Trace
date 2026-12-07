@@ -2,6 +2,9 @@ package dev.trace.progress;
 
 import dev.trace.account.CurrentAccount;
 import dev.trace.common.BadRequestException;
+import dev.trace.common.LanguageNotOfferedException;
+import dev.trace.content.ContentRepository;
+import dev.trace.content.Language;
 import dev.trace.progress.dto.AttemptResponse;
 import dev.trace.progress.dto.ProgressResponse;
 import dev.trace.progress.dto.ProgressUpdateRequest;
@@ -24,58 +27,68 @@ public class ProgressService {
 
     private final ProgressRepository progress;
     private final AttemptRepository attempts;
+    private final ContentRepository content;
     private final CurrentAccount account;
     private final Clock clock;
 
-    public ProgressResponse get(String slug) {
+    public ProgressResponse get(String slug, String language) {
         String problem = checked(slug);
+        Language chosen = offered(problem, language);
         return ProgressMapper.toResponse(account.id()
-                .map(user -> find(user, problem))
-                .orElseGet(() -> ProgressRecord.empty(null, problem)));
+                .map(user -> find(user, problem, chosen))
+                .orElseGet(() -> ProgressRecord.empty(null, problem, chosen.id())));
     }
 
-    public Map<String, ProgressRecord> all() {
-        return account.id().map(progress::findAll).orElseGet(List::of).stream()
+    public Map<String, ProgressRecord> all(Language language) {
+        return account.id().map(user -> progress.findAll(user, language.id())).orElseGet(List::of).stream()
                 .collect(Collectors.toMap(ProgressRecord::slug, Function.identity()));
     }
 
-    public List<AttemptResponse> attempts(String slug) {
+    public List<AttemptResponse> attempts(String slug, String language) {
         String problem = checked(slug);
-        return account.id().map(user -> attempts.findLatest(user, problem, ATTEMPT_HISTORY)).orElseGet(List::of)
+        Language chosen = offered(problem, language);
+        return account.id().map(user -> attempts.findLatest(user, problem, chosen.id(), ATTEMPT_HISTORY)).orElseGet(List::of)
                 .stream().map(ProgressMapper::toResponse).toList();
     }
 
-    public ProgressResponse update(String slug, ProgressUpdateRequest request) {
+    public ProgressResponse update(String slug, String language, ProgressUpdateRequest request) {
         String user = account.requireId();
         String problem = checked(slug);
-        progress.edit(new ProgressEdit(user, problem, limited(request.code()), limited(request.notes()),
+        Language chosen = offered(problem, language);
+        progress.edit(new ProgressEdit(user, problem, chosen.id(), limited(request.code()), limited(request.notes()),
                 Math.max(0, orZero(request.hintsRevealed())), Boolean.TRUE.equals(request.solutionViewed()),
                 Math.clamp(orZero(request.addSeconds()), 0, MAX_SECONDS_PER_UPDATE), now()));
-        return ProgressMapper.toResponse(find(user, problem));
+        return ProgressMapper.toResponse(find(user, problem, chosen));
     }
 
-    public void recordRun(String slug, String code) {
-        account.id().ifPresent(user -> progress.recordRun(user, checked(slug), code, now()));
+    public void recordRun(String slug, Language language, String code) {
+        account.id().ifPresent(user -> progress.recordRun(user, checked(slug), language.id(), code, now()));
     }
 
-    public ProgressResponse recordSubmission(String slug, String code, SubmissionOutcome outcome) {
+    public ProgressResponse recordSubmission(String slug, Language language, String code, SubmissionOutcome outcome) {
         String problem = checked(slug);
         Optional<String> user = account.id();
-        if (user.isEmpty()) return ProgressMapper.toResponse(ProgressRecord.empty(null, problem));
-        return recordSubmission(user.get(), problem, code, outcome);
+        if (user.isEmpty()) return ProgressMapper.toResponse(ProgressRecord.empty(null, problem, language.id()));
+        return recordSubmission(user.get(), problem, language, code, outcome);
     }
 
-    private ProgressResponse recordSubmission(String user, String slug, String code, SubmissionOutcome outcome) {
+    private ProgressResponse recordSubmission(String user, String slug, Language language, String code, SubmissionOutcome outcome) {
         String timestamp = now();
-        attempts.insert(new AttemptRecord(0, user, slug, outcome.status(), outcome.passed(), outcome.total(),
+        attempts.insert(new AttemptRecord(0, user, slug, language.id(), outcome.status(), outcome.passed(), outcome.total(),
                 outcome.runtimeMs(), code, timestamp));
         String status = outcome.accepted() ? ProgressRecord.SOLVED : ProgressRecord.ATTEMPTED;
-        progress.recordSubmission(user, slug, status, code, timestamp);
-        return ProgressMapper.toResponse(find(user, slug));
+        progress.recordSubmission(user, slug, language.id(), status, code, timestamp);
+        return ProgressMapper.toResponse(find(user, slug, language));
     }
 
-    private ProgressRecord find(String user, String slug) {
-        return progress.find(user, slug).orElseGet(() -> ProgressRecord.empty(user, slug));
+    private ProgressRecord find(String user, String slug, Language language) {
+        return progress.find(user, slug, language.id()).orElseGet(() -> ProgressRecord.empty(user, slug, language.id()));
+    }
+
+    private Language offered(String slug, String language) {
+        Language chosen = Language.of(language);
+        if (!content.offers(slug, chosen)) throw new LanguageNotOfferedException(chosen.label());
+        return chosen;
     }
 
     private static String checked(String slug) {

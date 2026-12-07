@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { api } from '../api/client';
-import type { Category, ProblemSummary, Roadmap, Stats } from '../api/types';
+import { api, loadRoadmap } from '../api/client';
+import type { Category, ProblemSummary, Roadmap, Stats, SystemInfo } from '../api/types';
 import { PrepBar } from '../components/PrepBar';
 import { CHOICE_GROUP, Choice, DifficultyBadge, ErrorBox, StatusIcon, buttonClass } from '../components/ui';
 import { formatHours } from '../lib/format';
+import { DEFAULT_LANGUAGE, languageName, offeredLanguages, preferredLanguage, rememberLanguage, type LanguageId } from '../lib/languages';
 import {
   ALL_TOPICS,
   knownTopic,
@@ -21,8 +22,13 @@ import { readStored, writeStored } from '../lib/storage';
 import { useAsync } from '../lib/useAsync';
 
 export function RoadmapPage() {
-  const roadmap = useAsync(() => api.roadmap(), []);
+  const [language, setLanguage] = useState<LanguageId>(preferredLanguage);
+  const roadmap = useAsync(() => loadRoadmap(language), [language]);
   const system = useAsync(() => api.system(), []);
+  const choose = (next: LanguageId) => {
+    rememberLanguage(next);
+    setLanguage(next);
+  };
   useEffect(() => {
     document.title = 'Practice | Hone';
   }, []);
@@ -37,7 +43,7 @@ export function RoadmapPage() {
           </p>
         )}
         {roadmap.error && <ErrorBox message={roadmap.error} onRetry={roadmap.reload} />}
-        {roadmap.data && <RoadmapContent roadmap={roadmap.data} runner={system.data?.runner} />}
+        {roadmap.data && <RoadmapContent roadmap={roadmap.data} system={system.data} onLanguage={choose} />}
       </main>
     </div>
   );
@@ -69,7 +75,15 @@ function useStoredChoice<T extends string>(key: string, choices: { value: T }[],
   return [value, choose] as const;
 }
 
-function RoadmapContent({ roadmap, runner }: { roadmap: Roadmap; runner: string | undefined }) {
+function RoadmapContent({
+  roadmap,
+  system,
+  onLanguage,
+}: {
+  roadmap: Roadmap;
+  system: SystemInfo | null;
+  onLanguage: (language: LanguageId) => void;
+}) {
   const { categories } = roadmap;
   const next = nextProblem(categories);
   const again = tryAgain(categories, next?.problem.slug);
@@ -103,13 +117,14 @@ function RoadmapContent({ roadmap, runner }: { roadmap: Roadmap; runner: string 
   return (
     <>
       <section className="grid overflow-hidden rounded-lg border border-line bg-panel min-[62rem]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <Today stats={roadmap.stats} next={next} again={again} runner={runner} />
+        <Today roadmap={roadmap} next={next} again={again} system={system} onLanguage={onLanguage} />
         <TopicMap categories={categories} stats={roadmap.stats} selected={topic} onSelect={(id) => chooseTopic(id, true)} />
       </section>
       <ProblemTable
         categories={categories}
         topic={topic}
         filters={{ topic, difficulty, status, query }}
+        language={roadmap.language}
         heading={heading}
         onTopic={(id) => chooseTopic(id, false)}
         onDifficulty={setDifficulty}
@@ -121,15 +136,26 @@ function RoadmapContent({ roadmap, runner }: { roadmap: Roadmap; runner: string 
   );
 }
 
-function Today({ stats, next, again, runner }: { stats: Stats; next: Placed | undefined; again: Placed | undefined; runner: string | undefined }) {
+interface TodayProps {
+  roadmap: Roadmap;
+  next: Placed | undefined;
+  again: Placed | undefined;
+  system: SystemInfo | null;
+  onLanguage: (language: LanguageId) => void;
+}
+
+function Today({ roadmap, next, again, system, onLanguage }: TodayProps) {
+  const { stats, language } = roadmap;
+  const name = languageName(language);
+  const choices = offeredLanguages(roadmap.languages);
   return (
     <div className="grid content-start gap-4 border-line p-6 max-[62rem]:border-b min-[62rem]:border-r">
       <h1 className="text-xxl font-semibold tracking-[-0.02em]">Practice</h1>
-      <p className="text-fg-2">Solve in Java, watch the algorithm move, and open a hint only when you need one.</p>
-      <p className="text-sm text-fg-3">
-        {stats.solved} solved, {stats.solvedClean} of them without hints. {stats.attempted} attempted. {formatHours(stats.timeSpentSec)} of practice.
-        {stats.available < stats.total && ` ${stats.available} of ${stats.total} problems are ready.`}
-      </p>
+      <p className="text-fg-2">Solve in {name}, watch the algorithm move, and open a hint only when you need one.</p>
+      {choices.length > 1 && (
+        <ChoiceRow label="Language" choices={choices.map((l) => ({ value: l.id, label: l.name }))} value={language} onChange={onLanguage} />
+      )}
+      <ReadyNote stats={stats} language={language} />
       {next ? (
         <Link
           to={`/p/${next.problem.slug}`}
@@ -145,8 +171,18 @@ function Today({ stats, next, again, runner }: { stats: Stats; next: Placed | un
         <p className="text-sm text-fg-2">Every available problem is solved.</p>
       )}
       {again && <TryAgain again={again} />}
-      {runner && <p className="text-sm text-fg-3">{runnerNote(runner)}</p>}
+      {system && <p className="text-sm text-fg-3">{runnerNote(system, language)}</p>}
     </div>
+  );
+}
+
+function ReadyNote({ stats, language }: { stats: Stats; language: LanguageId }) {
+  const ready = language === DEFAULT_LANGUAGE ? 'ready' : `ready in ${languageName(language)}`;
+  return (
+    <p className="text-sm text-fg-3">
+      {stats.solved} solved, {stats.solvedClean} of them without hints. {stats.attempted} attempted. {formatHours(stats.timeSpentSec)} of practice.
+      {stats.available < stats.total && ` ${stats.available} of ${stats.total} problems are ${ready}.`}
+    </p>
   );
 }
 
@@ -164,8 +200,11 @@ function TryAgain({ again }: { again: Placed }) {
   );
 }
 
-const runnerNote = (runner: string) =>
-  runner.startsWith('docker') ? 'Your code runs in a Docker sandbox.' : `Your code runs on this computer with ${runner.replace(/^local /, '')}.`;
+function runnerNote(system: SystemInfo, language: LanguageId): string {
+  if (system.runner.startsWith('docker')) return 'Your code runs in a Docker sandbox.';
+  const here = `Your code runs on this computer with ${system.runner.replace(/^local /, '')}`;
+  return system.languages.includes(language) ? `${here}.` : `${here}, which runs Java only.`;
+}
 
 const MAP_ROW =
   'grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-sm px-2 py-1 text-left md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_5.5rem]';
@@ -238,6 +277,7 @@ function TopicMap({
 
 interface TableProps {
   categories: Category[];
+  language: LanguageId;
   topic: string;
   filters: {
     topic: string;
@@ -253,7 +293,7 @@ interface TableProps {
   onClear: () => void;
 }
 
-function ProblemTable({ categories, topic, filters, heading, onTopic, onDifficulty, onStatus, onQuery, onClear }: TableProps) {
+function ProblemTable({ categories, language, topic, filters, heading, onTopic, onDifficulty, onStatus, onQuery, onClear }: TableProps) {
   const all = topic === ALL_TOPICS;
   const chosen = categories.find((c) => c.id === topic);
   const scope = chosen ? chosen.problems : categories.flatMap((c) => c.problems);
@@ -350,7 +390,7 @@ function ProblemTable({ categories, topic, filters, heading, onTopic, onDifficul
                   </tr>
                 )}
                 {group.problems.map((p) => (
-                  <ProblemRow key={p.slug} problem={p} />
+                  <ProblemRow key={p.slug} problem={p} language={language} />
                 ))}
               </tbody>
             );
@@ -392,8 +432,9 @@ const STATUS_WORD: Record<ProblemSummary['status'], string> = {
   solved: 'Solved',
 };
 
-function ProblemRow({ problem }: { problem: ProblemSummary }) {
+function ProblemRow({ problem, language }: { problem: ProblemSummary; language: LanguageId }) {
   const when = workedOn(problem.updatedAt);
+  const elsewhere = problem.available && !problem.availableInLanguage;
   const word = problem.status === 'solved' && problem.solvedClean ? 'Clean solve' : STATUS_WORD[problem.status];
   return (
     <tr className="border-b border-line align-top">
@@ -408,11 +449,16 @@ function ProblemRow({ problem }: { problem: ProblemSummary }) {
       <td className="py-2.5 pr-3 text-xs leading-[1.72rem] tabular-nums text-fg-3 max-sm:hidden">{problem.number}</td>
       <td className="py-2.5 pr-3">
         {problem.available ? (
-          <Link to={`/p/${problem.slug}`} className="font-medium text-fg text-pretty hover:underline">
+          <Link to={`/p/${problem.slug}`} className={`font-medium text-pretty hover:underline ${elsewhere ? 'text-fg-2' : 'text-fg'}`}>
             {problem.title}
           </Link>
         ) : (
           <span className="text-fg-3">{problem.title}</span>
+        )}
+        {elsewhere && (
+          <span className="ml-2 inline-block rounded-sm border border-line px-1.5 text-xs whitespace-nowrap text-fg-3">
+            Not in {languageName(language)} yet
+          </span>
         )}
         <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-3 sm:hidden">
           {problem.available ? <DifficultyBadge difficulty={problem.difficulty} /> : 'soon'}

@@ -1,18 +1,21 @@
 import { memo, useEffect, useMemo, useRef } from 'react';
 import { tokenizeLine } from '../lib/highlight';
+import { DEFAULT_LANGUAGE, type LanguageId } from '../lib/languages';
 
 export const CodeView = memo(function CodeView({
   code,
   activeLine,
   errorLine,
   label = 'Code',
+  language = DEFAULT_LANGUAGE,
 }: {
   code: string;
   activeLine?: number | null;
   errorLine?: number | null;
   label?: string;
+  language?: LanguageId;
 }) {
-  const lines = useMemo(() => code.replace(/\s+$/, '').split('\n').map(tokenizeLine), [code]);
+  const lines = useMemo(() => code.replace(/\s+$/, '').split('\n').map((line) => tokenizeLine(line, language)), [code, language]);
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

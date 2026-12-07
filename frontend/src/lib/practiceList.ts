@@ -17,10 +17,12 @@ export interface Placed {
   topic: Category;
 }
 
+export const isReady = (problem: ProblemSummary) => problem.available && problem.availableInLanguage;
+
 export function nextProblem(categories: Category[]): Placed | undefined {
   for (const topic of categories) {
     for (const problem of topic.problems) {
-      if (problem.available && problem.status !== 'solved') return { problem, topic };
+      if (isReady(problem) && problem.status !== 'solved') return { problem, topic };
     }
   }
   return undefined;
@@ -30,7 +32,7 @@ export function tryAgain(categories: Category[], skip?: string): Placed | undefi
   let latest: Placed | undefined;
   for (const topic of categories) {
     for (const problem of topic.problems) {
-      if (problem.status !== 'attempted' || !problem.available || problem.slug === skip) continue;
+      if (problem.status !== 'attempted' || !isReady(problem) || problem.slug === skip) continue;
       if (!latest || (problem.updatedAt ?? '') > (latest.problem.updatedAt ?? '')) latest = { problem, topic };
     }
   }

@@ -3,6 +3,7 @@ package dev.trace.judge;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import dev.trace.content.Language;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Nested;
@@ -51,8 +52,29 @@ class DockerRunnerClientTest {
         }
 
         @Test
+        void neverPullsAMissingImageFromARegistry() {
+            assertEquals("never", after("--pull"));
+        }
+
+        @Test
         void endsWithTheImageAndTheRunnerArguments() {
             assertEquals(List.of("trace-runner", "judge", "/job"), command.subList(command.size() - 3, command.size()));
+        }
+    }
+
+    @Nested
+    class Image {
+        @Test
+        void keepsTheBaseImageForJava() {
+            assertEquals("trace-runner", DockerRunnerClient.image("trace-runner", Language.JAVA));
+        }
+
+        @Test
+        void addsTheLanguageToTheBaseImageForEveryOtherLanguage() {
+            assertEquals("trace-runner-python", DockerRunnerClient.image("trace-runner", Language.PYTHON));
+            assertEquals("trace-runner-csharp", DockerRunnerClient.image("trace-runner", Language.CSHARP));
+            assertEquals("trace-runner-typescript", DockerRunnerClient.image("trace-runner", Language.TYPESCRIPT));
+            assertEquals("sandbox-python", DockerRunnerClient.image("sandbox", Language.PYTHON));
         }
     }
 }

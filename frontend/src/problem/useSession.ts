@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '../api/account';
-import { api, ApiError } from '../api/client';
+import { api, ApiError, loadProblem } from '../api/client';
 import type { Json, JudgeResult, ProblemDetail, Progress, ProgressUpdate, TraceResult } from '../api/types';
+import type { LanguageId } from '../lib/languages';
 import { initialCode, readFiles, starterCode, starterFiles } from '../lib/projectFiles';
 import { useAsync } from '../lib/useAsync';
 import { useAutosave } from './useAutosave';
@@ -15,9 +16,16 @@ export interface TraceRun {
   label: string;
 }
 
-export function useSession(slug: string) {
-  const problem = useAsync(() => api.problem(slug), [slug]);
-  const progress = useAsync(() => api.progress(slug), [slug]);
+const NOT_YET: Progress | null = null;
+
+export function useSession(slug: string, wanted: LanguageId) {
+  const problem = useAsync(() => loadProblem(slug, wanted), [slug, wanted]);
+  const detail: ProblemDetail | null = problem.data?.slug === slug ? problem.data : null;
+  const language = detail?.language ?? null;
+  const progress = useAsync<Progress | null>(
+    () => (language ? api.progress(slug, language) : Promise.resolve(NOT_YET)),
+    [slug, language],
+  );
   const { setData: setProgress, reload: reloadProgress } = progress;
   const [code, setCodeState] = useState<string | null>(null);
   const [busy, setBusy] = useState<Busy>(null);
@@ -28,23 +36,23 @@ export function useSession(slug: string) {
   const [attemptsVersion, setAttemptsVersion] = useState(0);
   const signedOut = useAccount().status === 'signed-out';
 
-  const detail: ProblemDetail | null = problem.data?.slug === slug ? problem.data : null;
-  const state: Progress | null = progress.data?.slug === slug ? progress.data : null;
+  const state: Progress | null = progress.data?.slug === slug && progress.data.language === language ? progress.data : null;
 
   const save = useCallback(
     (update: ProgressUpdate) => {
       if (signedOut) return Promise.reject(new ApiError('Sign in to save your progress', 401));
-      return api.updateProgress(slug, update).then((saved) => {
-        setProgress((current) => (current?.slug === saved.slug ? saved : current));
+      if (!language) return Promise.reject(new ApiError('The problem is still loading', 0));
+      return api.updateProgress(slug, language, update).then((saved) => {
+        setProgress((current) => (current?.slug === saved.slug && current.language === saved.language ? saved : current));
         return saved;
       });
     },
-    [slug, setProgress, signedOut],
+    [slug, language, setProgress, signedOut],
   );
 
   const saveCode = useCallback((next: string) => save({ code: next }), [save]);
   const { state: saveState, edit: editCode, reset: resetAutosave } = useAutosave(saveCode, 900);
-  const timer = useTimer(slug, (seconds) => void save({ addSeconds: seconds }).catch(() => undefined));
+  const timer = useTimer(`${slug}:${language ?? ''}`, (seconds) => void save({ addSeconds: seconds }).catch(() => undefined));
   const startTimer = timer.start;
 
   useEffect(() => {
@@ -53,7 +61,7 @@ export function useSession(slug: string) {
     setResult(null);
     setTrace(null);
     setActionError(null);
-  }, [slug, resetAutosave]);
+  }, [slug, language, resetAutosave]);
 
   useEffect(() => {
     if (code === null && detail && state) setCodeState(initialCode(detail, state.code));
@@ -91,37 +99,38 @@ export function useSession(slug: string) {
 
   const run = useCallback(
     async (customInputs: Record<string, Json>[]) => {
-      if (code === null) return;
+      if (code === null || !language) return;
       const files = projectFiles(detail, code);
-      const r = await act('run', () => api.run(slug, code, customInputs, files));
+      const r = await act('run', () => api.run(slug, language, code, customInputs, files));
       if (r) setResult(r);
     },
-    [act, code, slug, detail],
+    [act, code, slug, language, detail],
   );
 
   const submit = useCallback(async () => {
-    if (code === null) return;
+    if (code === null || !language) return;
     const files = projectFiles(detail, code);
-    const r = await act('submit', () => api.submit(slug, code, files));
+    const r = await act('submit', () => api.submit(slug, language, code, files));
     if (!r) return;
     setResult(r);
     setAttemptsVersion((v) => v + 1);
     reloadProgress();
-  }, [act, code, slug, reloadProgress, detail]);
+  }, [act, code, slug, language, reloadProgress, detail]);
 
   const traceMine = useCallback(
     async (input: Record<string, Json>, label: string) => {
-      if (code === null) return;
+      if (code === null || !language) return;
       const snapshot = code;
-      const r = await act('trace', () => api.trace(slug, snapshot, input));
+      const r = await act('trace', () => api.trace(slug, language, snapshot, input));
       if (r) setTrace({ result: r, code: snapshot, label });
     },
-    [act, code, slug],
+    [act, code, slug, language],
   );
 
   return {
     problem: { ...problem, data: detail },
     progress: { ...progress, data: state },
+    language,
     code,
     setCode,
     resetCode: () => detail && setCode(starterCode(detail)),

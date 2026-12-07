@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon';
 import { CodeView } from '../components/CodeView';
 import { Markdown } from '../components/Markdown';
 import { Button, Choice, CHOICE_GROUP } from '../components/ui';
+import { DEFAULT_LANGUAGE, languageName, type LanguageId } from '../lib/languages';
 import { draftFrom, InputFields, parseDraft, type DraftInput, NO_PARAMS } from './InputFields';
 import { ReferencePlayer } from './ReferencePlayer';
 
@@ -29,6 +30,7 @@ export function SolutionTab({
   onView: () => void;
 }) {
   if (!viewed) {
+    const name = languageName(problem.language);
     return (
       <div className="rounded-xl border border-dashed border-line-strong p-6 text-center">
         <h3 className="font-semibold">Full solution</h3>
@@ -36,8 +38,8 @@ export function SolutionTab({
           {problem.kind === 'project'
             ? 'A reference version of every file you edit, and the reasoning behind each change.'
             : problem.solution.approaches.length > 0
-              ? `${problem.solution.approaches.length + 1} approaches ranked from simplest to best, each with an animated walkthrough, its Java code and the reasoning.`
-              : 'An animated walkthrough of the optimal approach, the Java code, and the reasoning behind it.'}{' '}
+              ? `${problem.solution.approaches.length + 1} approaches ranked from simplest to best, each with an animated walkthrough, its ${name} code and the reasoning.`
+              : `An animated walkthrough of the optimal approach, the ${name} code, and the reasoning behind it.`}{' '}
           Once you open it, a later Accepted no longer counts as a clean solve.
         </p>
         <Button variant="primary" className="mt-4" icon="eye" onClick={onView}>
@@ -57,6 +59,7 @@ function ProjectSolution({ problem }: { problem: ProblemDetail }) {
   return (
     <div className="flex flex-col gap-5">
       <Markdown>{problem.solution.explanation}</Markdown>
+      {!file && <NotWritten what="The reference solution" language={problem.language} />}
       {file && (
         <section aria-label="Reference files" className="flex flex-col gap-2">
           <div role="group" aria-label="Reference file" className={CHOICE_GROUP}>
@@ -67,7 +70,7 @@ function ProjectSolution({ problem }: { problem: ProblemDetail }) {
             ))}
           </div>
           <div className="h-[28rem]">
-            <CodeView code={file.content} label={`Reference ${file.name}`} />
+            <CodeView code={file.content} label={`Reference ${file.name}`} language={problem.language} />
           </div>
         </section>
       )}
@@ -84,7 +87,7 @@ function SingleSolution({ problem }: { problem: ProblemDetail }) {
         )}
         {problem.complexity && <ComplexityChips time={problem.complexity.time} space={problem.complexity.space} />}
       </div>
-      <Walkthrough problem={problem} code={problem.solution.code} title="Solution walkthrough" />
+      <Walkthrough problem={problem} code={problem.solution.code} title="Solution walkthrough" what="This solution" />
       <Markdown>{problem.solution.explanation}</Markdown>
     </div>
   );
@@ -117,6 +120,7 @@ function Approaches({ problem }: { problem: ProblemDetail }) {
           approach={current?.id}
           code={current?.code ?? problem.solution.code}
           title={`${row.title} walkthrough`}
+          what={current ? 'This approach' : 'This solution'}
         />
       </section>
       <Markdown>{current?.explanation ?? problem.solution.explanation}</Markdown>
@@ -235,7 +239,20 @@ function ComplexityChips({ time, space }: { time: string; space: string }) {
   );
 }
 
-function Walkthrough({ problem, approach, code, title }: { problem: ProblemDetail; approach?: string; code: string; title: string }) {
+function Walkthrough({
+  problem,
+  approach,
+  code,
+  title,
+  what,
+}: {
+  problem: ProblemDetail;
+  approach?: string;
+  code: string;
+  title: string;
+  what: string;
+}) {
+  const tracedInJava = problem.language === DEFAULT_LANGUAGE;
   const [choice, setChoice] = useState<number | 'custom'>(0);
   const [draft, setDraft] = useState<DraftInput>(() => draftFrom(problem.examples[0]?.input ?? {}));
   const custom = useMemo(() => parseDraft(draft, (problem.signature?.params ?? NO_PARAMS)), [draft, (problem.signature?.params ?? NO_PARAMS)]);
@@ -259,7 +276,29 @@ function Walkthrough({ problem, approach, code, title }: { problem: ProblemDetai
           {custom.error && <p className="mt-2 text-xs text-bad">{custom.error}</p>}
         </div>
       )}
-      {input && <ReferencePlayer slug={problem.slug} approach={approach} input={input} code={code} title={title} />}
+      {input && <ReferencePlayer slug={problem.slug} approach={approach} input={input} code={tracedInJava ? code : undefined} title={title} />}
+      {!tracedInJava && <SolutionCode code={code} language={problem.language} what={what} />}
     </div>
+  );
+}
+
+function SolutionCode({ code, language, what }: { code: string; language: LanguageId; what: string }) {
+  const name = languageName(language);
+  if (!code.trim()) return <NotWritten what={what} language={language} />;
+  return (
+    <section aria-label={`${name} code`} className="flex flex-col gap-2">
+      <h4 className="text-xs font-semibold text-fg-2">{name} code</h4>
+      <div className="max-h-[28rem] overflow-auto rounded-md">
+        <CodeView code={code} label={`${name} code`} language={language} />
+      </div>
+    </section>
+  );
+}
+
+function NotWritten({ what, language }: { what: string; language: LanguageId }) {
+  return (
+    <p className="rounded-lg border border-line bg-panel-2 px-3 py-2 text-xs text-fg-2">
+      {what} is not written in {languageName(language)} yet.
+    </p>
   );
 }

@@ -14,9 +14,10 @@ import tools.jackson.databind.JsonNode;
 @Component
 public class JobSpecFactory {
     private static final long DEFAULT_TIME_LIMIT_MS = 2000;
+    private static final String LANGUAGE = "language";
 
     public Map<String, Object> judge(ProblemContent problem, String mode, List<Map<String, Object>> tests) {
-        Map<String, Object> spec = base(problem.meta());
+        Map<String, Object> spec = base(problem);
         spec.put("mode", mode);
         spec.put("tests", tests);
         return spec;
@@ -27,11 +28,12 @@ public class JobSpecFactory {
         spec.put("kind", ProblemMeta.PROJECT);
         spec.put("mode", mode);
         spec.put("timeLimitMs", Objects.requireNonNullElse(problem.meta().timeLimitMs(), DEFAULT_TIME_LIMIT_MS));
+        spec.put(LANGUAGE, problem.language().id());
         return spec;
     }
 
     public Map<String, Object> trace(ProblemContent problem, JsonNode input, int maxSteps) {
-        Map<String, Object> spec = base(problem.meta());
+        Map<String, Object> spec = base(problem);
         spec.put("input", input);
         spec.put("maxSteps", maxSteps);
         return spec;
@@ -69,8 +71,10 @@ public class JobSpecFactory {
         return tests;
     }
 
-    private static Map<String, Object> base(ProblemMeta meta) {
+    private static Map<String, Object> base(ProblemContent problem) {
+        ProblemMeta meta = problem.meta();
         Map<String, Object> spec = new LinkedHashMap<>();
+        spec.put(LANGUAGE, problem.language().id());
         spec.put("signature", meta.signature());
         spec.put("kind", Objects.requireNonNullElse(meta.kind(), "function"));
         spec.put("roundtrip", meta.roundtrip());

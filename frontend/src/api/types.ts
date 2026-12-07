@@ -1,3 +1,5 @@
+import type { LanguageId } from '../lib/languages';
+
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type ProgressStatus = 'new' | 'attempted' | 'solved';
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -15,6 +17,8 @@ export interface ProblemSummary {
   updatedAt: string | null;
   solvedAt: string | null;
   kind: ProblemKind;
+  languages: string[];
+  availableInLanguage: boolean;
 }
 
 export interface Category {
@@ -34,6 +38,8 @@ export interface Stats {
 }
 
 export interface Roadmap {
+  language: LanguageId;
+  languages: string[];
   categories: Category[];
   stats: Stats;
 }
@@ -98,6 +104,8 @@ export interface ProblemDetail {
   next: Neighbor | null;
   kind: ProblemKind;
   files: SourceFile[];
+  language: LanguageId;
+  languages: string[];
 }
 
 export interface SourceFile {
@@ -108,6 +116,7 @@ export interface SourceFile {
 
 export interface Progress {
   slug: string;
+  language: LanguageId;
   status: ProgressStatus;
   code: string | null;
   notes: string | null;
@@ -128,6 +137,7 @@ export interface ProgressUpdate {
 
 export interface Attempt {
   id: number;
+  language: LanguageId;
   status: string;
   passed: number | null;
   total: number | null;
@@ -213,4 +223,5 @@ export interface TraceResult {
 export interface SystemInfo {
   runner: string;
   javaVersion: string;
+  languages: string[];
 }

@@ -6,9 +6,11 @@ import { SplitPane } from '../components/SplitPane';
 import { TabPanel, Tabs } from '../components/Tabs';
 import { Button, buttonClass, ErrorBox, Kbd } from '../components/ui';
 import { CodeEditor, toMarkers, type EditorMarker } from '../editor/CodeEditor';
+import { DEFAULT_LANGUAGE, languageInfo, preferredLanguage, rememberLanguage, type LanguageId } from '../lib/languages';
 import { DescriptionTab } from '../problem/DescriptionTab';
 import { HintsTab } from '../problem/HintsTab';
 import { parseDraft, type DraftInput } from '../problem/InputFields';
+import { LanguagePicker } from '../problem/LanguagePicker';
 import { MyTraceView } from '../problem/MyTraceView';
 import { NotesTab } from '../problem/NotesTab';
 import { ProblemHeader } from '../problem/ProblemHeader';
@@ -36,13 +38,28 @@ export default function ProblemPage() {
 
 function ProblemBody() {
   const { slug = '' } = useParams();
-  const session = useSession(slug);
-  const problem = session.problem.data;
+  const [wanted, setWanted] = useState<LanguageId>(preferredLanguage);
+  const choose = useCallback((language: LanguageId) => {
+    rememberLanguage(language);
+    setWanted(language);
+  }, []);
+  return <ProblemSession key={`${slug}:${wanted}`} slug={slug} wanted={wanted} onLanguage={choose} />;
+}
 
-  if (session.problem.error) {
+interface LanguageChoice {
+  wanted: LanguageId;
+  onLanguage: (language: LanguageId) => void;
+}
+
+function ProblemSession({ slug, wanted, onLanguage }: LanguageChoice & { slug: string }) {
+  const session = useSession(slug, wanted);
+  const problem = session.problem.data;
+  const failure = session.problem.error ?? session.progress.error;
+
+  if (failure) {
     return (
       <main className="mx-auto grid w-full max-w-[37rem] content-start justify-items-start gap-4 px-6 py-14">
-        <ErrorBox message={session.problem.error} onRetry={session.problem.reload} />
+        <ErrorBox message={failure} onRetry={session.problem.error ? session.problem.reload : session.progress.reload} />
         <Link to="/" className={buttonClass()}>
           Back to Practice
         </Link>
@@ -56,13 +73,15 @@ function ProblemBody() {
       </p>
     );
   }
-  return <Workspace key={slug} session={session} problem={problem} />;
+  return <Workspace session={session} problem={problem} wanted={wanted} onLanguage={onLanguage} />;
 }
 
 const LEFT_TABS: LeftTab[] = ['description', 'hints', 'solution', 'notes', 'submissions'];
 
-function Workspace({ session, problem }: { session: Session; problem: ProblemDetail }) {
+function Workspace({ session, problem, wanted, onLanguage }: LanguageChoice & { session: Session; problem: ProblemDetail }) {
   const progress = session.progress.data!;
+  const language = problem.language;
+  const visualizes = language === DEFAULT_LANGUAGE;
   useEffect(() => {
     document.title = `${problem.title} | Hone`;
   }, [problem.title]);
@@ -116,10 +135,11 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
   const markers = useMemo<EditorMarker[]>(() => {
     const result = session.result;
     if (!result) return [];
-    const failing = result.tests?.find((t) => t.errorLine);
+    const file = languageInfo(language).file;
+    const failing = result.tests?.find((t) => t.errorLine && (!t.errorFile || t.errorFile === file));
     const runtime = failing?.errorLine ? [{ line: failing.errorLine, message: failing.error ?? 'Runtime error' }] : [];
-    return [...toMarkers(result.compileErrors), ...runtime];
-  }, [session.result]);
+    return [...toMarkers(result.compileErrors, file), ...runtime];
+  }, [session.result, language]);
 
   const reset = () => {
     const what = isProject ? 'your files with the starter files' : 'your code with the starter code';
@@ -142,7 +162,8 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
   const editor = (
     <section aria-label="Editor" className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-line bg-panel lg:min-h-0">
       <div className="flex h-12 shrink-0 items-center gap-2 border-b border-line px-3">
-        <span className="font-mono text-xs text-fg-2">{isProject ? 'Java 21, JUnit 5' : 'Java 21'}</span>
+        <LanguagePicker offered={problem.languages} value={language} wanted={wanted} onChange={onLanguage} />
+        {isProject && language === DEFAULT_LANGUAGE && <span className="font-mono text-xs text-fg-3 max-sm:hidden">JUnit 5</span>}
         <span aria-live="polite" className="text-xs text-fg-3">
           {{ idle: '', saving: 'Saving…', saved: 'Saved', error: 'Not saved', 'signed-out': 'Sign in to save' }[session.saveState]}
         </span>
@@ -180,7 +201,15 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
             reveal={fileReveal}
           />
         ) : (
-          <CodeEditor value={session.code ?? ''} onChange={session.setCode} markers={markers} onRun={run} onSubmit={submit} revealLine={reveal} />
+          <CodeEditor
+            value={session.code ?? ''}
+            language={language}
+            onChange={session.setCode}
+            markers={markers}
+            onRun={run}
+            onSubmit={submit}
+            revealLine={reveal}
+          />
         )}
       </div>
     </section>
@@ -200,7 +229,7 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
               : [
                   { id: 'testcases', label: 'Testcases', icon: 'code' },
                   { id: 'result', label: 'Result', icon: 'check' },
-                  { id: 'visualize', label: 'Visualize my code', icon: 'spark' },
+                  ...(visualizes ? [{ id: 'visualize' as const, label: 'Visualize my code', icon: 'spark' as const }] : []),
                 ]
           }
         />
@@ -233,7 +262,7 @@ function Workspace({ session, problem }: { session: Session; problem: ProblemDet
             />
           )}
         </TabPanel>
-        {!isProject && <TabPanel id="visualize" idPrefix="console" active={consoleTab === 'visualize'}>
+        {!isProject && visualizes && <TabPanel id="visualize" idPrefix="console" active={consoleTab === 'visualize'}>
           <MyTraceView
             problem={problem}
             cases={cases}
@@ -295,7 +324,7 @@ function LeftPane({
   isProject: boolean;
 }) {
   const progress = session.progress.data!;
-  const revealed = useRevealed(problem.slug, progress, session.save);
+  const revealed = useRevealed(problem.slug, problem.language, progress, session.save);
   const hintBadge = (
     <span className="rounded-sm border border-line px-1 text-xs tabular-nums text-fg-3">
       {revealed.hints} of {problem.hints.length}
@@ -333,7 +362,13 @@ function LeftPane({
           <NotesTab progress={progress} save={session.save} />
         </TabPanel>
         <TabPanel id="submissions" idPrefix="left" active={tab === 'submissions'}>
-          <SubmissionsTab slug={problem.slug} version={session.attemptsVersion} onLoad={onLoadCode} isProject={isProject} />
+          <SubmissionsTab
+            slug={problem.slug}
+            language={problem.language}
+            version={session.attemptsVersion}
+            onLoad={onLoadCode}
+            isProject={isProject}
+          />
         </TabPanel>
       </div>
     </section>

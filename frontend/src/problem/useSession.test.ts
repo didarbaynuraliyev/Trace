@@ -2,12 +2,15 @@ import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { accountState, setAccountState } from '../api/account';
 import type { JudgeResult, ProblemDetail, Progress } from '../api/types';
+import type { LanguageId } from '../lib/languages';
 import { advance, cleanup, renderHook } from '../test/renderHook';
 import { useSession } from './useSession';
 
 const SLUG = 'two-sum';
 const STARTER = 'class Solution {}';
-const PROBLEM = { slug: SLUG, kind: 'function', starterCode: STARTER, files: [] } as unknown as ProblemDetail;
+const PYTHON_STARTER = 'class Solution:\n    def two_sum(self, nums: list[int], target: int) -> list[int]:\n        pass\n';
+const PROBLEM = { slug: SLUG, kind: 'function', starterCode: STARTER, files: [], language: 'java', languages: ['java'] } as unknown as ProblemDetail;
+const IN_PYTHON = { ...PROBLEM, starterCode: PYTHON_STARTER, language: 'python', languages: ['java', 'python'] } as ProblemDetail;
 const ACCEPTED: JudgeResult = {
   status: 'accepted',
   message: null,
@@ -20,24 +23,28 @@ const ACCEPTED: JudgeResult = {
 };
 const STILL_RUNNING = 'Your last run is still going. Wait for it to finish, then try again.';
 const SESSION_ENDED = 'Your session ended. Sign in again to save this.';
+const NOT_OFFERED = { status: 400, body: { error: 'language_not_offered', message: 'This problem is not available in Python yet.' } };
 
 type Reply = { status: number; body: unknown };
-type Call = { method: string; path: string; body: Record<string, unknown> | null; headers: Record<string, string> };
+type Call = { method: string; path: string; language: string | null; body: Record<string, unknown> | null; headers: Record<string, string> };
 
-function fakeServer() {
+const emptyProgress = (language: LanguageId, code: string | null = null): Progress => ({
+  slug: SLUG,
+  language,
+  status: 'new',
+  code,
+  notes: null,
+  hintsRevealed: 0,
+  solutionViewed: false,
+  solvedClean: false,
+  timeSpentSec: 0,
+  firstSolvedAt: null,
+});
+
+function fakeServer(problems: Partial<Record<LanguageId, ProblemDetail>> = { java: PROBLEM }, saved: Partial<Record<LanguageId, string>> = {}) {
   const calls: Call[] = [];
   const verdicts: Reply[] = [];
-  let progress: Progress = {
-    slug: SLUG,
-    status: 'new',
-    code: null,
-    notes: null,
-    hintsRevealed: 0,
-    solutionViewed: false,
-    solvedClean: false,
-    timeSpentSec: 0,
-    firstSolvedAt: null,
-  };
+  const progress = new Map<string, Progress>();
   let judging = false;
   let release: (() => void) | null = null;
 
@@ -49,20 +56,26 @@ function fakeServer() {
     return verdicts.shift() ?? { status: 200, body: ACCEPTED };
   };
 
+  const progressOf = (language: LanguageId) => progress.get(language) ?? emptyProgress(language, saved[language] ?? null);
+
   const reply = (call: Call): Reply | Promise<Reply> => {
+    const language = (call.language ?? 'java') as LanguageId;
     if (call.path.endsWith('/submit')) return judge();
     if (call.path.endsWith('/progress') && call.method === 'PUT') {
-      progress = { ...progress, ...(call.body as Partial<Progress>) };
-      return { status: 200, body: progress };
+      progress.set(language, { ...progressOf(language), ...(call.body as Partial<Progress>) });
+      return { status: 200, body: progressOf(language) };
     }
-    if (call.path.endsWith('/progress')) return { status: 200, body: progress };
-    return { status: 200, body: PROBLEM };
+    if (call.path.endsWith('/progress')) return { status: 200, body: progressOf(language) };
+    const problem = problems[language];
+    return problem ? { status: 200, body: problem } : NOT_OFFERED;
   };
 
   vi.stubGlobal('fetch', async (input: string, init: RequestInit = {}) => {
+    const url = new URL(String(input), 'http://localhost');
     const call = {
       method: init.method ?? 'GET',
-      path: String(input),
+      path: url.pathname,
+      language: url.searchParams.get('language'),
       body: init.body ? JSON.parse(String(init.body)) : null,
       headers: (init.headers ?? {}) as Record<string, string>,
     };
@@ -80,10 +93,10 @@ function fakeServer() {
   };
 }
 
-async function openProblem() {
-  const session = await renderHook(() => useSession(SLUG));
+async function openProblem(language: LanguageId = 'java', expected = STARTER) {
+  const session = await renderHook(() => useSession(SLUG, language));
   await advance(0);
-  expect(session.current.code).toBe(STARTER);
+  expect(session.current.code).toBe(expected);
   return session;
 }
 
@@ -193,5 +206,43 @@ describe('submitting', () => {
     expect(session.current.actionError).toBe(SESSION_ENDED);
     expect(session.current.result).toBeNull();
     expect(accountState().status).toBe('signed-out');
+  });
+});
+
+describe('working in a language', () => {
+  it('opens the code saved in that language, or its starter', async () => {
+    fakeServer({ java: PROBLEM, python: IN_PYTHON }, { java: 'class Solution { int saved; }' });
+
+    const session = await openProblem('python', PYTHON_STARTER);
+
+    expect(session.current.language).toBe('python');
+  });
+
+  it('saves, submits and resets in that language only', async () => {
+    const server = fakeServer({ java: PROBLEM, python: IN_PYTHON }, { python: 'class Solution:\n    pass\n' });
+    const session = await openProblem('python', 'class Solution:\n    pass\n');
+
+    await act(async () => session.current.setCode('class Solution:\n    x = 1\n'));
+    await advance(900);
+    await act(async () => {
+      const submitted = session.current.submit();
+      server.finishJudging();
+      await submitted;
+    });
+    await act(async () => session.current.resetCode());
+
+    const writes = server.calls.filter((c) => c.method !== 'GET');
+    expect(writes.filter((c) => c.method === 'PUT').map((c) => c.language)).toEqual(['python']);
+    expect(server.submits()[0].body).toMatchObject({ language: 'python', code: 'class Solution:\n    x = 1\n' });
+    expect(session.current.code).toBe(PYTHON_STARTER);
+  });
+
+  it('opens Java when the problem is not offered in the wanted language', async () => {
+    const server = fakeServer({ java: PROBLEM });
+
+    const session = await openProblem('python', STARTER);
+
+    expect(session.current.language).toBe('java');
+    expect(server.calls.filter((c) => c.path.endsWith('/progress')).map((c) => c.language)).toEqual(['java']);
   });
 });

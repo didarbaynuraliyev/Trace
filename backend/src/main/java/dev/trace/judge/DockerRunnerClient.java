@@ -2,6 +2,7 @@ package dev.trace.judge;
 
 import dev.trace.common.RunnerFailureException;
 import dev.trace.config.TraceProperties;
+import dev.trace.content.Language;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,16 +34,25 @@ public class DockerRunnerClient implements RunnerClient {
     }
 
     @Override
-    public boolean isAvailable() {
-        return Processes.succeeds(List.of("docker", "image", "inspect", properties.runner().image()), PROBE_TIMEOUT);
+    public List<Language> languages() {
+        return List.of(Language.values());
     }
 
     @Override
-    public String execute(String command, Path job, Duration timeout) {
+    public boolean isAvailable(Language language) {
+        return Processes.succeeds(List.of("docker", "image", "inspect", image(language)), PROBE_TIMEOUT);
+    }
+
+    @Override
+    public String execute(String command, Path job, Duration timeout, Language language) {
         prepare(job);
         String container = NAME_PREFIX + job.getFileName();
-        ProcessBuilder builder = new ProcessBuilder(command(properties.runner().image(), container, command, job));
+        ProcessBuilder builder = new ProcessBuilder(command(image(language), container, command, job));
         return Processes.run(builder, timeout, () -> remove(List.of(container))).output();
+    }
+
+    public String image(Language language) {
+        return image(properties.runner().image(), language);
     }
 
     public void removeLeftovers() {
@@ -57,6 +67,10 @@ public class DockerRunnerClient implements RunnerClient {
         }
     }
 
+    static String image(String base, Language language) {
+        return language == Language.JAVA ? base : base + "-" + language.id();
+    }
+
     static List<String> command(String image, String container, String command, Path job) {
         String dir = job.toAbsolutePath().toString();
         return List.of("docker", "run", "--rm", "--name", container, "--label", LABEL,
@@ -66,7 +80,7 @@ public class DockerRunnerClient implements RunnerClient {
                 "--read-only", "--tmpfs", "/tmp:rw,exec,size=128m,mode=1777", "--tmpfs", "/job/work:rw,size=256m,mode=1777",
                 "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--log-driver", "none",
                 "-v", dir + ":/job:ro", "-v", dir + "/result.json:/job/result.json",
-                image, command, "/job");
+                "--pull", "never", image, command, "/job");
     }
 
     private static void prepare(Path job) {

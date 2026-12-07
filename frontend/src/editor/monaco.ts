@@ -6,6 +6,13 @@ import EditorWorker from './editor.worker.ts?worker';
 self.MonacoEnvironment = { getWorker: () => new EditorWorker() };
 loader.config({ monaco });
 
+function highlightTypeScriptWithoutItsLanguageWorker() {
+  monaco.typescript.typescriptDefaults.setModeConfiguration({});
+  monaco.typescript.typescriptDefaults.setDiagnosticsOptions({ noSemanticValidation: true, noSyntaxValidation: true });
+}
+
+highlightTypeScriptWithoutItsLanguageWorker();
+
 export const EDITOR_FONT = "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace";
 
 if (typeof document !== 'undefined' && document.fonts) {

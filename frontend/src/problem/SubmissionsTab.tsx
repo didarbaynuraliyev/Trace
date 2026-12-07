@@ -1,20 +1,23 @@
 import { api } from '../api/client';
+import type { LanguageId } from '../lib/languages';
 import { Button, ErrorBox, Spinner } from '../components/ui';
 import { formatWhen, isGood, PROJECT_STATUS_LABEL, STATUS_LABEL } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 
 export function SubmissionsTab({
   slug,
+  language,
   version,
   onLoad,
   isProject = false,
 }: {
   slug: string;
+  language: LanguageId;
   version: number;
   onLoad: (code: string) => void;
   isProject?: boolean;
 }) {
-  const attempts = useAsync(() => api.attempts(slug), [slug, version]);
+  const attempts = useAsync(() => api.attempts(slug, language), [slug, language, version]);
   const labels = isProject ? PROJECT_STATUS_LABEL : STATUS_LABEL;
 
   if (attempts.loading && !attempts.data) return <Spinner label="Loading submissions" />;

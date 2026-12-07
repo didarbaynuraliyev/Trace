@@ -61,7 +61,7 @@ export function ReferencePlayer({
 
 function errorMessage(error: string): string {
   if (/call stack|too much recursion/i.test(error)) {
-    return 'This input makes the animation recurse too deeply to draw. Try a smaller input; the Java judge itself handles it fine.';
+    return 'This input makes the animation recurse too deeply to draw. Try a smaller input; the judge itself handles it fine.';
   }
   return `The animation cannot run on this input: ${error}. Check that it follows the constraints.`;
 }

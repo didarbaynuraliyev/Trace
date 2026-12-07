@@ -2,6 +2,7 @@ import Editor, { type OnMount } from '@monaco-editor/react';
 import { useEffect, useRef, useState } from 'react';
 import type { CompileError } from '../api/types';
 import { Spinner } from '../components/ui';
+import { DEFAULT_LANGUAGE, languageInfo, type LanguageId } from '../lib/languages';
 import { applyEditorTheme, EDITOR_FONT, monaco } from './monaco';
 
 export interface EditorMarker {
@@ -10,8 +11,8 @@ export interface EditorMarker {
   message: string;
 }
 
-export function toMarkers(errors: CompileError[] | null | undefined): EditorMarker[] {
-  return (errors ?? []).filter((e) => e.file === null || e.file === 'Solution.java').map((e) => ({
+export function toMarkers(errors: CompileError[] | null | undefined, file = languageInfo(DEFAULT_LANGUAGE).file): EditorMarker[] {
+  return (errors ?? []).filter((e) => e.file === null || e.file === file).map((e) => ({
     line: e.line,
     column: e.column,
     message: e.message,
@@ -27,7 +28,8 @@ export function CodeEditor({
   revealLine,
   path,
   readOnly = false,
-  label = 'Java code editor',
+  language = DEFAULT_LANGUAGE,
+  label = `${languageInfo(language).name} code editor`,
 }: {
   value: string;
   onChange: (code: string) => void;
@@ -37,6 +39,7 @@ export function CodeEditor({
   revealLine: { line: number; nonce: number } | null;
   path?: string;
   readOnly?: boolean;
+  language?: LanguageId;
   label?: string;
 }) {
   const [themeName] = useState(applyEditorTheme);
@@ -72,7 +75,7 @@ export function CodeEditor({
 
   return (
     <Editor
-      language="java"
+      language={languageInfo(language).editor}
       theme={themeName}
       value={value}
       path={path}

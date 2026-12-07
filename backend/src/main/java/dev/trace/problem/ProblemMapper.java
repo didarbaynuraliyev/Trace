@@ -2,6 +2,7 @@ package dev.trace.problem;
 
 import dev.trace.content.ApproachContent;
 import dev.trace.content.Hint;
+import dev.trace.content.Language;
 import dev.trace.content.ProblemContent;
 import dev.trace.content.ProblemMeta;
 import dev.trace.content.RoadmapFile;
@@ -14,24 +15,26 @@ import dev.trace.problem.dto.ProblemSummaryResponse;
 import dev.trace.progress.ProgressRecord;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 public final class ProblemMapper {
-    private static final ProblemDetailResponse.Signature DESIGN_SIGNATURE = new ProblemDetailResponse.Signature(
+    private static final ProblemMeta.Signature DESIGN_SIGNATURE = new ProblemMeta.Signature(
             "operations",
-            List.of(new ProblemDetailResponse.Param("ops", "String[]"), new ProblemDetailResponse.Param("args", "List<List<Object>>")),
+            List.of(new ProblemMeta.Param("ops", "String[]"), new ProblemMeta.Param("args", "List<List<Object>>")),
             "List<Object>");
 
     private ProblemMapper() {
     }
 
-    public static ProblemSummaryResponse toSummary(int number, RoadmapFile.Entry entry, ProblemMeta meta, ProgressRecord progress) {
+    public static ProblemSummaryResponse toSummary(int number, RoadmapFile.Entry entry, ProblemMeta meta, ProgressRecord progress,
+                                                   List<Language> languages, Language requested) {
         String status = progress == null ? ProgressRecord.NEW : progress.status();
         boolean clean = progress != null && progress.solvedClean();
         String updatedAt = progress == null ? null : progress.updatedAt();
         String solvedAt = progress == null ? null : progress.firstSolvedAt();
         int approaches = meta == null ? 0 : meta.approachCount();
         return new ProblemSummaryResponse(number, entry.slug(), entry.title(), entry.difficulty(), approaches > 0, approaches,
-                status, clean, updatedAt, solvedAt, kind(meta));
+                status, clean, updatedAt, solvedAt, kind(meta), Language.ids(languages), languages.contains(requested));
     }
 
     private static String kind(ProblemMeta meta) {
@@ -48,15 +51,15 @@ public final class ProblemMapper {
         return new ProblemDetailResponse(
                 p.number(), p.entry().slug(), p.entry().title(), p.entry().difficulty(),
                 p.category().id(), p.category().title(), p.statement(),
-                examples(p.tests()), meta.pattern(), complexity(meta.complexity()), signature(meta),
+                examples(p.tests()), meta.pattern(), complexity(meta.complexity()), signature(meta, p.language()),
                 starterCode, p.hints().stream().map(ProblemMapper::hint).toList(),
                 solution(p), previous, next,
-                kind(meta), files(p));
+                kind(meta), files(p), p.language().id(), Language.ids(p.languages()));
     }
 
     private static List<ProblemDetailResponse.SourceFileView> files(ProblemContent p) {
         if (!p.isProject()) return List.of();
-        return java.util.stream.Stream.concat(
+        return Stream.concat(
                 p.project().starter().stream().map(f -> view(f, true)),
                 p.project().tests().stream().map(f -> view(f, false))).toList();
     }
@@ -95,15 +98,18 @@ public final class ProblemMapper {
         return c == null ? null : new ProblemDetailResponse.Complexity(c.time(), c.space());
     }
 
-    private static ProblemDetailResponse.Signature signature(ProblemMeta meta) {
-        if (meta.isDesign()) return DESIGN_SIGNATURE;
-        ProblemMeta.Signature s = meta.signature();
-        if (s == null) return null;
-        List<ProblemDetailResponse.Param> params = java.util.stream.Stream
-                .concat(s.params().stream(), Objects.requireNonNullElse(meta.extraInputs(), List.<ProblemMeta.Param>of()).stream())
-                .map(p -> new ProblemDetailResponse.Param(p.name(), p.type()))
+    private static ProblemDetailResponse.Signature signature(ProblemMeta meta, Language language) {
+        if (meta.isDesign()) return signature(DESIGN_SIGNATURE, List.of(), language);
+        if (meta.signature() == null) return null;
+        return signature(meta.signature(), Objects.requireNonNullElse(meta.extraInputs(), List.of()), language);
+    }
+
+    private static ProblemDetailResponse.Signature signature(ProblemMeta.Signature s, List<ProblemMeta.Param> extra, Language language) {
+        List<ProblemDetailResponse.Param> params = Stream.concat(s.params().stream(), extra.stream())
+                .map(p -> new ProblemDetailResponse.Param(p.name(), LanguageSyntax.type(p.type(), language)))
                 .toList();
-        return new ProblemDetailResponse.Signature(s.method(), params, s.returns());
+        String returns = s.returns() == null ? null : LanguageSyntax.type(s.returns(), language);
+        return new ProblemDetailResponse.Signature(LanguageSyntax.methodName(s.method(), language), params, returns);
     }
 
     private static ProblemDetailResponse.HintView hint(Hint h) {

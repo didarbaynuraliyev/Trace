@@ -1,6 +1,7 @@
 CREATE TABLE IF NOT EXISTS progress (
     user_id         TEXT    NOT NULL,
     slug            TEXT    NOT NULL,
+    language        TEXT    NOT NULL DEFAULT 'java',
     status          TEXT    NOT NULL DEFAULT 'new',
     code            TEXT,
     notes           TEXT,
@@ -10,7 +11,7 @@ CREATE TABLE IF NOT EXISTS progress (
     time_spent_sec  INTEGER NOT NULL DEFAULT 0,
     first_solved_at TEXT,
     updated_at      TEXT,
-    PRIMARY KEY (user_id, slug)
+    PRIMARY KEY (user_id, slug, language)
 );
 
 CREATE TABLE IF NOT EXISTS attempts (
@@ -22,7 +23,8 @@ CREATE TABLE IF NOT EXISTS attempts (
     total      INTEGER,
     runtime_ms REAL,
     code       TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    language   TEXT NOT NULL DEFAULT 'java'
 );
 
 CREATE INDEX IF NOT EXISTS attempts_by_user_and_slug ON attempts (user_id, slug, created_at);

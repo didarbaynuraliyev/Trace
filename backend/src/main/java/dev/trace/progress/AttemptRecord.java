@@ -4,6 +4,7 @@ public record AttemptRecord(
         long id,
         String userId,
         String slug,
+        String language,
         String status,
         Integer passed,
         Integer total,

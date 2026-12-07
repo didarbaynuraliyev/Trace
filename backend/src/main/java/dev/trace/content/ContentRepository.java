@@ -1,11 +1,13 @@
 package dev.trace.content;
 
 import dev.trace.common.ContentException;
+import dev.trace.common.LanguageNotOfferedException;
 import dev.trace.common.ResourceNotFoundException;
 import dev.trace.config.TraceProperties;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -22,7 +24,6 @@ public class ContentRepository {
     private static final TypeReference<List<Hint>> HINTS = new TypeReference<>() {
     };
     private static final TestsFile NO_TESTS = new TestsFile(List.of(), List.of());
-    private static final String SOURCE_NAME = "[A-Za-z][A-Za-z0-9]*\\.java";
 
     private final TraceProperties properties;
     private final ObjectMapper mapper;
@@ -34,7 +35,18 @@ public class ContentRepository {
     public boolean isAvailable(String slug) {
         Path dir = problemDir(slug);
         return Files.isRegularFile(dir.resolve("meta.json"))
-                && (Files.isRegularFile(dir.resolve("Solution.java")) || Files.isDirectory(dir.resolve(ProjectContent.STARTER)));
+                && (Files.isRegularFile(dir.resolve(Language.JAVA.fileName())) || Files.isDirectory(dir.resolve(ProjectContent.STARTER)));
+    }
+
+    public List<Language> languages(String slug) {
+        if (!isAvailable(slug)) return List.of();
+        Path dir = problemDir(slug);
+        boolean project = Files.isDirectory(dir.resolve(ProjectContent.STARTER));
+        return Arrays.stream(Language.values()).filter(language -> offers(dir, language, project)).toList();
+    }
+
+    public boolean offers(String slug, Language language) {
+        return language == Language.JAVA || languages(slug).contains(language);
     }
 
     public Optional<ProblemMeta> meta(String slug) {
@@ -42,19 +54,21 @@ public class ContentRepository {
         return Optional.of(read(problemDir(slug).resolve("meta.json"), ProblemMeta.class));
     }
 
-    public ProblemContent load(String slug) {
+    public ProblemContent load(String slug, Language language) {
         RoadmapFile roadmap = roadmap();
         int number = 0;
         for (RoadmapFile.Category category : roadmap.categories()) {
             for (RoadmapFile.Entry entry : category.problems()) {
                 number++;
-                if (entry.slug().equals(slug) && isAvailable(slug)) return load(number, entry, category);
+                if (entry.slug().equals(slug) && isAvailable(slug)) return load(number, entry, category, language);
             }
         }
         throw new ResourceNotFoundException("Problem " + slug + " is not available yet");
     }
 
-    private ProblemContent load(int number, RoadmapFile.Entry entry, RoadmapFile.Category category) {
+    private ProblemContent load(int number, RoadmapFile.Entry entry, RoadmapFile.Category category, Language language) {
+        List<Language> languages = languages(entry.slug());
+        if (!languages.contains(language)) throw new LanguageNotOfferedException(language.label());
         Path dir = problemDir(entry.slug());
         ProblemMeta meta = read(dir.resolve("meta.json"), ProblemMeta.class);
         return new ProblemContent(
@@ -66,26 +80,33 @@ public class ContentRepository {
                 text(dir.resolve("problem.md")),
                 text(dir.resolve("solution.md")),
                 Files.exists(dir.resolve("hints.json")) ? hints(dir.resolve("hints.json")) : List.of(),
-                text(dir.resolve("Solution.java")),
-                approaches(dir, meta),
+                text(dir.resolve(language.fileName())),
+                approaches(dir, meta, language),
                 dir,
-                meta.isProject() ? project(dir, meta) : null);
+                meta.isProject() ? project(language.projectRoot(dir), meta, language) : null,
+                language,
+                languages);
     }
 
-    private ProjectContent project(Path dir, ProblemMeta meta) {
+    private static boolean offers(Path dir, Language language, boolean project) {
+        if (language == Language.JAVA) return true;
+        return project ? Files.isDirectory(language.projectRoot(dir)) : Files.isRegularFile(dir.resolve(language.fileName()));
+    }
+
+    private ProjectContent project(Path root, ProblemMeta meta, Language language) {
         List<String> order = Objects.requireNonNullElse(meta.files(), List.of());
         return new ProjectContent(
-                sources(dir.resolve(ProjectContent.STARTER), order),
-                sources(dir.resolve(ProjectContent.TESTS), order),
-                sources(dir.resolve(ProjectContent.SOLUTION), order));
+                sources(root.resolve(ProjectContent.STARTER), order, language),
+                sources(root.resolve(ProjectContent.TESTS), order, language),
+                sources(root.resolve(ProjectContent.SOLUTION), order, language));
     }
 
-    private List<SourceFile> sources(Path folder, List<String> order) {
+    private List<SourceFile> sources(Path folder, List<String> order, Language language) {
         if (!Files.isDirectory(folder)) return List.of();
         Comparator<String> listedFirst = Comparator.comparingInt(name -> order.contains(name) ? order.indexOf(name) : order.size());
         try (Stream<Path> files = Files.list(folder)) {
             return files.map(f -> f.getFileName().toString())
-                    .filter(name -> name.matches(SOURCE_NAME))
+                    .filter(language::isSourceFile)
                     .sorted(listedFirst.thenComparing(Comparator.naturalOrder()))
                     .map(name -> new SourceFile(name, text(folder.resolve(name))))
                     .toList();
@@ -94,14 +115,14 @@ public class ContentRepository {
         }
     }
 
-    private List<ApproachContent> approaches(Path dir, ProblemMeta meta) {
+    private List<ApproachContent> approaches(Path dir, ProblemMeta meta, Language language) {
         if (meta.approaches() == null) return List.of();
         return meta.approaches().stream().map(approach -> {
             if (approach.id() == null || !approach.id().matches("[a-z0-9-]+")) {
                 throw new ContentException("Invalid approach id in " + dir.resolve("meta.json"), null);
             }
             Path folder = dir.resolve("approaches").resolve(approach.id());
-            return new ApproachContent(approach, text(folder.resolve("Solution.java")), text(folder.resolve("explanation.md")));
+            return new ApproachContent(approach, text(folder.resolve(language.fileName())), text(folder.resolve("explanation.md")));
         }).toList();
     }
 

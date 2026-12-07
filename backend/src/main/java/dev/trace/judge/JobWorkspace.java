@@ -2,6 +2,7 @@ package dev.trace.judge;
 
 import dev.trace.common.RunnerFailureException;
 import dev.trace.config.TraceProperties;
+import dev.trace.content.Language;
 import dev.trace.content.ProblemContent;
 import dev.trace.content.ProjectContent;
 import java.io.IOException;
@@ -31,8 +32,8 @@ public class JobWorkspace {
             Path job = Files.createDirectories(properties.jobsDir().resolve(UUID.randomUUID().toString()));
             Files.createDirectories(job.resolve("user"));
             Files.createDirectories(job.resolve("ref"));
-            Files.writeString(job.resolve("user/Solution.java"), code);
-            Files.copy(problem.referenceFile(), job.resolve("ref/Solution.java"));
+            Files.writeString(job.resolve("user").resolve(problem.language().fileName()), code);
+            Files.copy(problem.referenceFile(), job.resolve("ref").resolve(Language.JAVA.fileName()));
             for (String helper : List.of("Generator.java", "Checker.java")) {
                 Path source = problem.directory().resolve(helper);
                 if (Files.exists(source)) Files.copy(source, job.resolve("ref").resolve(helper));
@@ -49,8 +50,8 @@ public class JobWorkspace {
             Path job = Files.createDirectories(properties.jobsDir().resolve(UUID.randomUUID().toString()));
             Path user = Files.createDirectories(job.resolve("user"));
             for (Map.Entry<String, String> file : files.entrySet()) Files.writeString(user.resolve(file.getKey()), file.getValue());
-            copySources(problem.directory().resolve(ProjectContent.TESTS), job.resolve("tests"));
-            if (hidden) copySources(problem.directory().resolve(ProjectContent.HIDDEN), job.resolve("hidden"));
+            copySources(problem.projectRoot().resolve(ProjectContent.TESTS), job.resolve("tests"), problem.language());
+            if (hidden) copySources(problem.projectRoot().resolve(ProjectContent.HIDDEN), job.resolve("hidden"), problem.language());
             Files.writeString(job.resolve("job.json"), mapper.writeValueAsString(spec));
             return job;
         } catch (IOException e) {
@@ -58,11 +59,11 @@ public class JobWorkspace {
         }
     }
 
-    private static void copySources(Path from, Path to) throws IOException {
+    private static void copySources(Path from, Path to, Language language) throws IOException {
         Files.createDirectories(to);
         if (!Files.isDirectory(from)) return;
         try (Stream<Path> files = Files.list(from)) {
-            for (Path file : files.filter(f -> f.getFileName().toString().endsWith(".java")).toList()) {
+            for (Path file : files.filter(f -> language.isSourceFile(f.getFileName().toString())).toList()) {
                 Files.copy(file, to.resolve(file.getFileName().toString()));
             }
         }

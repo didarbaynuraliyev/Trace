@@ -15,10 +15,16 @@ public record ProblemContent(
         String referenceCode,
         List<ApproachContent> approaches,
         Path directory,
-        ProjectContent project) {
+        ProjectContent project,
+        Language language,
+        List<Language> languages) {
 
     public Path referenceFile() {
-        return directory.resolve("Solution.java");
+        return directory.resolve(Language.JAVA.fileName());
+    }
+
+    public Path projectRoot() {
+        return language.projectRoot(directory);
     }
 
     public boolean isProject() {

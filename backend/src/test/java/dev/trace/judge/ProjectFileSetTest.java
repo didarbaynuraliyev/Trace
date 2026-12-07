@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import dev.trace.common.BadRequestException;
+import dev.trace.content.Language;
 import dev.trace.content.ProblemContent;
 import dev.trace.content.ProjectContent;
 import dev.trace.content.SourceFile;
@@ -22,7 +23,7 @@ class ProjectFileSetTest {
         ProjectContent project = new ProjectContent(
                 List.of(new SourceFile("Pool.java", ""), new SourceFile("Backend.java", "")), List.of(), List.of());
         return new ProblemContent(1, null, null, null, new TestsFile(List.of(), List.of()), "", "", List.of(), "",
-                List.of(), Path.of("."), project);
+                List.of(), Path.of("."), project, Language.JAVA, List.of(Language.JAVA));
     }
 
     @Nested

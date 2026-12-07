@@ -1,78 +1,30 @@
 package dev.trace.problem;
 
+import dev.trace.content.Language;
 import dev.trace.content.ProblemMeta;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
 @Component
 public class StarterCodeGenerator {
-    private static final String BODY = " {\n        \n    }\n";
-    private static final Map<String, String> SUPPORT_DOCS = Map.of(
-            "ListNode", """
-                    /*
-                     * class ListNode {
-                     *     int val;
-                     *     ListNode next;
-                     *     ListNode(int val) { this.val = val; }
-                     * }
-                     */
-                    """,
-            "TreeNode", """
-                    /*
-                     * class TreeNode {
-                     *     int val;
-                     *     TreeNode left, right;
-                     *     TreeNode(int val) { this.val = val; }
-                     * }
-                     */
-                    """,
-            "RandomNode", """
-                    /*
-                     * class Node {
-                     *     int val;
-                     *     Node next, random;
-                     *     Node(int val) { this.val = val; }
-                     * }
-                     */
-                    """,
-            "GraphNode", """
-                    /*
-                     * class Node {
-                     *     int val;
-                     *     List<Node> neighbors;
-                     *     Node(int val) { this.val = val; this.neighbors = new ArrayList<>(); }
-                     * }
-                     */
-                    """);
 
-    public String generate(ProblemMeta meta) {
+    public String generate(ProblemMeta meta, Language language) {
         StringBuilder code = new StringBuilder();
         for (String support : Objects.requireNonNullElse(meta.supportClasses(), List.<String>of())) {
-            code.append(SUPPORT_DOCS.getOrDefault(support, ""));
+            code.append(SupportClassDocs.of(support, language));
         }
-        if (meta.isDesign()) return code.append(designClass(meta.design())).toString();
-        code.append("class ").append(Objects.requireNonNullElse(meta.className(), "Solution")).append(" {\n");
-        code.append(method(meta.signature()));
-        if (meta.roundtrip() != null) code.append('\n').append(method(meta.roundtrip().signature()));
-        return code.append("}\n").toString();
+        if (meta.isDesign()) return code.append(designClass(meta.design(), language)).toString();
+        code.append(StarterSyntax.classOpen(Objects.requireNonNullElse(meta.className(), "Solution"), language));
+        code.append(StarterSyntax.method(meta.signature(), language));
+        if (meta.roundtrip() != null) code.append('\n').append(StarterSyntax.method(meta.roundtrip().signature(), language));
+        return code.append(StarterSyntax.classClose(language)).toString();
     }
 
-    private static String designClass(ProblemMeta.Design design) {
-        StringBuilder code = new StringBuilder("class ").append(design.className()).append(" {\n\n");
-        code.append("    public ").append(design.className()).append('(').append(params(design.constructor().params())).append(')').append(BODY);
-        for (ProblemMeta.Signature method : design.methods()) code.append('\n').append(method(method));
-        return code.append("}\n").toString();
-    }
-
-    private static String method(ProblemMeta.Signature signature) {
-        String returns = Objects.requireNonNullElse(signature.returns(), "void");
-        return "    public " + returns + " " + signature.method() + "(" + params(signature.params()) + ")" + BODY;
-    }
-
-    private static String params(List<ProblemMeta.Param> params) {
-        return params.stream().map(p -> p.type() + " " + p.name()).collect(Collectors.joining(", "));
+    private static String designClass(ProblemMeta.Design design, Language language) {
+        StringBuilder code = new StringBuilder(StarterSyntax.classOpen(design.className(), language)).append('\n');
+        code.append(StarterSyntax.constructor(design.className(), design.constructor().params(), language));
+        for (ProblemMeta.Signature method : design.methods()) code.append('\n').append(StarterSyntax.method(method, language));
+        return code.append(StarterSyntax.classClose(language)).toString();
     }
 }

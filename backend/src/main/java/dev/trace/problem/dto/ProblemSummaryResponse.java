@@ -1,5 +1,7 @@
 package dev.trace.problem.dto;
 
+import java.util.List;
+
 public record ProblemSummaryResponse(
         int number,
         String slug,
@@ -11,5 +13,7 @@ public record ProblemSummaryResponse(
         boolean solvedClean,
         String updatedAt,
         String solvedAt,
-        String kind) {
+        String kind,
+        List<String> languages,
+        boolean availableInLanguage) {
 }

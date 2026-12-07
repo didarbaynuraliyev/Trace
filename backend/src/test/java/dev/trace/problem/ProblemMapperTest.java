@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 
 import dev.trace.content.ApproachContent;
+import dev.trace.content.Language;
 import dev.trace.content.ProblemContent;
 import dev.trace.content.ProblemMeta;
 import dev.trace.content.ProjectContent;
@@ -26,7 +27,7 @@ class ProblemMapperTest {
         @Test
         void marksAProblemWithFilesAsAvailableAndKeepsItsApproachCount() {
             ProblemMeta.Approach brute = new ProblemMeta.Approach("brute-force", "Brute force", "O(n²)", "O(1)", true, null, "Too slow");
-            ProblemSummaryResponse summary = ProblemMapper.toSummary(3, ENTRY, meta(List.of(brute, brute), null), null);
+            ProblemSummaryResponse summary = ProblemMapper.toSummary(3, ENTRY, meta(List.of(brute, brute), null), null, JAVA_ONLY, Language.JAVA);
 
             assertThat(summary.available()).isTrue();
             assertThat(summary.approaches()).isEqualTo(3);
@@ -36,7 +37,7 @@ class ProblemMapperTest {
 
         @Test
         void treatsAMissingMetaFileAsNotAvailableYet() {
-            ProblemSummaryResponse summary = ProblemMapper.toSummary(3, ENTRY, null, null);
+            ProblemSummaryResponse summary = ProblemMapper.toSummary(3, ENTRY, null, null, List.of(), Language.JAVA);
 
             assertThat(summary.available()).isFalse();
             assertThat(summary.approaches()).isZero();
@@ -44,7 +45,7 @@ class ProblemMapperTest {
 
         @Test
         void tellsProjectsApart() {
-            ProblemSummaryResponse summary = ProblemMapper.toSummary(3, ENTRY, projectMeta(), null);
+            ProblemSummaryResponse summary = ProblemMapper.toSummary(3, ENTRY, projectMeta(), null, JAVA_ONLY, Language.JAVA);
 
             assertThat(summary.kind()).isEqualTo("project");
             assertThat(summary.available()).isTrue();
@@ -84,7 +85,7 @@ class ProblemMapperTest {
                     List.of(new SourceFile("PoolTest.java", "class PoolTest {}")),
                     List.of(new SourceFile("Pool.java", "class Pool { int size; }")));
             ProblemContent content = new ProblemContent(3, ENTRY, CATEGORY, projectMeta(), new TestsFile(List.of(), List.of()),
-                    "", "", List.of(), "", List.of(), Path.of("."), project);
+                    "", "", List.of(), "", List.of(), Path.of("."), project, Language.JAVA, List.of(Language.JAVA));
 
             ProblemDetailResponse detail = ProblemMapper.toDetail(content, "", null, null);
 
@@ -106,12 +107,13 @@ class ProblemMapperTest {
         }
     }
 
+    private static final List<Language> JAVA_ONLY = List.of(Language.JAVA);
     private static final RoadmapFile.Entry ENTRY = new RoadmapFile.Entry("two-sum", "Two Sum", "easy");
     private static final RoadmapFile.Category CATEGORY = new RoadmapFile.Category("arrays", "Arrays", "", List.of(ENTRY));
 
     private static ProblemDetailResponse detail(ProblemMeta meta, List<ApproachContent> approaches) {
         ProblemContent content = new ProblemContent(3, ENTRY, CATEGORY, meta, new TestsFile(List.of(), List.of()), "",
-                "## Intuition", List.of(), "class Best {}", approaches, Path.of("."), null);
+                "## Intuition", List.of(), "class Best {}", approaches, Path.of("."), null, Language.JAVA, List.of(Language.JAVA));
         return ProblemMapper.toDetail(content, "", null, null);
     }
 

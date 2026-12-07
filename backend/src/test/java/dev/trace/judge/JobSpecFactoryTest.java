@@ -2,6 +2,7 @@ package dev.trace.judge;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import dev.trace.content.Language;
 import dev.trace.content.ProblemContent;
 import dev.trace.content.ProblemMeta;
 import dev.trace.content.TestsFile;
@@ -19,13 +20,17 @@ class JobSpecFactoryTest {
     private final JobSpecFactory factory = new JobSpecFactory();
 
     private ProblemContent problem() {
+        return problem(Language.JAVA);
+    }
+
+    private ProblemContent problem(Language language) {
         ProblemMeta.Signature signature = new ProblemMeta.Signature("twoSum", List.of(), "int[]");
         ProblemMeta meta = new ProblemMeta(null, null, signature, null, null, "unordered", null, null, null, null,
                 "nums", null, null, null, null, null, null, null, null);
         TestsFile tests = new TestsFile(
                 List.of(new TestsFile.TestCase(json("{\"nums\":[1,2]}"), json("[0,1]"), "why")),
                 List.of(new TestsFile.TestCase(json("{\"nums\":[3]}"), null, null)));
-        return new ProblemContent(1, null, null, meta, tests, "", "", List.of(), "", List.of(), Path.of("."), null);
+        return new ProblemContent(1, null, null, meta, tests, "", "", List.of(), "", List.of(), Path.of("."), null, language, List.of(Language.JAVA, language));
     }
 
     private JsonNode json(String text) {
@@ -49,16 +54,32 @@ class JobSpecFactoryTest {
 
             assertThat(spec).containsEntry("inPlace", "nums").doesNotContainKeys("design", "cycle", "nodeRefs", "output");
         }
+
+        @Test
+        void namesTheLanguageOfTheCode() {
+            assertThat(factory.judge(problem(Language.PYTHON), "run", List.of())).containsEntry("language", "python");
+            assertThat(factory.judge(problem(), "run", List.of())).containsEntry("language", "java");
+        }
     }
 
     @Nested
     class Project {
         @Test
-        void sendsOnlyTheKindModeAndTimeLimit() {
-            Map<String, Object> spec = factory.project(problem(), "submit");
+        void sendsOnlyTheKindModeTimeLimitAndLanguage() {
+            Map<String, Object> spec = factory.project(problem(Language.TYPESCRIPT), "submit");
 
-            assertThat(spec).containsOnlyKeys("kind", "mode", "timeLimitMs")
-                    .containsEntry("kind", "project").containsEntry("mode", "submit").containsEntry("timeLimitMs", 2000L);
+            assertThat(spec).containsOnlyKeys("kind", "mode", "timeLimitMs", "language")
+                    .containsEntry("kind", "project").containsEntry("mode", "submit").containsEntry("timeLimitMs", 2000L)
+                    .containsEntry("language", "typescript");
+        }
+    }
+
+    @Nested
+    class Trace {
+        @Test
+        void tracesJavaCode() {
+            assertThat(factory.trace(problem(), mapper.createObjectNode(), 10)).containsEntry("language", "java")
+                    .containsEntry("maxSteps", 10);
         }
     }
 

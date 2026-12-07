@@ -21,7 +21,9 @@ public record ProblemDetailResponse(
         Neighbor previous,
         Neighbor next,
         String kind,
-        List<SourceFileView> files) {
+        List<SourceFileView> files,
+        String language,
+        List<String> languages) {
 
     public record Example(JsonNode input, JsonNode expected, String explanation) {
     }

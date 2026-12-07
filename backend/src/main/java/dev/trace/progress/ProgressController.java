@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -19,17 +20,18 @@ public class ProgressController {
     private final ProgressService progressService;
 
     @GetMapping("/progress")
-    public ProgressResponse progress(@PathVariable String slug) {
-        return progressService.get(slug);
+    public ProgressResponse progress(@PathVariable String slug, @RequestParam(required = false) String language) {
+        return progressService.get(slug, language);
     }
 
     @PutMapping("/progress")
-    public ProgressResponse update(@PathVariable String slug, @RequestBody ProgressUpdateRequest request) {
-        return progressService.update(slug, request);
+    public ProgressResponse update(@PathVariable String slug, @RequestParam(required = false) String language,
+                                   @RequestBody ProgressUpdateRequest request) {
+        return progressService.update(slug, language, request);
     }
 
     @GetMapping("/attempts")
-    public List<AttemptResponse> attempts(@PathVariable String slug) {
-        return progressService.attempts(slug);
+    public List<AttemptResponse> attempts(@PathVariable String slug, @RequestParam(required = false) String language) {
+        return progressService.attempts(slug, language);
     }
 }

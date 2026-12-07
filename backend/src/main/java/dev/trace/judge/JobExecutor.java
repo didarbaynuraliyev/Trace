@@ -3,6 +3,7 @@ package dev.trace.judge;
 import dev.trace.common.RunnerFailureException;
 import dev.trace.config.RunnerMode;
 import dev.trace.config.TraceProperties;
+import dev.trace.content.Language;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.concurrent.Semaphore;
@@ -36,31 +37,49 @@ public class JobExecutor {
             return;
         }
         docker.removeLeftovers();
-        if (docker.isAvailable()) log.info("Submitted code runs in the Docker sandbox");
-        else logUnavailable();
+        if (!docker.isAvailable(Language.JAVA)) {
+            logUnavailable(Language.JAVA);
+            return;
+        }
+        log.info("Submitted code runs in the Docker sandbox");
+        for (Language language : docker.languages()) {
+            if (language != Language.JAVA && !docker.isAvailable(language)) {
+                log.info("There is no {} sandbox image ({}), so {} code will not run yet", language.label(), docker.image(language),
+                        language.label());
+            }
+        }
     }
 
-    public String execute(String command, Path job, Duration timeout) {
-        RunnerClient available = runner();
+    public String execute(String command, Path job, Duration timeout, Language language) {
+        RunnerClient available = runner(language);
         acquire(timeout);
         try {
-            return available.execute(command, job, timeout);
+            return available.execute(command, job, timeout, language);
         } finally {
             slots.release();
         }
     }
 
     public RunnerClient runner() {
-        if (!runner.isAvailable()) {
-            logUnavailable();
+        return runner(Language.JAVA);
+    }
+
+    private RunnerClient runner(Language language) {
+        if (!runner.isAvailable(language)) {
+            logUnavailable(language);
             throw new RunnerFailureException(UNAVAILABLE);
         }
         return runner;
     }
 
-    private void logUnavailable() {
+    private void logUnavailable(Language language) {
         if (mode == RunnerMode.LOCAL) log.error("The local runner is missing. Run ./trace.sh build.");
-        else log.error("The Docker sandbox is not available, so no code will run. Start Docker, then run ./trace.sh docker.");
+        else if (language == Language.JAVA) {
+            log.error("The Docker sandbox is not available, so no code will run. Start Docker, then run ./trace.sh docker.");
+        } else {
+            log.error("The {} sandbox image {} is not available, so {} code will not run. Start Docker and build it.",
+                    language.label(), docker.image(language), language.label());
+        }
     }
 
     private void acquire(Duration timeout) {

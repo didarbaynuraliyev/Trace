@@ -30,6 +30,16 @@ public class GlobalExceptionHandler {
         return error(HttpStatus.BAD_REQUEST, "bad_request", e.getMessage());
     }
 
+    @ExceptionHandler(LanguageNotOfferedException.class)
+    public ResponseEntity<ApiError> languageNotOffered(LanguageNotOfferedException e) {
+        return error(HttpStatus.BAD_REQUEST, "language_not_offered", e.getMessage());
+    }
+
+    @ExceptionHandler(LanguageNotSupportedException.class)
+    public ResponseEntity<ApiError> languageNotSupported(LanguageNotSupportedException e) {
+        return error(HttpStatus.BAD_REQUEST, "language_not_supported", e.getMessage());
+    }
+
     @ExceptionHandler(TooManyRunsException.class)
     public ResponseEntity<ApiError> tooManyRuns(TooManyRunsException e) {
         return error(HttpStatus.TOO_MANY_REQUESTS, "too_many_runs", e.getMessage());

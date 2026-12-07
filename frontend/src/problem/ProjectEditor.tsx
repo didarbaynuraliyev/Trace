@@ -73,6 +73,7 @@ export function ProjectEditor({
           path={`file:///${problem.slug}/${file.name}`}
           value={file.editable ? (files[file.name] ?? '') : file.content}
           readOnly={!file.editable}
+          language={problem.language}
           onChange={(text) => onChange(writeFiles({ ...files, [file.name]: text }))}
           markers={markers}
           onRun={onRun}

@@ -14,6 +14,8 @@ const problem = (slug: string, status: ProgressStatus = 'new', difficulty: Diffi
   updatedAt,
   solvedAt: null,
   kind: 'function',
+  languages: ['java'],
+  availableInLanguage: true,
 });
 
 const topic = (id: string, problems: ProblemSummary[]): Category => ({
@@ -49,6 +51,20 @@ describe('the problem to solve next', () => {
 
   it('is missing when everything is solved', () => {
     expect(nextProblem([topic('t', [problem('a', 'solved')])])).toBeUndefined();
+  });
+});
+
+describe('the problems in the chosen language', () => {
+  const notInLanguage = (p: ProblemSummary): ProblemSummary => ({ ...p, availableInLanguage: false });
+
+  it('skip a problem the language does not offer when choosing what to solve next', () => {
+    const topics = [topic('t', [notInLanguage(problem('java-only')), problem('offered')])];
+    expect(nextProblem(topics)?.problem.slug).toBe('offered');
+  });
+
+  it('skip a problem the language does not offer when choosing what to try again', () => {
+    const topics = [topic('t', [notInLanguage(problem('java-only', 'attempted', 'easy', '2026-12-02T10:00:00Z'))])];
+    expect(tryAgain(topics)).toBeUndefined();
   });
 });
 

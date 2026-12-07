@@ -30,7 +30,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 @AutoConfigureMockMvc
 class SignInFlowTest {
     private static final FakeAccounts ACCOUNTS = FakeAccounts.start();
-    private static final Path HOME = TestHome.withNoProblems();
+    private static final Path HOME = TestHome.withOlderDatabase();
     private static final String BASE = "/practice";
     private static final String PROGRESS = "/api/problems/two-sum/progress";
 
@@ -183,6 +183,37 @@ class SignInFlowTest {
 
             mvc.perform(put(PROGRESS).session(ana).contentType(MediaType.APPLICATION_JSON).content("{\"notes\":\"x\"}"))
                     .andExpect(status().isForbidden());
+        }
+    }
+
+    @Nested
+    class Languages {
+        @Test
+        void keepsProgressSavedBeforeLanguagesAsJava() throws Exception {
+            MockHttpSession carol = signIn("carol");
+
+            mvc.perform(get(PROGRESS).session(carol))
+                    .andExpect(jsonPath("$.language").value("java"))
+                    .andExpect(jsonPath("$.status").value("attempted"))
+                    .andExpect(jsonPath("$.notes").value(TestHome.OLDER_NOTES));
+            mvc.perform(get("/api/problems/two-sum/attempts").session(carol))
+                    .andExpect(jsonPath("$[0].language").value("java"))
+                    .andExpect(jsonPath("$[0].status").value("wrong_answer"));
+        }
+
+        @Test
+        void refusesALanguageTheProblemDoesNotOffer() throws Exception {
+            mvc.perform(get(PROGRESS).param("language", "python"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.error").value("language_not_offered"))
+                    .andExpect(jsonPath("$.message").value("This problem is not available in Python yet."));
+        }
+
+        @Test
+        void refusesAnUnknownLanguage() throws Exception {
+            mvc.perform(get("/api/roadmap").param("language", "cobol"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.error").value("bad_request"));
         }
     }
 
