@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Stages 1 and 2: one index is enough",
+    "body": "Copy the array, keep the index of the next backend, and move it forward modulo the length. For health, keep an array of flags; `next()` walks forward past backends that are down, and gives up after one full lap. A health change that really changes something sets the index back to 0."
+  },
+  {
+    "title": "Stage 3: give every backend a running score",
+    "body": "Keep a `current` number per backend, starting at 0. On every `next()`, add each healthy backend's weight to its `current`, pick the backend with the highest `current` (the earliest in the list on a tie), then subtract the total weight of the healthy backends from the winner. Try it by hand for `a=5, b=1, c=1`: you get `a, a, b, a, c, a, a` and all scores are back at 0. Resetting the scores to 0 is how a health change starts the rotation over."
+  },
+  {
+    "title": "Stage 4: what can run while you wait?",
+    "body": "Everything between two `await`s is safe, because nothing else runs there, so keep `next()` free of `await`. The danger is the state you read before an `await` and use after it. Start every check first and wait for all of them with `Promise.all`, turning a rejection or a throw into `false` per check, so one failure cannot reject the whole refresh. Number each refresh as it starts; after the wait, apply the answers only if no newer refresh has started meanwhile."
+  }
+]

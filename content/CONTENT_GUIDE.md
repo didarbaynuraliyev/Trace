@@ -268,7 +268,7 @@ content/problems/<slug>/
 
 ## Other languages
 
-Practice judges Java, and Python for the problems that have a Python version. C# and TypeScript will follow the same rules. A problem is available in a language when its reference file for that language exists; Java is always available.
+Practice judges Java, and Python or TypeScript for the problems that have a version in that language. C# will follow the same rules. A problem is available in a language when its reference file for that language exists; Java is always available.
 
 ### What stays in Java
 
@@ -334,14 +334,66 @@ A Python project lives in `python/` next to the Java one: `python/starter/`, `py
 - Only files named like `name.py` are copied into the sandbox, so keep fixtures inside the test files (no `conftest.py`).
 - **Concurrency.** Python's global interpreter lock hides most races: `x += 1` on a list item or a field can't be interrupted, so an unsafe version often passes plain thread tests. Make the threads switch *inside* the critical section, for example with objects whose attribute reads sometimes call `time.sleep(0)` (see `load-balancer/python/tests/test_stage4_concurrency.py`), then judge the solution without its lock several times and make sure the stage catches it every time.
 
+### TypeScript
+
+TypeScript follows the same model: `solution.ts` next to `Solution.java`, `approaches/<id>/solution.ts` per approach, and a project port in `typescript/`. Out-of-memory failures report `JavaScript heap out of memory`.
+
+**Naming.** The class and every method keep their Java names (`class Solution`, `twoSum`, `getMin`); parameters too, with a trailing `_` on a reserved word (`function` → `function_`). Design problems use `constructor(...)` and call every operation in `ops` by its Java name. Don't `export` the class (the judge accepts it if you do). Node classes are global and must not be declared: `ListNode` (`val`, `next`), `TreeNode` (`val`, `left`, `right`), and `Node` with `val, next, random` for `RandomNode` or `val, neighbors` for `GraphNode`, each built with `new ListNode(val)`; they exist only when `supportClasses` lists them.
+
+| Java | TypeScript |
+|---|---|
+| `int`, `long`, `double` and their boxes | `number` |
+| `boolean`, `Boolean` | `boolean` |
+| `char`, `Character`, `String` | `string` (a `char` is a one-letter string) |
+| `T[]`, `List<T>` | `T[]`, e.g. `int[][]` → `number[][]`, `List<List<String>>` → `string[][]` |
+| `ListNode`, `TreeNode`, `Node` | `ListNode \| null`, `TreeNode \| null`, `Node \| null` |
+| `ListNode[]` | `Array<ListNode \| null>` |
+| `void` | `void` |
+
+**Numbers.** Every number is a double. Integers are exact up to 2⁵³ − 1, which covers `int` and the `long` values the problems use; an answer may also be a `bigint`, which the judge writes out exactly (beyond 2⁵³ a `number` can't be). Answers compare like Java's: a whole-number answer must match exactly, a fraction within 1e-5. There is no 32-bit wrap-around, so a problem that depends on `int` overflow must state the rule and the TypeScript reference must apply it (`| 0`, `Math.imul`). `NaN` and `±Infinity` answers are sent as Java writes them.
+
+**Writing solution.ts.**
+
+```ts
+class Solution {
+    twoSum(nums: number[], target: number): number[] {
+        const seen = new Map<number, number>();
+        for (let i = 0; i < nums.length; i++) {
+            const at = seen.get(target - nums[i]);
+            if (at !== undefined) {
+                return [at, i];
+            }
+            seen.set(nums[i], i);
+        }
+        return [];
+    }
+}
+```
+
+- The same algorithm as `Solution.java`, in idiomatic TypeScript: `Map` and `Set` for hash tables, `sort((a, b) => a - b)` for numbers (the default sort compares strings), no comments, no printing. There is no built-in heap; write a small one next to the class (see `top-k-frequent-elements/approaches/min-heap/solution.ts`).
+- The file is type-checked by the TypeScript 7 compiler with `strict` on, the way an interviewer's editor would, so a type error is a `compile_error` on its line and column. Only "a function must return a value" is ignored, so the empty starter compiles and fails its tests instead. The library is ES2025 with `console`, timers, `structuredClone` and `performance.now()`; there are no imports and no Node.js modules.
+- It runs on the current Node.js LTS in a worker thread with a 256 MB stack (recursion of a million frames works) and a 1 GB heap. A runtime error points at the line in `solution.ts`, through source maps.
+- TypeScript gets 1.5× the Java time (`Language` enum). Calibrated on `lookups-and-counting`: the TypeScript references need under 45 ms of a stress limit of at least 1.5 s and the slowest accepted approach under 85 ms, while the O(n²) brute forces still time out. At 2× the two-sum brute force passed its 100,000-element stress test, which Java's does not.
+
+### Project exercises in TypeScript
+
+A TypeScript project lives in `typescript/`: `typescript/starter/`, `typescript/solution/`, `typescript/tests/` and `typescript/hidden/`, plus `typescript/problem.md`, `typescript/solution.md` or `typescript/hints.json` where the shared ones name Java types, methods or threads. `content/problems/load-balancer/typescript/` is the example.
+
+- All `.ts` files are copied into one folder, so they import each other as `./name` without an extension, and each file exports what the others use. Name files in kebab case (`load-balancer.ts`); tests are `*.test.ts`, any other file in `tests/` or `hidden/` is a helper.
+- Tests use Node's own runner: `import { describe, it, beforeEach } from "node:test"` and `import assert from "node:assert/strict"`. Import the named functions, not the default `test`, and don't nest `t.test()` subtests: the judge follows tests by the order they are registered.
+- The outermost `describe` title is the group; files run in name order, visible tests before hidden ones, so a staged exercise names files `stage1-…`, `stage2-…`. Nested `describe` titles and the test name form the label.
+- A failed `assert` is a wrong answer, any other error a runtime error, and a test over `timeLimitMs` × 1.5 a time-out, whether its promise never settles or a loop never gives control back; the other tests still run. A file that fails to load is a `compile_error`. The whole run stops after 20 seconds.
+- **Concurrency.** Node.js runs one thread, so a method without `await` is atomic and thread-race stages don't carry over. Rethink them around what runs while code waits: interleaved async callers, slow promises answered out of order, failures inside `Promise.all`. Drive the order from the test with promises the test settles itself (see `load-balancer/typescript/tests/probe.ts`), so the stage fails a wrong solution every time, then judge broken versions of the reference several times to prove it.
+
 ### Checking a language version
 
 ```bash
-./trace.sh verify <slug>                      # Java on this machine, Python inside the trace-runner-python image
+./trace.sh verify <slug>                      # Java on this machine, Python and TypeScript inside their sandbox images
 ./trace.sh check <slug> /tmp/slow_solution.py # judge one Python file in the sandbox; expect time_limit on a stress test
+./trace.sh check <slug> /tmp/slow-solution.ts # the same for a TypeScript file, in trace-runner-typescript
 ```
 
-The Python half needs Docker; `./trace.sh docker` builds every sandbox image.
+The other languages need Docker; `./trace.sh docker` builds every sandbox image.
 
 ## Checking your work
 

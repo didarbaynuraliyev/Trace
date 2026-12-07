@@ -21,6 +21,7 @@ class LanguageTest {
         void readsTheLanguageId() {
             assertEquals(Language.PYTHON, Language.of("python"));
             assertEquals(Language.JAVA, Language.of("java"));
+            assertEquals(Language.TYPESCRIPT, Language.of("typescript"));
         }
 
         @Test
@@ -35,6 +36,7 @@ class LanguageTest {
         void picksTheLanguageFromTheFileName() {
             assertEquals(Language.JAVA, Language.ofFile(Path.of("/tmp/SlowSolution.java")));
             assertEquals(Language.PYTHON, Language.ofFile(Path.of("/tmp/slow_solution.py")));
+            assertEquals(Language.TYPESCRIPT, Language.ofFile(Path.of("/tmp/slow-solution.ts")));
         }
 
         @Test
@@ -55,6 +57,12 @@ class LanguageTest {
         void givesPythonMoreTime() {
             assertTrue(Language.PYTHON.scale(2000) > 2000);
         }
+
+        @Test
+        void givesTypeScriptMoreTimeThanJavaButLessThanPython() {
+            assertTrue(Language.TYPESCRIPT.scale(2000) > 2000);
+            assertTrue(Language.TYPESCRIPT.scale(2000) < Language.PYTHON.scale(2000));
+        }
     }
 
     @Nested
@@ -63,6 +71,7 @@ class LanguageTest {
         void namesTheUsersFile() {
             assertEquals("Solution.java", Language.JAVA.userFile());
             assertEquals("solution.py", Language.PYTHON.userFile());
+            assertEquals("solution.ts", Language.TYPESCRIPT.userFile());
         }
 
         @Test
@@ -70,6 +79,7 @@ class LanguageTest {
             Path problem = Path.of("content/problems/load-balancer");
             assertEquals(problem, Language.JAVA.projectRoot(problem));
             assertEquals(problem.resolve("python"), Language.PYTHON.projectRoot(problem));
+            assertEquals(problem.resolve("typescript"), Language.TYPESCRIPT.projectRoot(problem));
         }
     }
 }
