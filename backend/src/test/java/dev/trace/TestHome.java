@@ -118,7 +118,8 @@ public final class TestHome {
 
     private static void pool(Path dir) throws IOException {
         write(dir, Map.of("meta.json", "{\"kind\": \"project\", \"timeLimitMs\": 5000, \"files\": [\"Pool.java\", \"PoolTest.java\"]}",
-                "solution.md", "Share the connections."));
+                "solution.md", "Share the connections.", "problem.md", "Write Pool.java with synchronized methods."));
+        write(dir.resolve("python"), Map.of("problem.md", "Write pool.py with a lock."));
         write(dir.resolve("starter"), Map.of("Pool.java", "class Pool {}"));
         write(dir.resolve("tests"), Map.of("PoolTest.java", "class PoolTest {}"));
         write(dir.resolve("hidden"), Map.of("PoolHiddenTest.java", "class PoolHiddenTest {}"));

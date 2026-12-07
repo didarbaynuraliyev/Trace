@@ -172,6 +172,13 @@ class ProblemServiceTest {
         }
 
         @Test
+        void showsTheLanguagesOwnStatementWhenItHasOneAndTheSharedOneOtherwise() {
+            assertThat(service.detail("pool", "python").statement()).isEqualTo("Write pool.py with a lock.");
+            assertThat(service.detail("pool", "java").statement()).isEqualTo("Write Pool.java with synchronized methods.");
+            assertThat(service.detail("two-sum", "python").statement()).isEqualTo("Find two numbers.");
+        }
+
+        @Test
         void keepsJavaAsItWasWhenNoLanguageIsGiven() {
             ProblemDetailResponse detail = service.detail("two-sum", null);
 

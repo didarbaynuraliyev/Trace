@@ -77,15 +77,20 @@ public class ContentRepository {
                 category,
                 meta,
                 meta.isProject() ? NO_TESTS : read(dir.resolve("tests.json"), TestsFile.class),
-                text(dir.resolve("problem.md")),
-                text(dir.resolve("solution.md")),
-                Files.exists(dir.resolve("hints.json")) ? hints(dir.resolve("hints.json")) : List.of(),
+                text(own(dir, language, "problem.md")),
+                text(own(dir, language, "solution.md")),
+                Files.exists(own(dir, language, "hints.json")) ? hints(own(dir, language, "hints.json")) : List.of(),
                 text(dir.resolve(language.fileName())),
                 approaches(dir, meta, language),
                 dir,
                 meta.isProject() ? project(language.projectRoot(dir), meta, language) : null,
                 language,
                 languages);
+    }
+
+    private static Path own(Path dir, Language language, String name) {
+        Path own = language.projectRoot(dir).resolve(name);
+        return Files.isRegularFile(own) ? own : dir.resolve(name);
     }
 
     private static boolean offers(Path dir, Language language, boolean project) {

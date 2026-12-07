@@ -326,7 +326,7 @@ class Solution:
 
 ### Project exercises in Python
 
-A Python project lives in `python/` next to the Java one: `python/starter/`, `python/solution/`, `python/tests/` and `python/hidden/`, plus an optional `python/problem.md` when the statement names Java files, types or methods. `content/problems/load-balancer/python/` is the example.
+A Python project lives in `python/` next to the Java one: `python/starter/`, `python/solution/`, `python/tests/` and `python/hidden/`, plus an optional `python/problem.md` when the statement names Java files, types or methods. `content/problems/load-balancer/python/` is the example. Any problem, function or project, may also put its own `problem.md`, `solution.md` or `hints.json` in `<language>/`; Practice shows that file to people using the language and the shared one to everyone else.
 
 - Tests are pytest. Every `test_*.py` in `tests/` and `hidden/` is a test file; other `.py` files there are helpers (shown read-only). User files, tests and helpers import each other by module name.
 - A test class `TestSomething` is a group: its docstring is the group title (`"""Stage 1: round robin"""`), and groups run in title order. A test's docstring is its label; without one, the label is the function name without `test_` and with spaces for underscores. Tests run in the order they are written.
